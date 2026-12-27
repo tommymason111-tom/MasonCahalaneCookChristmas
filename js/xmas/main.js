@@ -1455,7 +1455,7 @@ function vrChoose(screen = 'house') {
 }
 // (straight in from the title: the first house is being built behind the cards, for what's picked so far)
 function vrStart() {
-  if (!looping) loopOn(); hallNow().soon = sayWait(); hallNow().choose('start', { pick: { ...window.xmasSel }, sofar: (p) => { Object.assign(window.xmasSel, allowed(p)); dispatchEvent(new Event('xm-pick')); }, done: (p) => { APP.wait.wait(sayWait()); window.xmasGo(allowed(p)); } });
+  if (!looping) loopOn(); hallNow().soon = sayWait(); hallNow().choose('start', { pick: { ...window.xmasSel }, sofar: (p) => { Object.assign(window.xmasSel, allowed(p)); dispatchEvent(new Event('xm-pick')); }, lean: (on, id) => { if (on === 'house') dispatchEvent(new CustomEvent('xm-lean', { detail: id })); }, done: (p) => { APP.wait.wait(sayWait()); window.xmasGo(allowed(p)); } });
 }
 APP.canVR = () => APP.vrOk || (APP.vrOk = 'xr' in navigator ? navigator.xr.isSessionSupported('immersive-vr').catch(() => false) : Promise.resolve(false));      // (asked once)
 function cardsNow() { return APP.ui || (APP.ui = new HouseUi(renderer, { rest: nextFrame, comfort: comfortNow(), music: tunes, next: () => vrChoose('who'), change: () => vrChoose('house'), again: () => APP.comfort.blink(() => APP.world && APP.world.replay()), back: () => APP.world && APP.world.takeMeBack(), height: () => APP.world && APP.world.heightAgain() })); }
@@ -1564,13 +1564,17 @@ async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep
 // just as a house is when you leave it)
 async function chosen() {
   // (the house they'll most likely want is finished, and they're still at the cards: the other one's files, opened, in case it's that one after all)
-  const other = async (W) => { const p = W.pick.place === 'tewkes' ? 'sandybay' : 'tewkes', on = () => !went && !W.dead; try { for (const f of [() => things.ready(p), () => surfaces.ready(p), () => lit.ready(p)]) { if (!on()) return; await f(); await sleep(50); } } catch (e) { console.warn('the other house', e); } };
+  //   (or it isn't finished, but it's the other one they're pointing at: the same, there and then. It costs nothing if they don't press it: this one's still being got ready. A file at a time, and none while your head's going round or a picture's just been late)
+  const other = async (W) => { if (!W || W.other || W.dead) return; W.other = true; const mine = W.pick.place, p = mine === 'tewkes' ? 'sandybay' : 'tewkes', on = () => !went && !W.dead, st = () => waiting() && renderer.xr.isPresenting && APP.wait.steady;
+    const turn = async () => { do await (waiting() ? calm() : sleep(50)); while (on() && st() && (st().moving || st().late)); return on(); };
+    try { for (const f of [() => things.ready(p, turn), () => surfaces.ready(p, turn), () => lit.ready(p), () => piccache.ahead({ skip: [otherHouse(p)], tier: PHOTOS, turn })]) { if (!(await turn())) return; await f(); } } catch (e) { console.warn('the other house', e); } };
+  let now = null; const lean = (e) => { if (now && e.detail !== now.pick.place) other(now); }; addEventListener('xm-lean', lean);
   const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, fits = (p, W) => sameHouse(p, W.pick) && (!W.me || W.me === p.me), frame = () => (waiting() ? calm() : nextFrame()), bit = () => (waiting() ? SLICE() : APP.hallUp ? 45 : 14);      // (with the hallway up round somebody, less at a time. On the title page, once the hallway's ready for you, nearly all the time there is: it's a flat page, and what's done here isn't left to do in there)
   let went = null, said = false, stir = () => {}, failed = 0; const hear = () => { if (waiting()) said = true; stir(); }, news = () => new Promise(r => { stir = r; }), want = () => went || allowed({ ...window.xmasSel });
   window.xmasMenu.then(p => { went = allowed(p); PM('go'); line.hurry(true); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
   if (!went && !APP.hallUp) await Promise.race([hallReady(), sleep(1500), news()]);      // (the hallway first: PLAY IN VR is there sooner, and the house has all the time you spend choosing)
   try { for (let again = false; ; again = true) {
-    const pick = APP.pick = want(), W = { first: true, early: !went, again, pick: { ...pick } }; let world = null, wrong = null, knew, sure; W.who = new Promise(r => { knew = r; }); W.settled = new Promise(r => { sure = r; });      // (who: the first card in the hallway's been pressed. settled: they all have)
+    const pick = APP.pick = want(), W = now = { first: true, early: !went, again, pick: { ...pick } }; let world = null, wrong = null, knew, sure; W.who = new Promise(r => { knew = r; }); W.settled = new Promise(r => { sure = r; });      // (who: the first card in the hallway's been pressed. settled: they all have)
     const tell = () => { if (said || went) knew(want()); if (went) sure(want()); };
     const inHall = () => { const h = APP.wait; W.hall = true; W.at = (k) => { h.at(k); window.__lp && window.__lp(100 * k); }; W.at(W.far ? W.far() : (W.p || 0) / 200); setPace(calm, SLICE); };      // (they've gone in from the title: the bulbs come on as it's built)
     const hurry = () => { if (went && W.early) { W.early = false; if (waiting()) inHall(); else { setPace(null); window.__lp && window.__lp(W.p || 0); } } };
@@ -1584,7 +1588,7 @@ async function chosen() {
     PM('changed'); W.dead = true; itsThis(want().place); callOff(true); setPace(null); knew(want()); sure(want()); await done; if (world) await Promise.race([world.nearlyIs(), sleep(3000)]); callOff(false); if (world) await world.dispose();
     PM('put-away'); setPace(went && !waiting() ? null : frame, bit); await clearHouse(APP.wait); PM('cleared');
     while (!went && !waiting()) { const was = want(); await Promise.race([sleep(350), news()]); if (same(was, want())) break; }      // (they've settled on it, not just passing through. The cards in the hallway are only ever pressed on purpose)
-  } } finally { setPace(null); removeEventListener('xm-pick', hear); }
+  } } finally { setPace(null); removeEventListener('xm-pick', hear); removeEventListener('xm-lean', lean); }
 }
 // (a phone: the house begun behind the menu, ahead.js. Once LET'S GO's pressed, what's left of it as fast as it'll go. If it's another house they want, what there is of this one is put away and that one's begun, there
 // and then, while they're still choosing. It used to be left till LET'S GO, and the whole page loaded again: four to seven seconds of it)

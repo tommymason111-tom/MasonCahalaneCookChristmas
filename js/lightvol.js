@@ -98,7 +98,7 @@ function helper() { if (typeof Worker === 'undefined' || typeof OffscreenCanvas 
   return { ask: (d, move) => new Promise((a, b) => { d.n = d.buf ? 0 : ++n; wait.set(d.n, [a, b]); w.postMessage(d, move || []); }), end: () => { w.terminate(); for (const p of wait.values()) p[1](new Error('put away')); wait.clear(); } }; }
 export function start(place) { if (OFF) return; out.start(place); if (!LIGHT[place] || (F && F.place === place)) return; if (F && F.w) F.w.end(); F = null; if (G && G.place === place) { F = G; G = null; return; } F = fetched(place); }
 // (another house's, opened and no more: it's the one start() uses, if it's that house next)
-let G = null; export async function ready(place) { if (OFF || !LIGHT[place] || (F && F.place === place) || (G && G.place === place)) return; putBack(); G = fetched(place); try { await G.in; } catch (e) { G = null; } }
+let G = null; export async function ready(place) { if (OFF || !LIGHT[place] || (F && F.place === place) || (G && G.place === place)) return; putBack(); G = fetched(place); try { await Promise.all([G.in, out.ready(place)]); } catch (e) { G = null; } }
 export function putBack() { if (G && G.w) G.w.end(); G = null; }
 function fetched(place) { const f = { place, w: null }; f.in = (async () => { const r = await fetch(`./assets/light/${place}.lit?v=${LIGHT[place]}`); if (!r.ok) throw new Error('not there: ' + r.status); const buf = await r.arrayBuffer(); f.near = true; let d = null;
     if (F !== f && G !== f) throw new Error('put away'); if ((f.w = helper())) try { d = await f.w.ask({ buf }); d.match = (q) => f.w.ask({ q }); } catch (e) { if (F !== f && G !== f) throw e; console.warn('light: on its own', e); f.w.end(); f.w = null; }
