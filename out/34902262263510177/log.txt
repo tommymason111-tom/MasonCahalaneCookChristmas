@@ -1,0 +1,15 @@
+rcp_t 1s the list shaders-phone.6c2d88489b.bin
+rcp_t 8s the ready page at 8.2 s: the list has made 70 (70 early), 352 left; three.js asked for 93, there 63
+rcp_t 11s PLAY pressed at 11.3 s: the list has made 188 (188 early), 234 left; three.js asked for 96, there 66
+rcp_t 12s THROUGH THE DOOR at 11.4 s: the list has made 188 (188 early), 234 left; three.js asked for 97, there 67
+rcp_t 12s GAME IS ON buildTier high, in the headset false
+rcp_t 37s 25 s: walked 24.7 m
+rcp_t 37s 25 s in at 36.4 s: the list has made 200 (188 early), 221 left; three.js asked for 184, there 143
+rcp_t 37s ready to steer: false | 25 s in
+rcp_t 37s suit on: on after 7 ms | 25 s in
+rcp_t 64s every room, while they get ready: 16 looked round (16 there are), all of them ready true, warmed done | 53 s in
+rcp_t 65s for the fight: on mighty, warmed done, waited 0 s, shaders 231, shapes 527, pictures 485, tier undefined, raid true army true | 53 s in
+rcp_t 89s heroes:  tinsel on after 3 ms (suit 2, moves 3) (flew 3.6 m up) snow on after 3 ms (suit 1, moves 3) (flew 1.9 m up) sunny on after 4 ms (suit 3, moves 4) (flew 0.5 m up) mighty on after 2 ms (suit 1, moves 2) (flew 0.5 m up) | 77 s in
+rcp_t 89s after heroes at 88.4 s: the list has made 200 (188 early), 221 left; three.js asked for 235, there 190
+rcp_t 115s round:  about 11 | 103 s in
+rcp_t 115s after round at 114.5 s: the list has made 200 (188 early), 221 left; three.js asked for 235, there 190

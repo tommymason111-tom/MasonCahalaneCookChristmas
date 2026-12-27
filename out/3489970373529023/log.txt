@@ -3,3 +3,17 @@ rcp_s 8s the ready page at 8.2 s: the list has made 59 (59 early), 353 left; thr
 rcp_s 12s PLAY pressed at 11.3 s: the list has made 166 (166 early), 244 left; three.js asked for 100, there 57
 rcp_s 12s THROUGH THE DOOR at 11.5 s: the list has made 171 (171 early), 239 left; three.js asked for 101, there 58
 rcp_s 12s GAME IS ON buildTier high, in the headset false
+rcp_s 37s 25 s: walked 25.9 m
+rcp_s 37s 25 s in at 36.5 s: the list has made 202 (171 early), 203 left; three.js asked for 182, there 124
+rcp_s 37s ready to steer: false | 25 s in
+rcp_s 37s suit on: on after 4 ms | 25 s in
+rcp_s 66s every room, while they get ready: 17 looked round (17 there are), all of them ready true, warmed done | 54 s in
+rcp_s 66s for the fight: on mighty, warmed done, waited 0 s, shaders 239, shapes 506, pictures 587, tier undefined, raid true army true | 55 s in
+rcp_s 90s heroes:  tinsel on after 5 ms (suit 3, moves 5) [change tinsel: 3 shaders: (269:2097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (275:4179,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (269:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [tinsel powers: 4 shaders: (270:4147,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (271:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (238:alse,0,,1,4,0,0,2,0,1,0,0,0,0,1,4,0,0,0,1,1027,srgb,xm-glue0) ; (238:alse,0,,1,4,0,0,2,0,1,0,0,0,0,1,4,0,0,0,1,1059,srgb,xm-glue1)] (flew 4.2 m up) snow on after 3 ms (suit 2, moves 3) [snow powers: 3 shaders: the park's decorations(272:0225,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; fairy lights and candles(269:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; soft shadows and snow(269:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] (flew 3.6 m up) sunny on after 4 ms (suit 2, moves 4) (flew 3.3 m up) mighty on after 2 ms (suit 1, moves 2) (flew 3.7 m up) | 79 s in
+rcp_s 90s after heroes at 90.3 s: the list has made 202 (171 early), 203 left; three.js asked for 253, there 189
+rcp_s 117s round:  about 7 | 105 s in
+rcp_s 117s after round at 116.5 s: the list has made 202 (171 early), 203 left; three.js asked for 253, there 189
+rcp_s 194s the rest of three minutes: 45 more looks round | 182 s in
+rcp_s 194s THREE MINUTES IN at 193.6 s: the list has made 202 (171 early), 203 left; three.js asked for 255, there 189
+rcp_s 195s SAVED 268 shaders; made on the spot from the door on: 23, in the first 25 s 15
+rcp_s 195s PROBLEMS 1 warning sharper: strips could not be checked
