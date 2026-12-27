@@ -1,0 +1,11 @@
+{
+ "what": "the costume trunk",
+ "make": "tools/suits/trunk.py",
+ "files": [
+  "assets/suits/trunk.*"
+ ],
+ "from": [
+  "tools/suits/trunk.py"
+ ],
+ "since": "90b4e5ead"
+}

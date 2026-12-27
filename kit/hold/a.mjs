@@ -1,6 +1,6 @@
 import { person, foe, H, g, T, RL, F, step, aim, log } from './t.mjs'; const f2 = (v) => v.toArray().map(x => +x.toFixed(2)).join(',');
 let c = person('tommy', 0, 5), d = person('lisa', 2.5, 5), nan = person('joan', -4, 5); g.cast.push(c, d, nan); H.body.wall = 6;
-aim(0, -3, 0); aim(1, -3, 26); step(4); console.log('lock', F.lock.at.map(k => k.kind + ':' + (k.c && k.c.id) + ':' + k.part), F.lock.marks[0].visible);
+aim(0, -3, 0); aim(1, -3, 26); step(4); console.log('aims', F.aims(0), 'lock', F.lock.at.map(k => k.kind + ':' + (k.c && k.c.id) + ':' + k.part), F.lock.marks[0].visible);
 for (const [u, y, n] of [[4.5,2,'head?'],[-14,0,'legs?'],[-13,4,'legL?'],[2,8.5,'armL?'],[-4,0,'body?']]) { aim(0,u,y); H.hands[0].vel.set(0,0,0); step(40); const k = F.lock.at[0]; console.log(n, k.kind, k.part); }
 aim(0,40,0); step(30); console.log('up', F.lock.at[0].kind || 'none'); H.body.wall = 3; aim(0,-3,0); step(30); console.log('wall', F.lock.at[0].kind || 'none'); H.body.wall = null;
 aim(0,-3,0); step(3); console.log('fire', F.fire(H.hands[0])); step(5); F.unrope(H.hands[0]); console.log('tap', log.splice(0).join(' '));
