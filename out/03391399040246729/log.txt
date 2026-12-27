@@ -1,9 +1,0 @@
-iMoA_iphone 15s OLD 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 403; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 55 + 224, whole browser 1564; pictures 214 shapes 212 shaders 92, page bits 2987; still held: none
-iMoA_iphone 15s       clocks 4, ears 52, sounds going 0
-iMoA_iphone 42s OLD in at tewkes after 18.2 s, 6 s of it: pictures and shapes 420 MB (most 438; bmp 0, cv 50, tex 252, rb 46, buf 72), page's own 60 + 252, whole browser 1808; pictures 334 shapes 349 shaders 122, page bits 2785; still held: none
-iMoA_iphone 42s       clocks 12, ears 60, sounds going 3
-iMoA_iphone 42s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-iMoA_iphone 42s    ! warning [.WebGL-0x284402c47e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-iMoA_iphone 42s    ! warning [.WebGL-0x284402c47e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-iMoA_iphone 43s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
