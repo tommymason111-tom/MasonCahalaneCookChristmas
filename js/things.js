@@ -18,7 +18,7 @@ import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
-import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
+import { picture } from './pace.js'; import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
 import * as round from './roundroom.js'; import { thinned, through } from './thin.js';      // (the room that's in a shiny thing; what the light comes through)
 import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 import * as greens from './greens.js';      // (the hedges, shrubs, pots and house plants, grown a leaf at a time)
@@ -185,7 +185,7 @@ export function parts(id, how = null) {
 }
 // (the dream: a car of its own, come in a file by itself, wearing pictures that are here already. tools/things/stolen.py writes it, js/xmas/dream/steal_car.js asks. -> { car: its measurements, all: { name: [shape, material] } })
 export async function dress(url) { const F = await unpack(await get(url)), B = {}, all = {}, box = (id) => { if (B[id]) return B[id]; const t = T.get(id), r = t.r.s, U = new Uint16Array(t.F.buf, t.F.at + r.u, r.n * 2), b = [1, 1, 0, 0]; for (let i = 0; i < U.length; i += 2) { const u = U[i] / 65535, v = U[i + 1] / 65535; if (u < b[0]) b[0] = u; if (v < b[1]) b[1] = v; if (u > b[2]) b[2] = u; if (v > b[3]) b[3] = v; } return B[id] = b; };
-  for (const [k, r] of Object.entries(F.list.things)) { const g = shape(F, r); g.userData.keep = true; if (!r.pic) { all[k] = [g, clear(true, false, true)]; continue; } const a = F.list.car.uv[r.pic], b = box(r.pic), u = g.attributes.uv, su = (b[2] - b[0]) / (a[2] - a[0]), sv = (b[3] - b[1]) / (a[3] - a[1]); for (let i = 0; i < u.count; i++) u.setXY(i, b[0] + (u.getX(i) - a[0]) * su, b[1] + (u.getY(i) - a[1]) * sv); all[k] = [g, T.get(r.pic).set.mat]; await new Promise(w => setTimeout(w, 4)); } return { car: F.list.car, all }; }
+  for (const [k, r] of Object.entries(F.list.things)) { const g = shape(F, r); g.userData.keep = true; if (!r.pic) { all[k] = [g, clear(true, false, true)]; continue; } const a = F.list.car.uv[r.pic], b = box(r.pic), u = g.attributes.uv, su = (b[2] - b[0]) / (a[2] - a[0]), sv = (b[3] - b[1]) / (a[3] - a[1]); for (let i = 0; i < u.count; i++) u.setXY(i, b[0] + (u.getX(i) - a[0]) * su, b[1] + (u.getY(i) - a[1]) * sv); all[k] = [g, T.get(r.pic).set.mat]; await picture(); } return { car: F.list.car, all }; }
 export function put(id, g, m) { T.set(id, { set: null, raw: [[g, m]], r: { size: g.boundingBox.getSize(new THREE.Vector3()).toArray() } }); }
 export function take(id) { T.delete(id); for (const k of [...MADE.keys()]) if (k === id || k.startsWith(id + '{')) MADE.delete(k); }
 export function build(id, how) { const L = parts(id, how); if (!L) return null; const G = new THREE.Group(); G.userData.thing = id; for (const [g, m] of L) { const o = new THREE.Mesh(g, m); if (m === CLEAR || m === PANE) o.renderOrder = 3; G.add(o); } return G; }
