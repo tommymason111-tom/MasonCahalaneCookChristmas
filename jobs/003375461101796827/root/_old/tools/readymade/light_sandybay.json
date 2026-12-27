@@ -1,0 +1,16 @@
+{
+ "what": "Nan's new house: its light",
+ "make": "tools/light/bake.py and pack.py",
+ "files": [
+  "assets/light/sandybay.lit"
+ ],
+ "from": [
+  "tools/light/bake.py",
+  "tools/light/house.py",
+  "tools/light/pack.py",
+  "tools/light/dump.js",
+  "js/levels/sandybay.js"
+ ],
+ "maybe": "Only if a wall, a window, a lamp or something big has moved.",
+ "since": "d8e6808eb"
+}
