@@ -10,7 +10,7 @@ import '../cheapcopy.js';      // (and this: every shape copied after it is copi
 import * as THREE from 'three';
 import { Bar } from './bar.js';
 import { TUNING } from '../config.js';
-import { ItemManager, foodSize } from '../foods.js'; import '../foodview.js';
+import { ItemManager, foodSize, outline } from '../foods.js'; import '../foodview.js'; import { handsAre, landed, handsFull } from '../handsfull.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
 import { readyAside, asideTick } from '../paintaside.js';
@@ -420,6 +420,7 @@ await step();
 hud.setMode(SEL.mode);
 // Teddy, the Cahalanes' poodle: by Lisa, in every house and every game (teddy.js)
 let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('teddy', e); }
+if (teddy) { await still(); try { outline('fvball'); } catch (e) {} await step(); }      // (his ball's shape, for the floor: it was worked out the moment he first fetched it. Nine thousandths of a second)
 // (Lisa's not here yet (bringIn, below): Teddy waits at the far end of the house from you, not at your feet)
 if (teddy && !who('lisa')) try { const far = (inside.length ? inside : spots0).slice().sort((p, q) => Math.hypot(q.x - room.start.x, q.y - room.start.z) - Math.hypot(p.x - room.start.x, p.y - room.start.z))[0]; if (far) teddy.place(far.x, far.y); } catch (e) {}
 game.teddy = teddy;
@@ -440,7 +441,7 @@ if (loose) {
       for (const o of ls) { o.x = s.x; o.z = s.z; o.yaw = s.yaw; if (o.who === 'gone') o.who = null; } } };
 }
 await step(); const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
-game.carrier = carrier;
+game.carrier = carrier; handsAre(() => !!((carrier && carrier.who) || (mode && mode.carrier && mode.carrier.who) || (renderer.xr.isPresenting && player.hands.some(h => h.heldPart))));      // (he's got hold of somebody: handsfull.js)
 player.releaseExtra = (h) => h.extra && h.extra.teddy ? teddy.play.letGo(h) : loose && loose.releaseVR(h);
 let tubs = null; try { tubs = game.tubs = await Tubs.make(game); } catch (e) { console.warn('tubs', e); }
 game.modeNow = () => mode;
@@ -550,7 +551,7 @@ const smackable = () => { const D = dream && dream.cops, L = everyone(); if (!D 
 const wakeOuch = () => import('./ouch.js').then(m => { if (!W.dead) { XM.ouch = m; m.family(game); } }).catch(e => console.warn('ouch', e));
 // VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
 const clout = new Clout(player, { everyone: smackable, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
-  hit(c, part, at, vel, speed, h, what = 'hand') { const cue = what !== 'hand'; if (game.feel && !cue) game.feel(slap && !slap.open(h) ? 'fist' : 'slap', speed, '', part); const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', what); if (cue) sfx(hw.sfx, at, hw.vol); else smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); if (h) h.pulse(1, 80); return true; } });      // (what: something in your hand, the pool cue: cuewhack.js)
+  hit(c, part, at, vel, speed, h, what = 'hand') { const cue = what !== 'hand'; if (game.feel && !cue) game.feel(slap && !slap.open(h) ? 'fist' : 'slap', speed, '', part); const res = c.slap(part, at, vel); if (!res) return false; landed(); const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', what); if (cue) sfx(hw.sfx, at, hw.vol); else smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); if (h) h.pulse(1, 80); return true; } });      // (what: something in your hand, the pool cue: cuewhack.js)
 player.clout = clout; player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
@@ -766,6 +767,7 @@ async function handAhead() {
   for (const t of pics) { if (off()) return; renderer.initTexture(t); await nextFrame(); } if (off()) return;
   for (const g of shapes) g.setDrawRange(0, 0); camera.add(r); try { await nextFrame(); await nextFrame(); } finally { for (const g of shapes) g.setDrawRange(0, Infinity); if (r.parent === camera) camera.remove(r); }      // (drawn, none of it, for a picture)
   if (off()) return; readyAside(); await nextFrame(); if (off()) return; await player.flatHandLeft();      // (and whoever paints the speech bubbles, and your other hand: each was a late picture of its own, just after you were in)
+  for (const w of [['GOT YOU!', '#ffd400'], ['THROW!', '#ff5a36'], ['NUDGE!', '#ff5a36']]) { await nextFrame(); if (off()) return; renderer.initTexture(words.ready(...w)); }      // (and what comes up the first time you pick somebody up, throw them or give them a nudge)
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
@@ -782,7 +784,7 @@ function startFlat() {
 function hitPerson(c, part, ray) {
   if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
   const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); if (game.feel) game.feel('slap', 0, '', part); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+  if (res) { landed(); const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
 function justMissed(ray, reach) {
   let got = null, bg = 0.16;
@@ -922,21 +924,21 @@ let onStage = false; async function practise() {
     try { f(1 / 72); } finally { Character.sayGate = say; player.menuLock = lock; } if (!n) ONCE.splice(ONCE.indexOf(f), 1); }
   PM('practised');
 }
-async function rehearse(aside, REHEARSE) { onStage = true;
+let gripped = null; async function rehearse(aside, REHEARSE) { onStage = true;
   const D = details && details.D, face = () => !!(D && D.mirrors && D.mirrors.some(go => go())), FL = Math.min(FLOP, REHEARSE), U = APP.ui && APP.ui.made && APP.ui.W ? APP.ui : null;      // (face: one side of what the oven and the telly reflect, in place of a look round. They used to be drawn over your first two seconds in here)
   const gap = () => (waiting() && APP.wait.choosing ? breath() : nextFrame());      // (still at the cards: not till the chip's done with the last one. At the door, waiting for it to open: straight on with the next)
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   // (the very first go at any of it takes several times as long as the next. All of it in one picture was a tenth of a second with the hallway stopped, just as the door's about to open: so the big pieces are each run once on their own first, a picture apiece: ONCE)
   // (the last card's in, so it's only the door you're waiting for: once all the way round and a few floppy ones is what the game needs, as it is for a second house. It used to be three times round, a second or more of standing there; each round's no quicker after the first six or so)
-  const LEAST = 13, door = () => AHEAD && waiting() && !APP.wait.choosing; let flop = -1;
+  const LEAST = 13, door = () => AHEAD && waiting() && !APP.wait.choosing, flops = (c) => (c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false, limp = (c) => { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); }; let flop = -1;      // ('enter': just come in, about to say hello. Everybody is, the first time)
   let last = 9;      // (how long the last look round took: two halves that'd make this picture late between them go in one each, and it's no slower for it)
   try { while (ONCE.length) { if (W.dead || W.enough) break; ONCE.shift()(1 / 72); await gap(); }
     for (let k = 0; k < REHEARSE && !W.dead && !W.enough && !(k >= LEAST && flop >= 0 && k - flop >= 5 && door()); k++) { const t0 = performance.now();
-    if (flop < 0 && (k === FLOP || (k >= 8 && door()))) { flop = k; for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); } }      // ('enter': just come in, about to say hello. Everybody is, the first time)
+    if (flop < 0 && (k === FLOP || (k >= 8 && door()))) { flop = k; const c = cast.find(flops); if (c) { limp(c); gripped = physics.grip(c.rag.parts.lArmL || c.rag.parts.chest); } } else if (flop >= 0 && k === flop + 2) { if (gripped) gripped(); gripped = null; for (const c of cast) if (flops(c)) limp(c); }      // (one of them held by the arm for two pictures, the way your own hand will, then the rest of them limp as well. While you've hold of somebody the physics goes about it another way (physics.js, even), and in this house that had never been run till you first took hold)
     frame(1 / 72); if (!k) await gap(); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && ((APP.wait.steady.moving && APP.wait.choosing) || performance.now() - t0 + last > 11)) await gap(); const t1 = performance.now(); if (k >= (door() ? 6 : FL) || !face()) into(aside, () => stereo.through(scene, rehCam)); last = performance.now() - t1;      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about at the cards: standing still, only the ones that need it)
     XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); if (W.at) W.at(0.96 + 0.04 * (k + 1) / REHEARSE); await gap(); } }
   catch (e) { console.warn('rehearse', e); }
-  finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
+  finally { if (gripped) gripped(); gripped = null; Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
   for (let i = 0; i < 240 && !W.dead && !W.enough && face(); i++) await breath();
   // (every door's handle found now, not one a picture as you walk in: reach.js)
   const R = player.reach; if (R) { R.ready(); for (let t = performance.now(); R.todo.length && !W.dead && !W.enough;) { R.ready(); if (performance.now() - t > (waiting() ? 2 : 5)) { await breath(); t = performance.now(); } } }
@@ -1032,8 +1034,8 @@ const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, room.far || 120); let m
 // people flung or thrown never go through a wall (or a fence): each body part's move this step is tested against the level's
 // tall boxes (sweep.js), and one that would cross is put back at the wall and bounced off it
 const _sw = {}, _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3();
-function keepInside() {
-  for (const c of everyone()) { const r = c.rag; if (r.mode !== 'ragdoll') { c._prevParts = null; continue; }
+function keepInside(L = everyone()) {
+  for (const c of L) { const r = c.rag; if (r.mode !== 'ragdoll') { c._prevParts = null; continue; }
     const prev = c._prevParts || (c._prevParts = r.list.map(pt => new THREE.Vector3(pt.body.position.x, pt.body.position.y, pt.body.position.z)));
     r.list.forEach((pt, i) => { const b = pt.body, q = b.position; _p1.set(q.x, q.y, q.z);
       if (sweep(room, prev[i], _p1, Math.min(0.12, (pt.radius || 0.08) * 0.7), _sw, true)) { q.set(_sw.p.x, _sw.p.y, _sw.p.z); const v = b.velocity, vn = v.x * _sw.n.x + v.y * _sw.n.y + v.z * _sw.n.z; if (vn < 0) { v.x -= _sw.n.x * vn * 1.3; v.y -= _sw.n.y * vn * 1.3; v.z -= _sw.n.z * vn * 1.3; v.x *= 0.5; v.z *= 0.5; } }
@@ -1094,11 +1096,11 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   if (!hero && !heroing && !heroAsked && !waiting() && inSince && performance.now() - inSince > 500) { heroAsked = true; wakeHero(); } if (hero) hero.move(xr ? dt0 : dt); player.update(xr ? dt0 : dt, G.time); if (hero) hero.update(dt); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (traffic) traffic.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!room.floorSeen && XM.allIn && (floor.ready || (!hushed() && !(xr && (late() || !myTurn('floor')))))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
+  if (!room.floorSeen && XM.allIn && !handsFull() && (floor.ready || (!hushed() && !(xr && (late() || !myTurn('floor')))))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
-  hits(); if (xr) clout.update(dt, G.time);
-  physics.step(dt, xr && player.hands.some(h => h.heldPart));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
+  hits(); if (xr) clout.update(dt, G.time); handsFull();
+  physics.step(dt, xr && (!!gripped || player.hands.some(h => h.heldPart)));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
   keepInside();
   if (room.nav) room.nav.spent = 0;
   updateCast(dt);
@@ -1270,12 +1272,15 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
   // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
   const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };
   if (SIDE) { game.afterWarm = null; await nextFrame(); startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())).then(handles).then(hiders); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
-  PM('waiting'); APP.built = true; if (PHONE && W.early && W.hands) atRest().then(() => W.early && !W.dead && whileUnseen(() => W.early && !W.dead, () => (W.hands() ? 0 : 6))).then(() => { if (W.early && !W.dead) PM('spare-time'); }, e => { if (!W.dead) console.warn('while choosing', e); });
-  const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').then(m => m.ahead()).catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); line.order(comeIn(p)); piccache.fetchReady(ORDER.filter(id => !made.has(id)), null, quality.PHONE).catch(() => {}); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
+  PM('waiting'); APP.built = true; if (PHONE && W.early) { const on = () => W.early && !W.dead; limpNow([...made.values()].map(m => m.c), on, W.hands ? atRest : nextFrame).then(() => W.hands && atRest()).then(() => W.hands && on() && whileUnseen(on, () => (W.hands() ? 0 : 6))).then(() => { if (W.hands && on()) PM('spare-time'); }, e => { if (!W.dead) console.warn('while choosing', e); }); }      // (two of them thrown about first, half a second of it, then the little details: one after the other)
+  const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); if (limping) try { limping(); } catch (e) { console.warn('limp', e); } W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').then(m => m.ahead()).catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); line.order(comeIn(p)); piccache.fetchReady(ORDER.filter(id => !made.has(id)), null, quality.PHONE).catch(() => {}); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
   if (W.alone) ORDER.sort((a, b) => made.has(b) - made.has(a));      // (whoever's here comes in first, not after somebody who may never come)
   if (AHEAD) await settle(p); else if (p.mode !== SEL.mode) { if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode; if (p.mode === 'hangry') { await shapesAhead(step); mode = new Hangry(game); } else hud.objective(''); window.XM.mode = mode; hud.setMode(p.mode); await warmUp(true); }
   if (!AHEAD) makeSure(true);
   for (const id of ORDER) fetchModel(FAMILY[id].model).catch(() => {}); }
+// (a phone, still at the menu: two of them picked up, thrown and hit where nobody sees, so it isn't the first time when you do it. limp.js. LET'S GO stops it within a picture)
+let limping = null; async function limpNow(who, on, next = nextFrame) { try { await next(); const { limp, limpOver } = await import('./limp.js'); if (!on()) return; limping = limpOver;
+  const n = await limp({ g: game, who, ctx, on, next, inside: keepInside, back(c, x, z, yaw) { if (W.dead) return; if (cast.includes(c)) return onFeet(c, x, z, yaw); c.rag.setMode('anim', 0); c.rag.placeAt(x, z, yaw); } }); if (n) PM('limp'); } catch (e) { if (!W.dead) console.warn('limp', e); } limping = null; }
 // WHICH GAME, once it's known (a headset: the house, and everybody in it, were got ready before the last card was pressed). The game's own things are made and their
 // shaders built off to the side, and Nan's never the one stood there as you walk in, when she's who you've to find
 async function settle(p, last = false) {
