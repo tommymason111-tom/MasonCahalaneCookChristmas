@@ -1,0 +1,2 @@
+ph1 9s SAYS sharper: strips could not be checked
+ph1 48s in walls found at 44810 ms (looked from 44810), pieces ready at 44810; {"walls":621,"near":48,"from":36,"asked":168,"hid":56,"ready":true}{"made":126,"pieces":2807,"waiting":0} many true presenting false zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
