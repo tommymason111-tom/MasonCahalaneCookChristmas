@@ -1,7 +1,7 @@
 // cs_bit.js LABEL place : the mince pie's look round, both ways, in the one browser: every bit of it timed, five goes of each turn about, and the least of the five for each bit (a hiccup of the computer's isn't the game's). How long one picture's worth is, at most
 const L = require('./jc_lib.js'), H = require('./cs_hd.js');
 module.exports = async (o) => { const { log, args } = o, [place = 'sandybay'] = args, pg = await L.open(o, { place, mode: 'roam', me: 'jimmy', extra: '' }); await pg.evaluate(async () => { J.own(true); await J.hands(); J.H.right.rest(); J.H.left.rest(); }); await pg.evaluate(H.PAGE); await pg.evaluate(() => { J.own(false); });
-  await pg.waitForFunction(() => { const X = XM.game.extras, m = X && X.all.find(i => i.id === 'mincepie'); return m && m.sofas && !m.scan; }, null, { timeout: 200000, polling: 500 }); await pg.waitForTimeout(5000);
+  await pg.waitForFunction(() => { const X = XM.game.extras, m = X && X.all.find(i => i.id === 'mincepie'); if (m && m.group && !m.each) m.find(); return m && m.sofas && !m.scan && XM.game.solid && XM.game.solid.done; }, null, { timeout: 150000, polling: 500 }); await pg.waitForTimeout(5000);
   const r = await pg.evaluate(async () => { const X = XM.game.extras, m = X.all.find(i => i.id === 'mincepie'), N = (await import('./js/xmas/extras/mincepie.js')).default, O = (await import('./_old/js/xmas/extras/mincepie.js')).default, out = {}, w = () => new Promise(r => requestAnimationFrame(r)), kids = m.lost.children.slice();
     const reset = () => { for (const c of m.lost.children.slice()) if (!kids.includes(c)) m.lost.remove(c); };
     // old: one bit a picture. new: half a thousandth of a second of bits
