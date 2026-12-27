@@ -1,0 +1,20 @@
+plq2t 9s now0 SAYS sharper: strips could not be checked
+plq2t 57s now0 pics 781  usual 12.5  pic 11.7  p95 20.3  p99 25.3  most 43.2  o5 67  o10 11  o20 3  sum5 214.5  gc 56.5  gcm 19.7 old files 0
+plq2t 57s now0 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     33.5 to the neighbours: 0 0 0 0 0 448 28 > 0 0 0 0 0 449 28 > 0 0 0 0 0 450 28
+     21.4 suit on: 0 0 0 0 0 612 28 > 0 0 0 0 0 613 28 > 0 0 0 0 0 614 28
+     20.3 to the telly: 0 0 0 0 0 793 28 > 0 0 0 0 0 794 28 > 0 0 0 0 0 795 28
+     15.8 suit on: 0 0 0 0 0 628 28 > 0 0 0 0 0 629 28 > 0 0 0 0 0 630 28
+     14.0 throw: 0 0 0 0 0 278 28 > 0 0 0 0 0 279 28 > 0 0 0 0 0 280 28
+     12.2 telly on: 0 0 0 0 0 885 28 > 0 0 0 0 0 886 28 > 0 0 0 0 0 887 28
+     11.7 to the telly: 0 0 0 0 0 782 28 > 0 0 0 0 0 783 28 > 0 0 0 0 0 784 28
+     11.6 suit on: 0 0 0 0 0 613 28 > 0 0 0 0 0 614 28 > 0 0 0 0 0 615 28
+     10.6 punch: 0 0 0 0 0 323 28 > 0 0 0 0 0 324 28 > 0 0 0 0 0 325 28
+     10.4 throw: 0 0 0 0 0 230 28 > 0 0 0 0 0 231 28 > 0 0 0 0 0 232 28
+     10.2 carry: 0 0 0 0 0 183 28 > 0 0 0 0 0 184 28 > 0 0 0 0 0 185 28
+     9.9 carry: 0 0 0 0 0 176 28 > 0 0 0 0 0 177 28 > 0 0 0 0 0 178 28
+     9.4 punch a bad guy: 0 0 0 0 0 688 28 > 0 0 0 0 0 689 28 > 0 0 0 0 0 690 28
+     8.5 to the telly: 0 0 0 0 0 763 28 > 0 0 0 0 0 764 28 > 0 0 0 0 0 765 28
+plq2t 57s now0 came in (s): details 0.2 | suits 9.7 | sugar 14.6 | end 34.1
+plq2t 57s now0 dearest: 33.5 to the neighbours #1 | 21.4 suit on #1 | 20.3 to the telly #1 | 15.8 suit on #1 | 14.0 throw #1 | 12.2 telly on #1 | 11.7 to the telly #1 | 11.6 suit on #1 | 10.6 punch #1 | 10.4 throw #1 | 10.2 carry #1 | 9.9 carry #1 | 9.4 punch a bad guy #1 | 8.5 to the telly #1
+plq2t 57s now0 told: 
