@@ -64,10 +64,10 @@ const MOVERS = new Set(['sb-loo', 'tk-loo', 'sc-looroll', 'tl-loo-roll', 'sc-tow
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '../sharper.js';
-import { countOn, setCap, full, fullOf, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
+import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor, shaders as oneByOne } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
-import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, nobodyWaits, sums, setPace, whilePlaying, callOff, orOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, nobodyWaits, setPace, whilePlaying, callOff, orOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, dropShaders, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -1002,7 +1002,7 @@ async function warmUp(again = false) {
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     const each = kindsIn(new Set());
-    let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each) : bits(scene)) { renderer.compile(o, camera, scene); const sh = fullOf() === 'sh'; if (sh || performance.now() - t0 > long()) { await (hid() && waiting() ? (sh ? another() : sums()) : yieldF()); t0 = performance.now(); } }      // (its pictures are going beside this, and they fill nearly every picture there is: that's no reason to stop asking for shaders, when most of them are made already)
+    let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each) : bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long() || full()) { await yieldF(); t0 = performance.now(); } }
     PM('compiled'); await Promise.race([renderer.compileAsync(scene, camera), orOver(W, 12000)]); PM('linked'); } catch (e) { console.warn('warm: compile', e); }
   if (lit.near()) await Promise.race([LIGHTIN, orOver(W, 2500)]);
   await by('the pictures of things', W, things.pictures());      // (a phone: they came while the house was being built. Nothing's been drawn, or given to the graphics chip, before this)

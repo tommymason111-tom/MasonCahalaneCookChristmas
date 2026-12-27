@@ -52,8 +52,6 @@ const turn = async (chip = false, fav = !!(cur && cur.fav)) => { await new Promi
 export const picture = () => (!next && play && play() ? turn() : step());
 export const favour = () => (!next && play && play() ? turn(false, true) : step());
 export const another = () => (next || (play && play()) ? turn('sh') : step());
-// (only the time: whoever's asking hands the chip nothing, so it's nothing to them that this picture's been handed all it can take)
-export const sums = () => (next ? turn() : step());
 export const feed = () => (next || (play && play()) ? turn(fullOf() || 'mb') : step());
 let calmNow = null; export const whenStill = (fn) => { calmNow = fn; };
 export async function still() { if (!next || !calmNow) return step(); do await turn(); while (!calmNow()); }
