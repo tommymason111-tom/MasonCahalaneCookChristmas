@@ -1,0 +1,10 @@
+iMoB_iphone 20s OLD 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 274; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 50 + 175, whole browser 1290; pictures 183 shapes 261 shaders 90, page bits 2987; still held: none
+iMoB_iphone 20s       clocks 4, ears 52, sounds going 0
+iMoB_iphone 41s OLD in at sandybay after 12.2 s, 6 s of it: pictures and shapes 559 MB (most 559; bmp 0, cv 51, tex 362, rb 52, buf 94), page's own 70 + 343, whole browser 2324; pictures 393 shapes 317 shaders 129, page bits 2781; still held: none
+iMoB_iphone 41s       clocks 12, ears 55, sounds going 8
+iMoB_iphone 41s    ! warning [.WebGL-0x200c003ae400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+iMoB_iphone 41s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+iMoB_iphone 41s    ! warning [.WebGL-0x200c04e72800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+iMoB_iphone 41s    ! warning [.WebGL-0x200c04e72800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+iMoB_iphone 41s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
