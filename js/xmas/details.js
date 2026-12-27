@@ -142,7 +142,7 @@ export function initDetails(game) {
       most = Math.max(most, jobs.length); if (!cur) { if (D.calm && any && jobs[0] && jobs[0].long) return true; any = true; const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
       const { done, value } = cur.next(); if (done) cur = null; else if (value === WAIT) return true; }      // (waiting for something to be read: nothing more to do in this slice)
     return true; };
-  let chk = 0;
+  let chk = 0, gave = 3;      // (gave: how many thousandths of a second the last picture's bit of building had)
   const api = {
     D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; }, get done() { return D.done ? 1 : most ? 1 - jobs.length / most : 0; },
     finish() { D.now = true; while (work(1e6)) {} },
@@ -154,7 +154,7 @@ export function initDetails(game) {
     get big() { return !cur && !!jobs[0] && !!jobs[0].long; },      // (is what's next one of the long ones? D.calm: then it's left for a slice of its own)
     workMs: () => D.workMs, build: (ms) => !D.done && work(ms),      // (a slice of building and nothing else: before you're in the house: main.js)
     update(dt) {
-      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : 3); }      // (a small bit of each picture, and the very first ones have enough to do. A phone's used to be six thousandths of a second: on top of a full picture that made it a late one. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
+      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { gave = D.t < 1.5 ? 2 : xr || !game.ownMs ? 3 : Math.max(3, Math.min(6, 13.4 - game.ownMs() + gave)); work(gave); }      // (a small bit of each picture, and the very first ones have enough to do. A phone's used to be six thousandths of a second whatever else there was: on top of a full picture that made it a late one, so now it's only that much when there's that much to spare. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
       if ((chk -= dt) <= 0) { chk = 0.25; const U = D.ups, C = D.culls; for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r; }
