@@ -1,0 +1,5 @@
+grg3 5s SAYS sharper: strips could not be checked
+grg3 121s sandybay: 21 squares; a drawing each
+up to now 159438k in 28790 goes; most in one picture 14658 12890 12332 11014 9465k; single ones over 700k: 1322k at 6.5s, 882k at 6.5s, 869k at 6.5s, 795k at 7.1s, 795k at 7.1s, 724k at 7.2s, 724k at 7.2s, 724k at 7.2s, 806k at 7.2s, 806k at 7.2s, 1019k at 7.2s, 1019k at 7.2s, 853k at 7.2s, 709k at 11.7s, 707k at 11.7s, 1018k at 24.0s, 722k at 29.0s, 1010k at 37.7s, 695k at 42.3s, 777k at 48.9s
+across the park and back twice at 30 m a second, 2164 pictures, 48 squares came in: sent in all 140996k; the biggest pictures 1405 1245 577 570 526 488 473 467 462 446 413 409k; biggest single lists 350 333 310 288 198 182 173 173k; pictures over 200k: 109
+grg3 121s PROBLEMS 1 warning sharper: strips could not be checked
