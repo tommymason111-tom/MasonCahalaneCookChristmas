@@ -105,13 +105,16 @@ const indoorsAt = (room, x, z) => !!(room.indoors && room.indoors(x, z));
 
 // ---------------------------------------------------------------- food spots: reachable, never under or inside anything
 // which nav cells you can walk to from the start (worked out once per house)
-function reachMap(room) {
-  if (room.__nhReach !== undefined) return room.__nhReach;
+// (a bit at a time beforehand, reachBit(): the first look for food that's gone astray was two seconds after you came in, and it did the whole house there and then)
+const reaching = (room) => room.__nhReaching || (room.__nhReaching = reachSteps(room));
+function reachMap(room) { if (room.__nhReach === undefined) for (const J = reaching(room); !J.next().done;); return room.__nhReach; }
+function reachBit(room) { if (room.__nhReach !== undefined) return false; const J = reaching(room), end = performance.now() + 0.5; do if (J.next().done) break; while (performance.now() < end); return true; }
+function* reachSteps(room) {
   const nav = room.nav; if (!nav || !nav.free) return (room.__nhReach = null);
   const R = new Uint8Array(nav.free.length), st = room.start || { x: 0, z: 0 }, s = nav.nearestFree(st.x, st.z);
   if (s < 0) return (room.__nhReach = null);
   const q = [s]; R[s] = 1;
-  for (let h = 0; h < q.length; h++) { const k = q[h], ki = k % nav.nx, kj = Math.floor(k / nav.nx);
+  for (let h = 0; h < q.length; h++) { if (h % 60 === 59) yield; const k = q[h], ki = k % nav.nx, kj = Math.floor(k / nav.nx);
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const i = ki + di, j = kj + dj; if (i < 0 || j < 0 || i >= nav.nx || j >= nav.nz) continue;
       const m = j * nav.nx + i; if (R[m] || !nav.free[m]) continue; if (di && dj && (!nav.free[kj * nav.nx + i] || !nav.free[j * nav.nx + ki])) continue; R[m] = 1; q.push(m); } }
   return (room.__nhReach = R);
@@ -355,7 +358,7 @@ export function rescueFood(game, dt) {
     const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && !o.heldBy && Math.hypot(o.pos.x - f.pos.x, o.pos.z - f.pos.z) < 0.07 && Math.abs(o.pos.y - f.pos.y) < 0.16));
     if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
     fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
-  const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) { boxNext(game); return 0; } s.t = 2;
+  const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) { if (!reachBit(game.room)) boxNext(game); return 0; } s.t = 2;
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
   for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
