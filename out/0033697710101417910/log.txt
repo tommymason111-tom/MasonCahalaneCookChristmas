@@ -1,2 +1,28 @@
 dw4sandybay 11s SAYS sharper: strips could not be checked
 dw4sandybay 132s in sandybay, the shadow 1024
+dw4sandybay 232s door shed 1; cupboard the sideboard; thing a little snowman; food undefined
+dw4sandybay 232s a door opened: was biggest 114 draws 499k triangles, 15.5 ms; usual 8 draws; the house again 5 in 88 || now biggest 42 draws 110k triangles, 9.7 ms; usual 9 draws; the house again 0, the loose lot 3 in 106
+dw4sandybay 232s shut again: was biggest 114 draws 499k triangles, 6.9 ms; usual 7 draws; the house again 4 in 106 || now biggest 40 draws 109k triangles, 6.9 ms; usual 7 draws; the house again 0, the loose lot 1 in 114
+dw4sandybay 232s a cupboard: was biggest 113 draws 498k triangles, 10.2 ms; usual 5 draws; the house again 6 in 80 || now biggest 40 draws 109k triangles, 6.8 ms; usual 8 draws; the house again 0, the loose lot 1 in 104
+dw4sandybay 232s a cupboard shut: was biggest 6 draws 11k triangles, 8.7 ms; usual 6 draws; the house again 0 in 98 || now biggest 8 draws 13k triangles, 15.0 ms; usual 8 draws; the house again 0, the loose lot 0 in 88
+dw4sandybay 232s picked up: was biggest 113 draws 498k triangles, 11.3 ms; usual 3 draws; the house again 2 in 98 || now biggest 8 draws 13k triangles, 7.1 ms; usual 7 draws; the house again 0, the loose lot 0 in 94
+dw4sandybay 232s thrown: was biggest 5 draws 9k triangles, 5.0 ms; usual 5 draws; the house again 0 in 95 || now biggest 7 draws 13k triangles, 6.2 ms; usual 7 draws; the house again 0, the loose lot 0 in 110
+dw4sandybay 232s food thrown: was biggest 5 draws 9k triangles, 3.3 ms; usual 2 draws; the house again 0 in 105 || now biggest 7 draws 13k triangles, 12.7 ms; usual 3 draws; the house again 0, the loose lot 0 in 100
+dw4sandybay 232s nothing at all: was biggest 113 draws 498k triangles, 10.9 ms; usual 2 draws; the house again 1 in 85 || now biggest 7 draws 13k triangles, 8.4 ms; usual 3 draws; the house again 0, the loose lot 0 in 88
+dw4sandybay 232s    loose: gone mover-batch [batch] 1.3k >moving; new 
+dw4sandybay 232s    added signs 0.0k
+dw4sandybay 232s    added no name (MeshPhongMaterial, 4128 corners) 1.4k, no name (MeshPhongMaterial, 2100 corners) 0.7k, no name (MeshPhongMaterial, 266 corners) 0.5k
+dw4sandybay 232s    added mover-batch [batch] 1.3k
+dw4sandybay 232s    added door-batch [batch] 2.3k
+dw4sandybay 232s    added  up stood 0.0k
+dw4sandybay 232s    loose: gone signs 0.0k >moving; new 
+dw4sandybay 232s    loose: gone mover-batch [batch] 1.3k >moving; new 
+dw4sandybay 232s    loose: gone no name (MeshPhongMaterial, 4128 corners) 1.4k >moving, no name (MeshPhongMaterial, 2100 corners) 0.7k >moving, no name (MeshPhongMaterial, 266 corners) 0.5k >moving; new 
+dw4sandybay 232s    loose: gone door-batch [batch] 2.3k >moving; new 
+dw4sandybay 232s    added signs 0.0k
+dw4sandybay 232s {"skips":36,"draws":3112,"house":35,"loose":61,"added":45,"inHouse":71,"inLoose":34,"moving":11,"lists":0}
+dw4sandybay 232s IN THE LOOSE LOT: park: streams < park 0.1k | park: sea < park 0.0k | park: trees < park 1.0k | park: trees, far < park 0.0k | park: the far shore < park 0.1k | park: the estuary < park 0.1k | park: street names < park 0.2k | park: numbers < park 0.0k | park: gates, from afar < park: the gates < park 1.9k | park: the park's gates, from afar < park: the park's gates < park 1.7k | no name (MeshLambertMaterial, 4 corners) 0.0k | no name (MeshLambertMaterial, 4 corners) 0.0k | no name (MeshLambertMaterial, 4 corners) 0.0k | stood 0.9k | stood 0.2k | signs 0.0k | signs 0.0k | signs 0.0k | signs 0.0k | signs 0.0k | signs 0.0k | signs 0.1k | signs 0.1k | signs 0.1k | car captur [lots] 0.6k | car ecosport [lots] 2.4k | car juke [lots] 2.5k | car bmw [lots] 0.6k | door-batch [batch] 3.9k | door-batch [batch] 0.6k | door-batch [batch] 22.4k | door-batch [batch] 2.1k | loose-batch [batch] 3.4k | loose-batch [batch] 0.1k
+dw4sandybay 232s MOVING: signs 0.0k | no name (MeshLambertMaterial, 108 corners) 0.0k | no name (MeshLambertMaterial, 36 corners) 0.0k | windy indoor all 8.1k | windy stood 7.7k | no name (MeshPhongMaterial, 4128 corners) 1.4k | no name (MeshPhongMaterial, 2100 corners) 0.7k | no name (MeshPhongMaterial, 266 corners) 0.5k | teddy < teddy [a person] 25.0k | door-batch [batch] 2.3k | mover-batch [batch] 1.3k
+dw4sandybay 232s DOT BY DOT: 16 looks, 0 dots differ [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0], of 128497 with something in them each; in the house 71, loose 34, moving 11
+dw4sandybay 232s lost false shader faults none seen
+dw4sandybay 232s PROBLEMS 1 warning sharper: strips could not be checked
