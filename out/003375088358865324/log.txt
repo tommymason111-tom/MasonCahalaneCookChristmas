@@ -7,3 +7,6 @@ G2x 99s new SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 2009 usual
 G2x 124s old in 148 shaders, quality medium, headset true, version 2.128.0
 G2x 124s old opened after 24.2 s
 G2x 144s old FIRST 20 s, turning pictures 921 usual 9.8 one in 20 18.3 one in 100 26.0 worst 80 49 45 over 13.9 15.2% over 25 10 | gaps one in 100 56.3 worst 92
+G2x 164s old GARDEN 20 s, turning pictures 1001 usual 8.7 one in 20 15.4 one in 100 19.9 worst 31 31 27 over 13.9 9.3% over 25 3 | gaps one in 100 44.8 worst 70
+G2x 204s old SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 0 pictures 2373 usual 7.3 one in 20 11.9 one in 100 15.5 worst 26 23 21 over 13.9 2.1% over 25 1 | gaps one in 100 36.8 worst 79
+G2x 204s PROBLEMS 1 warning sharper: strips could not be checked
