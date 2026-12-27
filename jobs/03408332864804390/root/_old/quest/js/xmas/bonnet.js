@@ -1,0 +1,21 @@
+// WHAT LANDS ON A CAR, AND WHAT IT PUSHES ALONG: the shape of it from the side (bonnet, windscreen, roof, back), and what that does to anything round that's flying into it. So somebody who's been hit folds on to the
+// bonnet, right in front of you, and slides off it or up the glass and over the top; and a bin comes up off the front and bounces off the windscreen. (npc.js, dream/cops_foot.js, crash_over.js)
+//
+//   high(C, lz)                      how high the car is, lz in front of its middle
+//   onCar(o, p, v, r, dt, slip)      one round thing (p: where, v: how fast, r: how big) against the car. Moves p and v. -> 0 clear of it, 1 pushed along by the side or the front of it, 2 on top of it
+//   scoop(rag, o, w, g, m, yank)     somebody hit by the front of it: up off their feet and folding back towards the glass
+const lerp = (a, b, t) => a + (b - a) * (t < 0 ? 0 : t > 1 ? 1 : t);
+export function high(C, lz) { const L = C.L, b = C.bonnet || 1, h = (C.H || 1.55) - 0.03; if (lz > L * 0.45) return lerp(b - 0.02, b - 0.2, (lz - L * 0.45) / (L * 0.05)); return lz > L * 0.235 ? b + 0.03 : lz > L * 0.05 ? lerp(b + 0.03, h, (L * 0.235 - lz) / (L * 0.185)) : lz > -L * 0.36 ? h : lerp(h, b, (-L * 0.36 - lz) / (L * 0.1)); }
+export function onCar(o, p, v, r, dt, slip = 2.4) {
+  const C = o.C, s = Math.sin(o.ry), c = Math.cos(o.ry), dx = p.x - o.x, dz = p.z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c, a = C.W / 2 - 0.05 + r - Math.abs(lx), b = C.L / 2 - 0.05 + r - Math.abs(lz); if (a <= 0 || b <= 0) return 0;
+  const y = p.y - (o.y || 0), z = Math.max(-C.L / 2, Math.min(C.L / 2, lz)), d = high(C, z) + r - y; if (d <= 0) return 0; const vx = s * o.v + (o.kx || 0), vz = c * o.v + (o.kz || 0), mx = Math.sign(lx) || 1, mz = Math.sign(lz) || 1;
+  if (d < 0.4 || d < Math.min(a, b)) { const k = (high(C, z + 0.06) - high(C, z - 0.06)) / 0.12, l = Math.hypot(k, 1), nf = -k / l, nu = 1 / l; let f = (v.x - vx) * s + (v.z - vz) * c, e = (v.x - vx) * c - (v.z - vz) * s, u = v.y; const n = f * nf + u * nu; if (n < 0) { f -= 1.12 * n * nf; u -= 1.12 * n * nu; } const q = Math.exp(-slip * dt); f *= q; e *= q; v.x = vx + f * s + e * c; v.z = vz + f * c - e * s; v.y = u; p.y += Math.min(d, 0.22); return 2; }
+  const by = a < b, q = Math.min(by ? a : b, 0.12), nx = by ? mx * c : mz * s, nz = by ? -mx * s : mz * c, n = v.x * nx + v.z * nz, go = by ? 0.6 : Math.max(0.6, o.v * mz); p.x += nx * q; p.z += nz * q; if (n < go) { v.x += nx * (go - n); v.z += nz * (go - n); } return 1; }
+// (w: how fast it's going; g: forwards or backwards; m: which side they're on. Feet from under them, head back towards the glass: a bit slower than the car, so it comes up under them)
+export function scoop(rag, o, w, g, m) { const s = Math.sin(o.ry) * g, c = Math.cos(o.ry) * g, q = rag.parts.pelvis.body.position, spin = Math.min(6.5, 2.6 + w * 0.26), f = w - Math.min(2.3, w * 0.2), up = 2.1 + Math.min(0.9, w * 0.07), e = m * (0.1 + 0.25 * Math.random()), turn = (Math.random() - 0.5) * 2.4;
+  for (const t of rag.list) { const b = t.body, x = b.position.x - q.x, y = b.position.y - q.y, z = b.position.z - q.z, F = x * s + z * c, E = x * c - z * s; const vf = f - spin * y - turn * E, ve = e + turn * F, vu = up + spin * F; b.velocity.x = s * vf + c * ve; b.velocity.z = c * vf - s * ve; b.velocity.y = vu; } }
+// (somebody who's been hit, and the car still going: on the bonnet and along with you, up the glass and over the roof if you're shifting. After a second or so there's no holding on, and off the side they slide.
+// h: whoever it is, with rideT (how long they've been up there) and rideK (which side they'll go off); thud: they've just landed on it)
+export function ride(h, rag, o, dt, thud) { let on = 0; const L = rag.list, slip = h.rideT > 1 ? 0.7 : 2.4; for (const q of L) if (onCar(o, q.body.position, q.body.velocity, (q.radius || 0.08) + 0.03, dt, slip) === 2) on++;
+  if (!on) { if (h.rideT > 0 && rag.parts.pelvis.body.position.y - (o.y || 0) < 0.6) h.rideT = 0; return false; } if (!(h.rideT > 0)) { h.rideT = 0.001; if (Math.abs(o.v) > 1) thud(); }
+  h.rideT += dt; if (h.rideT > 0.9) { const s = Math.sin(o.ry), k = Math.cos(o.ry), a = (h.rideK || 1) * Math.min(9, (h.rideT - 0.9) * 14) * dt; for (const q of L) { q.body.velocity.x += k * a; q.body.velocity.z -= s * a; } } return true; }
