@@ -1,0 +1,3 @@
+dd1 4s SAYS sharper: strips could not be checked
+dd1 58s in {"walls":534,"near":48,"from":81,"asked":160,"hid":110,"ready":true} home undefined
+dd1 58s headset true
