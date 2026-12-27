@@ -1,5 +1,0 @@
-ds4 7s SAYS sharper: strips could not be checked
-ds4 113s in {"walls":534,"near":48,"from":81,"asked":205,"hid":107,"ready":true} home undefined
-ds4 113s headset true
-ds4 420s FAILED page.evaluate: Target page, context or browser has been closed
-ds4 420s PROBLEMS 1 warning sharper: strips could not be checked
