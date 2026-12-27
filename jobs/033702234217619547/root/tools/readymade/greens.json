@@ -1,0 +1,11 @@
+{
+ "what": "the leaves and flowers",
+ "make": "tools/greens/leaves.py, then page.py",
+ "files": [
+  "assets/things/greens.*"
+ ],
+ "from": [
+  "tools/greens/*"
+ ],
+ "since": "8c929cda0"
+}
