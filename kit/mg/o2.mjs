@@ -1,0 +1,2 @@
+import * as THREE from 'three'; const M = await import(process.argv[2]); const L = []; ['pottree', 'fence', 'bbq', 'birds', 'chair', 'table', 'box', 'rocker', 'pottree', 'fence'].forEach((k, i) => L.push([k, i * 5, 0.1, i % 3, i * 0.7]));
+const t = new M.Things(new THREE.Scene(), L, true), it = t.make(L), P = []; let r, i = 0; do { const q = performance.now(); r = it.next(); P.push([performance.now() - q, i++]); } while (!r.done); P.sort((x, y) => y[0] - x[0]); console.log(P.length, P.slice(0, 9).map(v => v[0].toFixed(1) + '@' + v[1]).join(' '));
