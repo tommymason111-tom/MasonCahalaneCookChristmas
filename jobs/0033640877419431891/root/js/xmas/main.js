@@ -25,7 +25,7 @@ import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '
 import { bothEyesAtOnce } from '../stereo.js';
 import { Far } from '../farcopy.js';
 import { Walls } from '../occlude.js';
-import * as quality from '../quality.js';
+import * as quality from '../quality.js'; import { before as shadeFirst, keepShade } from '../shadekeep.js';
 import { buildSandyBay } from '../levels/sandybay.js';
 import { startPark } from '../levels/park.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
@@ -138,7 +138,7 @@ await breathe();
 // (a house is made by buildWorld() below, and can be cleared away and another made without the page loading again: switchTo())
 const APP_API = { switchTo: (p) => switchTo(p), get busy() { return APP.busy; }, get waiting() { return waiting(); }, get hall() { return APP.wait; }, get pick() { return APP.pick; }, times: () => APP.times, pause: (on) => APP.world && APP.world.setPaused(on), onChip, setPiece: (f) => hallNow().setPiece(f), readout: (on) => readout(on), takeMeBack: () => APP.world && APP.world.takeMeBack(), again: () => APP.world && !APP.busy && APP.world.replay(), get comfort() { return APP.comfort; }, get ui() { return APP.ui; }, renderer: () => renderer, get world() { return APP.world; }, menu: (screen) => vrChoose(screen) };
 const APP = { pick: allowed(PICK), world: null, busy: false, session: null, wait: null, touch: null, cb: {}, away: false, lost: false, times: [], cover: true };      // (cover: a screen's menu or loading screen is up, so nobody can see the house yet)
-const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), powerPreference: 'high-performance' }); shadeFirst(renderer);
 // (so many ms, or till that house isn't wanted any more: whichever comes first)
 const orOver = (W, ms) => new Promise(r => { const t0 = performance.now(), end = setInterval(() => { if (!W.dead && performance.now() - t0 < ms) return; clearInterval(end); r(); }, 50); });
 // (a headset, building a house: something it needs from the internet. Waited for as long as anything's still coming down; eight seconds of nothing at all, or a minute altogether, or it's not wanted any more, and it's on without it)
@@ -270,7 +270,7 @@ if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type =
   if (quality.softShadows() && room.sun && room.sun.shadow) { renderer.shadowMap.type = THREE.PCFShadowMap; room.sun.shadow.radius = 2.4; } }
 let eve = null; try { eve = room.evening = new Evening({ scene, room, camera, renderer, slow: true, elsewhere: () => !!(game.extras && game.extras.away && game.extras.away.on) }); } catch (e) { console.warn('the evening', e); }
 if (eve) try { await slowly(eve.more); } catch (e) { console.warn('the evening', e); eve = room.evening = null; }
-quality.attach({ renderer, scene, camera, room });
+quality.attach({ renderer, scene, camera, room }); keepShade(renderer);      // (the sun's shadow: a door or a mug moving isn't the whole house drawn into it again)
 // (what a shader calls its things: the first draw asks, and waits for the answer. Asked here once it's built, a couple of thousandths of a second's worth at a time. True: there's more to ask, or one not built yet)
 const asked = new WeakSet(), names = () => { let left = false; const t0 = performance.now(); for (const p of renderer.info.programs) if (p.program && !asked.has(p)) { if (!p.isReady()) { left = true; continue; } if (performance.now() - t0 > 2) return true; asked.add(p); p.getUniforms(); p.getAttributes(); } return left; };
 // (something stood off to the side has its shaders built: all listed at once and left to it; or, with the hallway up, one, and the next once that's done and there's room for it: steady.js)
