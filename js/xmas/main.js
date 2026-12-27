@@ -1280,7 +1280,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(() => import('./firsts.js').then(m => m.firsts(game, gone)).catch(e => console.warn('firsts', e)), 1200, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
