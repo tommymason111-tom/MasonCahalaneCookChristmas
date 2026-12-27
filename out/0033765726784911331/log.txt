@@ -120,3 +120,10 @@ phP1 61s old THE LONGEST:
         itself: 11.0 shaping _old/js/xmas/moves.js:65 ; 7.7 open _old/js/xmas/dream/dream.js:21 ; 6.7 frame _old/js/xmas/main.js:1048 ; 6.0 transaction :0 ; 4.6 update _old/js/rig.js:916 ; 4.0 out _old/js/character.js:112
    59.7 ms (picture 47.0) first 10 s +2413: 51.7 frame _old/js/xmas/main.js:1048 ; 51.7 (anon) _old/js/xmas/main.js:236 ; 28.4 update _old/js/xmas/details.js:156 ; 22.9 (anon) _old/js/xmas/details_25.js:30 ; 22.9 J _old/js/xmas/details.js:123 ; 22.9 work2 _old/js/xmas/details.js:140 ; 22.9 work _old/js/xmas/details.js:139 ; 15.2 render _old/js/look.js:136 ; 11.4 WebGLRenderer.renderBufferDirect 3:29609 ; 11.4 renderer.renderBufferDirect _old/js/stereo.js:70 ; 10.1 crumbsKaren _old/js/xmas/details_25.js:205 ; 10.0 getProgram 3:30500
         itself: 12.8 (anon) _old/js/xmas/details_25.js:30 ; 9.1 WebGLRenderer.renderBufferDirect 3:29609 ; 5.5 update _old/js/xmas/details.js:156 ; 5.3 P.linkProgram :5 ; 4.0 getParameters 3:20650 ; 2.0 bindVertexArray :0
+phP1 63s SIDE BY SIDE (usual, over 16.7 / 50 / 100 of how many, longest)
+   coming in   new: 54.1, 4/2/1 of 4, 126   |   old: 84.0, 3/3/1 of 3, 216
+   first 10 s  new: 24.5, 126/6/0 of 156, 62   |   old: 39.6, 83/26/1 of 83, 123
+   garden      new: 19.4, 188/6/0 of 299, 82   |   old: 24.6, 201/19/1 of 245, 107
+   ALL         new: 21.0, 318/14/1 of 459, 126   |   old: 28.4, 287/48/3 of 331, 216
+phP1 63s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
