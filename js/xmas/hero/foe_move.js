@@ -3,6 +3,7 @@
 //   The head turns first, to look; the body comes round after it.
 //   move(f, dt, F)      fills in f.P[part], f.Q[part] (where every part is, out in the world)
 import * as THREE from 'three';
+import { hang as held } from './foe_hang.js';
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp, sin = Math.sin, cos = Math.cos, abs = Math.abs, PI = Math.PI;
 const X = V().set(1, 0, 0), Y = V().set(0, 1, 0), Z = V().set(0, 0, 1), _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _h = V(), _k = V(), _q = Q(), _r = Q(), _s = Q(), _m = new THREE.Matrix4();
 export const wrap = (a) => a - Math.round(a / (2 * PI)) * 2 * PI;
@@ -92,8 +93,10 @@ export function move(f, dt, F) {
     if (dangling) { const w2 = f.grab ? 0.35 + 0.6 * sin(T * 13 + l.i * 2.6) : up && !f.air ? 0.45 + 0.12 * sin(T * 5 + l.i * 2.4) : f.air ? -0.35 + 0.3 * sin(T * 6 + l.i * 2) : f.crawls ? 0.25 * sin(f.phase + l.i * PI) : 0.25; hang(f, th, _q.setFromAxisAngle(X, -w2 - (f.tip ? 0.3 + 0.35 * sin(T * 8 + l.i * 2) : 0.05)).multiply(_r.setFromAxisAngle(Z, 0.1 * l.k))); if (f.slot[sh] >= 0) hang(f, sh, _q.setFromAxisAngle(X, f.grab ? 0.7 + 0.5 * sin(T * 13 + l.i * 2.6 + 1.2) : f.tip ? 0.7 + 0.35 * sin(T * 7 + l.i) : 0.5)); if (f.slot[ft] >= 0) hang(f, ft, _q.identity()); l.p.set(f.pos.x + cy * K.wide * l.k, fy, f.pos.z - sy * K.wide * l.k); l.t = -1; l.yaw = f.yawD; continue; }
     _h.copy(l.p); _h.y += K.sole; _q.setFromAxisAngle(Y, l.yaw).multiply(_r.setFromAxisAngle(X, l.pitch)); if (l.pitch) { _h.y += abs(sin(l.pitch)) * K.sole * 1.3; } const FQ = _FQ.copy(_q); bones(P[th], _HP.copy(_h), K.thigh, K.shin, _FW.set(sin((l.yaw + f.yawD) / 2) + cy * 0.12 * l.k, 0, cos((l.yaw + f.yawD) / 2) - sy * 0.12 * l.k), Qs[th], Qs[sh]); place(f, sh, P[sh]); place(f, ft, P[ft]); Qs[ft].copy(FQ); }
 
+  // ---- somebody's got hold of it: it hangs from where they have (foe_hang.js)
+  if (f.grab && f.hang) held(f, dt, F);
   // ---- flung: the whole of it turning over about its middle
-  if (f.air) { _HP.copy(f.pos); _HP.y += K.hip; for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(f.air.q).add(_HP); Qs[i].premultiply(f.air.q); } }
+  { const A = f.air || f.tow; if (A) { _HP.copy(f.pos); _HP.y += K.flies ? 0 : K.hip; for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(A.q).add(_HP); Qs[i].premultiply(A.q); } } }
   // ---- over it goes, all of a piece, about its feet
   if (f.tipA) { _q.setFromAxisAngle(f.tipAxis, f.tipA); _HP.set(f.pos.x, fy, f.pos.z); const up = abs(sin(f.tipA)) * 0.17 * (K.hip ? K.hip / 0.9 : 0.6) + (f.tipY || 0); for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(_q).add(_HP); P[i].y += up; Qs[i].premultiply(_q); } }
 }
