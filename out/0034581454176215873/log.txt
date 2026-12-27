@@ -1,0 +1,12 @@
+sg7 7s SAYS sharper: strips could not be checked
+sg7 112s in ready
+sg7 146s dots different from everything drawn: as this has it 11, as live has it 2; left out 77 and 64
+sg7 146s they're at eye 0: 5, eye 1: 6; across 0..14 up 125..151
+sg7 146s    dot 0,125 eye 1: was 0,0,0 now 180,158,130: tewkes nan at 1.768 m 0.405,1.311,-9.063 | tewkes nan at 1.777 m 0.396,1.309,-9.061 | no name at 1.917 m 0.264,1.284,-9.020 | no name at 3.557 m -1.278,0.997,-8.543 | tewkes ens at 3.566 m -1.287,0.996,-8.541
+sg7 146s    dot 0,134 eye 0: was 1,1,1 now 163,127,128: signs at 1.706 m 0.415,1.398,-9.029 | stood at 1.707 m 0.414,1.398,-9.029 | tewkes nan at 1.717 m 0.405,1.397,-9.026 | tewkes nan at 1.726 m 0.396,1.395,-9.023 | no name at 1.865 m 0.264,1.377,-8.983
+sg7 146s    dot 1,134 eye 1: was 11,16,9 now 178,155,128: tewkes nan at 1.752 m 0.405,1.391,-9.074 | tewkes nan at 1.761 m 0.396,1.390,-9.072 | no name at 1.900 m 0.264,1.372,-9.032 | stood at 3.460 m -1.216,1.168,-8.585 | stood at 3.505 m -1.259,1.162,-8.572
+sg7 146s    dot 14,135 eye 0: was 22,14,11 now 182,159,132: tewkes nan at 1.694 m 0.405,1.396,-9.112 | tewkes nan at 1.703 m 0.396,1.395,-9.109 | no name at 1.840 m 0.264,1.377,-9.076 | no name at 3.445 m -1.278,1.165,-8.686 | stood at 3.447 m -1.280,1.165,-8.686
+sg7 146s    dot 0,151 eye 1: was 0,0,0 now 182,159,133: tewkes nan at 1.738 m 0.405,1.544,-9.078 | tewkes nan at 1.747 m 0.396,1.543,-9.076 | no name at 1.885 m 0.264,1.537,-9.036 | no name at 3.496 m -1.278,1.467,-8.573 | tewkes ens at 3.505 m -1.287,1.466,-8.571
+sg7 146s    dot 11,151 eye 1: was 20,18,14 now 182,159,133: tewkes nan at 1.719 m 0.405,1.541,-9.146 | tewkes nan at 1.729 m 0.396,1.541,-9.144 | no name at 1.865 m 0.264,1.535,-9.110 | no name at 2.442 m -0.294,1.508,-8.965 | no name at 3.460 m -1.278,1.462,-8.710
+sg7 146s picture rd_sg7.png
+sg7 146s PROBLEMS 1 warning sharper: strips could not be checked
