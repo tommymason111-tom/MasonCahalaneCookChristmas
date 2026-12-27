@@ -66,3 +66,26 @@ ru1 261s road thousandths of a ms a picture: old all 28178, the walls' own 164; 
       7 / 12  c.afterUpdate xmas/habits.js:571
       0 / 10  alone occlude.js:196
       0 / 9  hidesCopies occlude.js:227
+ru1 291s front front: old 336 draws 1515k triangles, 54.1 left out; new 356 draws 1663k triangles, 65.2 left out
+   old     235 pictures: usual 27.00 average 29.78 one in 20 48.80 over 13.9 99.6%
+   new     234 pictures: usual 28.20 average 30.10 one in 20 51.00 over 13.9 100.0%
+ru1 291s front thousandths of a ms a picture: old all 33949, the walls' own 138; new all 34388, the walls' own 852
+      0 / 268  hides occlude.js:234
+      0 / 146  look occlude.js:248
+      0 / 79  which occlude.js:207
+      0 / 56  copies occlude.js:220
+      0 / 32  again occlude.js:184
+      0 / 31  alone occlude.js:196
+      27 / 0  mirror xmas/habits.js:267
+      0 / 26  faces occlude.js:144
+      17 / 26  pose xmas/habits.js:639
+      24 / 17  place xmas/habits.js:655
+      10 / 18  tick xmas/moving_bits.js:41
+      8 / 18  free xmas/habits.js:590
+      10 / 16  pumpFits xmas/habits.js:555
+      13 / 3  tick xmas/habits.js:609
+      0 / 13  covers occlude.js:197
+      0 / 11  hidesCopies occlude.js:227
+      0 / 11  sure occlude.js:146
+      0 / 10  begin occlude.js:99
+ru1 291s PROBLEMS 1 warning sharper: strips could not be checked
