@@ -15,7 +15,7 @@
 //   p is the middle of you (HOLD over your feet), v how fast, metres and seconds. No new things are made once it's going.
 export const HOLD = 1.45, CLEAR = 0.5;      // (the middle of you over your feet; how far your feet stay over what you swing across)
 export const S = { G: 12.7, FALL: 12.7, FLOAT: 7.5, PUMP: 25, MOST: 34, SINK: 22, SHORT: 6, LONG: 25, REEL: 5.5, EASE: 0.1 };      // (how hard everything falls, on a rope and off one, and at the top of a jump; how quick leaning gets you, and the most there is; the fastest you come down with no rope; how short a rope may be pulled in, and how long they are; how fast you pull yourself in; how softly it comes taut, seconds)
-const NIP = 1.05;      // (how near what he's hanging from he can climb: his hand's there)
+const NIP = 0.7;      // (how near what he's hanging from he can climb: his hand's there)
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x), ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, LOOK = [0.22, 0.4, 0.62, 0.9], ROUND = [0.12, 0.25, 0.4, 0.6, 0.85, 1.15, 1.5], _h = { x: 0, z: 0 };
 
 // the way to go: hx, hz (one long). Turned back in from the edge of the map before you're there
