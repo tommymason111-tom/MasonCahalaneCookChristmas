@@ -1,2 +1,13 @@
 cp1 8s SAYS sharper: strips could not be checked
 cp1 21s old in in
+cp1 81s old sharp {"strips":0,"whole":22,"soft":0,"why":0,"most":[0,0,0]}
+cp1 81s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:39451/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:39451/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:39451/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:39451/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:39451/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:39451/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp1 81s old turn 0 ,
