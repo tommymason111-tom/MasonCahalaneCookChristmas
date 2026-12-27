@@ -1,0 +1,21 @@
+{
+ "what": "the four suits",
+ "make": "tools/suits/make.py, then tools/suits/pack.py",
+ "files": [
+  "assets/suits/mighty*",
+  "assets/suits/tinsel*",
+  "assets/suits/snow*",
+  "assets/suits/sunny*"
+ ],
+ "from": [
+  "tools/suits/kit.py",
+  "tools/suits/make.py",
+  "tools/suits/pack.py",
+  "tools/suits/mighty.py",
+  "tools/suits/tinsel.py",
+  "tools/suits/snow.py",
+  "tools/suits/sunny.py",
+  "assets/family/jimmy.glb"
+ ],
+ "since": "90b4e5ead"
+}
