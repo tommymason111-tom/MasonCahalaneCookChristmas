@@ -23,7 +23,7 @@ import { HOMES, COLOURS, homeById, startHomes, loadHomes, putHome, glassMesh } f
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, slowly, onLeave } from '../pace.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
+import { step, slowly, onLeave, orOff } from '../pace.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
 import { waterMaterial } from './outdoor.js';
 import { shade, SUN } from './outsun.js'; import { ownFor } from '../perf.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
@@ -330,4 +330,4 @@ export class Park {
 }
 const by = (x, z, far) => BUILDS.some(b => Math.hypot(b.x - x, b.z - z) - b.r < far);      // (is one of them that near?)
 let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); for (const q of DOORS) { q.m = null; q.open = 0; } });
-export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await P.theGates(); await Promise.all([PM.load(), shade.load(MAP.shade), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })]); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
+export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await P.theGates(); await orOff(Promise.all([PM.load(), shade.load(MAP.shade), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })])); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
