@@ -11,7 +11,7 @@ import { LIST as SB } from './sandybay_mirrors.js';
 import { LIST as TW, SC } from './tewkes_mirrors.js';
 import { D as PLAN } from './tewkes_plan.js';
 import { shaders } from '../early.js';
-import { onLeave, picture } from '../pace.js'; import { piecemeal } from '../piecemeal.js'; import { whenFree } from '../handsfull.js';
+import { onLeave, picture, favour } from '../pace.js'; import { piecemeal } from '../piecemeal.js'; import { whenFree } from '../handsfull.js';
 import { Me } from '../xmas/me.js';
 
 const FAR = 5, MOST = 3, DOORS = 4, BITS = 4, TINT = '0.90, 0.93, 0.92';      // metres; how many besides you; panes in one mirror; pieces of furniture that can be in the way; the glass's own colour (mirrors.js)
@@ -142,8 +142,8 @@ export class GlassLive {
   // (one that's new: its shader's made first, and it's there a moment later)
   ok(t) { const D = t.userData; if (D.ok || D.asked) return D.ok; D.asked = true; const W = new THREE.Group(); W.add(t); shaders(W, () => !this.dead).then(() => this.dead || D.of !== this.me || (D.top && D.top !== this.me.hold) || this.sendOff(t)).then(() => { if (this.dead) return; this.root.add(t); D.ok = true; }).catch(() => {}); return false; }
 
-  // (what you're wearing's only ever drawn in here (what's in your hand's drawn there too), so its numbers haven't gone: half a megabyte of them to a picture, and till the last of them's there the glass shows what it showed before)
-  async sendOff(t) { await piecemeal(this.g.renderer, this.g.scene, t.geometry, () => !this.dead, () => whenFree(picture)); return !this.dead; }
+  // (what you're wearing's only ever drawn in here (what's in your hand's drawn there too), so its numbers haven't gone: half a megabyte of them to a picture, and till the last of them's there the glass shows what it showed before. Stood at a mirror, it's being waited for: it goes in front)
+  async sendOff(t) { await piecemeal(this.g.renderer, this.g.scene, t.geometry, () => !this.dead, () => (this.on ? favour() : whenFree(picture))); return !this.dead; }
 
   // (anything wrong in here, and the mirrors go back to being just the room: never the game stopped for them)
   update(dt) { if (!this.me || this.sending || this.dead) return; try { this.turn(dt); } catch (e) { console.warn('mirror: off', e); this.dispose(); } }
