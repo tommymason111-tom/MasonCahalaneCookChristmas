@@ -16,6 +16,7 @@
 const RANKS = [      // (the first that fits. Up to 7 is needed at the door)
   [/\/ready\/hall\./, 0], [/\/hall\/[^?]*\.hi\./, 1.5], [/\/hall\//, 0], [/\/surfaces\/[^?]*\.hi\./, 9], [/\/family\/[^?]*\.hi\./, 9.1], [/\/teddy\/[^?]*\.hi\./, 9.2], [/\/things\/[^?]*\.hi\./, 9.3], [/\.hi\./, 9.4],
   [/\/(rest\.sqs|builds\.|clubin)/, 6], [/\/ready\/house/, 0.5], [/\/ready\/photos/, 2.4], [/\/things\/[^?]*\.lo\./, 2.5], [/\/(surfaces|things)\//, 1], [/\/park\/(near|park\.lo|homes|shade|far|wear|clouds)/, 2], [/joan/, 3], [/\/park\/trees/, 2.9], [/\/teddy\//, 4], [/\/park\//, 4.5], [/\/ready\/map-|\/parked\//, 5.9], [/\/suits\//, 5.8]];      // (the things' shapes first, then the park, then the things' pictures: that's the order the house wants them in, things.js. And the park's trees before anybody: they used to come up in the windows five seconds after you were in)
+// (whoever you are comes last of the family: you've a pair of hands, and nobody sees the rest)
 // (somebody's model, pictures and ready-made skin one after another, so they can be on their way in while the next one's are coming down: the skins used to come after
 //  everybody's models, and on a slow line they all stood waiting till the end. The first two ahead of Teddy and the odds and ends, the rest after)
 // (UNTIL YOU'RE IN, NOTHING THAT CAN WAIT COMES DOWN AT ALL. They used to start in any quiet moment while you were choosing: on a first visit, or the first after an
@@ -24,7 +25,7 @@ const RANKS = [      // (the first that fits. Up to 7 is needed at the door)
 let inside = false; const KEPT = (async () => { try { return new Set((await (await caches.open('xm-assets-1')).keys()).map(r => r.url)); } catch (e) { return new Set(); } })();
 const kept = async (u) => { try { const a = new URL(u, location.href), h = a.searchParams.get('v'); if (!h) return false; return (await KEPT).has(new URL(a.pathname + '?h=' + h, a).href); } catch (e) { return false; } };
 let ORDER = [], soon = false; const PERSON = /\/(?:family|ready)\/(?:astc\/)?([a-z]+)\.(?!hi)/;
-const place = (u) => { const p = PERSON.exec(u), i = p ? ORDER.indexOf(p[1]) : -1; if (i >= 0) return (i < 2 ? 3 : 5) + i / 10; for (const [re, r] of RANKS) if (re.test(u)) return r; return 5; };
+const place = (u) => { const p = PERSON.exec(u), i = p ? ORDER.indexOf(p[1]) : -1; if (i >= 0) return (i < 2 ? 3 : 5) + i / 10; if (p && ORDER.length && p[1] !== 'hall') return 5.85; for (const [re, r] of RANKS) if (re.test(u)) return r; return 5; };
 let MAYBE = null, AWAY = new Set(); const file = (u) => String(u).replace(/^.*\/assets\//, '').split('?')[0], filesOf = (L) => new Set(L.map(file)), BY = [], rankOf = (u) => { const r = place(u); return MAYBE && r < 7 && MAYBE.has(file(u)) ? (r <= 2 ? r + 0.6 : 6 + r / 10) : r; };      // (BY: put by)
 const LATE = 8, AT_ONCE = 6, FEW = 4, HUSH = 300;      // (HUSH: how long it's been quiet, in thousandths of a second, before anything that can wait is started: a house asks for one thing after another)
 const wait = []; let near = 0, far = 0, since = 0, tm = 0, held = 0, n = 0;
