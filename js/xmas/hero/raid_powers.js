@@ -50,7 +50,8 @@ export class Powers {
   // (whatever they've sent at him, knocked back)
   swat(p, r) { let y = this.R.shots.swat(p, r); for (const S of this.R.sets) if (S.swat && S.swat(p, r)) y = true; return y; }
   stomp(k = 1) { const p = this.H.body.pos, r = 3 + 1.2 * k; for (const M of this.R.L) { if (M.fly || !M.f.alive || M.st === 'leave') continue; const x = M.f.pos.x - p.x, z = M.f.pos.z - p.z, d = Math.hypot(x, z); if (d > r || Math.abs(M.f.pos.y - p.y) > 1) continue; this.punch(M.f, 'torso', this.R.mid(M, _b), _c.set(x / (d || 1), 0.7, z / (d || 1)), d < 1.8 && k > 1.2 ? 1.6 : 1); } }
-  ball(at, k = 1) { for (const M of this.R.L) { if (!M.f.alive || M.st === 'leave') continue; this.R.mid(M, _a).sub(at); const d = _a.length(); if (d > 3.4 * k + M.K.r) continue; if (d < 1.5 + M.K.r) { this.H.fx.glow(this.R.mid(M, _b), 1.1, '#ffb52e', 0.5); this.punch(M.f, 'torso', _b, _a.lengthSq() > 0.01 ? _c.copy(_a) : _c.copy(this.H.look), M.K.heavy ? 2.4 : 1.6 * Math.max(0.65, k)); } else this.punch(M.f, 'torso', this.R.mid(M, _b), _c.copy(_a), 0.8); } }
+  // (s: how big a pulse it was, 0 to 1. By half size whoever's near is in bits, and at full size so is everybody for metres, the big ones and the machines as well)
+  ball(at, k = 1, s = 0) { const r = 3.4 * k; this.swat(at, r * 0.7); for (const M of [...this.R.L]) { if (!M.f.alive || M.st === 'leave') continue; this.R.mid(M, _a).sub(at); const d = Math.max(0, _a.length() - M.K.r * 0.6); if (d > r + 0.4) continue; const near = d < 1.3 + r * 0.3 * (0.4 + s); if (near) this.H.fx.glow(this.R.mid(M, _b), 1.1, '#ffb52e', 0.5); else this.R.mid(M, _b); if (_a.lengthSq() > 0.01) _c.copy(_a); else _c.copy(this.H.look); this.punch(M.f, 'torso', _b, _c, near ? (M.K.heavy ? 1.6 + 7 * s * s : 1.05 + 1.6 * s) : (M.K.heavy ? 0.7 + 2 * s : 0.8 + 1.1 * s * (1.2 - d / r))); } }
 
   // ---------------------------------------------------------------- GOT HOLD OF, and pulled to bits: any of the four of them
   // One hand squeezes anywhere on it, and it's held (it struggles; it can't hit you). The other takes hold of an arm, a leg or its head and pulls: it stretches, creaks, and away it comes in your hand. Both hands on its body, and it's in half.
@@ -176,7 +177,7 @@ export class Powers {
       // going fast enough, he's a cannonball
       const sv = B.vel.length(), sp = this.sp = Math.max(sv, (this.sp || 0) - 26 * dt); if (sp > 7.5 && sv > 3 && B.air !== 'walk') { _d.copy(B.vel).divideScalar(sv); _a.copy(B.pos).setY(B.pos.y + 0.9).addScaledVector(_d, 0.5 + sp * dt * 0.5); const n = F.near(_a, 0.95 + sp * dt * 0.5); if (n && n.f && this.live(n.f) && this.mind(n.f).st !== 'held') { for (const h of H.hands) H.buzz(h, 1, 160); this.punch(n.f, n.part, n.point, _d, sp > 9 ? 3 : 1.7); R.say(this.mind(n.f), 'raid.ram'); } }
       // a ball of light that's near enough: that'll do
-      const W = H.who; if (W && W.balls && W.bloom) for (const b of W.balls) if (b.on && b.t > 0.04) { const n = F.near(b.p, 0.7); if (n && n.f && this.live(n.f)) { b.on = false; W.bloom(b.p, UP, b.k); } }
+      const W = H.who; if (W && W.balls && W.bloom) for (const b of W.balls) if (b.on && b.t > 0.04) { const n = F.near(b.p, 0.25 + (b.r || 0.4)); if (n && n.f && this.live(n.f)) { b.on = false; W.bloom(b.p, UP, b.k, null, b.s); } }
       // a car coming
       const C = H.smash && H.smash.cars; if (C) { for (const w of C.L) if (w.fly && !w.lay && w.o) this.lump(w.o.x, w.o.z, (w.o.up || 0) + 0.8, w.vx, w.vz, 2.1); for (const q of C.props.flying) if (q.m && q.m.p) this.lump(q.m.p.x, q.m.p.z, q.m.p.y, q.m.v.x, q.m.v.z, 1.1); } }
     this.point(dt); }
