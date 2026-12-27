@@ -5,7 +5,7 @@
 // The push comes on over a couple of tenths of a second and it's his own speed from then on
 import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), clamp = THREE.MathUtils.clamp, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-const PULL = 0.2, OPEN = 0.38, LONG = 0.26;      // (how far each hand's got to come back; how far apart they've got to come from crossed; how long he's being pulled, s)
+const PULL = 0.2, OPEN = 0.38, LONG = 0.32;      // (how far each hand's got to come back; how far apart they've got to come from crossed; how long he's being pulled, s)
 
 export class Shot {
   constructor(H, T) { this.H = H; this.T = T; this.on = false; this.o = this.h = this.l = null; this.q = { x: 0, y: 0, z: 0, hx: 0, hz: -1, L: 0, low: 0, best: 0, G: 0, clear: 0 }; this.real = 0; this.hook = V(); this.d = [V(), V()]; this.out = [0, 0]; this.apart = 0; this.v = 0; this.t = -1; this.gone = false; this.to = V(); }
@@ -36,6 +36,6 @@ export class Shot {
   // each little step of it (tinsel.js step): true while he's being shot
   go(v, dt) {
     if (this.t === -1) return false; this.t += dt; if (this.t < 0) return false; const T = this.T, H = this.H; if (!this.gone) { this.gone = true; this.on = false; this.b = T.by ? T.cur[T.by.i] : null; T.by = null; T.grip.free(); T.rope.on = false; T.rope.kick = 0; T.flips = 0; T.lean.reel = T.lean.drawn = 0; H.lit('swing', false); H.lit('reel', false); H.noise('twang', null, 1); H.noise('whoosh', null, 0.9); T.sound.reel(false, 1.1, 14); for (const h of H.hands) H.buzz(h, 1, 160); H.did('shot'); }
-    v.lerp(this.to, 1 - Math.exp(-dt * 27 * ease(this.t / 0.13 + 0.1))); if (this.t >= LONG) this.done(); return true; }
+    v.lerp(this.to, 1 - Math.exp(-dt * 19 * ease(this.t / 0.18 + 0.08))); if (this.t >= LONG) this.done(); return true; }
   done() { this.t = -1; this.loose(this.l, this.o); this.loose(this.b, this.h); this.l = this.b = null; }
 }
