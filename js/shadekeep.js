@@ -1,7 +1,7 @@
 // THE SUN'S SHADOW, WITHOUT THE WHOLE HOUSE AGAIN EVERY TIME SOMETHING SMALL MOVES. The house's part of it is drawn once and kept (quality.js), and what's moving is drawn on top, five or six drawings a picture. But the little
 // things about the place were in the house's part too: pick up a mug, open a door, or let anything come to rest, and all of it was drawn again, a hundred and twenty drawings and half a million triangles in the one picture. That
 // picture was late. So now there are two kept: the house, and the house with everything that can move but isn't moving on top of it. A door opening is that second lot again, a dozen drawings. The shadow's the very same one, dot for dot.
-// (anything that's come to rest, or turned up, is drawn on top of what's kept, by itself: only something going makes a lot be drawn again. For a map of up to 1024, a headset's. A phone's or a computer's is too big to copy every picture, so theirs is as it was, quality.js's own. shadeone.js is another way for those, not used: the first ten seconds on a phone were slower with it)
+// (anything that's come to rest, or turned up, is drawn on top of what's kept, by itself: only something going makes a lot be drawn again. For a map of up to 1024, a headset's. A phone's or a computer's is too big to copy every picture, so theirs is as it was, quality.js's own)
 //   before(renderer)       as soon as there is one: three.js's own way of drawing shadows
 //   keepShade(renderer)    once quality.js has had its go at it (attach)
 //   shadeStats()           how many pictures: nothing to do, drawn, the house again, the loose things again, something added to either; and how many things are in each
@@ -11,8 +11,8 @@ import { casters, forget } from './casters.js';
 
 const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, LOTS = 40, LONG = 360, NONE = [], PLAIN = THREE.Object3D.prototype.onBeforeShadow, LOOSE = /^(loose|mover|door)-batch$|^car |^scooter/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
 // (K: the two kept, and id: which drawing of each it is. inK: how many things are in each. add: what's come to each since, and up: what's to go from the second into the first)
-const S = { scene: null, was: null, house: [], loose: [], moving: [], add: [[], []], up: [], K: [null, null], id: [0, 0], ids: 0, inK: [0, 0], sun: NaN, hm: NaN, calm: 0, n: 0, turn: 0, upTo: UP_TO }, N = { skips: 0, draws: 0, house: 0, loose: 0, added: 0 }, swapped = [], lent = [];
-let raw = null;
+const S = { scene: null, was: null, house: [], loose: [], moving: [], add: [[], []], up: [], K: [null, null], id: [0, 0], ids: 0, inK: [0, 0], sun: NaN, hm: NaN, calm: 0, n: 0, turn: 0, upTo: UP_TO }, N = { skips: 0, draws: 0, house: 0, loose: 0, added: 0 }, swapped = [];
+let raw = null, casting = false;
 export const before = (renderer) => { raw = renderer.shadowMap.render; };
 export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length, lists: S });
 
@@ -51,17 +51,19 @@ function sort(scene, light) {
 }
 // (these are in that one now, as they are)
 const put = (list, k) => { for (let i = 0; i < list.length; i++) { const w = S.was.get(list[i]); w.in = S.id[k]; w.at = w.h; } };
-// (each kind of thing in a material of its own, just the same in every way: or three.js works out afresh which shader it wants at every change from a lot to a person to a plain shape. As quality.js has it)
+// (each kind of thing in a material of its own, just the same in every way: or three.js works out afresh which shader it wants at every change from a lot to a person to a plain shape. As quality.js has it, and as it does it: three.js is told when it asks. Nothing's written on the things themselves, which would make them another shape to the browser, and slower for everybody else who looks at them)
 const DEPTHS = new Map(), depthOf = (k) => { let m = DEPTHS.get(k); if (!m) DEPTHS.set(k, m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); return m; };
 const holed = (m) => (Array.isArray(m) ? m.some(holed) : m.alphaTest > 0 || !!m.clippingPlanes || !!m.displacementMap), long = (a) => (a ? a.length : 0);
 const kind = (o) => { const a = o.geometry.morphAttributes; return o.isBatchedMesh ? 'batch' + !!o._colorsTexture : o.isInstancedMesh ? 'copies' + !!o.instanceColor + !!o.morphTexture + long(a.position) : 'person' + long(a.position) + '.' + long(a.normal) + '.' + long(a.color); };
+function tellDepths() { for (const C of [THREE.BatchedMesh, THREE.InstancedMesh, THREE.SkinnedMesh]) { const D = Object.getOwnPropertyDescriptor(C.prototype, 'customDepthMaterial'), set = D && D.set, get = D && D.get;
+  Object.defineProperty(C.prototype, 'customDepthMaterial', { configurable: true, get() { const own = get ? get.call(this) : this.__depth; return own || (casting && !holed(this.material) ? depthOf(kind(this)) : undefined); }, set: set || function (m) { this.__depth = m; } }); } }
 const pretend = { visible: true, layers: { test: () => false }, children: NONE }, nothing = () => {}, kids = [];      // (a list of things, as the scene three.js wants: each on its own, whatever's hung on it is in the list itself)
 function draw(sm, lights, cam, renderer, list, on) {
-  list.sort(byRank); swapped.length = lent.length = kids.length = 0;
-  for (let i = 0; i < list.length; i++) { const o = list[i]; kids.push(o.children); o.children = NONE; if (rank(o) && !o.customDepthMaterial && !holed(o.material)) { o.customDepthMaterial = depthOf(kind(o)); lent.push(o); }
+  list.sort(byRank); swapped.length = kids.length = 0;
+  for (let i = 0; i < list.length; i++) { const o = list[i]; kids.push(o.children); o.children = NONE;
     const q = o.isSkinnedMesh && o.userData.rag && o.userData.rag.qlod; if (q && q.shadow && o.geometry === q.base) { o.geometry = q.shadow; swapped.push(o); } }      // (a person's lighter copy)
-  const clear = renderer.clear; if (on) renderer.clear = nothing; pretend.children = list;
-  try { raw.call(sm, lights, pretend, cam); } finally { renderer.clear = clear; pretend.children = NONE; for (let i = 0; i < list.length; i++) list[i].children = kids[i]; for (let i = 0; i < lent.length; i++) lent[i].customDepthMaterial = undefined; for (let i = 0; i < swapped.length; i++) swapped[i].geometry = swapped[i].userData.rag.qlod.base; swapped.length = lent.length = kids.length = 0; }
+  const clear = renderer.clear; if (on) renderer.clear = nothing; pretend.children = list; casting = true;
+  try { raw.call(sm, lights, pretend, cam); } finally { casting = false; renderer.clear = clear; pretend.children = NONE; for (let i = 0; i < list.length; i++) list[i].children = kids[i]; for (let i = 0; i < swapped.length; i++) swapped[i].geometry = swapped[i].userData.rag.qlod.base; swapped.length = kids.length = 0; }
 }
 function copy(renderer, from, to) {
   const P = renderer.properties, gl = renderer.getContext(), st = renderer.state; st.setScissorTest(false); st.bindFramebuffer(gl.READ_FRAMEBUFFER, P.get(from).__webglFramebuffer); st.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.get(to).__webglFramebuffer);
@@ -71,7 +73,7 @@ const NEAREST = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter
 // (you've left that house: the two kept go off the graphics chip, and nothing of it's held on to)
 onLeave(() => { for (let i = 0; i < 2; i++) { if (S.K[i]) S.K[i].dispose(); S.K[i] = null; S.id[i] = S.inK[i] = S.add[i].length = 0; } S.scene = S.was = null; S.house.length = S.loose.length = S.moving.length = S.up.length = 0; S.sun = S.hm = NaN; forget(); });
 export function keepShade(renderer) {
-  const sm = renderer && renderer.shadowMap; if (!sm || !raw || sm.__shadeKept) return; const theirs = sm.__shadeKept = sm.render;
+  const sm = renderer && renderer.shadowMap; if (!sm || !raw || sm.__shadeKept) return; tellDepths(); const theirs = sm.__shadeKept = sm.render;
   sm.render = function (lights, scene, cam) {
     const light = lights && lights.length === 1 && lights[0]; if (!sm.enabled || !light || !light.isDirectionalLight || !light.shadow || light.shadow.mapSize.x > S.upTo || !scene || !scene.traverseVisible) { if (lights && lights.length) S.hm = NaN; return theirs.call(this, lights, scene, cam); }
     if (!sm.autoUpdate && !sm.needsUpdate) return;
