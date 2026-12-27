@@ -1,0 +1,8 @@
+phB 8s IN 96 made
+phB 11s set up: links 121, night 0
+phB 77s round the house: lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road; waited 66 s, links 166 > 179, glass true details true
+phB 79s mirrors: 5 panes, 0 new
+phB 80s things in hand: , 0 new
+phB 109s a while longer: 22 new, traffic false, npc true
+phB 109s the quiet before: warmed done after 0.0 s, links 201 > 201
+phB 115s suit mighty: 12 new, on mighty
