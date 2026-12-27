@@ -85,6 +85,9 @@ export class Wrist {
     const gl = this.glow = new THREE.Mesh(new THREE.PlaneGeometry(0.105, 0.112), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false, fog: false, blending: THREE.AdditiveBlending })); gl.rotation.x = -Math.PI / 2; gl.position.y = 0.0012; gl.visible = false; F.add(gl);
     W0.traverse(o => { quiet(o); o.raycast = () => {}; if (o.isMesh) o.frustumCulled = false; }); this.worn = h; B.add(W0); }
 
+  // (put on behind the hallway, and seen once in the house's own light with your hands: main.js handsSeen. It only used to go on as you walked in, and what it's painted with was made in the very first picture you saw)
+  ahead() { if (!this.made) return null; if (!this.worn) { const h = handsReady().find(q => q.side === 'left'); if (h) { this.strap(h); this.watch.visible = false; } } return this.worn ? this.watch : null; }      // (not to be seen till you're in: there's no watch in the hallway)
+
   // ---------------------------------------------------------------- the last thing before each picture (vrhouse.js late), when everything's moved
   late(dt) {
     if (!this.made) return; const ui = this.ui, w = ui.W, p = w && w.player, X = controllerOf('left'); if (!p) return this.shut();

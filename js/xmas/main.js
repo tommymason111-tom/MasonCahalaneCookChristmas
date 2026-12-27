@@ -898,10 +898,10 @@ async function drawAside(draw, long, wait, stop = null) {      // (long: how lon
 }
 // (your hands, drawn once in this house's light, with their shadow, and the ring, line and glow that show what they're pointing at. They're the ones you've got in the hallway: lent for the one drawing, and given straight back)
 function handsSeen(draw) {
-  const L = Object.values(player.ctrlHands || {}).filter(h => h && h.ready).map(h => [h.root, h.root.parent, h.root.visible]); if (!L.length) return;
+  const L = Object.values(player.ctrlHands || {}).filter(h => h && h.ready).map(h => [h.root, h.root.parent, h.root.visible]); if (!L.length) return; const band = APP.ui && APP.ui.band, watch = band && band.ahead ? band.ahead() : null, wore = !!watch && watch.visible;      // (and your watch, that's on the left one)
   const lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; }, mine = player.reach ? player.reach.made.filter(o => o.parent === scene).map(o => [o, o.visible]) : [], off = scene.children.filter(o => o.visible && !lit(o)), culled = [], cast2 = [];
-  try { for (const o of off) o.visible = false; for (const [o] of mine) o.visible = true; for (const [r] of L) { scene.add(r); r.visible = true; r.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } if (x.isSkinnedMesh && !x.castShadow) { x.castShadow = true; cast2.push(x); } }); } draw(() => renderer.render(scene, camera)); }
-  finally { for (const x of culled) x.frustumCulled = true; for (const x of cast2) x.castShadow = false; for (const [r, p, v] of L) { r.visible = v; if (p) p.add(r); else scene.remove(r); } for (const [o, v] of mine) o.visible = v; for (const o of off) o.visible = true; }
+  try { for (const o of off) o.visible = false; for (const [o] of mine) o.visible = true; if (watch) watch.visible = true; for (const [r] of L) { scene.add(r); r.visible = true; r.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } if (x.isSkinnedMesh && !x.castShadow) { x.castShadow = true; cast2.push(x); } }); } draw(() => renderer.render(scene, camera)); }
+  finally { for (const x of culled) x.frustumCulled = true; for (const x of cast2) x.castShadow = false; if (watch) watch.visible = wore; for (const [r, p, v] of L) { r.visible = v; if (p) p.add(r); else scene.remove(r); } for (const [o, v] of mine) o.visible = v; for (const o of off) o.visible = true; }
 }
 // READY FOR YOU: with the hallway still up and everyone in, everything your first picture of the house needs is made and sent:
 // the family (their shapes, pictures and shadows), and your hands as they look in this house's light. So the first picture is
@@ -915,7 +915,7 @@ function handsSeen(draw) {
 const REHEARSE = APP.rehearsed ? 12 : 26, FLOP = APP.rehearsed ? 7 : 14, rehCam = camera.clone(false); XM.rehearsed = [];
 // (what can be practised before there's anybody in the house, and what can't)
 const ALONE = [(d) => player.update(d, G.time), (d) => items.update(d), (d) => physics.step(d, false), (d) => { if (teddy) teddy.update(d); if (life) life.update(d); }, (d) => room.update && room.update(d), (d) => { lit.tick(d, cast, room.floorAt, driving && driving.cars); if (eve) eve.tick(d, driving); }, () => items.keepUp()];
-const ONCE = APP.rehearsed ? [] : [...ALONE, updateCast, (d) => details && details.update(d), () => renderer.xr.isPresenting && APP.ui && APP.ui.late()];
+const ONCE = APP.rehearsed ? [] : [...ALONE, updateCast, (d) => details && details.update(d), () => renderer.xr.isPresenting && APP.ui && APP.ui.late(), () => renderer.xr.isPresenting && player.reach && player.reach.practise()];
 // (PRACTISED WHILE THE CHIP'S BUSY. The house's pictures go to the chip so much a picture, a couple of seconds of it with little else to do, and all of this used to wait till the end of that, with you at the door. So what can be is begun beside
 //  them, or while you're at the cards: sums only, nothing's drawn, one piece a picture and never two, in its turn with everything else that's going on; the first go at each, the long one, when you're stood still. Four times round. Whatever's not had
 //  its first go by the time everybody's in has it then, as it always did)
@@ -927,16 +927,17 @@ let onStage = false; async function practise() {
 }
 let gripped = null; async function rehearse(aside, REHEARSE) { onStage = true;
   const D = details && details.D, face = () => !!(D && D.mirrors && D.mirrors.some(go => go())), FL = Math.min(FLOP, REHEARSE), U = APP.ui && APP.ui.made && APP.ui.W ? APP.ui : null;      // (face: one side of what the oven and the telly reflect, in place of a look round. They used to be drawn over your first two seconds in here)
+  const tuck = () => { if (waiting() && APP.ui && APP.ui.band) APP.ui.band.watch.visible = false; };      // (what's practised puts your watch on: not in the hallway)
   const gap = () => (waiting() && APP.wait.choosing ? breath() : nextFrame());      // (still at the cards: not till the chip's done with the last one. At the door, waiting for it to open: straight on with the next)
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   // (the very first go at any of it takes several times as long as the next. All of it in one picture was a tenth of a second with the hallway stopped, just as the door's about to open: so the big pieces are each run once on their own first, a picture apiece: ONCE)
   // (the last card's in, so it's only the door you're waiting for: once all the way round and a few floppy ones is what the game needs, as it is for a second house. It used to be three times round, a second or more of standing there; each round's no quicker after the first six or so)
   const LEAST = 13, door = () => AHEAD && waiting() && !APP.wait.choosing, flops = (c) => (c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false, limp = (c) => { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); }; let flop = -1;      // ('enter': just come in, about to say hello. Everybody is, the first time)
   let last = 9;      // (how long the last look round took: two halves that'd make this picture late between them go in one each, and it's no slower for it)
-  try { while (ONCE.length) { if (W.dead || W.enough) break; ONCE.shift()(1 / 72); await gap(); }
+  try { while (ONCE.length) { if (W.dead || W.enough) break; ONCE.shift()(1 / 72); tuck(); await gap(); }
     for (let k = 0; k < REHEARSE && !W.dead && !W.enough && !(k >= LEAST && flop >= 0 && k - flop >= 5 && door()); k++) { const t0 = performance.now();
     if (flop < 0 && (k === FLOP || (k >= 8 && door()))) { flop = k; const c = cast.find(flops); if (c) { limp(c); gripped = physics.grip(c.rag.parts.lArmL || c.rag.parts.chest); } } else if (flop >= 0 && k === flop + 2) { if (gripped) gripped(); gripped = null; for (const c of cast) if (flops(c)) limp(c); }      // (one of them held by the arm for two pictures, the way your own hand will, then the rest of them limp as well. While you've hold of somebody the physics goes about it another way (physics.js, even), and in this house that had never been run till you first took hold)
-    frame(1 / 72); if (!k) await gap(); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && ((APP.wait.steady.moving && APP.wait.choosing) || performance.now() - t0 + last > 11)) await gap(); const t1 = performance.now(); if (k >= (door() ? 6 : FL) || !face()) into(aside, () => stereo.through(scene, rehCam)); last = performance.now() - t1;      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about at the cards: standing still, only the ones that need it)
+    frame(1 / 72); tuck(); if (!k) await gap(); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && ((APP.wait.steady.moving && APP.wait.choosing) || performance.now() - t0 + last > 11)) await gap(); const t1 = performance.now(); if (k >= (door() ? 6 : FL) || !face()) into(aside, () => stereo.through(scene, rehCam)); last = performance.now() - t1;      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about at the cards: standing still, only the ones that need it)
     XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); if (W.at) W.at(0.96 + 0.04 * (k + 1) / REHEARSE); await gap(); } }
   catch (e) { console.warn('rehearse', e); }
   finally { if (gripped) gripped(); gripped = null; Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
@@ -960,7 +961,7 @@ async function ready() { if (!renderer.xr.isPresenting) return; await nearly(); 
   try { if (!open1) { await drawAside((fn) => into(aside, fn), SLICE, restChip); await stoodStill(); openAhead(); await stoodStill(); await rehearse(aside, 8); } PM('rehearsed'); }
   catch (e) { console.warn('ready', e); } finally { aside.dispose(); allDown(); if (!renderer.xr.isPresenting) game.vr = null; } }
 async function getReady() {
-  PM('ready'); const aside = asideTarget();
+  PM('ready'); const aside = asideTarget(); if (APP.ui && APP.ui.band) APP.ui.band.ahead();      // (your watch goes on now, so it's got ready along with the hand it's on)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await Promise.race([bringing, without]); await getOn(() => !W.enough, SLICE); PM('left-done');
     // (which walls hide what's worked out here, before the door opens: occlude.js)

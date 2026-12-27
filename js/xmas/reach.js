@@ -176,6 +176,8 @@ export class Reach {
     x._rc = x._rc || {}; x._rc.h = h; x._rc.t = this.t; x._rc.ok = ok; return ok;
   }
   put(k, x, H, c, d, near) { if (!near && x && x === this.mouthful) return; const T = this.top; const n = T.length - 1; if (c >= T[n].c) return; let i = n; const e = T[n]; while (i > 0 && T[i - 1].c > c) { T[i] = T[i - 1]; i--; } T[i] = e; e.k = k; e.x = x; e.H = H; e.c = c; e.d = d; e.near = near; }
+  // (practised behind the hallway: both hands look round once, and what they find's forgotten. The first time ever used to be in the first picture you saw)
+  practise() { for (const h of this.p.hands) if (h.aim) try { this.find(h); } catch (e) {} this.top.forEach(e => { e.k = e.x = e.H = null; e.c = 1e9; }); this.asked = this.looked = false; this.hide(); }
   // what this hand's pointing at, or touching
   find(h) {
     const ty = this.g.teddy; this.mouthful = ty && ty.play.F.mouth.x;      // (what Teddy's carrying: take it from him by hand, but it isn't pointed at)
