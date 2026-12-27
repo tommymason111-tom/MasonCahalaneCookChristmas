@@ -35,7 +35,7 @@ import { ParkGates, parkGatesSolids, gatesLamp } from './park_gate2.js';
 import { ParkLamps } from './park_lamps.js';
 import { ParkTrees, startTrees } from './park_trees.js';
 import { kept } from '../greens.js';
-import { fetch } from '../line.js';      // (each in its turn)
+import { fetch, farPark } from '../line.js';      // (each in its turn. farPark: the far squares now, one of them's wanted)
 
 const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3, UP = CELL + 1; export const GRID = { HALF, GR, NG };      // (GRID: how what's solid is written down; and a car that's `taken` isn't drawn: dream/steal_park.js (the dream))
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
@@ -52,7 +52,7 @@ const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r 
 const PACK = {};
 function pack(name) { if (!PACK[name]) { PACK[name] = (async () => { const b = await get(`./assets/park/${name}.sqs?v=${MAP.files[name]}`), n = new DataView(await b.slice(0, 4).arrayBuffer()).getUint32(0, true); return { list: JSON.parse(await b.slice(4, 4 + n).text()), b, at: 4 + n }; })(); PACK[name].catch(() => { PACK[name] = null; }); } return PACK[name]; }
 const NEAR = new Set(MAP.near.map(k => K(...k.split(',').map(Number))));
-async function unsqueeze(i, j) { const P = await pack(NEAR.has(K(i, j)) ? 'near' : 'rest'), [a, n] = P.list[i + ',' + j]; return new Response(P.b.slice(P.at + a, P.at + a + n).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
+async function unsqueeze(i, j) { const near = NEAR.has(K(i, j)), p = pack(near ? 'near' : 'rest'); if (!near) farPark(); const P = await p, [a, n] = P.list[i + ',' + j]; return new Response(P.b.slice(P.at + a, P.at + a + n).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
 let farFile = null; const farBlob = () => { if (!farFile) { farFile = get('./assets/park/far.sqs?v=' + MAP.files.far); farFile.catch(() => { farFile = null; }); } return farFile; };
 export function startPark() { PM.start(); startHomes(); pack('near').catch(() => {}); farBlob().catch(() => {}); startTrees().catch(() => {}); }
 

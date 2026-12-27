@@ -10,13 +10,14 @@
 //   hurry(on)         somebody's pressed LET'S GO, or changed house: nothing that can wait is started till they're in
 //   guess(urls)       (a phone, never played here: ahead.js) the likeliest house is begun before anybody's said which, and these are its own files: the few it's begun with (its shapes, its floors and walls, the park round it) after those of either house, and the rest once everything either house needs is here. null: it's known now
 //   instead(yes, no)  it's this house, not that one: nothing more of that one's own comes down, not even what's half here, unless it's wanted again (whoever asked for it is left waiting)
+//   farPark()         somebody's on their way to where a far square of the park's wanted: those come now, ahead of everything
 //   holdOff(fn)       nothing that can wait is started while fn() says so: what's come already is still waiting to go to the chip, and a phone hasn't the room to hold a pile of it (never for longer than fifteen seconds after the last)
 //   keepAll()         what this page fetched before sw.js was there to keep it: kept now, so the next visit doesn't fetch it again
 //   keepSoon(urls)    files that'll most likely be wanted in a moment (a phone, still on the menu): onto the device, none of it held in the page
 //   keepAhead(urls)   files that'll be wanted another time (the other house): put straight away on the device, when there's nothing else to do
 const RANKS = [      // (the first that fits. Up to 7 is needed at the door)
   [/\/ready\/hall\./, 0], [/\/hall\/[^?]*\.hi\./, 1.5], [/\/hall\//, 0], [/\/surfaces\/[^?]*\.hi\./, 9], [/\/family\/[^?]*\.hi\./, 9.1], [/\/teddy\/[^?]*\.hi\./, 9.2], [/\/things\/[^?]*\.hi\./, 9.3], [/\.hi\./, 9.4],
-  [/\/(rest\.sqs|builds\.|clubin)/, 6], [/\/ready\/house/, 0.5], [/\/ready\/photos/, 2.4], [/\/things\/[^?]*\.lo\./, 2.5], [/\/(surfaces|things)\//, 1], [/\/park\/(near|park\.lo|homes|shade|far|wear|clouds)/, 2], [/joan/, 3], [/\/park\/trees/, 2.9], [/\/teddy\//, 4], [/\/park\//, 4.5], [/\/ready\/map-|\/parked\//, 5.9], [/\/suits\//, 5.8]];      // (the things' shapes first, then the park, then the things' pictures: that's the order the house wants them in, things.js. And the park's trees before anybody: they used to come up in the windows five seconds after you were in)
+  [/\/(builds\.|clubin)/, 6], [/\/ready\/house/, 0.5], [/\/ready\/photos/, 2.4], [/\/things\/[^?]*\.lo\./, 2.5], [/\/(surfaces|things)\//, 1], [/\/park\/(near|park\.lo|homes|shade|far|wear|clouds)/, 2], [/joan/, 3], [/\/park\/trees/, 2.9], [/\/teddy\//, 4], [/\/park\//, 4.5], [/\/ready\/map-|\/parked\//, 5.9], [/\/suits\//, 5.8]];      // (the things' shapes first, then the park, then the things' pictures: that's the order the house wants them in, things.js. And the park's trees before anybody: they used to come up in the windows five seconds after you were in)
 // (somebody's model, pictures and ready-made skin one after another, so they can be on their way in while the next one's are coming down: the skins used to come after
 //  everybody's models, and on a slow line they all stood waiting till the end. The first two ahead of Teddy and the odds and ends, the rest after)
 // (UNTIL YOU'RE IN, NOTHING THAT CAN WAIT COMES DOWN AT ALL. They used to start in any quiet moment while you were choosing: on a first visit, or the first after an
@@ -25,7 +26,10 @@ const RANKS = [      // (the first that fits. Up to 7 is needed at the door)
 let inside = false; const KEPT = (async () => { try { return new Set((await (await caches.open('xm-assets-1')).keys()).map(r => r.url)); } catch (e) { return new Set(); } })();
 const kept = async (u) => { try { const a = new URL(u, location.href), h = a.searchParams.get('v'); if (!h) return false; return (await KEPT).has(new URL(a.pathname + '?h=' + h, a).href); } catch (e) { return false; } };
 let ORDER = [], soon = false; const PERSON = /\/(?:family|ready)\/(?:astc\/)?([a-z]+)\.(?!hi)/;
-const place = (u) => { const p = PERSON.exec(u), i = p ? ORDER.indexOf(p[1]) : -1; if (i >= 0) return (i < 2 ? 3 : 5) + i / 10; for (const [re, r] of RANKS) if (re.test(u)) return r; return 5; };
+// (the park's far squares, 5 MB: none of them's wanted till you're fifty metres from Nan's, and they were sharing the line with the last of what the door was waiting for. So they're not asked for till you're in, and then they're
+//  first of all, whatever else is wanted: here long before anybody could have walked, driven or flown that far. If somebody does get there before that, farPark(). Kept on the device already: read in any quiet moment, as ever)
+const FAR = /\/park\/rest\.sqs/; let farNow = false;
+const place = (u) => { if (FAR.test(u)) return farNow || (inside && !held) ? 1 : LATE; const p = PERSON.exec(u), i = p ? ORDER.indexOf(p[1]) : -1; if (i >= 0) return (i < 2 ? 3 : 5) + i / 10; for (const [re, r] of RANKS) if (re.test(u)) return r; return 5; };
 let MAYBE = null, AWAY = new Set(); const file = (u) => String(u).replace(/^.*\/assets\//, '').split('?')[0], filesOf = (L) => new Set(L.map(file)), BY = [], rankOf = (u) => { const r = place(u); return MAYBE && r < 7 && MAYBE.has(file(u)) ? (r <= 2 ? r + 0.6 : 6 + r / 10) : r; };      // (BY: put by)
 const LATE = 8, AT_ONCE = 6, FEW = 4, HUSH = 300;      // (HUSH: how long it's been quiet, in thousandths of a second, before anything that can wait is started: a house asks for one thing after another)
 const wait = []; let near = 0, far = 0, since = 0, tm = 0, held = 0, n = 0;
@@ -36,8 +40,9 @@ const on = new Set(); let open = !/[?&]go=/.test(globalThis.location ? location.
 const can = (w) => { if (w.rank >= LATE || on.size >= (w.rank < 3 ? AT_ONCE : FEW) || (!open && w.rank >= 2)) return false; let more = 0; for (const o of on) if (o.rank < w.rank) more++; return !more || on.size < 2; };
 const sorted = () => { for (const w of wait) if (w.u) w.rank = rankOf(w.u); wait.sort((a, b) => a.rank - b.rank || a.n - b.n); next(); };
 export function order(ids) { ORDER = ids; open = true; sorted(); }
+export function farPark() { if (farNow) return; farNow = true; sorted(); }
 export function guess(urls) { MAYBE = urls && filesOf(urls); sorted(); }
-export function instead(yes, no) { const Y = filesOf(yes); AWAY = new Set([...filesOf(no)].filter(f => !Y.has(f))); const his = (w) => w.stop && w.rank < LATE && AWAY.has(file(w.u)), move = (from, to, fn) => { for (const w of from.filter(fn)) { from.splice(from.indexOf(w), 1); to.push(w); } };
+export function instead(yes, no) { const Y = filesOf(yes); AWAY = new Set([...filesOf(no)].filter(f => !Y.has(f))); const his = (w) => w.stop && (w.rank < LATE || FAR.test(w.u)) && AWAY.has(file(w.u)), move = (from, to, fn) => { for (const w of from.filter(fn)) { from.splice(from.indexOf(w), 1); to.push(w); } };
   move(BY, wait, w => !his(w)); move(wait, BY, his); for (const w of on) if (his(w)) { w.put = true; w.stop(); } sorted(); }
 const next = () => {
   while (wait.length && can(wait[0])) { const w = wait.shift(); near++; on.add(w); w.go().finally(() => { near--; on.delete(w); since = performance.now(); next(); }); }
@@ -58,7 +63,7 @@ export const now = async (url, how) => {
     const b = await new Response(r.body.pipeThrough(new TransformStream({ transform(x, o) { more(); o.enqueue(x); } })), { headers: r.headers }).blob(); return new Response(b, { status: r.status, headers: r.headers }); })();
   all.catch(() => {}); try { return await Promise.race([all, stop]); } finally { clearInterval(end); } };
 export const fetch = (url, how) => { let c = null; return job(() => { c = new AbortController(); return now(url, { signal: c.signal, ...how }); }, rankOf(String(url)), String(url), () => c && c.abort()); };
-export function hurry(on) { held = on ? performance.now() + 30000 : 0; if (!on) inside = true; if (tm) { clearTimeout(tm); tm = 0; } next(); }      // (never for longer than half a minute, whatever goes wrong)
+export function hurry(on) { held = on ? performance.now() + 30000 : 0; if (on) farNow = false; else inside = true; if (tm) { clearTimeout(tm); tm = 0; } sorted(); }      // (never for longer than half a minute, whatever goes wrong)
 
 // ---- kept on the device (sw.js), a lot at a time, each answered when it's done
 const sw = () => { try { return navigator.serviceWorker && navigator.serviceWorker.controller; } catch (e) { return null; } };
