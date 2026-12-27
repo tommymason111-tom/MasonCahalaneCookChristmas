@@ -1,2 +1,16 @@
 hr5 7s SAYS sharper: strips could not be checked
 hr5 115s in {"walls":534,"near":48,"from":81,"asked":214,"hid":109,"ready":true} home undefined
+hr5 249s dining from -7.55,1.62,-10.45 facing 3.34: 8 dots wrong (0 by themselves; by the dots round them 0 MISSING, 8 specks gone, 0 unsure), 145 things left out; with all of them put back 8
+hr5 249s kitchen from -2.75,1.62,-8.95 facing 2.56: 11 dots wrong (0 by themselves; by the dots round them 0 MISSING, 11 specks gone, 0 unsure), 74 things left out; with all of them put back 11
+hr5 249s kitchen from -2.75,1.62,-8.95: 7 dots: 1 missing, 5 specks gone, 1 unsure: unsure eye 0 dot 294,163 was 4,3,3 (0 from its neighbours) now 121,111,83 (0); missing eye 0 dot 299,163 was 4,3,3 (0 from its neighbours) now 16,16,14 (9)
+hr5 249s bed from 2.05,1.62,-9.55 facing 0.99: 24 dots wrong (0 by themselves; by the dots round them 0 MISSING, 24 specks gone, 0 unsure), 74 things left out; with all of them put back 22
+hr5 249s bed from 2.05,1.62,-9.55 facing 4.13: 9 dots wrong (0 by themselves; by the dots round them 0 MISSING, 9 specks gone, 0 unsure), 65 things left out; with all of them put back 8
+hr5 249s bed2 from 1.75,1.62,-5.35 facing 2.56: 13 dots wrong (0 by themselves; by the dots round them 0 MISSING, 13 specks gone, 0 unsure), 71 things left out; with all of them put back 11
+hr5 249s bath from 2.95,1.62,-1.15 facing 1.77: 10 dots wrong (0 by themselves; by the dots round them 0 MISSING, 10 specks gone, 0 unsure), 57 things left out; with all of them put back 9
+hr5 249s bath from 2.95,1.62,-1.15 facing 5.70: 12 dots wrong (0 by themselves; by the dots round them 0 MISSING, 12 specks gone, 0 unsure), 81 things left out; with all of them put back 11
+hr5 249s utility from -6.35,1.62,-8.35 facing 5.70: 9 dots wrong (0 by themselves; by the dots round them 0 MISSING, 9 specks gone, 0 unsure), 110 things left out; with all of them put back 9
+hr5 249s side from 7.15,1.62,-6.55 facing 0.20: 8 dots wrong (0 by themselves; by the dots round them 0 MISSING, 8 specks gone, 0 unsure), 65 things left out; with all of them put back 7
+hr5 249s side from 7.15,1.62,-6.55: 7 dots: 1 missing, 6 specks gone, 0 unsure: missing eye 1 dot 292,141 was 28,23,23 (3 from its neighbours) now 50,58,52 (6)
+hr5 249s dots that differ at all, in 47 ways: 2 missing, 209 specks gone, 1 unsure
+hr5 249s looked 88 of 88 ways, 9 with something wrong, 0 came out blank
+hr5 249s PROBLEMS 1 warning sharper: strips could not be checked
