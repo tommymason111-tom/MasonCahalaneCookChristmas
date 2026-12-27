@@ -1,0 +1,2 @@
+// node pl_when.js FILE regex : when anything matching was going, and for how long (each picture)
+const A = require('./pl_an.js'), [f, re] = process.argv.slice(2), R = new RegExp(re), { T } = A.look(A.load(f), { log: () => {} }); for (const P of T) { const L = [...P.F].filter(x => R.test(x[0])); if (L.length) console.log(((P.t - T[0].t) / 1000).toFixed(2), L.map(x => x[0] + ' ' + x[1].toFixed(1)).join(' | ').slice(0, 200)); }
