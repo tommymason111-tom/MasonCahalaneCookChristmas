@@ -14,3 +14,21 @@ cm1 98s   why: 15s approaching global allocation limit holding 902 of 935 MB; th
        34s global allocation limit reached holding 10 of 10 MB; the game's own things 0 of 10
        34s global allocation limit reached holding 13 of 13 MB; the game's own things 0 of 10
        34s global allocation limit reached holding 24 of 21 MB; the game's own things 1 of 10
+cm1 201s new (/index.html) 2760 pictures: BIG 3, 79 ms: 32 at 10s, 24 at 21s, 23 at 48s | small 32, 130 ms, longest 15.2
+cm1 201s   why: 10s approaching global allocation limit holding 883 of 905 MB; the game's own things 110 of 174
+       17s global allocation limit reached holding 83 of 67 MB; the game's own things 1 of 34
+       19s global allocation limit reached holding 10 of 10 MB; the game's own things 1 of 10
+       19s global allocation limit reached holding 48 of 38 MB; the game's own things 1 of 10
+       20s approaching global allocation limit holding 838 of 852 MB; the game's own things 100 of 160
+       22s global allocation limit reached holding 10 of 10 MB; the game's own things 1 of 10
+       23s global allocation limit reached holding 22 of 22 MB; the game's own things 1 of 10
+       23s global allocation limit reached holding 48 of 48 MB; the game's own things 1 of 10
+       23s global allocation limit reached holding 24 of 24 MB; the game's own things 1 of 10
+       23s global allocation limit reached holding 47 of 16 MB; the game's own things 1 of 10
+       25s global allocation limit reached holding 10 of 10 MB; the game's own things 1 of 10
+       26s global allocation limit reached holding 20 of 17 MB; the game's own things 1 of 10
+       28s global allocation limit reached holding 10 of 10 MB; the game's own things 1 of 10
+       30s missing reason holding 39 of 67 MB; the game's own things 1 of 34
+cm1 201s old (/_old/index.html) 3109 pictures: BIG 4, 89 ms: 19 at 15s, 19 at 23s, 22 at 34s, 29 at 71s | small 36, 91 ms, longest 5.8
+new (/index.html) 2760 pictures: BIG 3, 79 ms: 32 at 10s, 24 at 21s, 23 at 48s | small 32, 130 ms, longest 15.2
+cm1 201s PROBLEMS 1 warning sharper: strips could not be checked

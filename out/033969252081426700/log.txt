@@ -2,3 +2,9 @@ plc2t 13s now0 SAYS sharper: strips could not be checked
 plc2t 58s now0 pics 1100  usual 13.7  pic 12.5  p95 22.3  p99 29.1  most 57.8  o5 69  o10 12  o20 1  sum5 197.6  gc 152.6  gcm 28.2 old files 0
 plc2t 58s now0 dearest: 24.2 suit on #1 | 19.0 suit punch #1 | 16.0 suit on #1 | 14.0 suit another #1 | 13.5 suit punch #1 | 12.5 getting there #1 | 11.5 thing thrown #1 | 11.5 getting there #1 | 11.1 suit another #1 | 10.3 suit another #1 | 10.3 throw #1 | 10.0 thing up #1 | 9.7 suit another #1 | 9.5 slap #1
 plc2t 58s now0 told: suit another tinsel: whole true after 4 ms
+plc2t 113s before1 pics 943  usual 17.1  pic 15.7  p95 27.2  p99 33.7  most 43.9  o5 117  o10 22  o20 1  sum5 368.2  gc 164.3  gcm 28.7 old files 31
+plc2t 113s before1 dearest: 22.5 suit on #1 | 20.0 slap #1 | 19.8 suit punch #2 | 18.0 suit on #1 | 16.7 throw #1 | 16.2 thing thrown #1 | 16.0 throw #1 | 15.7 suit on #1 | 13.7 suit punch #1 | 12.4 suit punch #1 | 12.4 suit punch #3 | 11.9 getting there #1 | 11.9 getting there #1 | 11.9 suit punch #1
+plc2t 113s before1 told: suit another tinsel: whole true after 8 ms
+plc2t 171s before2 pics 1000  usual 16.5  pic 15.0  p95 27.3  p99 31.9  most 48.4  o5 86  o10 23  o20 1  sum5 278.2  gc 152.2  gcm 28.3 old files 31
+plc2t 171s before2 dearest: 22.3 suit punch #1 | 19.9 slap #1 | 18.1 suit on #1 | 16.6 suit on #1 | 16.0 getting there #1 | 12.6 carry #1 | 12.0 getting there #1 | 11.7 suit punch #4 | 11.7 getting there #1 | 11.6 throw #1 | 11.5 suit menu on #1 | 11.4 suit punch #3 | 11.1 suit punch #1 | 11.0 neighbour carry #1
+plc2t 171s before2 told: suit another tinsel: whole true after 4 ms

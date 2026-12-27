@@ -1,0 +1,5 @@
+kPn1_iphone 0s   (files not kept by the tester)
+kPn1_iphone 17s 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 376; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 42 + 224, whole browser 1506 (main 114, zygote 6+6, gpu-process 728, renderer 576, utility 65+13); pictures 214 shapes 212 shaders 92 (on the chip 308), page bits 2987; still held: none
+kPn1_iphone 17s       clocks 4, ears 52, sounds going 0
+kPn1_iphone 33s 2. tewkes all ready behind the menu: pictures and shapes 272 MB (most 376; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 43 + 193, whole browser 1373 (main 149, zygote 6+6, gpu-process 612, renderer 521, utility 66+13); pictures 181 shapes 261 shaders 96 (on the chip 325), page bits 2987; still held: none
+kPn1_iphone 33s       clocks 4, ears 52, sounds going 0
