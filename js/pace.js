@@ -24,6 +24,7 @@
 //   whenStill(fn)     fn() says if they are
 //   await slowly(job)   a long job written as function*, with a yield everywhere it may stop: got on with a slice at a time, and what it gives back. straight(job): all of it now, for whoever can't wait
 //   callOff(true)     somebody's changed their mind: the job stops where it is (its next step() throws), till callOff(false)
+//   await orOff(p)    p, or, if it's called off first, no longer than that
 //   later(fn, ms)     setTimeout for something that belongs to this house: forgotten if you've left it by then
 //   nextHouse()       you're leaving: everything still waiting in later() is forgotten
 //   onLeave(fn)       something kept in a file's own store that belongs to one house: fn puts it back as it started
@@ -42,7 +43,8 @@ const turns = async () => { going = true; try { while (Q.length || C.length) { c
   const over = []; while (L.length) { const r = L.shift(); if (r.chip === 'mb' && w && fullOf() === 'mb') { over.push(r); continue; } const a = now(); cur = mine = r; r(); await rest(); if (now() - t0 >= most() || (one && now() - a > 0.2 && !(r.fav && L[0] && L[0].fav))) break; } cur = null; spent += now() - t0; if (one) owed = Math.min(6, Math.floor((now() - t0) / (mine && mine.fav ? 3.3 : LONE)) + 1); L.unshift(...over);
   if (L.length) { C.unshift(...L.filter(r => r.chip === 'sh')); Q.unshift(...L.filter(r => r.chip !== 'sh')); passed = L.some(r => !r.chip); } } } finally { going = false; } };
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
-let off = false; export function callOff(on) { off = on; }
+let off = false, offs = []; export function callOff(on) { off = on; if (on) { const L = offs; offs = []; for (const f of L) f(new Error('called off')); } }
+export const orOff = (p) => { let no; return Promise.race([p, new Promise((_, r) => { no = r; if (off) r(new Error('called off')); else offs.push(r); })]).finally(() => { offs = offs.filter(f => f !== no); }); };
 const CALLED_OFF = () => { if (off) throw new Error('called off'); };
 const turn = async (chip = false, fav = !!(cur && cur.fav)) => { await new Promise(r => { r.chip = chip; r.fav = fav; r.no = count++; (chip === 'sh' ? C : Q).push(r); if (!going) turns(); }); had = given(); CALLED_OFF(); }; let had = 0;
 export const picture = () => (!next && play && play() ? turn() : step());
