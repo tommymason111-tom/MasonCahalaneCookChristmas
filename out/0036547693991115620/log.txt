@@ -1,0 +1,22 @@
+hswingJ 4s SAYS sharper: strips could not be checked
+hswingJ 14s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+hswingJ 14s --- heli suit tinsel
+hswingJ 17s on true line 8.3/8.0
+hswingJ 17s held by the grip alone true false,true
+hswingJ 22s    (let flung hands 2 -0.0g,0.7g line 1.3/1.2 state round fuse true false line on true Ride.update:84 < U.update:10 < Tinsel.update:209)
+hswingJ 22s    missed: cord 9.00 off; hand 0.00 from where I put it, here true grip true mine {"trigger":false,"grip":true} full false out 0.68
+hswingJ 22s climbed from 8.0 to 1.2 in 18 pulls, slips 1 really 1.3 | 7.3 4.9 2.7 biggest step 0.29 m, most push 35.1 on false
+hswingJ 22s caught up: line 1.3/1.2 on false false,false spot 1.0,-1.7,0.1
+hswingJ 22s skid is 2.2 m off his eye
+hswingJ 22s one hand 0 false,false after 60 pictures, line gone true
+hswingJ 23s hanging 0 his hand is 85.31 m off the skid, me -17.7 biggest step 0.23 m, most push 245.0
+hswingJ 23s NOT HANGING
+hswingJ 24s --- jet suit tinsel
+hswingJ 26s on true line 11.9/9.5
+hswingJ 26s held by the grip alone true false,true
+hswingJ 29s    (let flung hands 1 -0.1g,-0.0 line 5.7/5.7 state pass fuse true false line on true Ride.update:84 < U.update:10 < Tinsel.update:209)
+hswingJ 29s climbed from 9.5 to 5.7 in 9 pulls, slips 0 really 5.7 | 8.8 6.2 biggest step 0.42 m, most push 34.1 on false
+hswingJ 29s jet: taken hold? 0 line still false on false
+hswingJ 30s worst picture 10.4 ms, over 12: 0
+hswingJ 30s off, left in the scene 0
+hswingJ 30s PROBLEMS 1 warning sharper: strips could not be checked
