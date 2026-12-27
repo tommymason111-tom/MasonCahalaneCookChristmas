@@ -66,3 +66,26 @@ ru5 260s lounge thousandths of a ms a picture: old all 23018, the walls' own 104
       0 / 12  faces occlude.js:151
       0 / 12  box6 occlude.js:254
       0 / 9  begin occlude.js:106
+ru5 289s front front: old 347 draws 1241k triangles, 103.6 left out; new 359 draws 1372k triangles, 97.2 left out
+   old     325 pictures: usual 19.10 average 20.38 one in 20 32.80 over 13.9 88.6%
+   new     316 pictures: usual 19.80 average 20.45 one in 20 31.40 over 13.9 91.8%
+ru5 290s front thousandths of a ms a picture: old all 23084, the walls' own 895; new all 23213, the walls' own 445
+      261 / 0  lay OLD occlude.js:144
+      211 / 0  look OLD occlude.js:207
+      170 / 0  hidesBox OLD occlude.js:164
+      0 / 109  look occlude.js:255
+      85 / 0  begin OLD occlude.js:98
+      0 / 70  which occlude.js:214
+      60 / 0  hides OLD occlude.js:196
+      0 / 52  hides occlude.js:241
+      0 / 39  copies occlude.js:227
+      0 / 31  again occlude.js:191
+      0 / 31  alone occlude.js:203
+      28 / 0  faces OLD occlude.js:142
+      0 / 27  begin occlude.js:106
+      0 / 26  sure occlude.js:153
+      18 / 0  copies OLD occlude.js:182
+      17 / 0  a.onUploadCallback OLD occlude.js:77
+      14 / 0  hidesCopies OLD occlude.js:189
+      0 / 13  hidesCopies occlude.js:234
+ru5 290s PROBLEMS 1 warning sharper: strips could not be checked
