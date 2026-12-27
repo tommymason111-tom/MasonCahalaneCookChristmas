@@ -17,7 +17,7 @@ import { NIGHT } from '../nightly.js'; import * as THREE from 'three';
 import { LIGHTS as SUNLIT, shade, TURN } from './outsun.js'; import { PIC, IN } from '../skypic.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
-import { unzip } from '../sharper.js';
+import { unzip, spent } from '../sharper.js';
 import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
 
@@ -233,7 +233,7 @@ export async function sharpen(renderer, { after = null, pace = rest } = {}) {
         if (a) lv.forEach((m, j) => { const n = m.data.length / d; gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, j, 0, 0, i, m.width, m.height, 1, fmt, m.data.subarray(i * n, (i + 1) * n)); });
         else { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, L.size, L.size, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); } }
       if (!a) { await pace(); if (g !== gen) return; on(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } if (a) t.mipmaps = [lv[0]].map(({ width, height }) => ({ width, height, data: null })); st.unbindTexture(); }
-    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; made.length = 0; for (const t of old) t.dispose(); }
+    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; made.length = 0; for (const t of old) t.dispose(); if (a) spent(F.buf); }
   catch (e) { console.warn('park pictures, full size', e); if (g === gen && state === 'sharpening') state = 'lo'; }
   finally { for (const t of made) t.dispose(); }      // (left half way through: what there was of them goes too)
 }

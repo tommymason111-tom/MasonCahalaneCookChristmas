@@ -53,18 +53,18 @@ export class Round {
   update(dt) {
     const H = this.H, R = H.raid; if (!H.on) { if (this.st !== 'off') this.clear(); return; }
     if (this.st === 'end') { if (R.fighting) { R.fighting = false; R.away(); } R.wait = Math.max(R.wait, 3); this.board(dt); this.show(); return; }
-    if (!R.on || R.broke) { if (this.st !== 'off') { this.fresh('off'); this.show(); } return; } this.rest = false; if (this.st === 'off') this.fresh('wait'); const stop = this.choosing;
+    if (!R.on || R.broke) { if (this.st !== 'off') { this.fresh('off'); this.show(); } return; } this.rest = false; if (this.st === 'off') { if (H.worn < 2) return; this.fresh('wait'); } const stop = this.choosing;
     if (this.st === 'wait') { if (R.P && !R.spent) this.go(); }
     else if (!stop) {
       this.left -= dt; this.t += dt; if (this.run && (this.runT -= dt) <= 0) { this.run = 0; this.v++; } R.wave = Math.max(R.wave, 1 + Math.floor(this.t / HARDER)); const b = R.inside; if (b !== this.in) { if (this.in != null) this.tell(b ? 'in' : 'out'); this.in = b; }
       const s = Math.ceil(this.left); if (s !== this.sec) { this.sec = s; this.v++; if (MARKS[s]) this.tell(MARKS[s]); if (s > 0 && s <= LAST) { snd('tick', s < 4 ? 1.5 : 1); H.buzz(H.hands[0], s < 4 ? 0.35 : 0.18, 25); } } if (this.left <= 0) this.finish(); }
     this.show(); }
   go(again = false) {
-    const H = this.H, R = H.raid, c = H.card, w = H.g.wrist, u = H.o.hud; this.fresh('run'); this.sec = SECS; this.in = null; if (R.spent) R.full(); R.hp = 1; R.wave = 1; R.fighting = true; this.who.go(); if (H.xr) this.ready();
+    const H = this.H, R = H.raid, c = H.card, w = H.g.wrist, u = H.o.hud; this.fresh('run'); this.new = true; this.sec = SECS; this.in = null; if (R.spent) R.full(); R.hp = 1; R.wave = 1; R.fighting = true; this.who.go(); if (H.xr) this.ready();
     if (c.page !== 'moves' && !(w && w.open)) c.go('moves'); snd('go'); for (const h of H.hands) H.buzz(h, 0.7, 120); if (!this.told && u && u.toast) { this.told = true; u.fight('Three and a half minutes! Beat as many as you can', 3); } H.say('raid.come'); this.tell(again ? 'again' : 'start'); }
-  // (raid.js asks: is it round_who.js that's sending them?)
+  // (raid.js asks: is it round_who.js that's sending them? new: the first of them's the picture after the whistle, not on top of it)
   get leads() { return this.st === 'run'; }
-  lead(dt) { this.who.look(dt); if (!this.choosing) this.who.update(dt); }
+  lead(dt) { if (this.new) { this.new = false; return; } this.who.look(dt); if (!this.choosing) this.who.update(dt); }
   post(M) { return this.who.post(M); }
   get way() { return this.who.way; }
   hear(fn) { this.ears.add(fn); return () => this.ears.delete(fn); }

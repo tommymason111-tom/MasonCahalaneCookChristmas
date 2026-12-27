@@ -31,6 +31,8 @@ export function partsOf(root, out = new Set()) {
 // one) uses nearly the same few dozen. Each is held once more than the materials using it, so none goes with the last of them
 const held = new WeakSet(), sample = new Map();
 export function keepShaders(renderer) { for (const p of renderer.info.programs || []) if (!held.has(p) && p.type !== 'ShaderMaterial' && p.type !== 'RawShaderMaterial') { held.add(p); p.usedTimes++; } }
+// (a phone hasn't the room for two houses' worth: once a house is cleared away, whatever's only there because it's held goes too)
+export function dropShaders(renderer) { const L = renderer.info.programs || []; for (let i = L.length - 1; i >= 0; i--) { const p = L[i]; if (!held.has(p) || p.usedTimes > 1) continue; held.delete(p); L[i] = L[L.length - 1]; L.pop(); p.usedTimes = 0; p.destroy(); } }
 // (a hand-written shader is known by a number that's lost with its last material: one material of each kind is kept, without its pictures)
 function keepSample(renderer, m) {
   const p = renderer.properties.get(m), all = p && p.programs; if (!all || !all.size) return false; const k = [...all.keys()].join('|'); if (sample.has(k)) return sample.get(k) === m;

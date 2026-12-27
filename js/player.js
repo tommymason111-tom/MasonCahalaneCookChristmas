@@ -577,6 +577,8 @@ export class Player {
   // ---------------- phone / tablet / desktop (no headset) ----------------
   // the hand you see: made ahead (main.js, behind the ready screen), so its pictures and shaders aren't in your first picture of the house
   flatHand() { if (!this.flatHandModel) { const h = this.flatHandModel = new ControllerHand('right'); this.flatHere = h.load().then(() => { h.root.visible = true; }).catch(() => {}); } return this.flatHere; }
+  // (and the other one, likewise: its forearm's a while to work out, and it was done a quarter of a second after you were in. In before there was time for it? It's fetched a second or two on, or the moment it's wanted. make: only its place, for now)
+  flatHandLeft(load = true) { const h = this.flatHandL || (this.flatHandL = new ControllerHand('left')); if (load && !this.flatHereL) this.flatHereL = h.load().then(() => { h.root.visible = true; }).catch(() => {}); return this.flatHereL; }
   enterFlat() {
     this.flatMode = true;
     if (this.flatHolder) return;
@@ -591,7 +593,7 @@ export class Player {
     this.flatHand(); this.flatGrip.add(this.flatHandModel.root);
     // the other hand: only there when something big is held in both arms (gripping its left side)
     this.flatGripL = new THREE.Group(); this.camera.add(this.flatGripL); this.flatGripL.visible = false;
-    this.flatHandL = new ControllerHand('left'); this.flatHandL.load().then(() => { this.flatHandL.root.visible = true; }).catch(() => {}); this.flatGripL.add(this.flatHandL.root);
+    this.flatHandLeft(false); this.flatGripL.add(this.flatHandL.root); setTimeout(() => this.flatHandLeft(), 1800);
     this.flatHolder = { isFlat: true, held: null, pulse() {}, vel: new THREE.Vector3(), speed: 0 };
     this.flatEatT = -1;
   }
@@ -726,7 +728,7 @@ export class Player {
     // both hands round something big: each on its side of it
     const L = this.flatGripL, two = this.twoHands;
     if (L) { L.visible = !!two;
-      if (two) { this.camera.updateMatrixWorld(true); L.position.copy(this.camera.worldToLocal(_v.copy(two.left))); L.rotation.set(FLAT_REST - 0.2, -0.5, 0); g.position.copy(this.camera.worldToLocal(_v.copy(two.right))); g.rotation.set(FLAT_REST - 0.2, 0.5, 0);
+      if (two) { this.flatHandLeft(); this.camera.updateMatrixWorld(true); L.position.copy(this.camera.worldToLocal(_v.copy(two.left))); L.rotation.set(FLAT_REST - 0.2, -0.5, 0); g.position.copy(this.camera.worldToLocal(_v.copy(two.right))); g.rotation.set(FLAT_REST - 0.2, 0.5, 0);
         if (this.flatHandL.ready) { for (const n in this.flatHandL.curl) this.flatHandL.curl[n] += ((POSES.carry[n] ?? 0.5) - this.flatHandL.curl[n]) * kk; this.flatHandL.update(); } } }
     if (this.flatArms) this.flatArms(g, dt);      // (a suit on: a fist out in front, both arms up... xmas/hero/arms.js)
     if (f.held && f.held.dead) f.held = null;

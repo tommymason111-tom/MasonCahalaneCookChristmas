@@ -13,7 +13,8 @@ import { made as ready } from './made.js';
 const TAU = Math.PI * 2, H = Math.PI / 2, V3 = THREE.Vector3;
 const SW = 512, SH = 512, AT = { white: [2, 2, 12, 12], face: [0, 20, 180, 180], label: [184, 20, 200, 130], fragile: [184, 154, 200, 46], bucket: [0, 204, 300, 92], tin: [0, 300, 512, 84], lid: [388, 20, 124, 124], tag: [304, 204, 96, 60], stick1: [404, 150, 104, 50], stick2: [404, 204, 104, 60], offer: [304, 268, 204, 30], box1: [0, 388, 120, 120], box2: [124, 388, 120, 120], remote: [248, 388, 60, 120], bag: [312, 388, 80, 80], tape: [396, 388, 112, 24] };
 let SHEET = null; const LEFT = []; const FONT = '"Arial Black", Arial, sans-serif';
-const fit = (g, s, x, y, w, px, f = FONT) => { do g.font = `900 ${px}px ${f}`; while (g.measureText(s).width > w && (px -= 1) > 6); g.fillText(s, x, y); };
+// (how wide it is goes up with its size, so once it's been measured the once the right size is a point or two off. A point at a time from the top was up to forty goes at each, all in one picture)
+const fit = (g, s, x, y, w, px, f = FONT) => { g.font = `900 ${px}px ${f}`; const l = g.measureText(s).width; if (l > w) { px = Math.min(px - 1, Math.max(7, Math.ceil(px * w / l) + 1)); do g.font = `900 ${px}px ${f}`; while (g.measureText(s).width > w && (px -= 1) > 6); } g.fillText(s, x, y); };
 let seed = 11; const rn = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + rn() * (b - a);
 function sheet() {
   if (SHEET) return SHEET; const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; const g = cv.getContext('2d'), t = SHEET = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true; seed = 11;

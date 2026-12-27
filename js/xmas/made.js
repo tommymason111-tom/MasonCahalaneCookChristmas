@@ -10,15 +10,16 @@
 import * as THREE from 'three';
 import { canAstc } from '../famtex.js'; import { fetch } from '../line.js'; import { unzip } from '../sharper.js'; import { step } from '../pace.js'; import { ver } from '../piccache.js';
 
-/*<files>*/const FILES = {"headset.bin":"adb6d37693","headset.tex":"1db9e5e53a","scanner.bin":"87338dd73f","scanner.tex":"dc726c215a","suitcase.bin":"48e922d847","suitcase.tex":"b8c1843366","tricks.bin":"9ed28b34b9","tricks.tex":"b180ebb36f","wood.bin":"4d534003da"};/*</files>*/
+/*<files>*/const FILES = {"headset.bin":"adb6d37693","headset.tex":"1db9e5e53a","scanner.bin":"e0eb3cbb1b","scanner.tex":"dc726c215a","suitcase.bin":"48e922d847","suitcase.tex":"b8c1843366","tricks.bin":"629147485c","tricks.tex":"b180ebb36f","wood.bin":"4d534003da"};/*</files>*/
 const NONE = (() => { try { return /[?&](noready|nomade)/.test(location.search); } catch (e) { return false; } })(), HEADSET = /OculusBrowser|Quest/i.test(typeof navigator === 'undefined' ? '' : navigator.userAgent);
 const LIST = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, i16: Int16Array, u8: Uint8Array, i8: Int8Array }, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
 const open = async (f) => { const r = await fetch(`./assets/made/${f}?v=${FILES[f]}`); if (!r.ok) throw new Error(f + ' ' + r.status); const buf = await unzip(await r.blob()), n = new DataView(buf).getUint32(0, true); return { ...JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 const good = (F) => Object.entries(F.from).every(([f, h]) => ver(f) === h);
+const OWN = new Set(['scanner', 'tricks']);      // (nothing but own pictures in these: a phone's no use for the file, so it isn't fetched)
 export const stats = {};      // (for the tests: which were read in, and which had to be made)
 export async function made(name) {
-  if (NONE || !HEADSET || !FILES[name + '.bin']) return null;      // (the headset's, for now: it's not been shown to be quicker on a phone)
-  try { const [S, P] = await Promise.all([open(name + '.bin'), FILES[name + '.tex'] && canAstc() ? open(name + '.tex') : null]); stats[name] = good(S); if (!stats[name]) return null; await step(); return new Made(S, P); } catch (e) { stats[name] = false; if (/called off/.test(e && e.message)) throw e; console.warn('ready-made ' + name, e && e.message); return null; }
+  if (NONE || !FILES[name + '.bin']) return null;
+  try { const [S, P] = await Promise.all([open(name + '.bin'), FILES[name + '.tex'] && canAstc() && (HEADSET || !OWN.has(name)) ? open(name + '.tex') : null]); stats[name] = good(S); if (!stats[name]) return null; await step(); return new Made(S, P); } catch (e) { stats[name] = false; if (/called off/.test(e && e.message)) throw e; console.warn('ready-made ' + name, e && e.message); return null; }
 }
 class Made {
   constructor(S, P) { this.S = S; this.P = P; this.told = S.told || {}; }

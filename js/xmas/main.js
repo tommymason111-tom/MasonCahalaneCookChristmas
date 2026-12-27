@@ -65,13 +65,13 @@ import * as famtex from '../famtex.js';      // (phones and headsets: the family
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
-import { earlyFor } from '../early.js';
+import { earlyFor, shaders as oneByOne } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
-import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, setPace, whilePlaying, callOff, orOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
-import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
+import { sweep as clearChip, dropShaders, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
-import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
+import { floorTop } from './floortop.js'; import { nearDoor } from './doornear.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { press as pressHigh } from './stretch.js';      // (what's up high, for your hand)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
@@ -102,8 +102,8 @@ const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasS
 // in the page till LET'S GO, so it's no more memory than before)
 const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? (p.test ? { ...p, me: 'tommy' } : { ...p, mode: 'roam' }) : p);      // (Nan can't feed herself. Well, she can. That's the problem. In the test room she's one of the people you're testing: you're Tommy)
 const PH = await ahead(!AHEAD && quality.PHONE, allowed); let begun = null;      // (begun: the house it's got ready, which fetches its own things)
-const soon = () => { if (!document.getElementById('menu').hidden && !(begun && begun.place === window.xmasSel.place)) line.keepSoon(piccache.doorFiles(window.xmasSel.place, quality.PHONE).filter(u => !quality.PHONE || window.xmasSel.place === 'sandybay' || !/ready\/hall/.test(u))).catch(() => {}); };
-if (PH && !window.xmasSure) { things.start(); surfaces.start(); }      // (never played here: what every house needs, first)
+const soon = () => { if (!document.getElementById('menu').hidden && !(PH && begun) && !(begun && begun.place === window.xmasSel.place)) line.keepSoon(piccache.doorFiles(window.xmasSel.place, quality.PHONE).filter(u => !quality.PHONE || window.xmasSel.place === 'sandybay' || !/ready\/hall/.test(u))).catch(() => {}); };
+if (PH && !window.xmasSure) { things.start(); surfaces.start(); { const p = window.xmasSel.place, both = new Set(piccache.doorFiles(p === 'tewkes' ? 'sandybay' : 'tewkes', true)); line.guess(piccache.doorFiles(p, true).filter(u => !both.has(u))); } addEventListener('xm-sure', () => line.guess(null), { once: true }); PH.settled.then(() => line.guess(null)); }      // (never played here: what every house needs, first)
 if (!AHEAD && window.xmasSel) { setTimeout(soon, 600); addEventListener('xm-pick', soon); }
 const PICK = await (AHEAD ? Promise.race([window.xmasMenu, new Promise(r => setTimeout(() => r({ ...window.xmasSel }), 60))]) : PH ? PH.begin : window.xmasMenu);      // { me, place, mode }
 clearTimeout(PREFETCH); if (PH && PH.early) begun = PICK; const pressed = () => { removeEventListener('xm-pick', soon); line.hurry(true); }; if (!AHEAD) { if (begun) PH.settled.then(pressed); else pressed(); }      // (they've pressed LET'S GO: the full-size pictures wait till everybody's in)
@@ -119,7 +119,8 @@ const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS, ha
 // (everything else it takes to be stood in the house with everybody there, asked for now: line.js puts it in order. So it comes down while you're choosing,
 // not a bit at a time as each piece of building gets to it)
 const comeIn = (p) => FAMILY_IDS.filter(id => id !== p.me).sort((a, b) => inOrder(a, p.mode) - inOrder(b, p.mode)), inOrder = (id, mode) => (mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0);      // (who comes in first)
-const askAhead = (p) => { try { line.order(comeIn(p)); if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place + (p.mode === 'fling' ? '-fling' : ''), quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
+const doorOf = (place) => piccache.doorFiles(place, quality.PHONE), itsThis = (place) => line.instead(doorOf(place), doorOf(place === 'tewkes' ? 'sandybay' : 'tewkes'));      // (and nothing more of the other one's)
+const askAhead = (p) => { try { itsThis(p.place); line.order(comeIn(p)); if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place + (p.mode === 'fling' ? '-fling' : ''), quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
 askAhead(PICK); if (AHEAD && !quality.PHONE) line.keepNext(piccache.doorFiles(PICK.place === 'tewkes' ? 'sandybay' : 'tewkes', false)).catch(() => {});
 // (they're in, with everybody there: now the full-size pictures, then what this visit fetched kept for the next one, then what the other house needs at its
 //  door, put away on the device in case. Not on a phone: it may be out and about)
@@ -143,7 +144,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), power
 // (so many ms, or till that house isn't wanted any more: whichever comes first)
 const orOver = (W, ms) => new Promise(r => { const t0 = performance.now(), end = setInterval(() => { if (!W.dead && performance.now() - t0 < ms) return; clearInterval(end); r(); }, 50); });
 // (a headset, building a house: something it needs from the internet. Waited for as long as anything's still coming down; eight seconds of nothing at all, or a minute altogether, or it's not wanted any more, and it's on without it)
-const by = (what, W, p) => { if (!/OculusBrowser|Quest/i.test(navigator.userAgent)) return p; let end, t = 0, still = 0, was = line.came(); p = Promise.resolve(p).catch(e => { if (!W.dead) throw e; });
+const by = (what, W, p) => { if (!/OculusBrowser|Quest/i.test(navigator.userAgent)) return orOff(p); let end, t = 0, still = 0, was = line.came(); p = Promise.resolve(p).catch(e => { if (!W.dead) throw e; });
   return Promise.race([p, new Promise(r => { end = setInterval(() => { if (W.dead) { r(); return; } if (document.hidden) return; t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (t < 60000 && still < 8000) return; console.warn('gave up waiting for ' + what); r(); }, 200); })]).finally(() => clearInterval(end)); };
 // (three's own compileAsync never answers if something it's waiting on is cleared away meanwhile, or the graphics are lost: whoever was arriving, or the
 // hallway, would wait for ever. This one leaves those out, and never waits longer than 20 seconds)
@@ -221,6 +222,8 @@ let spin = 0; const lookWas = { x: 0, y: 0, z: 0 }, turning = () => spin > 1.2, 
 const PHONE = quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent), easy = async () => { await nextFrame(); if (renderer.xr.isPresenting && !hurry()) { if (hushed()) for (let i = 0; i < 3 && !hurry(); i++) await nextFrame(); const t = performance.now(); for (let i = 0; !hurry() && ((late() && i < 20) || (turning() && performance.now() - t < 1300)); i++) await nextFrame(); } else if (PHONE && !hurry()) for (let i = 0; i < 4 && late(); i++) await nextFrame(); };      // (a phone too: what's got ready on the side waits while the pictures are behind)
 const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && hushed()) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
 whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs, { on: () => renderer.xr.isPresenting && !hurry(), ok: () => !hushed() && !late() && !turning(), asked: () => !!(XM.game.hero && XM.game.hero.wanted()) });      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
+// (a phone: what's kept for next time goes in one at a time as well: a few a second while the menu's up; once you're in, not for five seconds, then one every half a second, never in a picture that's late. Each used to go the moment it was ready, and that was mostly just after you'd come in)
+if (PHONE) { let last = 0; piccache.quietNow(() => { if (document.hidden) return 'all'; const t = performance.now(); if (inSince && (hushed() || late() || t - last < 450)) return false; last = t; return true; }, 120); }
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : renderer.xr.isPresenting && !APP.busy && window.XM && XM.allIn ? itsTurn() : easy());      // (covered: the hallway, the menu or the loading screen's in front of it all)
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -252,7 +255,7 @@ const scene = new THREE.Scene(); passBy(scene);
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
+await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS, hall: !quality.PHONE || SEL.place === 'sandybay' }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
 lit.start(SEL.place); if (AHEAD && (hid() || W.early)) lit.ahead(step); PM('level');      // (its light's sent to the chip while the rooms are being worked out)
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
@@ -661,7 +664,7 @@ let traffic = null, trafficking = false; const wakeTraffic = () => { if (traffic
 const _dr = new THREE.Ray();
 const _dbox = new THREE.Box3(), _dpt = new THREE.Vector3();
 function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false; const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
-  for (const dr of room.doors) { const t = dr.rayHit(_dr); if (!(t < d - 0.03)) continue;
+  for (const dr of room.doors) { if (!nearDoor(dr, a, b)) continue; const t = dr.rayHit(_dr); if (!(t < d - 0.03)) continue;
     // (only if the hit really is on that door: some openers' rayHit answer for a door across the house)
     if (dr.group) { _dbox.setFromObject(dr.group).expandByScalar(0.12); if (!_dbox.containsPoint(_dr.at(t, _dpt))) continue; }
     return true; }
@@ -691,7 +694,7 @@ player.canGrabNow = (a, p, box = null) => { if (!reachable(a, p)) return false;
 player.canReach = (p) => reachable(player.head, p);
 // a door's handle, for a hand in the headset: not through a wall or another shut door
 function handleBlocked(a, b, own) { const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
-  for (const dr of room.doors) { if (dr === own || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
+  for (const dr of room.doors) { if (dr === own || !nearDoor(dr, a, b) || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
   if (d < 0.25) return false; _rb.copy(b).addScaledVector(_dr.direction, -0.12); return sweep(room, a, _rb, 0, _rs, true, b); }
 new Reach(game, { mode: () => mode, fling: SEL.mode === 'fling', doorBlocked: handleBlocked });
 // VR: a hand reaching for something: not through a wall (head to hand), and nothing between the hand and the thing
@@ -759,6 +762,7 @@ async function handAhead() {
   r.traverse(o => { if (o.isMesh) { shapes.push(o.geometry); for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) pics.add(o.material[k]); } });
   for (const t of pics) { if (off()) return; renderer.initTexture(t); await nextFrame(); } if (off()) return;
   for (const g of shapes) g.setDrawRange(0, 0); camera.add(r); try { await nextFrame(); await nextFrame(); } finally { for (const g of shapes) g.setDrawRange(0, Infinity); if (r.parent === camera) camera.remove(r); }      // (drawn, none of it, for a picture)
+  if (off()) return; readyAside(); await nextFrame(); if (off()) return; await player.flatHandLeft();      // (and whoever paints the speech bubbles, and your other hand: each was a late picture of its own, just after you were in)
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
@@ -1170,7 +1174,7 @@ function stageDetails() {
   if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() ? detHeld.length : 1).filter(o => o.parent === scene);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
     for (const o of batch) { scene.remove(o); stage.add(o); }
     const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
-    const p = shadersFor(stage); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build)
+    const p = PHONE && !covered() ? oneByOne(stage, () => !W.dead) : shadersFor(stage); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build. On a phone that's playing, one to a picture, and what each calls its things is asked for before it's seen)
     Promise.race([p, sleep(8000)]).catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
   if (details && details.ready && !detHeld.length && !detBusy) detKnown = null;
 }
@@ -1246,7 +1250,7 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
   // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
   const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };
   if (SIDE) { game.afterWarm = null; await nextFrame(); startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())).then(handles).then(hiders); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
-  PM('waiting'); APP.built = true; const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').then(m => m.ahead()).catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); askAhead(p); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
+  PM('waiting'); APP.built = true; const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').then(m => m.ahead()).catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); line.order(comeIn(p)); piccache.fetchReady(ORDER.filter(id => !made.has(id)), null, quality.PHONE).catch(() => {}); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
   if (W.alone) ORDER.sort((a, b) => made.has(b) - made.has(a));      // (whoever's here comes in first, not after somebody who may never come)
   if (AHEAD) await settle(p); else if (p.mode !== SEL.mode) { if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode; if (p.mode === 'hangry') { await shapesAhead(step); mode = new Hangry(game); } else hud.objective(''); window.XM.mode = mode; hud.setMode(p.mode); await warmUp(true); }
   for (const id of ORDER) fetchModel(FAMILY[id].model).catch(() => {}); }
@@ -1261,7 +1265,7 @@ async function settle(p, last = false) {
   else hud.objective('');
   makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (antics) antics.stop(); else if (XM.allIn) calmly(wakeAntics, 400, () => W.dead); if (roam && XM.allIn) wakeTraffic(); if (roam && extras) { extras.dispose(); extras = game.extras = null; calmly(wakeExtras, 1500, () => W.dead); } if (roam) { if (hero) hero.dispose(); hero = game.hero = null; heroAsked = false; }      // (some of the surprises are only there in Free Roam)
 }
-function startDetails() { PM('details'); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
+function startDetails() { PM('details'); game.ownMs = () => (late() ? 99 : ownMs); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
 const bringing = (async () => {
   await pause();
   PM('family');
@@ -1280,7 +1284,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(() => import('./firsts.js').then(m => m.firsts(game, gone)).catch(e => console.warn('firsts', e)), 1200, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1399,7 +1403,7 @@ async function clearHouse(hall) {
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
   for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
-  const n = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); return n;
+  const n = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); if (quality.PHONE) { dropShaders(renderer); if (AHEADS) AHEADS.forget(); } return n;
 }
 const sayWait = () => "Getting Nan's house ready";
 const tunes = (on) => { if (on != null && !!on !== !!carols.on) { carols.toggle(); try { localStorage.setItem('xm_music', carols.on ? '1' : '0'); } catch (e) {} } return !!carols.on; };
@@ -1539,18 +1543,25 @@ async function chosen() {
       // (it used to stop there, with somebody stood in the hallway for good. So the page is loaded again with the same picks, once, as it is if a change of house goes wrong; if that's no good either, the title page)
       console.error('built', wrong); blackbox.step('could not build'); if (AHEAD && went) { let n = 0; try { n = +sessionStorage.getItem('xm_rebuilt') || 0; sessionStorage.setItem('xm_rebuilt', n + 1); } catch (e) { n = 1; } location.href = n ? location.pathname : addressOf(pick); await new Promise(() => {}); } throw wrong; }
     if (wrong) console.warn('built ahead', wrong);
-    PM('changed'); W.dead = true; callOff(true); setPace(null); knew(want()); sure(want()); await done; if (world) await Promise.race([world.nearlyIs(), sleep(3000)]); callOff(false); if (world) await world.dispose();
+    PM('changed'); W.dead = true; itsThis(want().place); callOff(true); setPace(null); knew(want()); sure(want()); await done; if (world) await Promise.race([world.nearlyIs(), sleep(3000)]); callOff(false); if (world) await world.dispose();
     PM('put-away'); setPace(went && !waiting() ? null : frame, bit); await clearHouse(APP.wait); PM('cleared');
     while (!went && !waiting()) { const was = want(); await Promise.race([sleep(350), news()]); if (same(was, want())) break; }      // (they've settled on it, not just passing through. The cards in the hallway are only ever pressed on purpose)
   } } finally { setPace(null); removeEventListener('xm-pick', hear); }
 }
-// (a phone: the house begun behind the menu, ahead.js. Once LET'S GO's pressed, what's left of it as fast as it'll go. If it's another house they want, the page starts again with that one)
+// (a phone: the house begun behind the menu, ahead.js. Once LET'S GO's pressed, what's left of it as fast as it'll go. If it's another house they want, what there is of this one is put away and that one's begun, there
+// and then, while they're still choosing. It used to be left till LET'S GO, and the whole page loaded again: four to seven seconds of it)
+// (HOW OFTEN: twice, and the page starts afresh for the next, as it always used to: that one's left till LET'S GO, which loads it again. A little of the phone's memory goes each time, and a phone that's short of it shuts the game
+//  with no warning. One that's shut it in the last day starts afresh every time)
 async function readyAhead(pick) {
-  const W = { first: true, early: true }, never = new Promise(() => {}); pick = APP.pick = { ...pick };
-  W.settled = PH.settled.then(p => { APP.pick = pick; W.early = false; setPace(null); PM('go'); blackbox.begin([p.me, p.place, p.mode].join(' ')); if (W.off || !sameHouse(p, pick)) { location.href = addressOf(p); return never; } window.__lp && window.__lp(W.p || 0); return p; });
-  PH.change(pick, () => { if (W.up) return; W.off = W.dead = true; callOff(true); });      // (it's all there? Then it waits, in case they come back to it)
-  setPace(nextFrame, 8);
-  try { const w = await buildWorld(pick, W); return w; } catch (e) { if (!W.off) console.warn('built ahead', e); W.off = true; callOff(false); setPace(null); await W.settled; return never; } finally { PH.over(); }
+  const most = blackbox.lately() ? 0 : 2; let changes = 0; const afresh = (p) => { location.href = addressOf(p); };
+  let went = null, W = null; const wrong = () => { if (!W || W.off) return; W.off = W.dead = true; const p = went || PH.now(); line.guess(null); itsThis(p.place); callOff(true); W.sure(p); };      // (another house after all: it stops at its next step)
+  PH.settled.then(p => { went = p; PM('go'); setPace(null); blackbox.begin([p.me, p.place, p.mode].join(' ')); W.early = false; if (changes >= most && (W.off || !sameHouse(p, W.pick))) { afresh(p); return; } if (W.off || !sameHouse(p, W.pick)) { window.__lp && window.__lp(0); wrong(); return; } window.__lp && window.__lp(W.p || 0); W.sure(p); });
+  try { for (let again = false; ; again = true) { if (again) changes++;
+    begun = pick = APP.pick = { ...pick }; const w = W = { first: true, early: !went, again, pick }; let sure, bad = null; w.settled = new Promise(r => { sure = r; }); w.sure = sure; if (went) sure(went); else PH.change(pick, () => { if (W !== w || (changes >= most && w.up)) return; if (changes >= most) begun = null; wrong(); if (!begun) soon(); }, () => (w.up ? 900 : 350));      // (it's all there? Then it's kept a bit longer, in case they come back to it)
+    setPace(went ? null : nextFrame, 8); const world = await buildWorld(pick, w).catch(e => { bad = e; return null; }); if (world) { APP.pick = pick; return world; }
+    callOff(false); if (!w.off) { console.warn('built ahead', bad); W.off = true; setPace(null); afresh(await PH.settled); return new Promise(() => {}); }      // (it went wrong by itself: LET'S GO loads the page again, as a phone always used to)
+    PM('put-away'); piccache.release(); await clearHouse(null); PM('cleared'); if (changes >= most) { PH.over(); setPace(null); afresh(await PH.settled); return new Promise(() => {}); } pick = went || PH.now();
+  } } finally { PH.over(); }
 }
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)
 function devPanel() { let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) {}

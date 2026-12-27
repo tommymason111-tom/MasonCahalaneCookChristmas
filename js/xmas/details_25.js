@@ -56,7 +56,10 @@ export function textCard(D, text, { w = 256, h = 128, bg = '#fffbe8', fg = '#222
     let size = parseInt(font.match(/(\d+)px/)[1]); const fam = hand ? '"Comic Sans MS", "Segoe Print", cursive' : font.replace(/^.*?\d+px\s*/, '');
     const wt = font.startsWith('bold') ? 'bold ' : '';
     const words = String(text).split(' '); let L = lines;
-    for (; size > 10; size -= 2) { g.font = wt + size + 'px ' + fam; L = []; let cur = ''; for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - pad * 2 && cur) { L.push(cur); cur = wd; } else cur = t; } L.push(cur); if (L.length * size * 1.15 <= h - pad * 2) break; }
+    // (every size used to be tried from the biggest down with every word measured, and each size is a fresh set of letters for the page to get ready: a few of these were most of a picture each. Now the words are measured once, and a size they're
+    // nowhere near fitting at is passed over)
+    const s0 = size; g.font = wt + s0 + 'px ' + fam; const W = words.map(wd => g.measureText(wd).width), gap = g.measureText(' ').width, no = (s) => { const k = s / s0 * 0.96, most = w - pad * 2; let n = 1, x = W[0] * k; for (let i = 1; i < W.length; i++) { const q = x + (gap + W[i]) * k; if (q > most && x) { n++; x = W[i] * k; } else x = q; } return n * s * 1.15 > h - pad * 2; };
+    for (; size > 10; size -= 2) { if (size > 12 && no(size)) continue; g.font = wt + size + 'px ' + fam; L = []; let cur = ''; for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - pad * 2 && cur) { L.push(cur); cur = wd; } else cur = t; } L.push(cur); if (L.length * size * 1.15 <= h - pad * 2) break; }
     L.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (L.length - 1) / 2) * size * 1.15));
   });
 }
@@ -114,18 +117,19 @@ export function turkeyModel(b) {
 
 // ================================================================ 2. THE TREE'S LIGHTS
 const MODES = ['STEADY', 'TWINKLE', 'CHASE', 'SLOW GLOW', 'FLASH', 'WAVES', 'OFF'];
-function treeLights(D) {
+function* treeLights(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const bulbs = [], halos = [], M4 = new THREE.Matrix4(), V = new THREE.Vector3();
-  D.scene.traverse(o => {
+  const all = []; D.scene.traverse(o => { if (o.isMesh && (o.isInstancedMesh || (o.geometry && o.geometry.isInstancedBufferGeometry))) all.push(o); });
+  for (const o of all) { yield 1;
     if (o.isInstancedMesh && o.instanceColor && !o.userData.details && !o.userData.lampBalls) { o.updateWorldMatrix(true, false);
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); V.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);
         if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) { const c = new THREE.Color(); o.getColorAt(i, c); bulbs.push({ m: o, i, c, y: V.y, a: Math.atan2(V.z - T.z, V.x - T.x) }); } } }
     const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor && o.material.uniforms && o.material.uniforms.uFlat && o.material.uniforms.uFlat.value === 0) { o.updateWorldMatrix(true, false);
       const P = g.attributes.iPos, C = g.attributes.iColor;
       for (let i = 0; i < g.instanceCount; i++) { if (g.attributes.iTo && g.attributes.iTo.getW(i) !== 1) continue; V.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) halos.push({ g, i, c: [C.getX(i), C.getY(i), C.getZ(i)], y: V.y }); } }
-  });
-  if (bulbs.length < 10) return 'no bulbs found on the tree';
+  }
+  yield 1; if (bulbs.length < 10) return 'no bulbs found on the tree';
   bulbs.sort((a, b) => a.y - b.y); const y0 = bulbs[0].y, y1 = bulbs[bulbs.length - 1].y;
   bulbs.forEach((b, k) => { b.k = k; b.u = (b.y - y0) / Math.max(0.1, y1 - y0); b.ph = Math.random() * TAU; b.half = k % 2; });
   let mode = D.place === 'tewkes' ? 1 : 0, ledT = 0; const meshes = new Set(bulbs.map(b => b.m)), hg = new Set(halos.map(h => h.g));
@@ -157,6 +161,7 @@ function treeLights(D) {
   if (fl && fl.update) { const base = fl.update.bind(fl); fl.update = (t) => { const k = fl._t; base(t); if (fl._t % 3 === 0 && fl._t !== k) dirty = true; apply(D.t); }; }
   D.tick(() => { if (!fl || !fl.update) apply(D.t); }, new THREE.Vector3(T.x, 1.2, T.z), 22);
   D.treeMode = () => MODES[mode];
+  yield 1;
   // THE PLUG AND THE CONTROLLER: a double socket on the wall nearest the tree, the plug in it, the flex down to the
   // floor and the little controller box (8 FUNCTIONS, a button, a red light) lying by the pot
   const fy = floorY(D, T.x, T.z);
@@ -167,7 +172,7 @@ function treeLights(D) {
     for (const off of [0.75, -0.75, 1.0, -1.0, 0.55, -0.55, 1.3, -1.3]) { const hx = w.x + tx * off, hz = w.z + tz * off; const h = D.map.wallRay(hx + w.nx * 0.3, fy + 0.32, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || D.room.indoors(h.x + h.nx * 0.15, h.z + h.nz * 0.15) !== tIn) continue;
       if (D.map.wallClear(h, 0.09, fy + 0.26, fy + 0.38, 0.06)) { sock = h; break; } }
     if (sock) break; }
-  const b = D.builder(); let box = null;
+  yield 1; const b = D.builder(); let box = null;
   if (sock) {
     const ry = Math.atan2(sock.nx, sock.nz), sy = fy + 0.32;
     if (!b.thing('xd-socket')) { b.box(0.146, 0.086, 0.01, 0, 0, 0.005, 0xf6f6f2);
@@ -283,7 +288,7 @@ function teddyTail(D) {
 }
 
 // ================================================================ 5. CONDENSATION ON THE WINDOWS
-function condensation(D) {
+function* condensation(D) {
   const panes = windowPanes(D); if (!panes.length) return 'no window glass found';
   const kz = D.room.zones && D.room.zones.kitchen;
   const pos = [], uv = [], sz = [], kit = [];
@@ -294,7 +299,7 @@ function condensation(D) {
     for (const [a, b] of corners) { pos.push(c.x + u.x * a * hw, c.y + b * hh, c.z + u.z * a * hw); uv.push((a + 1) / 2, (b + 1) / 2); sz.push(p.w, p.h); kit.push(k); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aSize', new THREE.Float32BufferAttribute(sz, 2)); g.setAttribute('aKit', new THREE.Float32BufferAttribute(kit, 1));
-  const tex = mistTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  yield 1; const tex = yield* mistTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uMist: { value: 0.5 }, uKit: { value: 0 }, uT: { value: 0 }, map: { value: tex } },
     vertexShader: `attribute vec2 aSize; attribute float aKit; varying vec2 vUv; varying vec2 vSz; varying float vK; void main() { vUv = uv; vSz = aSize; vK = aKit; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform float uMist, uKit, uT; uniform sampler2D map; varying vec2 vUv; varying vec2 vSz; varying float vK;
@@ -316,22 +321,25 @@ function condensation(D) {
   D.panes = panes;
   return true;
 }
-function mistTex() {
+// (a few lines of it at a time: every yield is somewhere it can stop for the next picture)
+function* mistTex() {
   // r: beads of water; g: soft cloudy noise; b: runs (thin streaks where a bead ran down)
-  return ownTex(256, 256, (g, w, h) => {
+  let g; const w = 256, h = 256, t = ownTex(w, h, (q) => { g = q; });
+  {
     const img = g.createImageData(w, h), d = img.data, R = rng(77);
-    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
-    for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
-    for (let n = 0; n < 900; n++) { const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
+    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { if (j % 64 === 63) yield 1; const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
+    yield 1; for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
+    for (let n = 0; n < 900; n++) { if (n % 150 === 0) yield 1; const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
     for (let n = 0; n < 26; n++) { const x = R() * w | 0, y0 = R() * h | 0, L = 20 + R() * 80; for (let j = 0; j < L; j++) { const k = (((y0 + j) % h) * w + ((x + Math.round(Math.sin(j * 0.2) * 1.2) + w) % w)) * 4; d[k + 2] = 255; } }
-    g.putImageData(img, 0, 0);
-  });
+    yield 1; g.putImageData(img, 0, 0);
+  }
+  return t;
 }
 
 // ================================================================ 6. THE DRIPPING TAP (Paul fixed it)
-function drippingTap(D) {
+function* drippingTap(D) {
   const s = sinkTap(D); if (!s) return 'no kitchen sink found';
-  if (!s.spout) return 'no tap found over the sink';
+  if (!s.spout) return 'no tap found over the sink'; yield 1;
   const sp = s.spout, P = new THREE.Vector3(sp.x, sp.y - 0.004, sp.z), bottom = sp.floorY + 0.004;
   D.sink = s; if (s.x0 != null && s.x1 - s.x0 < 0.8) D.map.mark((s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2, s.x1 - s.x0 + 0.1, s.z1 - s.z0 + 0.1); else D.map.mark(sp.x, sp.z, 1.2, 1.2);      // (the bowl (and the drainer, if we don't know where it is): nothing's put down in the sink)
   // the drop (forms, swells, falls) and the ripple where it lands
@@ -348,6 +356,7 @@ function drippingTap(D) {
     rt += dt; const a = Math.min(1, rt / 0.8);
     ring.scale.setScalar(0.004 + a * 0.05); ring.material.opacity = 0.5 * (1 - a); ring2.scale.setScalar(0.002 + Math.max(0, a - 0.25) * 0.05); ring2.material.opacity = 0.35 * (1 - a);
   }, P, 7);
+  yield 1;
   // PAUL'S FIX: garden string wound round the tap's neck, a brown luggage tag on it, and his note on the side
   const tp = s.tap || { x: sp.x, z: sp.z, y: sp.y + 0.06 }, b = D.builder();
   const nx = tp.x, nz = tp.z, ny = Math.min(tp.y - 0.05, sp.y + 0.05);
@@ -356,9 +365,10 @@ function drippingTap(D) {
   const tag = textCard(D, 'FIXED. DON\'T TOUCH. — PAUL', { w: 160, h: 96, bg: '#c9a46a', fg: '#2a1a0a', hand: true, font: 'bold 26px x' });
   b.geo(new THREE.CylinderGeometry(0.0008, 0.0008, 0.05, 3), 0xc9b48a, [nx + Math.sin(ax) * 0.02, ny - 0.04, nz + Math.cos(ax) * 0.02]);
   b.print(tag, 0.05, 0.03, [nx + Math.sin(ax) * 0.022, ny - 0.075, nz + Math.cos(ax) * 0.022], [0, ax, 0.12]); }
-  D.statics.add(b);
+  D.statics.add(b); yield 1;
   // his note, stuck to the splashback / window behind the tap if there's a wall there
   const w = wallsAround(D, nx, s.top + 0.25, nz, 0.7).sort((a, c) => a.d - c.d)[0];
+  yield 1;
   if (w) { const nb = D.builder(), note = textCard(D, 'DO NOT TOUCH THE TAP. I HAVE FIXED IT. IT JUST NEEDS TO SETTLE. — Paul x', { w: 256, h: 200, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 30px x' });
     const ry = Math.atan2(w.nx, w.nz); nb.print(note, 0.12, 0.094, [0, 0, 0.003], [0, 0, -0.06]); if (!nb.thing('xd-tape', [0, 0.045, 0.0032], [0, 0, 0.3])) nb.box(0.03, 0.012, 0.001, 0, 0.045, 0.0045, 0xe8eef0, [0, 0, 0.3]);
     const ox = w.x + Math.cos(ry) * 0.18, oz = w.z - Math.sin(ry) * 0.18;
@@ -459,21 +469,21 @@ export function paperUV(D, k) {
       else if (kind === 'reindeer') { g.beginPath(); g.ellipse(x, y + 4, 8, 5, 0, 0, TAU); g.fill(); g.fillRect(x + 5, y - 6, 3, 8); g.fillRect(x - 6, y + 6, 2, 6); g.fillRect(x + 4, y + 6, 2, 6); }
       else { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); } } });
 }
-function wrapping(D) {
+function* wrapping(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const M = D.map, R = rng(D.place === 'tewkes' ? 31 : 17); let n = 0;
   const fy = floorY(D, T.x, T.z);
   const tIn = D.room.indoors(T.x, T.z), side = (x, z) => D.room.indoors(x, z) === tIn;      // (the tree's side of the wall, never out through the window)
   const floorNearStuff = (x, z) => { if (!side(x, z)) return false; for (let a = 0; a < TAU; a += 0.8) { const i = M.idx(x + Math.cos(a) * 0.35, z + Math.sin(a) * 0.35); if (i >= 0 && !M.isFloor(i)) return true; } return false; };
   // torn flat sheets (printed paper, creased), lying on the floor
-  for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
+  for (let k = 0; k < 4; k++) { yield 1; const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.32, 0.24, 0.02, { rad: 0.5, floorOnly: true, ry, inside: floorNearStuff, phase: R() * 6, anySide: true }); if (!sp) continue;
     const b = D.builder(); if (b.thing('xd-paper-' + ['stars', 'snow', 'stripe', 'deer'][k], [0, 0.001, 0])) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const uv = paperUV(D, k + 1), g = quadGeo(0.32, 0.24, uv), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.abs(Math.sin(x * 14 + y * 9)) * 0.008); } g.computeVertexNormals();
     g.rotateX(-Math.PI / 2); g.translate(0, 0.003, 0); b.tx.push(g); put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // ribbons curling across the floor, and stick-on bows
-  for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.6 + R() * 0.9;
+  for (let k = 0; k < 4; k++) { yield 1; const a = R() * TAU, r = 0.6 + R() * 0.9;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.24, 0.1, 0.03, { rad: 0.6, floorOnly: true, ry: R() * TAU, inside: side, anySide: true }); if (!sp) continue;
     const b = D.builder(), col = [0xd4af37, 0xc8102e, 0xc0c8d0, 0x2a8a4a][k], bx = k < 3 ? R() * 0.1 - 0.05 : 0; if (b.thing('xd-ribbon-' + (k + 1))) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(new THREE.Vector3(-0.12 + u * 0.24, 0.006 + Math.max(0, Math.sin(u * 9)) * 0.012 * (1 - u), Math.sin(u * 7 + k) * 0.035)); }
@@ -482,7 +492,7 @@ function wrapping(D) {
     put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // CRUMPLED BALLS of paper: they roll when anyone walks through them (a rustle)
   const balls = []; let ballGeo = null;
-  for (let k = 0; k < 7; k++) { const a = R() * TAU, r = 0.6 + R() * 1.0;
+  for (let k = 0; k < 7; k++) { yield 1; const a = R() * TAU, r = 0.6 + R() * 1.0;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.11, 0.11, 0.1, { rad: 0.6, floorOnly: true, mark: false, inside: side, anySide: true }); if (!sp) continue;
     const g = new THREE.IcosahedronGeometry(0.05, 1), p = g.attributes.position; const r2 = rng(k * 13 + 5);
     for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i); const s = 0.7 + r2() * 0.5; p.setXYZ(i, _v.x * s, _v.y * s * 0.85, _v.z * s); }
@@ -506,7 +516,7 @@ function wrapping(D) {
 // ================================================================ 10. PHONES ON THE SIDE (buzzing, lighting up)
 const MSGS = [['Sophie', 'The girls: "brunch on the 27th?? 🥂"', '#e85a9a'], ['Jimmy', 'Squad: "you on tonight? 🎮"', '#3a8ae8'], ['Lisa', 'Asda rota: "Boxing Day 7am"', '#2a9a4a'], ['Charli', 'Flight: "Check in for TFS opens"', '#e8a02a'],
   ['Tommy', 'Slack: "quick one about Jan…"', '#8a4ae8'], ['Karen', 'Clients: "can you do the 2nd?"', '#2aa8a8'], ['Paul', 'DEALS: "-70% today only!!"', '#e83a3a'], ['Joan', 'Maureen: "Bingo Weds? x"', '#c8a02a']];
-function phones(D) {
+function* phones(D) {
   const ct = coffeeTable(D), sideSpots = [];
   // the side: a sideboard / worktop / table that's not the dinner table (or the coffee table, if that's all there is)
   const kc = D.room.kitchen && D.room.kitchen.counter, lz = D.room.zones && D.room.zones.lounge;
@@ -515,11 +525,11 @@ function phones(D) {
   if (ct) sideSpots.unshift([ct.cx, ct.cz, 0.5]);
   const owners = D.place === 'tewkes' ? [1, 0, 3] : [0, 1, 6];
   const list = []; let si = 0;
-  for (const oi of owners) {
+  for (const oi of owners) { yield 1;
     let sp = null; for (let t = 0; t < sideSpots.length && !sp; t++) { const [x, z, rad] = sideSpots[(si + t) % sideSpots.length]; const fy0 = floorY(D, x, z); sp = D.map.place(x, z, 0.09, 0.17, 0.05, { rad, notFloor: true, lo: fy0 + 0.35, hi: fy0 + 1.15, ry: Math.random() * TAU, phase: Math.random() * 6 }); } si++;
-    if (!sp) continue;
+    yield 1; if (!sp) continue;
     const [name, , accent] = MSGS[oi];
-    const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false));
+    const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false)); yield 1;
     const b = D.builder(), real = b.thing('xd-phone-' + (name === 'Sophie' ? 'pink' : name === 'Jimmy' ? 'black' : 'navy')); if (!real) { b.box(0.075, 0.008, 0.155, 0, 0.004, 0, name === 'Sophie' ? 0xe8a0c0 : name === 'Jimmy' ? 0x202428 : 0x2a3a4a);      // the case
     b.box(0.07, 0.0015, 0.15, 0, 0.0085, 0, 0x0c0e12); }
     if (name === 'Sophie' && !real) for (let i = 0; i < 18; i++) b.box(0.006, 0.0012, 0.006, (Math.random() - 0.5) * 0.06, 0.0015, (Math.random() - 0.5) * 0.14, 0xfff0f8);      // (glitter on the back)
@@ -549,13 +559,13 @@ export function drawLock(g, w, h, name, msg, accent, lit) {
 }
 
 // ================================================================ 11. TEA RINGS ON THE COFFEE TABLE
-function teaRings(D) {
+function* teaRings(D) {
   const ct = coffeeTable(D); if (!ct) return 'no coffee table found';
-  const uvs = [0, 1, 2].map(k => print(D, 96, 96, (g, w, h) => { g.clearRect(0, 0, w, h); const R2 = rng(k * 7 + 3); g.lineCap = 'round';
+  const uvs = []; for (const k of [0, 1, 2]) { uvs.push(print(D, 96, 96, (g, w, h) => { g.clearRect(0, 0, w, h); const R2 = rng(k * 7 + 3); g.lineCap = 'round';
     for (let r = 0; r < (k === 2 ? 2 : 1); r++) { const cx = w / 2 + (r ? 10 : 0), cy = h / 2 + (r ? -6 : 0), rad = 34 - r * 2; for (let i = 0; i < 70; i++) { const a0 = i / 70 * TAU, a1 = a0 + 0.12; g.strokeStyle = `rgba(${164 + R2() * 22 | 0},${128 + R2() * 20 | 0},${82 + R2() * 18 | 0},${k === 1 && a0 > 4 ? 0.2 : 0.95})`; g.lineWidth = 2.6 + R2() * 2.6; g.beginPath(); g.arc(cx, cy, rad + R2() * 1.5, a0, a1); g.stroke(); }
-      g.fillStyle = 'rgba(140,95,50,0.08)'; g.beginPath(); g.arc(cx, cy, rad - 2, 0, TAU); g.fill(); } }));
+      g.fillStyle = 'rgba(140,95,50,0.08)'; g.beginPath(); g.arc(cx, cy, rad - 2, 0, TAU); g.fill(); } })); yield 1; }
   let n = 0; const b = D.builder();
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < 5; k++) { yield 1;
     const x = ct.x0 + 0.08 + Math.random() * Math.max(0.01, ct.x1 - ct.x0 - 0.16), z = ct.z0 + 0.08 + Math.random() * Math.max(0.01, ct.z1 - ct.z0 - 0.16);
     const sp = D.map.place(x, z, 0.085, 0.085, 0.01, { rad: 0.25, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0.005 }) || D.map.place(x, z, 0.085, 0.085, 0.004, { rad: 0.3, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0, allowUsed: true }); if (!sp || sp.x < ct.x0 + 0.055 || sp.x > ct.x1 - 0.055 || sp.z < ct.z0 + 0.055 || sp.z > ct.z1 - 0.055) continue;      // (never hanging over the edge)
     b.flat(uvs[k % 3], 0.085, 0.085, sp.x, sp.y + 0.0012, sp.z, Math.random() * TAU); n++;

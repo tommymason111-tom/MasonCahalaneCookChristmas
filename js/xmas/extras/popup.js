@@ -71,14 +71,14 @@ export class Popup {
     // (a clock for each thing that's on, but not for the one whose card's still up: that's on the card)
     if (on.size || this.dials.length) { const up = this.now && this.now.who; for (let i = this.dials.length; i--;) if (!on.has(this.dials[i].who) || this.dials[i].who === up) { this.off(this.dials[i]); this.dials.splice(i, 1); }
       for (const [it, s] of on) { if (it === up || s.all > LONG || !s.icon) continue; let d = null; for (const q of this.dials) if (q.who === it) d = q; if (!d) { if (this.dials.length >= MANY) continue; d = { who: it, icon: s.icon, k: -1 }; this.dials.push(d); this.mark(d, vr); } this.dial(d, s, vr); } }
-    if (this.now && !vr && this.ring) { const s = on.get(this.now.who); this.turn(this.ring, s && s.all < LONG ? s.t / s.all : 1); if (++this.n % 12 === 0) this.E.o.hud.clearOf(this.box); }
+    if (this.now && !vr && this.ring) { const s = on.get(this.now.who); this.turn(this.ring, s && s.all < LONG ? s.t / s.all : 1); if (++this.n % 12 === 0) this.E.o.hud.clearSoon(this.box); }
     if (vr) this.fade(dt, on); }
   turn(e, k) { k = Math.round(k * 200) / 200; if (e._k !== k) { e._k = k; e.style.setProperty('--k', k); } }
 
   // ---------------- on the page ----------------
   * page(T) {
     const R = this.E.o.hud.root; if (!this.box) { this.css = el('style', '', R); this.css.textContent = CSS; this.box = el('div', '', R); this.box.id = 'xpop'; this.ring = el('div', 'xd', this.box); this.cv = el('canvas', '', this.ring); this.cv.width = this.cv.height = 240; const w = el('div', '', this.box); this.ti = el('b', '', w); this.li = el('span', '', w); yield; }
-    round(this.cv.getContext('2d'), 240, T.icon); yield; this.ti.textContent = T.title; this.li.textContent = mine(T.line); this.box.classList.remove('on'); void this.box.offsetWidth; this.box.classList.add('on'); this.E.o.hud.clearOf(this.box); }
+    round(this.cv.getContext('2d'), 240, T.icon); yield; this.ti.textContent = T.title; this.li.textContent = mine(T.line); this.box.classList.remove('on'); void this.box.offsetWidth; this.box.classList.add('on'); this.E.o.hud.clearSoon(this.box); }
   mark(d, vr) { if (vr) { d.m = this.G && this.G.children.slice(1).find(m => !m.userData.d); if (d.m) { d.m.userData.d = d; this.pic(d.m, d.icon, true); d.x = null; } return; }
     if (!this.row) { if (!this.box) { this.css = this.css || el('style', '', this.E.o.hud.root); this.css.textContent = CSS; } this.row = el('div', '', this.E.o.hud.root); this.row.id = 'xds'; } d.e = el('div', 'xd', this.row); const c = el('canvas', '', d.e); c.width = c.height = 128; round(c.getContext('2d'), 128, d.icon, true); }
   off(d) { if (d.e) { d.e.remove(); d.e = null; } if (d.m) { d.m.userData.d = null; d.m.visible = false; d.m = null; } }
