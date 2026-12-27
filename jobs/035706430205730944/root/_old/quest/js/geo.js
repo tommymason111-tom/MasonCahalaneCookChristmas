@@ -1,0 +1,65 @@
+// Geometry helpers. Lots of coloured primitives get merged into ONE mesh with
+// vertex colours — that keeps draw calls tiny, which is what keeps the Quest at 72fps.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
+
+// THE WIND (wind.js): anything made with part() inside windy({ sway, flutter, base, h }, () => { ... }) is a bit of plant:
+// kit.js merges those on their own, with each vertex weighted by its height above the plant's base, and they move in the
+// breeze. Trunks, pots and planters are made outside it, so they stay put.
+export const WIND_TAG = { cur: null };
+export function windy(tag, fn) { const prev = WIND_TAG.cur; WIND_TAG.cur = tag; try { return fn(); } finally { WIND_TAG.cur = prev; } }
+
+// Prepare a primitive: transform it, paint it one colour, strip UVs.
+export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) {
+  _m.compose(_p.set(...pos), _q.setFromEuler(_e.set(...rot)), _s.set(...scl));
+  let g = fastPart(geo, _m);      // (FASTER LOADING: the plain case straight on the arrays, the very same sums)
+  if (!g) { g = geo.index ? geo.toNonIndexed() : geo; g.deleteAttribute('uv'); g.applyMatrix4(_m); }
+  const c = new THREE.Color(color);
+  const n = g.attributes.position.count;
+  const arr = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+  if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur;
+  return g;
+}
+
+// (a primitive with just its points, normals and texture positions, the usual: unrolled from its triangle list and moved
+// into place directly on the number arrays, exactly as toNonIndexed() then applyMatrix4() would, without the texture
+// positions that part() throws away anyway. Anything else goes the long way round)
+const _nm = new THREE.Matrix3();
+function fastPart(geo, m) {
+  const A = geo.attributes, P = A.position, N = A.normal;
+  if (!P || P.isInterleavedBufferAttribute || P.itemSize !== 3 || P.normalized || (N && (N.isInterleavedBufferAttribute || N.itemSize !== 3 || N.normalized))) return null;
+  for (const k in A) if (k !== 'position' && k !== 'normal' && k !== 'uv') return null;
+  if (Object.keys(geo.morphAttributes).length || geo.groups.length > 1 && !geo.index) return null;
+  const ix = geo.index ? geo.index.array : null, n = ix ? ix.length : P.count, ps = P.array, ns = N ? N.array : null;
+  const po = new Float32Array(n * 3), no = ns ? new Float32Array(n * 3) : null, e = m.elements, f = _nm.getNormalMatrix(m).elements;
+  for (let i = 0; i < n; i++) { const v = ix ? ix[i] : i, o = i * 3, s = v * 3;
+    const x = ps[s], y = ps[s + 1], z = ps[s + 2], w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
+    po[o] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; po[o + 1] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; po[o + 2] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
+    if (no) { const a = ns[s], b = ns[s + 1], c = ns[s + 2];
+      let X = f[0] * a + f[3] * b + f[6] * c, Y = f[1] * a + f[4] * b + f[7] * c, Z = f[2] * a + f[5] * b + f[8] * c; const k = 1 / (Math.sqrt(X * X + Y * Y + Z * Z) || 1);
+      no[o] = X * k; no[o + 1] = Y * k; no[o + 2] = Z * k; } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(po, 3)); if (no) g.setAttribute('normal', new THREE.BufferAttribute(no, 3));
+  if (geo.index) for (const gr of geo.groups) g.addGroup(gr.start, gr.count, gr.materialIndex);
+  else { for (const gr of geo.groups) g.addGroup(gr.start, gr.count, gr.materialIndex); }
+  g.userData = { ...geo.userData }; g.name = geo.name;
+  return g;
+}
+
+export function merge(parts) {
+  const g = mergeGeometries(parts, false);
+  parts.forEach(p => p.dispose());
+  g.computeBoundingSphere();
+  return g;
+}
+
+// Shared vertex-coloured materials.
+export const vcLambert = new THREE.MeshLambertMaterial({ vertexColors: true });
+export const vcPhong = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 40, specular: 0x333333 });
+
+export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+export const cyl = (rt, rb, h, seg = 16) => new THREE.CylinderGeometry(rt, rb, h, seg);
+export const sph = (r, ws = 12, hs = 8) => new THREE.SphereGeometry(r, ws, hs);
