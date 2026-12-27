@@ -198,3 +198,72 @@ ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
     at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
 ct9 456s new lost back in 9 s
 ct9 456s new hands ok
+ct9 516s new back turn 0 8.6,-3.2
+ct9 524s new pic back_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct9 524s new back turn 1 8.6,-3.2
+ct9 528s new pic back_room1 near black 0.2% (first time 0.4%), purple 0.0%, bright 166
+ct9 528s new back turn 2 8.6,-3.2
+ct9 530s new pic back_room2 near black 0.4% (first time 0.3%), purple 0.0%, bright 162
+ct9 530s new back turn 3 8.6,-3.2
+ct9 532s new pic back_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 174
+ct9 532s new back garden 
+ct9 533s new pic back_garden near black 0.2% (first time 0.0%), purple 0.0%, bright 167
+ct9 534s new back joan 
+ct9 537s new pic back_joan near black 0.6% (first time 0.1%), purple 0.0%, bright 139
+ct9 537s new back michael 
+ct9 539s new pic back_michael near black 0.2% (first time 0.1%), purple 0.0%, bright 169
+ct9 539s new back charli 
+ct9 540s new pic back_charli near black 0.0% (first time 1.4%), purple 0.0%, bright 176
+ct9 540s new given back worn 320, on the chip 444, never filled 0; files let go of 51, 409 MB: all right
+ct9 541s new given back light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[1282],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":48,"told":47,"errs2":0}
+ct9 541s new back suits here
+ct9 550s new back mighty 1 mighty true
+ct9 552s new pic back_suit_mighty_1 near black 0.1% (first time 0.1%), purple 0.0%, bright 174
+ct9 552s new back tinsel 1 tinsel true
+ct9 553s new pic back_suit_tinsel_1 near black 0.1% (first time 0.1%), purple 0.0%, bright 167
+ct9 554s new back snow 1 snow true
+ct9 555s new pic back_suit_snow_1 near black 0.1% (first time 0.1%), purple 0.0%, bright 171
+ct9 555s new back sunny 1 sunny true
+ct9 557s new pic back_suit_sunny_1 near black 0.0% (first time 0.0%), purple 0.0%, bright 173
+ct9 557s new back mighty 2 mighty true
+ct9 557s new back tinsel 2 tinsel true
+ct9 558s new back snow 2 snow true
+ct9 558s new back sunny 2 sunny true
+ct9 558s new back off 
+ct9 558s new back after the suits worn 323, on the chip 455, never filled 0; files let go of 54, 442 MB: all right
+ct9 567s new e2night dark 1.00, t 0.55
+ct9 567s new e2night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":49,"told":0,"errs2":0}
+ct9 567s new e2night turn 0 8.6,-3.2
+ct9 569s new pic e2night_room0 near black 1.2% (first time 0.0%), purple 0.0%, bright 149
+ct9 569s new e2night turn 1 8.6,-3.2
+ct9 571s new pic e2night_room1 near black 26.2% (first time 0.4%), purple 0.0%, bright 111   <<< DARK OR PURPLE
+ct9 572s new e2night turn 2 8.6,-3.2
+ct9 573s new pic e2night_room2 near black 10.8% (first time 0.3%), purple 0.0%, bright 118
+ct9 573s new e2night garden 
+ct9 574s new pic e2night_out near black 13.9% (first time 13.8%), purple 0.0%, bright 58
+ct9 574s new e2night worn 352, on the chip 483, never filled 0; files let go of 61, 482 MB: all right
+ct9 583s new e2day dark 0.00, t 0.00
+ct9 583s new e2day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":55,"told":0,"errs2":0}
+ct9 583s new e2day turn 0 8.6,-3.2
+ct9 585s new pic e2day_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 153
+ct9 585s new e2day turn 1 8.6,-3.2
+ct9 588s new pic e2day_room1 near black 0.2% (first time 0.4%), purple 0.0%, bright 165
+ct9 588s new e2day turn 2 8.6,-3.2
+ct9 589s new pic e2day_room2 near black 0.4% (first time 0.3%), purple 0.0%, bright 166
+ct9 589s new e2day garden 
+ct9 591s new pic e2day_out near black 0.0% (first time 13.8%), purple 0.0%, bright 160
+ct9 591s new e2day worn 384, on the chip 509, never filled 0; files let go of 66, 502 MB: all right
+ct9 591s PROBLEMS 586 warning sharper: strips could not be checked
+   old e1night_room1: near black 22%
+   PAGEERR Cannot read properties of null (reading '0')
+   warning sharpen paul TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_6x6_KHR')
+    at sharper (http://localhost:34309/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:34309/_old/j
+   warning sharpen joan TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:34309/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:3430
+   warning sharpen karen TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:34309/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:343
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
