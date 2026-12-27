@@ -1,0 +1,8 @@
+heliT3 7s SAYS sharper: strips could not be checked
+heliT3 44s told:
+   sunny: on true
+   go 0: a helicopter 10.95 m off, up 5.33: cut true at 489 ms, bits 0 -> 10, crew out true; the beam met: no beam nothing 0 m x1, beam foe 33 m x3, beam nothing 90 m x8, beam foe 32 m x1, beam foe 31 m x4, beam foe 30 m x2, beam foe 29 m x1, beam foe 28 m x1, beam foe 27 m x1, beam foe 26 m x2, no beam nothing 90 m x17
+   go 1: a helicopter 12.17 m off, up 5.97: cut true at 529 ms, bits 16 -> 17, crew out true; the beam met: no beam nothing 90 m x21, beam nothing 90 m x12, beam foe 34 m x1, beam foe 33 m x2, beam foe 32 m x1, beam foe 31 m x1, beam foe 30 m x2, beam foe 29 m x2, beam foe 28 m x1, beam foe 27 m x2, beam foe 26 m x3
+   go 2: a helicopter 12.66 m off, up 6.02: cut true at 493 ms, bits 29 -> 30, crew out true; the beam met: no beam nothing 90 m x21, beam nothing 90 m x10, beam foe 34 m x1, beam foe 33 m x1, beam foe 32 m x1, beam foe 31 m x5, beam foe 30 m x1, beam foe 29 m x1, beam foe 28 m x2, beam foe 27 m x2, beam foe 26 m x3
+   mighty: on true
+heliT3 45s PROBLEMS 1 warning sharper: strips could not be checked
