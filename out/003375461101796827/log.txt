@@ -1,0 +1,24 @@
+ch2 11s SAYS sharper: strips could not be checked
+ch2 62s stood indoors, looking about: 215 pictures, 5.0 looked up again a picture
+   1.00 MeshLambertMaterial "park" on batch+col4 "park: homes across the road, and lights < park" rt xr: batch colours
+   1.00 MeshLambertMaterial "park" on batch+col4 "park: homes and cars further off < park" rt xr: batch colours
+   0.89 MeshLambertMaterial "park" on batch+col4 "park: red1 near < park" rt xr: batch colours
+   0.74 MeshLambertMaterial "park" on batch+col4 "park: blue2 near < park" rt xr: batch colours
+   0.67 MeshLambertMaterial "park" on batch+col4 "park: blue1 near < park" rt xr: batch colours
+   0.60 MeshLambertMaterial "park" on batch+col4 "park: yellow1 near < park" rt xr: batch colours
+   0.02 SpriteMaterial "" on  "" rt xr: lights
+   0.02 MeshDepthMaterial "" on  "park: trees < park" rt 1024: version
+   0.02 MeshDepthMaterial "" on  "park: the estuary < park" rt 1024: version
+   0.01 RawShaderMaterial "" on  "" rt 64: colour space srgb > srgb-linear
+   0.00 MeshBasicMaterial "" on  "" rt xr: lights
+ch2 72s out the front: 239 pictures, 4.8 looked up again a picture
+   1.00 MeshLambertMaterial "park" on batch+col4 "park: red1 near < park" rt xr: batch colours
+   1.00 MeshLambertMaterial "park" on batch+col4 "park: homes across the road, and lights < park" rt xr: batch colours
+   1.00 MeshLambertMaterial "park" on batch+col4 "park: homes and cars further off < park" rt xr: batch colours
+   0.92 MeshLambertMaterial "park" on batch+col4 "park: yellow1 near < park" rt xr: batch colours
+   0.82 MeshLambertMaterial "park" on batch+col4 "park: red2 near < park" rt xr: batch colours
+   0.04 RawShaderMaterial "" on  "" rt 64: colour space srgb > srgb-linear
+   0.01 MeshDepthMaterial "" on  "park: trees < park" rt 1024: version
+   0.01 MeshDepthMaterial "" on  "park: the estuary < park" rt 1024: version
+   0.00 MeshBasicMaterial "" on  "car bmw" rt xr: lights
+ch2 72s PROBLEMS 1 warning sharper: strips could not be checked

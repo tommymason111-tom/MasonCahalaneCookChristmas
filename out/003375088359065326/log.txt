@@ -3,3 +3,7 @@ G2y 41s old in 143 shaders, quality medium, headset true, version 2.128.0
 G2y 41s old opened after 40.7 s
 G2y 61s old FIRST 20 s, turning pictures 617 usual 16.3 one in 20 28.7 one in 100 37.3 worst 54 48 45 over 13.9 69.2% over 25 65 | gaps one in 100 72.9 worst 80
 G2y 81s old GARDEN 20 s, turning pictures 617 usual 14.2 one in 20 28.3 one in 100 37.3 worst 45 43 42 over 13.9 52.8% over 25 55 | gaps one in 100 82.1 worst 148
+G2y 121s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 1257 usual 14.4 one in 20 31.5 one in 100 41.2 worst 81 69 59 over 13.9 52.5% over 25 151 | gaps one in 100 104.5 worst 141
+G2y 153s new in 149 shaders, quality medium, headset true, version 2.129.0
+G2y 153s new opened after 31.4 s
+G2y 173s new FIRST 20 s, turning pictures 663 usual 14.9 one in 20 28.1 one in 100 39.2 worst 62 59 47 over 13.9 60.8% over 25 52 | gaps one in 100 73.2 worst 93
