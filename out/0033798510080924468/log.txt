@@ -1,0 +1,8 @@
+sw1 11s SAYS sharper: strips could not be checked
+sw1 142s all: at the end 54 868560.604; all of it there and then 54 868560.753: DIFFERENT
+sw1 142s bit: at the end 70 868677.404; all of it there and then 70 868677.553: DIFFERENT
+sw1 142s bit: at the end 70 869124.861; all of it there and then 70 869125.01: DIFFERENT
+sw1 142s all: at the end 70 870175.998; all of it there and then 70 870176.148: DIFFERENT
+sw1 142s all: [2967 pictures, usual 0.00 ms, 99th 1.6, most 10.4; over 2 ms 19, over 4 5; looks 140] [2967 pictures, usual 0.00 ms, 99th 0.9, most 4.0; over 2 ms 2, over 4 0; looks 130]
+sw1 142s bit: [2967 pictures, usual 0.00 ms, 99th 0.9, most 5.2; over 2 ms 6, over 4 1; looks 129] [2967 pictures, usual 0.00 ms, 99th 0.9, most 2.5; over 2 ms 4, over 4 0; looks 129]
+sw1 142s PROBLEMS 1 warning sharper: strips could not be checked
