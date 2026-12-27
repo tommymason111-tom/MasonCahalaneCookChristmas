@@ -1,0 +1,8 @@
+plc5t 16s now0 SAYS sharper: strips could not be checked
+plc5t 17s now0 SAYS sharper: strips could not be checked
+plc5t 58s now0 pics 814  usual 19.0  pic 17.5  p95 26.5  p99 34.4  most 54.2  o5 62  o10 13  o20 2  sum5 194.7  gc 156.9  gcm 23.0 old files 0
+plc5t 58s now0 dearest: 26.5 suit on #1 | 20.0 slap #1 | 16.3 suit punch #1 | 15.4 suit punch #1 | 15.1 suit on #1 | 12.8 suit another #1 | 12.7 getting there #1 | 12.4 suit menu on #1 | 11.2 suit another #1 | 11.1 suit off #1 | 10.8 suit on #1 | 10.2 suit on #1 | 10.1 suit punch #1 | 9.2 getting there #1
+plc5t 58s now0 told: suit another tinsel: whole true after 5 ms
+plc5t 111s before1 pics 615  usual 20.3  pic 18.3  p95 31.2  p99 49.6  most 114.0  o5 72  o10 27  o20 12  sum5 605.2  gc 125.0  gcm 25.9 old files 32
+plc5t 111s before1 dearest: 90.6 suit another #1 | 54.9 suit another #1 | 54.5 suit another #1 | 48.1 suit another #1 | 35.3 suit another #1 | 28.3 suit another #1 | 27.4 suit another #1 | 25.8 suit another #1 | 23.3 suit on #1 | 22.7 slap #1 | 22.3 suit another #1 | 20.7 suit another #1 | 18.8 suit punch #1 | 17.9 suit menu another #1
+plc5t 111s before1 told: suit another tinsel: whole true after 8 ms
