@@ -1,1 +1,21 @@
 rc4_s 6s the list shaders.eaccadfaaf.bin
+rc4_s 9s VR pressed at 9.0 s: the list has made 155 (155 early), 321 left; three.js asked for 19, there 19
+rc4_s 19s THROUGH THE DOOR at 18.4 s: the list has made 167 (157 early), 309 left; three.js asked for 160, there 152
+rc4_s 19s GAME IS ON buildTier medium, in the headset true
+rc4_s 44s 25 s: walked 34.4 m
+rc4_s 44s 25 s in at 43.5 s: the list has made 250 (157 early), 221 left; three.js asked for 191, there 169
+rc4_s 44s ready to steer: true | 26 s in
+rc4_s 44s suit on: on after 4 ms | 26 s in
+rc4_s 74s every room, while they get ready: 17 looked round (17 there are), all of them ready true, warmed going | 55 s in
+rc4_s 74s for the fight: on mighty, warmed going, waited 0 s, shaders 178, shapes 498, pictures 418, tier undefined, raid true army true | 55 s in
+rc4_s 155s ready: cars true, people true, walls 31, after 81 s, warmed going, stages files 0, mighty 364, bad guys 33505, roofs 0, shaders 4470, tinsel 23610, snow 5946, sunny 4024 | 137 s in
+rc4_s 155s after ready at 155.0 s: the list has made 283 (157 early), 180 left; three.js asked for 222, there 199
+rc4_s 189s more:  [before: 34 shaders: (264:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (271:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (271:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; traffic: paint(240:0,1,0,0,0,0,2,4,0,0,0,2621569,134147,srgb,thing-dyed|traffic) ; traffic: soft(267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; traffic: drivers(239:0,2,0,1,0,0,0,0,2,4,0,0,0,524289,134147,srgb,traffic-drivers) ; suit: hand(227:0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,129,132131,srgb,suit-hand) ; (241:e,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord rope)] {car cut: ready true cut in two true of 25} [car cut: 1 shaders: snow lying(267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] {cut car blown up: up true} [cut car blown up: 1 shaders: snowing(267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] {whole car blown up: up true} [whole car blown up: 2 shaders: park: signs(234:,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,6145,132099,srgb,park-signs-2) ; in the mirror: MeshLambertMaterial(7354:(uOrange + uHair + uCoat, 0.0, 1.0));'); }|in the mirror)] {car banged: 1} [car banged: 1 shaders: in the mirror: MeshLambertMaterial(7360:ge + uHair + uCoat, 0.0, 1.0));'); }|in the mirror hands)] {neighbour uArmL beam: des true stand-ins 2} {neighbour head punch: wilf true stand-ins 2} [neighbour head punch: 1 shaders: in the mirror: suit: body(241:,1,0,0,0,0,2,4,0,0,0,129,134179,srgb,suit-body|in the mirror)]  | 170 s in
+rc4_s 189s after more at 188.8 s: the list has made 283 (157 early), 180 left; three.js asked for 247, there 223
+rc4_s 194s hole: hole true, holes now 1 | 175 s in
+rc4_s 194s after hole at 193.6 s: the list has made 283 (157 early), 180 left; three.js asked for 248, there 224
+rc4_s 201s the rest of three minutes: 4 more looks round | 182 s in
+rc4_s 201s THREE MINUTES IN at 200.5 s: the list has made 283 (157 early), 180 left; three.js asked for 249, there 225
+rc4_s 202s SAVED 307 shaders; made on the spot from the door on: 16, in the first 25 s 14
+rc4_s 202s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
