@@ -1,0 +1,15 @@
+ds8 5s SAYS sharper: strips could not be checked
+ds8 50s in {"walls":621,"near":48,"from":36,"asked":175,"hid":80,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+ds8 50s headset true
+ds8 204s walls ready to smash true after 0 ms (no suit needed: the wall's punched directly)
+ds8 204s walls he could smash 16
+ds8 204s holes made 6, only a thud 1
+ds8 204s the wall coming down, that very picture: 23 pictures, 0 wrong (most dots 3; as things were most 0)
+ds8 204s the hole just made: 6 pictures, 0 wrong (most dots 3; as things were most 0)
+ds8 204s through the hole, first look from there: 30 pictures, 0 wrong (most dots 8; as things were most 7)
+ds8 204s through the hole, after eight pictures: 30 pictures, 0 wrong (most dots 8; as things were most 7)
+ds8 204s through the hole, once its pieces are looked at again: 6 pictures, 0 wrong (most dots 8; as things were most 7)
+ds8 204s the wall mended, that very picture: 6 pictures, 0 wrong (most dots 8; as things were most 7)
+ds8 204s the wall mended, a second after: 6 pictures, 0 wrong (most dots 8; as things were most 7)
+ds8 204s ALL: 107 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 0 real, 0 through a gap; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":170,"pieces":4912,"waiting":0}
+ds8 204s PROBLEMS 1 warning sharper: strips could not be checked
