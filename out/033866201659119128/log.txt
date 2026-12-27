@@ -16,3 +16,17 @@ hM_iphone 55s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile exte
 hM_iphone 55s    ! warning [.WebGL-0x23402565400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 hM_iphone 73s 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 274; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 51 + 175, whole browser 1224; pictures 185 shapes 261 shaders 90, page bits 2987; still held: none
 hM_iphone 73s       clocks 4, ears 59, sounds going 0
+hM_iphone 90s 2. sandybay all ready behind the menu: pictures and shapes 376 MB (most 395; bmp 0, cv 50, tex 216, rb 52, buf 58), page's own 75 + 229, whole browser 1657; pictures 212 shapes 212 shaders 153, page bits 2987; still held: none
+hM_iphone 90s       clocks 4, ears 59, sounds going 0
+hM_iphone 100s 3. tewkes all ready behind the menu: pictures and shapes 272 MB (most 395; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 73 + 193, whole browser 1422; pictures 181 shapes 263 shaders 151, page bits 2987; still held: none
+hM_iphone 100s       clocks 4, ears 59, sounds going 0
+hM_iphone 111s 4. sandybay all ready behind the menu: pictures and shapes 377 MB (most 422; bmp 0, cv 50, tex 216, rb 52, buf 58), page's own 78 + 229, whole browser 1684; pictures 212 shapes 208 shaders 153, page bits 2987; still held: none
+hM_iphone 111s       clocks 4, ears 59, sounds going 0
+hM_iphone 121s in at sandybay after 0.6 s, 6 s of it: pictures and shapes 540 MB (most 543; bmp 0, cv 68, tex 331, rb 52, buf 89), page's own 94 + 321, whole browser 2217; pictures 372 shapes 295 shaders 181, page bits 3141; still held: 4 XM, 4 room, 4 scene, 4 physics, 4 player, 4 items
+hM_iphone 121s       clocks 11, ears 60, sounds going 5
+hM_iphone 121s       every since: +7 js/xmas/main.js:145:82 < new Promise (<anonymous>)
+hM_iphone 121s       ears since: +1 hookWake (js/audio.js:36:12) < initAudio (js/audio.js:42:3) ; +3 hookWake (js/audio.js:37:67) < initAudio (js/audio.js:42:3) ; +1 Screen.make (js/xmas/hero/screen.js:39:133) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:177) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:219) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 new NanTalk (js/xmas/nantalk.js:48:77) < js/xmas/main.js:523:223 ; +1 new NanTalk (js/xmas/nantalk.js:48:125) < js/xmas/main.js:523:223 ; +1 new NanTalk (js/xmas/nantalk.js:49:262) < js/xmas/main.js:523:223 ; +1 new NanTalk (js/xmas/nantalk.js:50:88) < js/xmas/main.js:523:223 ; +1 new NanTalk (js/xmas/nantalk.js:51:84) < js/xmas/main.js:523:223 ; -1 ahead (js/xmas/ahead.js:26:117) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:26:162) < async js/xmas/main.js:104:12
+hM_iphone 121s       loops since: +2 Carols.sound (js/xmas/carols.js:68:162) < Carols.bell (js/xmas/carols.js:74:42) ; +3 Object.set (js/xmas/details_sound.js:163:119) < Object.fn (js/xmas/details_more2.js:197:61)
+hM_iphone 121s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+hM_iphone 121s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
