@@ -1,1 +1,15 @@
 ct11 21s new hands ok
+ct11 81s new sharp {"strips":18,"whole":0,"soft":0,"why":0,"most":[112,0.043,12]}
+ct11 81s new first turn 0 8.6,-3.2
+ct11 95s new pic first_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct11 95s new first turn 1 8.6,-3.2
+ct11 104s new pic first_room1 near black 0.2% (first time 0.2%), purple 0.0%, bright 165
+ct11 104s new first turn 2 8.6,-3.2
+ct11 108s new pic first_room2 near black 2.1% (first time 2.1%), purple 0.0%, bright 158
+ct11 108s new first turn 3 8.6,-3.2
+ct11 110s new pic first_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 175
+ct11 110s new first garden 
+ct11 111s new pic first_garden near black 0.0% (first time 0.0%), purple 0.0%, bright 169
+ct11 112s new first joan 
+ct11 114s new pic first_joan near black 0.4% (first time 0.4%), purple 0.0%, bright 175
+ct11 114s new first michael 
