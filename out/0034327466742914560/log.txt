@@ -1,0 +1,28 @@
+dr5 5s SAYS sharper: strips could not be checked
+dr5 105s in {"walls":534,"near":48,"from":81,"asked":198,"hid":116,"ready":true} headset true
+dr5 136s SETTLED, 138 of 138 views, draws/triangles: old middle 258/844k most 772/2353k; pieces middle 206/369k most 732/2104k; pieces drew more than old in 0 views, less in 138
+dr5 136s    air (10): old middle 714/2277k most 772/2353k; pieces middle 668/2007k most 732/2104k
+dr5 136s    lounge (8): old middle 306/1103k most 386/1583k; pieces middle 282/758k most 308/802k
+dr5 136s    hall (8): old middle 294/963k most 382/1398k; pieces middle 216/347k most 284/696k
+dr5 136s    dining (8): old middle 256/1075k most 402/1435k; pieces middle 214/382k most 338/756k
+dr5 136s    kitchen (8): old middle 318/952k most 374/1180k; pieces middle 274/504k most 324/641k
+dr5 136s    bed (8): old middle 272/1003k most 382/1545k; pieces middle 226/566k most 292/682k
+dr5 136s    ensuite (8): old middle 286/1054k most 314/1232k; pieces middle 214/334k most 232/562k
+dr5 136s    bed2 (8): old middle 254/741k most 308/946k; pieces middle 194/192k most 274/293k
+dr5 136s    bath (8): old middle 246/796k most 388/1363k; pieces middle 196/385k most 296/707k
+dr5 136s    study (8): old middle 248/688k most 318/1143k; pieces middle 192/233k most 240/358k
+dr5 136s    utility (8): old middle 220/760k most 250/1000k; pieces middle 142/179k most 148/238k
+dr5 136s    gardenroom (8): old middle 250/648k most 506/1751k; pieces middle 216/406k most 442/1026k
+dr5 136s    deck (8): old middle 284/901k most 396/1554k; pieces middle 228/557k most 346/922k
+dr5 136s    garden (8): old middle 304/756k most 442/1623k; pieces middle 258/522k most 392/919k
+dr5 136s    side (8): old middle 238/507k most 336/1161k; pieces middle 178/225k most 286/466k
+dr5 136s    front (8): old middle 254/737k most 378/1436k; pieces middle 208/353k most 278/546k
+dr5 136s    road (8): old middle 200/495k most 510/1979k; pieces middle 188/392k most 426/1078k
+dr5 136s    pieces WHOLE THINGS OLD LEFT OUT, WORST hall -0.1,1.6,-1.2 facing 0.20: old 350/1372k pieces 272/602k; drawn by pieces and not by old: 3 [stood (Mesh, 29423 triangles); tewkes inner (Mesh, 626 triangles); no name (Mesh, 2 triangles)]; the other way round: 2 [no name (Mesh, 2 triangles); no name (Mesh, 2 triangles)]
+dr5 136s    pieces WHOLE THINGS OLD LEFT OUT, WORST hall -0.1,1.6,-1.2 facing 0.99: old 382/1398k pieces 284/690k; drawn by pieces and not by old: 1 [stood (Mesh, 29423 triangles)]; the other way round: 11 [no name (Mesh, 4 triangles); no name (Mesh, 4 triangles); no name (Mesh, 2 triangles)]
+dr5 136s    pieces WHOLE THINGS OLD LEFT OUT, WORST bed2 1.8,1.6,-5.4 facing 4.91: old 218/481k pieces 174/192k; drawn by pieces and not by old: 6 [details things (Mesh, 25024 triangles); no name (Mesh, 352 triangles); no name (Mesh, 264 triangles); no name (Mesh, 4 triangles); no name (Mesh, 4 triangles)]; the other way round: 12 [no name (Mesh, 120 triangles); no name (Mesh, 36 triangles); no name (Mesh, 36 triangles)]
+dr5 136s    pieces WHOLE THINGS OLD LEFT OUT, WORST lounge -3.1,1.6,-3.9 facing 0.20: old 356/1341k pieces 308/763k; drawn by pieces and not by old: 10 [no name (somebody, 22682 triangles); hero: the trunk (Mesh, 168 triangles); no name (Mesh, 140 triangles); no name (Mesh, 72 triangles); no name (Mesh, 4 triangles)]; the other way round: 2 [no name (Mesh, 2 triangles); no name (Mesh, 4 triangles)]
+dr5 136s    pieces WHOLE THINGS OLD LEFT OUT, WORST study -6.4,1.6,-5.7 facing 5.70: old 318/1097k pieces 232/320k; drawn by pieces and not by old: 7 [stood (Mesh, 12480 triangles); stood (Mesh, 1134 triangles); tewkes out1,-1 (Mesh, 636 triangles); no name (Mesh, 120 triangles); no name (Mesh, 72 triangles)]; the other way round: 12 [no name (Mesh, 180 triangles); no name (Mesh, 4 triangles); the kerbs (Mesh, 336 triangles)]
+dr5 136s pieces: 21.4 of a picture's drawings are only part drawn, in 52 runs altogether
+dr5 136s what pieces drew that old did not, how many times: 56 x no name (Mesh, 4 triangles); 19 x no name (Mesh, 2 triangles); 11 x details things (Mesh, 8176 triangles); 8 x no name (Mesh, 12 triangles); 7 x no name (Mesh, 72 triangles); 6 x no name (Mesh, 36 triangles); 4 x no name (Mesh, 3 triangles); 4 x no name (Mesh, 24 triangles)
+dr5 136s PROBLEMS 1 warning sharper: strips could not be checked
