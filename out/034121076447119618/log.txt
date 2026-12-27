@@ -1,0 +1,6 @@
+plm1 34s SAYS sharper: strips could not be checked
+plm1 44s ready {"ms":32252,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":0,"stand":null,"s":null,"eyeB":null}
+plm1 44s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'rag')
+    at eval (eval at evaluate (:311:30), <anonymous>:19:48)
+    at async <anonymous>:337:30
+plm1 44s PROBLEMS 1 warning sharper: strips could not be checked
