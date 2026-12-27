@@ -1,9 +1,0 @@
-// A NOISE MADE UP ON THE SPOT for the hidden surprises (no recordings), out of the game's own effects volume, from wherever it's coming from (null: in your ear)
-//   noise(pos, (tone, puff) => { ... })     tone(hz, when, how long, how loud, 'square'|'sine'.., where it slides to)     puff(when, how long, pitch, how narrow, how loud): a breath of hiss
-import { fxBus } from '../../audio.js';
-export function noise(pos, f) {
-  const B = fxBus(); if (!B) return; const { ctx, out } = B, t = ctx.currentTime, g = ctx.createGain(); let end = 0.2, p = null;
-  if (pos) { p = ctx.createPanner(); p.panningModel = 'equalpower'; p.refDistance = 1.2; p.rolloffFactor = 0.8; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y, pos.z); g.connect(p); p.connect(out); } else g.connect(out);
-  f((hz, at, len, v, type = 'square', to = 0) => { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(hz, t + at); if (to) o.frequency.exponentialRampToValueAtTime(to, t + at + len); a.gain.setValueAtTime(0.0001, t + at); a.gain.exponentialRampToValueAtTime(v, t + at + 0.004); a.gain.setValueAtTime(v, t + at + Math.max(0.005, len - 0.012)); a.gain.exponentialRampToValueAtTime(0.0001, t + at + len); o.connect(a); a.connect(g); o.start(t + at); o.stop(t + at + len + 0.02); end = Math.max(end, at + len); },
-    (at, len, hz, q, v) => { const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), a = ctx.createGain(); s.buffer = B.noise; s.loop = true; l.type = 'bandpass'; l.frequency.value = hz; l.Q.value = q; a.gain.setValueAtTime(v, t + at); a.gain.exponentialRampToValueAtTime(0.0001, t + at + len); s.connect(l); l.connect(a); a.connect(g); s.start(t + at, Math.random() * 0.5); s.stop(t + at + len + 0.02); end = Math.max(end, at + len); });
-  setTimeout(() => { try { g.disconnect(); p && p.disconnect(); } catch (e) {} }, (end + 0.4) * 1000); }
