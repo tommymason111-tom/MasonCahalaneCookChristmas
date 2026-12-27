@@ -13,3 +13,38 @@ ct11 111s new pic first_garden near black 0.0% (first time 0.0%), purple 0.0%, b
 ct11 112s new first joan 
 ct11 114s new pic first_joan near black 0.4% (first time 0.4%), purple 0.0%, bright 175
 ct11 114s new first michael 
+ct11 120s new pic first_michael near black 0.0% (first time 0.0%), purple 0.0%, bright 182
+ct11 120s new first charli 
+ct11 121s new pic first_charli near black 2.9% (first time 2.9%), purple 0.0%, bright 139
+ct11 121s new first worn 313, on the chip 452, never filled 0; files let go of 18, 154 MB: all right
+ct11 122s new first light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":14,"told":14,"errs2":0,"ownDraws":750,"rooms":["wait",false,0,null]}
+ct11 122s new first suits here
+ct11 122s new first mighty 1 mighty true
+ct11 124s new pic first_suit_mighty_1 near black 1.9% (first time 1.9%), purple 0.0%, bright 133
+ct11 124s new first tinsel 1 tinsel true
+ct11 126s new pic first_suit_tinsel_1 near black 4.6% (first time 4.6%), purple 0.0%, bright 114
+ct11 126s new first snow 1 snow true
+ct11 128s new pic first_suit_snow_1 near black 3.4% (first time 3.4%), purple 0.0%, bright 105
+ct11 129s new first sunny 1 sunny true
+ct11 131s new pic first_suit_sunny_1 near black 2.8% (first time 2.8%), purple 0.0%, bright 121
+ct11 131s new first mighty 2 mighty true
+ct11 131s new first tinsel 2 tinsel true
+ct11 132s new first snow 2 snow true
+ct11 132s new first sunny 2 sunny true
+ct11 132s new first mighty 3 mighty true
+ct11 134s new pic first_suit_mighty_3 near black 7.0% (first time 7.0%), purple 0.0%, bright 127
+ct11 134s new first tinsel 3 tinsel true
+ct11 135s new pic first_suit_tinsel_3 near black 7.5% (first time 7.5%), purple 0.0%, bright 122
+ct11 136s new first snow 3 snow true
+ct11 137s new pic first_suit_snow_3 near black 2.7% (first time 2.7%), purple 0.0%, bright 137
+ct11 137s new first sunny 3 sunny true
+ct11 138s new pic first_suit_sunny_3 near black 2.1% (first time 2.1%), purple 0.0%, bright 149
+ct11 139s new first off 
+ct11 139s new first after the suits worn 309, on the chip 474, never filled 0; files let go of 21, 187 MB: all right
+ct11 139s new telly no telly: sugar,mincepie,party,globe,wardrobe
+ct11 140s new pic telly near black 0.2% (first time 0.2%), purple 0.0%, bright 152
+ct11 140s new telly worn 309, on the chip 474, never filled 0; files let go of 21, 187 MB: all right
+ct11 140s new trunk open -2.9
+ct11 142s new pic trunk near black 0.0% (first time 0.0%), purple 0.0%, bright 161
+ct11 142s new trunk worn 309, on the chip 473, never filled 0; files let go of 22, 189 MB: all right
+ct11 142s new trunk shut 
