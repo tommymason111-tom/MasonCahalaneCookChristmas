@@ -1,0 +1,2 @@
+globalThis.window = globalThis; globalThis.self = globalThis; globalThis.location = { search: '', href: 'http://x/' }; globalThis.document = { createElement: () => ({ getContext: () => null, style: {} }), createElementNS: () => ({ style: {} }), addEventListener() {}, body: {} }; globalThis.localStorage = globalThis.sessionStorage = { getItem: () => null, setItem() {} };
+try { const M = await import(process.argv[2]); console.log(Object.keys(M).join(' ')); } catch (e) { console.log(String(e.stack || e).slice(0, 900)); }
