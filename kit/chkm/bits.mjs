@@ -16,10 +16,10 @@ const still = (o, m) => !Array.isArray(m) && m.depthTest && !m.isShaderMaterial 
 const same = (a, b) => { for (let i = 0; i < 16; i++) if (a[i] !== b[i]) return false; return true; };
 
 const LOT = { lot: true }; let turns = 0;
-// every shape's pieces, all in a row (not going to a different corner of the memory for each: see Notes in occlude.js). B: a piece's box, S: where in the list of triangles it starts, M: what hid it last. C and G: the same for each six of them together
+// every shape's pieces, all in a row (not going to a different corner of the memory for each: see Notes in occlude.js). B: a piece's box, S: where in the list of triangles it starts, M: what hid it last. H: how far you'd have to go before it could be any different (occlude.js, slack). C, G and J: the same for each six of them together
 class Row {
   constructor() { this.n = this.g = 0; this.room(4096); }
-  room(n) { const O = { B: this.B, S: this.S, M: this.M, C: this.C, G: this.G }, h = Math.ceil(n / 4); this.B = new Float32Array(n * 6); this.S = new Int32Array(n); this.M = new Int16Array(n).fill(-2); this.C = new Float32Array(h * 6); this.G = new Int16Array(h).fill(-2); if (O.B) for (const k in O) this[k].set(O[k]); }
+  room(n) { const O = { B: this.B, S: this.S, M: this.M, C: this.C, G: this.G, H: this.H, J: this.J }, h = Math.ceil(n / 4); this.B = new Float32Array(n * 6); this.S = new Int32Array(n); this.M = new Int16Array(n).fill(-2); this.C = new Float32Array(h * 6); this.G = new Int16Array(h).fill(-2); this.H = new Float64Array(n); this.J = new Float64Array(h); if (O.B) for (const k in O) this[k].set(O[k]); }
   take(n) { const g = Math.ceil(n / 6); while (this.n + n > this.S.length || this.g + g > this.G.length) this.room(this.S.length * 2); const r = [this.n, this.g]; this.n += n; this.g += g; return r; }
 }
 export class Bits {
@@ -41,10 +41,10 @@ export class Bits {
     if (!r.ok) { if (!r.on && ++r.wait > AGAIN) { r.on = true; this.todo.push(r); } return -1; }
     // (only so much of its list is wanted: its mouldings close to or from far off, levels/twin.js; what's drawn another way, levels/stand.js)
     r.at = this.tick; r.m = m; const W = this.W, turn = W.turn, s0 = g.drawRange.start, s1 = Math.min(r.end, s0 + g.drawRange.count); let anew = r.s0 !== s0 || r.s1 !== s1; const all = r.n === -1 && !anew; if (all && ((r.no + turn) & 15)) return -1;
-    const few = all ? 0 : 15, K = this.K, M = K.M, B = K.B, G = K.G, C = K.C, last = r.i1;      // (every bit of it was in sight: all of them asked again, one picture in sixteen)
-    for (let k = r.g0, i = r.i0; i < last; k++, i += 6) { const gm = G[k];
-      if (gm !== 0 || !((k + turn) & few)) { const h = W.again(G, k, C, k * 6, 0, k); if (h !== (gm > 0 || gm === -1)) anew = true; if (h) continue; }
-      for (let p = i, e = i + 6 < last ? i + 6 : last; p < e; p++) { const v = M[p]; if (v === 0 && ((p + turn) & few)) continue; if (W.again(M, p, B, p * 6, 0, p) !== (v > 0 || v === -1)) anew = true; } }
+    const few = all ? 0 : 15, K = this.K, M = K.M, B = K.B, G = K.G, C = K.C, H = K.H, J = K.J, way = W.way, last = r.i1;      // (every bit of it was in sight: all of them asked again, one picture in sixteen)
+    for (let k = r.g0, i = r.i0; i < last; k++, i += 6) { const gm = G[k]; if (gm > 5 && way < J[k] && W.up(gm - 6)) continue;
+      if (gm !== 0 || !((k + turn) & few)) { const h = W.again(G, J, k, C, k * 6, 0, k); if (h !== (gm > 0 || gm === -1)) anew = true; if (h) continue; }
+      for (let p = i, e = i + 6 < last ? i + 6 : last; p < e; p++) { const v = M[p]; if (v === 0 ? (p + turn) & few : v > 5 && way < H[p] && W.up(v - 6)) continue; if (W.again(M, H, p, B, p * 6, 0, p) !== (v > 0 || v === -1)) anew = true; } }
     if (anew) { r.s0 = s0; r.s1 = s1; r.n = this.runs(r); } return r.n > 0 ? this.give(r) : r.n;
   }
   // (its runs of triangles to draw: pieces side by side as one, and across a gap that's too little to be worth stopping for. -1 all of it, 0 none)
@@ -57,11 +57,11 @@ export class Bits {
   // THE LOOSE THINGS AND THE DOORS: three.js has just listed which of them are in view (perObjectFrustumCulled: it lists them afresh for every drawing, the shadows' too). The ones behind a wall come off that list
   lot(o) {
     const c = o._multiDrawCount, T = o._matricesTexture, I = o._indirectTexture; if (c < 2 || !o.perObjectFrustumCulled || !T || !I) return -1; const D = T.image.data, X = I.image.data, info = o._instanceInfo, S = o._multiDrawStarts, C = o._multiDrawCounts, N = info.length; if (N > 900) return -1;
-    let r = this.lots.get(o); if (!r || r.n < N || r.g !== o.geometry) this.lots.set(o, r = { n: N, g: o.geometry, B: new Float32Array(N * 6), K: new Float32Array(N * 12).fill(NaN), id: new Int32Array(N).fill(-1), M: new Int16Array(N).fill(-2), e: new Float64Array(16).fill(NaN), v: -1 }); const W = this.W, K = r.K, B = r.B, M = r.M; let k = 0;
+    let r = this.lots.get(o); if (!r || r.n < N || r.g !== o.geometry) this.lots.set(o, r = { n: N, g: o.geometry, B: new Float32Array(N * 6), K: new Float32Array(N * 12).fill(NaN), id: new Int32Array(N).fill(-1), M: new Int16Array(N).fill(-2), H: new Float64Array(N), e: new Float64Array(16).fill(NaN), v: -1 }); const W = this.W, K = r.K, B = r.B, M = r.M; let k = 0;
     if (!same(r.e, o.matrixWorld.elements)) { for (let i = 0; i < 16; i++) r.e[i] = o.matrixWorld.elements[i]; r.id.fill(-1); }
     for (let j = 0; j < c; j++) { const i = X[j], p = i * 16, q = i * 12, id = info[i].geometryIndex; let is = r.id[i] === id; for (let a = 0, b = 0; is && a < 12; a++, b++) { if ((b & 3) === 3) b++; if (K[q + a] !== D[p + b]) is = false; }
-      if (!is) { r.id[i] = id; for (let a = 0, b = 0; a < 12; a++, b++) { if ((b & 3) === 3) b++; K[q + a] = D[p + b]; } _m.fromArray(D, p).premultiply(o.matrixWorld); if (!o.getBoundingBoxAt(id, _b) || _b.isEmpty()) { B[i * 6] = NaN; } else { _b.applyMatrix4(_m).expandByScalar(0.012); _b.min.toArray(B, i * 6); _b.max.toArray(B, i * 6 + 3); } }
-      if (B[i * 6] === B[i * 6] && W.again(M, i, B, i * 6, 7, i)) continue; if (k !== j) { X[k] = i; S[k] = S[j]; C[k] = C[j]; } k++; }
+      if (!is) { r.id[i] = id; r.H[i] = 0; for (let a = 0, b = 0; a < 12; a++, b++) { if ((b & 3) === 3) b++; K[q + a] = D[p + b]; } _m.fromArray(D, p).premultiply(o.matrixWorld); if (!o.getBoundingBoxAt(id, _b) || _b.isEmpty()) { B[i * 6] = NaN; } else { _b.applyMatrix4(_m).expandByScalar(0.012); _b.min.toArray(B, i * 6); _b.max.toArray(B, i * 6 + 3); } }
+      if (B[i * 6] === B[i * 6] && W.again(M, r.H, i, B, i * 6, 7, i)) continue; if (k !== j) { X[k] = i; S[k] = S[j]; C[k] = C[j]; } k++; }
     if (k < c) o._multiDrawCount = k; return k ? -1 : 0;      // (its own list says what's drawn)
   }
 
@@ -82,8 +82,8 @@ export class Bits {
     const size = (b) => b[3] - b[0] + b[4] - b[1] + b[5] - b[2], both = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[3], b[3]), Math.max(a[4], b[4]), Math.max(a[5], b[5]), a[6], b[7]];
     let Q = L; for (let near = 0.5, slack = 1.1, most = MOST * 3, go = 0; go < 12; go++, near *= 1.4, slack *= 1.1, most *= 1.25) { const N = []; for (const b of Q) { const a = N[N.length - 1]; if (a && b[7] - a[6] <= most) { const u = both(a, b); if (size(u) <= Math.max(near, slack * Math.max(size(a), size(b)))) { N[N.length - 1] = u; continue; } } N.push(b); } yield; Q = N; if (go && Q.length <= Math.max(16, Math.min(160, n / 3 / 160))) break; }
     if (Q.length < 2) { r.wait = -1e9; return; } const c = Q.length, pad = own(r.m) && !THINGS.test(r.m.name) ? 0.03 : r.m.polygonOffset ? 0.06 : 0.012; if (r.g !== g || r.iv !== iv || r.pv !== pv || !same(r.e, e)) return;      // (changed meanwhile: over() has it down to be done again)
-    if (!r.space || r.space < c) { const [i0, g0] = this.K.take(c); r.i0 = i0; r.g0 = g0; r.space = c; } const { B, S, M: H, C: GB, G } = this.K, i0 = r.i0, g0 = r.g0; r.i1 = i0 + c; r.end = n;
-    Q.forEach((b, q) => { const i = i0 + q; S[i] = b[6]; H[i] = -2; for (let a = 0; a < 3; a++) { B[i * 6 + a] = b[a] - pad; B[i * 6 + 3 + a] = b[a + 3] + pad; } }); for (let q = 0; q * 6 < c; q++) { const k = g0 + q; G[k] = -2; for (let a = 0; a < 3; a++) { let l = Infinity, h = -Infinity; for (let i = i0 + q * 6; i < Math.min(r.i1, i0 + q * 6 + 6); i++) { l = Math.min(l, B[i * 6 + a]); h = Math.max(h, B[i * 6 + 3 + a]); } GB[k * 6 + a] = l; GB[k * 6 + 3 + a] = h; } }
+    if (!r.space || r.space < c) { const [i0, g0] = this.K.take(c); r.i0 = i0; r.g0 = g0; r.space = c; } const { B, S, M: H, C: GB, G, H: HP, J } = this.K, i0 = r.i0, g0 = r.g0; r.i1 = i0 + c; r.end = n;
+    Q.forEach((b, q) => { const i = i0 + q; S[i] = b[6]; H[i] = -2; HP[i] = 0; for (let a = 0; a < 3; a++) { B[i * 6 + a] = b[a] - pad; B[i * 6 + 3 + a] = b[a + 3] + pad; } }); for (let q = 0; q * 6 < c; q++) { const k = g0 + q; G[k] = -2; J[k] = 0; for (let a = 0; a < 3; a++) { let l = Infinity, h = -Infinity; for (let i = i0 + q * 6; i < Math.min(r.i1, i0 + q * 6 + 6); i++) { l = Math.min(l, B[i * 6 + a]); h = Math.max(h, B[i * 6 + 3 + a]); } GB[k * 6 + a] = l; GB[k * 6 + 3 + a] = h; } }
     r.starts = new Int32Array(c); r.counts = new Int32Array(c); r.n = -1; r.s0 = r.s1 = -1; r.w = I ? I.BYTES_PER_ELEMENT : 1; r.i = !!I; r.ok = true; this.made++; this.pieces += c;
   }
   stats() { return { made: this.made, pieces: this.pieces, waiting: this.todo.length + !!this.job }; }
