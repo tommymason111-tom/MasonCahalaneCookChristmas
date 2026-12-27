@@ -1,2 +1,41 @@
 sh1 19s SAYS sharper: strips could not be checked
 sh1 160s in {"made":130,"pieces":2870,"waiting":0} headset true
+sh1 302s the shadow's 1024 across, its count to begin with {"skips":36,"draws":2834,"house":29,"loose":48,"added":45,"inHouse":71,"inLoose":40,"moving":5,"one":{"shapes":0,"inside":0,"alone":0,"draws":0,"skips":0},"lists":0}
+sh1 302s garden
+      left out: 109 pictures, drawn 109, house 3, loose 4, added 4
+      all of it: 124 pictures, drawn 124, loose 1, added 9
+      left out: 133 pictures, drawn 133, loose 1, added 1
+      all of it: 141 pictures, drawn 141, loose 1, added 1
+sh1 302s    garden 0: 0 dots of the shadow different from one drawn from nothing (most 0), 127967 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    garden 1: 0 dots of the shadow different from one drawn from nothing (most 0), 127975 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    garden 2: 0 dots of the shadow different from one drawn from nothing (most 0), 127982 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    garden 3: 0 dots of the shadow different from one drawn from nothing (most 0), 127974 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s lounge
+      left out: 106 pictures, drawn 106, loose 1, added 1
+      all of it: 139 pictures, drawn 139
+      left out: 134 pictures, drawn 134, added 2
+      all of it: 133 pictures, drawn 133
+sh1 302s    lounge 0: 0 dots of the shadow different from one drawn from nothing (most 0), 128173 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    lounge 1: 0 dots of the shadow different from one drawn from nothing (most 0), 128167 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    lounge 2: 0 dots of the shadow different from one drawn from nothing (most 0), 128170 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    lounge 3: 0 dots of the shadow different from one drawn from nothing (most 0), 128165 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s front
+      left out: 125 pictures, drawn 125, loose 1, added 2
+      all of it: 109 pictures, drawn 109, loose 1, added 2
+      left out: 121 pictures, drawn 121, loose 1, added 1
+      all of it: 104 pictures, drawn 104, loose 1, added 1
+sh1 302s    front 0: 0 dots of the shadow different from one drawn from nothing (most 0), 128217 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    front 1: 0 dots of the shadow different from one drawn from nothing (most 0), 128227 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    front 2: 0 dots of the shadow different from one drawn from nothing (most 0), 128230 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    front 3: 0 dots of the shadow different from one drawn from nothing (most 0), 128222 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s kitchen
+      left out: 96 pictures, drawn 96
+      all of it: 80 pictures, drawn 80, added 1
+      left out: 91 pictures, drawn 91
+      all of it: 85 pictures, drawn 85, added 1
+sh1 302s    kitchen 0: 0 dots of the shadow different from one drawn from nothing (most 0), 128132 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    kitchen 1: 0 dots of the shadow different from one drawn from nothing (most 0), 128123 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    kitchen 2: 0 dots of the shadow different from one drawn from nothing (most 0), 128133 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s    kitchen 3: 0 dots of the shadow different from one drawn from nothing (most 0), 128123 dots have something in them; drawn from nothing: {"drawn":1,"house":1,"loose":1}
+sh1 302s at the end {"skips":52,"draws":5282,"house":51,"loose":88,"added":74,"inHouse":71,"inLoose":35,"moving":10,"one":{"shapes":0,"inside":0,"alone":0,"draws":0,"skips":0},"lists":0}
+sh1 302s PROBLEMS 1 warning sharper: strips could not be checked
