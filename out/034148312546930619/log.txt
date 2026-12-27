@@ -24,3 +24,13 @@ soloMT_iphone 200s 2. sandybay all ready behind the menu: pictures and shapes 37
 soloMT_iphone 200s       clocks 4, ears 52, sounds going 0
 soloMT_iphone 211s 3. tewkes all ready behind the menu: pictures and shapes 272 MB (most 428; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 44 + 194, whole browser 1409 (main 157, zygote 6+6, gpu-process 587, renderer 573, utility 67+13); pictures 181 shapes 261 shaders 96 (on the chip 331), page bits 2995; still held: none
 soloMT_iphone 211s       clocks 4, ears 52, sounds going 0
+soloMT_iphone 269s in at tewkes after 0.6 s, till all its pictures are in: pictures and shapes 759 MB (most 759; bmp 0, cv 53, tex 559, rb 46, buf 102), page's own 71 + 324, whole browser 3794 (main 347, zygote 7+7, gpu-process 2557, renderer 785, utility 73+18); pictures 422 shapes 468 shaders 208 (on the chip 443), page bits 3147; still held: 3 XM, 3 room, 3 scene, 3 physics, 3 player, 3 items
+soloMT_iphone 269s       clocks 3, ears 57, sounds going 1
+soloMT_iphone 269s       every since: -1 js/xmas/main.js:145:82 < new Promise (<anonymous>)
+soloMT_iphone 269s       ears since: +1 hookWake (js/audio.js:36:12) < initAudio (js/audio.js:42:3) ; +3 hookWake (js/audio.js:37:67) < initAudio (js/audio.js:42:3) ; +1 Screen.make (js/xmas/hero/screen.js:39:133) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:177) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:219) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Trunk.put (js/xmas/hero/trunk.js:17:63) ; +1 Trunk.put (js/xmas/hero/trunk.js:17:192) ; -1 ahead (js/xmas/ahead.js:27:117) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:27:162) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:30:248) < async js/xmas/main.js:104:12 ; -1 js/xmas/main.js:107:56
+soloMT_iphone 269s       loops since: +1 Carols.sound (js/xmas/carols.js:68:162) < Carols.bell (js/xmas/carols.js:74:42)
+soloMT_iphone 269s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+soloMT_iphone 269s    ! warning WebGL: INVALID_VALUE: getProgramParamter: attempt to use a deleted object
+soloMT_iphone 269s PROBLEMS 14 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning WebGL: INVALID_VALUE: getProgramParamter: attempt to use a deleted object
