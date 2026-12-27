@@ -7,3 +7,4 @@ G2y 121s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 1257 usua
 G2y 153s new in 149 shaders, quality medium, headset true, version 2.129.0
 G2y 153s new opened after 31.4 s
 G2y 173s new FIRST 20 s, turning pictures 663 usual 14.9 one in 20 28.1 one in 100 39.2 worst 62 59 47 over 13.9 60.8% over 25 52 | gaps one in 100 73.2 worst 93
+G2y 193s new GARDEN 20 s, turning pictures 835 usual 10.3 one in 20 18.4 one in 100 25.7 worst 54 54 36 over 13.9 18.6% over 25 10 | gaps one in 100 54.8 worst 70

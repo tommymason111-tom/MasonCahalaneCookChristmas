@@ -1,1 +1,47 @@
 se1t 16s SAYS sharper: strips could not be checked
+se1t 68s in in at 38132, shadow pictures 1053
+se1t 68s house again 18, loose 6, added 18
+se1t 68s   12775 (not in yet) watching 0+0: 
+se1t 68s   19900 (not in yet) HOUSE 1+81: 
+se1t 68s   20374 (not in yet) added 2+0: stood, stood
+se1t 68s   20396 (not in yet) HOUSE 3+82: stood, stood
+se1t 68s   20618 (not in yet) HOUSE 1+81: stood, stood
+se1t 68s   21091 (not in yet) added 1+0: stood
+se1t 68s   21100 (not in yet) HOUSE 2+81: stood
+se1t 68s   21106 (not in yet) HOUSE 4+82: stood
+se1t 68s   21121 (not in yet) HOUSE 1+87: stood, stood, stood
+se1t 68s   21450 (not in yet) loose 5+83: stood, stood, stood, stood, stood
+se1t 68s   21461 (not in yet) HOUSE 2+85: stood, stood, stood, stood
+se1t 68s   21870 (not in yet) HOUSE 1+81: the plants
+se1t 68s   22868 (not in yet) added 0+1: mover-batch[batch]
+se1t 68s   22883 (not in yet) loose 2+84: mover-batch[batch]
+se1t 68s   23246 (not in yet) HOUSE 2+82: car captur
+se1t 68s   23546 (not in yet) HOUSE 2+82: car ecosport
+se1t 68s   23553 (not in yet) HOUSE 2+82: car juke
+se1t 68s   23560 (not in yet) HOUSE 1+81: car bmw
+se1t 68s   24502 (not in yet) added 18+18: stood, stood, stood, stood
+se1t 68s   34060 (not in yet) HOUSE 1+81: stood, stood, stood, stood, stood
+se1t 68s   34079 (not in yet) added 0+3: (MeshPhongMaterial 4128), (MeshPhongMaterial 2100), (MeshPhongMaterial 266)
+se1t 68s   34183 (not in yet) loose 1+81: (MeshPhongMaterial 4128), (MeshPhongMaterial 2100), (MeshPhongMaterial 266)
+se1t 68s   35134 loose 19+93: (things 185), (things 185), (things 185), (things 185), (things 185)
+se1t 68s   36007 HOUSE 1+75: stood, stood, stood, stood, stood
+se1t 68s   36568 loose 20+90: (things 2327)
+se1t 68s   36668 HOUSE 20+90: car captur
+se1t 68s   36771 HOUSE 19+90: car ecosport
+se1t 68s   36945 added 1+0: car juke
+se1t 68s   37083 HOUSE 19+90: car juke
+se1t 68s   37159 added 1+0: car bmw
+se1t 68s   37278 HOUSE 19+90: car bmw
+se1t 68s   37812 loose 19+87: (MeshLambertMaterial 24), (MeshLambertMaterial 24), (MeshLambertMaterial 24)
+se1t 68s   40990 added 0+3: mover-batch[batch], mover-batch[batch], mover-batch[batch]
+se1t 68s   41069 added 0+2: car captur[lots], car ecosport[lots]
+se1t 68s   41339 added 6+0: (MeshLambertMaterial 24), (MeshLambertMaterial 496), (MeshLambertMaterial 496), (MeshLambertMaterial 24)
+se1t 68s   41394 added 6+0: (MeshLambertMaterial 5), (MeshLambertMaterial 24), (MeshLambertMaterial 49), (MeshLambertMaterial 24)
+se1t 68s   41442 added 6+0: (MeshLambertMaterial 18), (MeshLambertMaterial 174), (MeshLambertMaterial 12), (MeshLambertMaterial 24)[lots]
+se1t 68s   41488 added 6+0: (MeshLambertMaterial 6), (MeshLambertMaterial 3), (MeshLambertMaterial 3), (MeshLambertMaterial 12)
+se1t 68s   41531 added 6+0: (MeshLambertMaterial 3), (MeshLambertMaterial 3), (MeshLambertMaterial 102), (MeshLambertMaterial 27)
+se1t 68s   41582 added 6+0: (MeshBasicMaterial 18), (MeshBasicMaterial 24), (MeshLambertMaterial 84), (MeshBasicMaterial 18)
+se1t 68s   41630 added 6+0: tewkes out-1,0, tewkes out1,0, tewkes out0,1, tewkes out1,1
+se1t 68s   41682 added 6+0: tewkes out1,-1, (MeshLambertMaterial 216), (MeshLambertMaterial 144), (MeshLambertMaterial 96)
+se1t 68s   41733 added 4+0: (MeshLambertMaterial 144), (MeshLambertMaterial 72), (MeshLambertMaterial 216), (MeshLambertMaterial 216)
+se1t 68s PROBLEMS 1 warning sharper: strips could not be checked
