@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { LIST as SB } from './sandybay_mirrors.js';
 import { LIST as TW, SC } from './tewkes_mirrors.js';
 import { D as PLAN } from './tewkes_plan.js';
-import { shaders } from '../early.js';
+import { shaders } from '../early.js'; import { whole } from '../sunview.js';
 import { onLeave, picture, favour } from '../pace.js'; import { piecemeal } from '../piecemeal.js'; import { whenFree } from '../handsfull.js';
 import { Me } from '../xmas/me.js';
 
@@ -163,7 +163,8 @@ export class GlassLive {
     let tris = 0; for (const t of this.now) { const D = t.userData, s = D.src; { const G = this.shape(D, s); if (t.geometry !== G) t.geometry = G; } t.material = this.skin(s.material); if (!this.ok(t)) continue; let v = true; for (let o = s; o; o = o.parent) { if (!o.visible) { v = false; break; } if (o === D.top) break; } t.visible = v; if (!v) continue;
       if (D.shift) { s.updateWorldMatrix(true, false); const M = D.own || (D.own = new THREE.Matrix4()); if (t.matrixWorld !== M) { M.determinant = () => (s.matrixWorld.determinant() < 0 ? 1 : -1); t.matrixWorld = M; } M.copy(s.matrixWorld); M.elements[12] += D.shift.x; M.elements[13] += D.shift.y; M.elements[14] += D.shift.z; }
       tris += count(t.geometry); }
-    if (this.dark) this.shade(me); this.tris = tris; this.root.visible = true; this.spent += (performance.now() - t0 - this.spent) * 0.1; }
+    if (this.dark) this.shade(me); this.tris = tris; this.root.visible = true; whole();      // (whoever's behind you is in the glass, and the sun's shadow with them: all of it, not only what's in front of you)
+    this.spent += (performance.now() - t0 - this.spent) * 0.1; }
   // (the shape they're drawn with: yours as it is while you're close to, a lighter one from further off; everybody else's a step lighter, and lighter still when there's a crowd in there)
   // (and with a suit just gone on, his own clothes till the suit's ready to be drawn in there: under it there's only his head and his hands)
   shape(D, s) { const g = s.geometry, r = D.rag, q = r && r.qlod; if (D.dog) return D.dog; if (r && r.suited && s === r.mesh) { const t = this.twins.get(r.suited.k); if (!t || !t.userData.ok) return r.suited.was || g; } if (r && r.suited && r.suited.glass && D.of === this.me) { const L = r.suited.glass, i = this.mine ?? -1; if (s === r.suited.k) return L.k[i + 1] || g; if (s === r.mesh) return L.h[i + 1] || g; } if (!q || s !== r.mesh || r.suited || !q.glass) return g; return D.pick < 0 ? q.base : q.glass[D.pick] || g; }

@@ -7,7 +7,7 @@
 //   l.step(n) -> true when it's done          a bit more of it: n is about how many things (somebody's a dozen)
 //   l.stop()                                  never mind that one
 import * as THREE from 'three';
-import { Walls } from '../../occlude.js';
+import { Walls } from '../../occlude.js'; import { whole } from '../../sunview.js';
 
 const NONE = [], NOP = () => {}, _m = new THREE.Matrix4(), _p = new THREE.Vector3(), TRI = 5500;      // (TRI: this many triangles count as one more thing)
 const inHouse = (o, scene) => { for (; o; o = o.parent) { if (!o.visible) return false; if (o === scene) return true; } return false; };
@@ -36,7 +36,7 @@ export class Lens {
     const e = this.n < this.L.length ? this.L[this.n] : (this.L[this.n] = { o: null, t: 0, ro: 0, m: 0, z: 0, c: 0 }); this.n++; _p.setFromMatrixPosition(o.matrixWorld); if (g.boundingSphere && !o.isSkinnedMesh) _p.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);
     e.o = o; e.t = see ? 1 : 0; e.ro = o.renderOrder; e.m = m.id; e.z = _p.distanceToSquared(this.eye0); e.c = (many ? M.length : 1) + t / TRI + (o.isSkinnedMesh ? 2 : 0); }
   step(n = 40) {
-    if (!this.on) return true; const L = this.L, now = this.now, had = this.had, kids = this.kids, first = this.at === 0; now.length = had.length = kids.length = 0; for (const l of this.lights) now.push(l); let c = 0;
+    if (!this.on) return true; if (!whole()) return false; const L = this.L, now = this.now, had = this.had, kids = this.kids, first = this.at === 0; now.length = had.length = kids.length = 0; for (const l of this.lights) now.push(l); let c = 0;
     while (this.at < this.n && c < n) { const e = L[this.at++]; c += e.c; if (!inHouse(e.o, this.scene)) continue; now.push(e.o); }      // (eaten, or put away, since it was listed)
     const last = this.at >= this.n; this.draw(now, first, last); this.stats.turns++; if (c > this.stats.most) this.stats.most = c; if (last) this.stop(); return last; }
   draw(now, first, last) {
