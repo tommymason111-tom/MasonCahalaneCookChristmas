@@ -1,0 +1,26 @@
+hswingL 5s SAYS sharper: strips could not be checked
+hswingL 14s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+hswingL 14s --- heli suit tinsel
+hswingL 17s on true line 8.6/8.0
+hswingL 17s held by the grip alone true false,true
+hswingL 23s climbed from 8.0 to 0.7 in 20 pulls, slips 0 really 0.8 | 7.3 4.8 2.6 0.8 biggest step 0.27 m, most push 33.2 on true
+hswingL 23s caught up: line 0.8/0.7 on true false,true spot 1.0,-1.7,0.1
+hswingL 23s skid is 0.7 m off his eye
+hswingL 23s one hand 1 true,false after 4 pictures, line gone true
+hswingL 24s hanging 1 his hand is 0.23 m off the skid, me -3.9 biggest step 0.20 m, most push 19.9
+hswingL 24s hand 1 along: both on 2 now on 1 z 0.6
+hswingL 25s hand 2 along: both on 2 now on 1 z 0.9
+hswingL 25s hand 3 along: both on 2 now on 1 z 1.2
+hswingL 27s swung about 3 s 1 biggest step 0.21 m, most push 42.5
+hswingL 35s    (let drop hands 0 -0.0,-0.0 line 0.9/0.9 state round  true false line on false Bar.release:22 < Tinsel.release:112 < Hero.guard:173)
+hswingL 35s let go: off it true falling 1.2 its speed kept 14.0 its 12.3
+hswingL 35s caught himself on a line true
+hswingL 36s --- jet suit tinsel
+hswingL 39s on true line 11.2/9.5
+hswingL 39s held by the grip alone true false,true
+hswingL 44s climbed from 9.5 to 1.5 in 18 pulls, slips 0 really 1.7 | 8.6 5.9 3.4 biggest step 0.52 m, most push 35.1 on true
+hswingL 44s jet: taken hold? 0 line still true on true
+hswingL 44s    (let  hands 0 -0.0,-0.0 line 1.7/1.5 state pass  true false line on true Grip.toss:38 < Grip.release:34 < Tinsel.release:112)
+hswingL 45s worst picture 13.6 ms, over 12: 1
+hswingL 45s off, left in the scene 0
+hswingL 45s PROBLEMS 1 warning sharper: strips could not be checked
