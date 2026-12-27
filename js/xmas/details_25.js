@@ -56,7 +56,10 @@ export function textCard(D, text, { w = 256, h = 128, bg = '#fffbe8', fg = '#222
     let size = parseInt(font.match(/(\d+)px/)[1]); const fam = hand ? '"Comic Sans MS", "Segoe Print", cursive' : font.replace(/^.*?\d+px\s*/, '');
     const wt = font.startsWith('bold') ? 'bold ' : '';
     const words = String(text).split(' '); let L = lines;
-    for (; size > 10; size -= 2) { g.font = wt + size + 'px ' + fam; L = []; let cur = ''; for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - pad * 2 && cur) { L.push(cur); cur = wd; } else cur = t; } L.push(cur); if (L.length * size * 1.15 <= h - pad * 2) break; }
+    // (every size used to be tried from the biggest down with every word measured, and each size is a fresh set of letters for the page to get ready: a few of these were most of a picture each. Now the words are measured once, and a size they're
+    // nowhere near fitting at is passed over)
+    const s0 = size; g.font = wt + s0 + 'px ' + fam; const W = words.map(wd => g.measureText(wd).width), gap = g.measureText(' ').width, no = (s) => { const k = s / s0 * 0.96, most = w - pad * 2; let n = 1, x = W[0] * k; for (let i = 1; i < W.length; i++) { const q = x + (gap + W[i]) * k; if (q > most && x) { n++; x = W[i] * k; } else x = q; } return n * s * 1.15 > h - pad * 2; };
+    for (; size > 10; size -= 2) { if (size > 12 && no(size)) continue; g.font = wt + size + 'px ' + fam; L = []; let cur = ''; for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - pad * 2 && cur) { L.push(cur); cur = wd; } else cur = t; } L.push(cur); if (L.length * size * 1.15 <= h - pad * 2) break; }
     L.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (L.length - 1) / 2) * size * 1.15));
   });
 }
@@ -114,18 +117,19 @@ export function turkeyModel(b) {
 
 // ================================================================ 2. THE TREE'S LIGHTS
 const MODES = ['STEADY', 'TWINKLE', 'CHASE', 'SLOW GLOW', 'FLASH', 'WAVES', 'OFF'];
-function treeLights(D) {
+function* treeLights(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const bulbs = [], halos = [], M4 = new THREE.Matrix4(), V = new THREE.Vector3();
-  D.scene.traverse(o => {
+  const all = []; D.scene.traverse(o => { if (o.isMesh && (o.isInstancedMesh || (o.geometry && o.geometry.isInstancedBufferGeometry))) all.push(o); });
+  for (const o of all) { yield 1;
     if (o.isInstancedMesh && o.instanceColor && !o.userData.details && !o.userData.lampBalls) { o.updateWorldMatrix(true, false);
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); V.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);
         if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) { const c = new THREE.Color(); o.getColorAt(i, c); bulbs.push({ m: o, i, c, y: V.y, a: Math.atan2(V.z - T.z, V.x - T.x) }); } } }
     const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor && o.material.uniforms && o.material.uniforms.uFlat && o.material.uniforms.uFlat.value === 0) { o.updateWorldMatrix(true, false);
       const P = g.attributes.iPos, C = g.attributes.iColor;
       for (let i = 0; i < g.instanceCount; i++) { if (g.attributes.iTo && g.attributes.iTo.getW(i) !== 1) continue; V.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) halos.push({ g, i, c: [C.getX(i), C.getY(i), C.getZ(i)], y: V.y }); } }
-  });
-  if (bulbs.length < 10) return 'no bulbs found on the tree';
+  }
+  yield 1; if (bulbs.length < 10) return 'no bulbs found on the tree';
   bulbs.sort((a, b) => a.y - b.y); const y0 = bulbs[0].y, y1 = bulbs[bulbs.length - 1].y;
   bulbs.forEach((b, k) => { b.k = k; b.u = (b.y - y0) / Math.max(0.1, y1 - y0); b.ph = Math.random() * TAU; b.half = k % 2; });
   let mode = D.place === 'tewkes' ? 1 : 0, ledT = 0; const meshes = new Set(bulbs.map(b => b.m)), hg = new Set(halos.map(h => h.g));
@@ -157,6 +161,7 @@ function treeLights(D) {
   if (fl && fl.update) { const base = fl.update.bind(fl); fl.update = (t) => { const k = fl._t; base(t); if (fl._t % 3 === 0 && fl._t !== k) dirty = true; apply(D.t); }; }
   D.tick(() => { if (!fl || !fl.update) apply(D.t); }, new THREE.Vector3(T.x, 1.2, T.z), 22);
   D.treeMode = () => MODES[mode];
+  yield 1;
   // THE PLUG AND THE CONTROLLER: a double socket on the wall nearest the tree, the plug in it, the flex down to the
   // floor and the little controller box (8 FUNCTIONS, a button, a red light) lying by the pot
   const fy = floorY(D, T.x, T.z);
@@ -167,7 +172,7 @@ function treeLights(D) {
     for (const off of [0.75, -0.75, 1.0, -1.0, 0.55, -0.55, 1.3, -1.3]) { const hx = w.x + tx * off, hz = w.z + tz * off; const h = D.map.wallRay(hx + w.nx * 0.3, fy + 0.32, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || D.room.indoors(h.x + h.nx * 0.15, h.z + h.nz * 0.15) !== tIn) continue;
       if (D.map.wallClear(h, 0.09, fy + 0.26, fy + 0.38, 0.06)) { sock = h; break; } }
     if (sock) break; }
-  const b = D.builder(); let box = null;
+  yield 1; const b = D.builder(); let box = null;
   if (sock) {
     const ry = Math.atan2(sock.nx, sock.nz), sy = fy + 0.32;
     if (!b.thing('xd-socket')) { b.box(0.146, 0.086, 0.01, 0, 0, 0.005, 0xf6f6f2);
@@ -360,7 +365,7 @@ function* drippingTap(D) {
   const tag = textCard(D, 'FIXED. DON\'T TOUCH. — PAUL', { w: 160, h: 96, bg: '#c9a46a', fg: '#2a1a0a', hand: true, font: 'bold 26px x' });
   b.geo(new THREE.CylinderGeometry(0.0008, 0.0008, 0.05, 3), 0xc9b48a, [nx + Math.sin(ax) * 0.02, ny - 0.04, nz + Math.cos(ax) * 0.02]);
   b.print(tag, 0.05, 0.03, [nx + Math.sin(ax) * 0.022, ny - 0.075, nz + Math.cos(ax) * 0.022], [0, ax, 0.12]); }
-  D.statics.add(b);
+  D.statics.add(b); yield 1;
   // his note, stuck to the splashback / window behind the tap if there's a wall there
   const w = wallsAround(D, nx, s.top + 0.25, nz, 0.7).sort((a, c) => a.d - c.d)[0];
   yield 1;
@@ -464,21 +469,21 @@ export function paperUV(D, k) {
       else if (kind === 'reindeer') { g.beginPath(); g.ellipse(x, y + 4, 8, 5, 0, 0, TAU); g.fill(); g.fillRect(x + 5, y - 6, 3, 8); g.fillRect(x - 6, y + 6, 2, 6); g.fillRect(x + 4, y + 6, 2, 6); }
       else { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); } } });
 }
-function wrapping(D) {
+function* wrapping(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const M = D.map, R = rng(D.place === 'tewkes' ? 31 : 17); let n = 0;
   const fy = floorY(D, T.x, T.z);
   const tIn = D.room.indoors(T.x, T.z), side = (x, z) => D.room.indoors(x, z) === tIn;      // (the tree's side of the wall, never out through the window)
   const floorNearStuff = (x, z) => { if (!side(x, z)) return false; for (let a = 0; a < TAU; a += 0.8) { const i = M.idx(x + Math.cos(a) * 0.35, z + Math.sin(a) * 0.35); if (i >= 0 && !M.isFloor(i)) return true; } return false; };
   // torn flat sheets (printed paper, creased), lying on the floor
-  for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
+  for (let k = 0; k < 4; k++) { yield 1; const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.32, 0.24, 0.02, { rad: 0.5, floorOnly: true, ry, inside: floorNearStuff, phase: R() * 6, anySide: true }); if (!sp) continue;
     const b = D.builder(); if (b.thing('xd-paper-' + ['stars', 'snow', 'stripe', 'deer'][k], [0, 0.001, 0])) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const uv = paperUV(D, k + 1), g = quadGeo(0.32, 0.24, uv), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.abs(Math.sin(x * 14 + y * 9)) * 0.008); } g.computeVertexNormals();
     g.rotateX(-Math.PI / 2); g.translate(0, 0.003, 0); b.tx.push(g); put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // ribbons curling across the floor, and stick-on bows
-  for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.6 + R() * 0.9;
+  for (let k = 0; k < 4; k++) { yield 1; const a = R() * TAU, r = 0.6 + R() * 0.9;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.24, 0.1, 0.03, { rad: 0.6, floorOnly: true, ry: R() * TAU, inside: side, anySide: true }); if (!sp) continue;
     const b = D.builder(), col = [0xd4af37, 0xc8102e, 0xc0c8d0, 0x2a8a4a][k], bx = k < 3 ? R() * 0.1 - 0.05 : 0; if (b.thing('xd-ribbon-' + (k + 1))) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(new THREE.Vector3(-0.12 + u * 0.24, 0.006 + Math.max(0, Math.sin(u * 9)) * 0.012 * (1 - u), Math.sin(u * 7 + k) * 0.035)); }
@@ -487,7 +492,7 @@ function wrapping(D) {
     put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // CRUMPLED BALLS of paper: they roll when anyone walks through them (a rustle)
   const balls = []; let ballGeo = null;
-  for (let k = 0; k < 7; k++) { const a = R() * TAU, r = 0.6 + R() * 1.0;
+  for (let k = 0; k < 7; k++) { yield 1; const a = R() * TAU, r = 0.6 + R() * 1.0;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.11, 0.11, 0.1, { rad: 0.6, floorOnly: true, mark: false, inside: side, anySide: true }); if (!sp) continue;
     const g = new THREE.IcosahedronGeometry(0.05, 1), p = g.attributes.position; const r2 = rng(k * 13 + 5);
     for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i); const s = 0.7 + r2() * 0.5; p.setXYZ(i, _v.x * s, _v.y * s * 0.85, _v.z * s); }
@@ -520,7 +525,7 @@ function* phones(D) {
   if (ct) sideSpots.unshift([ct.cx, ct.cz, 0.5]);
   const owners = D.place === 'tewkes' ? [1, 0, 3] : [0, 1, 6];
   const list = []; let si = 0;
-  for (const oi of owners) {
+  for (const oi of owners) { yield 1;
     let sp = null; for (let t = 0; t < sideSpots.length && !sp; t++) { const [x, z, rad] = sideSpots[(si + t) % sideSpots.length]; const fy0 = floorY(D, x, z); sp = D.map.place(x, z, 0.09, 0.17, 0.05, { rad, notFloor: true, lo: fy0 + 0.35, hi: fy0 + 1.15, ry: Math.random() * TAU, phase: Math.random() * 6 }); } si++;
     yield 1; if (!sp) continue;
     const [name, , accent] = MSGS[oi];

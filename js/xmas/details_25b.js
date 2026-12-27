@@ -95,7 +95,7 @@ function* makeString(D, h, half, Y, k0) {
   // the cards: each folded over the ribbon (the picture hanging on the room's side, the message behind), all in one mesh that
   // sways in the shader (each card about its own fold)
   const pos = [], uvs = [], piv = [], ph = [], nor = [];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; i++) { yield 1;
     const u = (i + 0.5) / n, s = (u - 0.5) * 2 * half * 0.92, py = Y - Math.sin(u * Math.PI) * 0.07 + 0.002;
     const P = new THREE.Vector3(h.x + tx * s + h.nx * 0.025, py, h.z + tz * s + h.nz * 0.025), w = 0.1, hh = 0.13, k = k0 + i;
     const front = cardArt(D, k); yield 1; const inside = cardInside(D, k), ang = 0.1 + (i % 3) * 0.03;
@@ -108,7 +108,7 @@ function* makeString(D, h, half, Y, k0) {
     }
     D.taps.add({ pos: P.clone().add(new THREE.Vector3(h.nx * 0.03, -0.06, h.nz * 0.03)), r: 0.07, onTap: () => { amps[i] = 0.5; toast(D, '💌 "' + CARD_FROM[k % CARD_FROM.length] + '"', 3.5); D.snd('rustle', P, 0.3); } }); yield 1;
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  yield 1; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('aPiv', new THREE.Float32BufferAttribute(piv, 3)); g.setAttribute('aPh', new THREE.Float32BufferAttribute(ph, 1));
   const amps = new Float32Array(n).fill(0.02), aAmp = new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3), 1); g.setAttribute('aAmp', aAmp);
   const perCard = pos.length / 3 / n;
@@ -463,14 +463,14 @@ function needles(D) {
 }
 
 // ================================================================ 24. DOORMATS
-function doormats(D) {
+function* doormats(D) {
   let n = 0; const M = D.map;
-  const mat = (x, z, y, ry, text, w = 0.7, d = 0.42, existing = false) => {
+  const mat = function* (x, z, y, ry, text, w = 0.7, d = 0.42, existing = false) { yield 1;
     const real = !existing && things.has('xd-doormat');      // (the coir mat's modelled: just its words are printed on it)
     const uv = print(D, 256, 154, (g, W, H) => { g.fillStyle = existing ? 'rgba(0,0,0,0)' : '#8a6a3e'; if (real) g.clearRect(0, 0, W, H); else g.fillRect(0, 0, W, H); if (!existing && !real) { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 40},20,0.35)`; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); } g.strokeStyle = '#3a2a14'; g.lineWidth = 8; g.strokeRect(8, 8, W - 16, H - 16); }
       g.fillStyle = '#2a1a0a'; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = text.split('\n'); let s = 40; g.font = `900 ${s}px Arial Black, Arial`; while (L.some(l => g.measureText(l).width > W - 40) && s > 14) { s -= 2; g.font = `900 ${s}px Arial Black, Arial`; }
       L.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (L.length - 1) / 2) * s * 1.1)); });
-    const b = D.builder(); if (real) b.thing('xd-doormat', [0, 0, 0], [0, 0, 0], w / 0.7); else if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : real ? 0.0182 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
+    yield 1; const b = D.builder(); if (real) b.thing('xd-doormat', [0, 0, 0], [0, 0, 0], w / 0.7); else if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : real ? 0.0182 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
   };
   // the front: a mat already there gets lettering on it; otherwise one's put down outside the door
   const fd = D.frontDoor || frontDoor(D);
@@ -478,55 +478,59 @@ function doormats(D) {
     let found = null; for (let r = 0; r < 0.5 && !found; r += 0.05) for (let a = 0; a < TAU; a += 0.4) { const x = ox + Math.cos(a) * r, z = oz + Math.sin(a) * r, i = M.idx(x, z); if (i < 0) continue; const c = M.col[i], R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255; const h = M.top[i] - M.floor[i];
       if (R > 140 && R < 200 && G > 110 && G < 160 && B > 60 && B < 120 && h > 0.005 && h < 0.04) { found = { x, z, y: M.top[i] }; break; } }
     const has = D.place === 'sandybay';      // (Sandy Bay's front mat already says WIPE YOUR FEET, MICHAEL)
-    if (found) mat(found.x, found.z, found.y + 0.0005, ry, 'OH NO,\nNOT YOU AGAIN', 0.66, 0.4, true);
-    else if (!has) { const sp = M.place(ox, oz, 0.72, 0.44, 0.03, { rad: 0.3, ry, floorOnly: false, tol: 0.006 }); if (sp) mat(sp.x, sp.z, sp.y, ry, 'NAN\'S HOUSE\nSHOES OFF · HUGS ON'); } }
+    if (found) yield* mat(found.x, found.z, found.y + 0.0005, ry, 'OH NO,\nNOT YOU AGAIN', 0.66, 0.4, true);
+    else if (!has) { const sp = M.place(ox, oz, 0.72, 0.44, 0.03, { rad: 0.3, ry, floorOnly: false, tol: 0.006 }); if (sp) yield* mat(sp.x, sp.z, sp.y, ry, 'NAN\'S HOUSE\nSHOES OFF · HUGS ON'); } }
   // the back door, the French doors / garden room doors: one each, on the floor outside (from the level's door anchors when it
   // gives them); a mat may lie where a door swings over it (it's flat), never in a keep-clear box
   const texts = ['WIPE YOUR PAWS,\nTEDDY', 'COME IN, THE\nKETTLE\'S ON', 'GO AWAY\n(UNLESS YOU\'VE GOT CHOCOLATE)'];
   const AD = D.room.anchors ? [D.room.anchors.frenchDoors, D.room.anchors.backDoor].filter(d => d && isFinite(d.x) && isFinite(d.inX)) : [];
   let ti = 0;
   for (const d of AD) { const ry = Math.atan2(-d.inX, -d.inZ), x = d.x - d.inX * 0.5, z = d.z - d.inZ * 0.5;
-    const sp = M.place(x, z, 0.7, 0.42, 0.03, { rad: 0.35, ry, tol: 0.008, allowSoft: true, anySide: true, inside: (xx, zz) => !D.room.indoors(xx, zz) }); if (sp) mat(sp.x, sp.z, sp.y, ry, texts[ti++ % texts.length]); }
+    const sp = M.place(x, z, 0.7, 0.42, 0.03, { rad: 0.35, ry, tol: 0.008, allowSoft: true, anySide: true, inside: (xx, zz) => !D.room.indoors(xx, zz) }); if (sp) yield* mat(sp.x, sp.z, sp.y, ry, texts[ti++ % texts.length]); }
   if (!AD.length) {
     const outsideDoors = (D.room.doors || []).filter(d => /garden room|french|back/i.test(d.name || '') && d.group);
     const spots = outsideDoors.map(d => worldPos(d.group, new THREE.Vector3()));
     for (const p of spots.slice(0, 2)) { if (D.room.indoors(p.x, p.z)) { let best = null; for (const [dx, dz] of [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]]) if (!D.room.indoors(p.x + dx, p.z + dz)) best = [dx, dz]; if (!best) continue; p.x += best[0]; p.z += best[1]; }
-      const ry = Math.random() < 0.5 ? 0 : Math.PI / 2, sp = M.place(p.x, p.z, 0.7, 0.42, 0.03, { rad: 0.5, ry, turns: true, tol: 0.006, allowSoft: true }); if (sp) mat(sp.x, sp.z, sp.y, sp.ry, texts[ti++ % texts.length]); } }
+      const ry = Math.random() < 0.5 ? 0 : Math.PI / 2, sp = M.place(p.x, p.z, 0.7, 0.42, 0.03, { rad: 0.5, ry, turns: true, tol: 0.006, allowSoft: true }); if (sp) yield* mat(sp.x, sp.z, sp.y, sp.ry, texts[ti++ % texts.length]); } }
   return n ? true : 'no floor at the doors';
 }
 
 // ================================================================ 25. REFLECTIONS IN THE TV
 function reflections(D) {
   const r = D.game.renderer; if (!r) return 'no renderer';
-  const tv = D.room.quiz && D.room.quiz.tv; let n = 0;
+  const tv = D.room.quiz && D.room.quiz.tv, SHINE = 0.32; let n = 0;
   // (the room seen from the glass: a little cube map, taken here, while the loading screen's up: the details are built there
   // now, and taking it the first time you came near stopped the game for a moment to draw the room six times)
   // (FASTER LOADING, perf agent: the little cube map is drawn the way the screen is (toned and in sRGB, flagged like a
   // headset's target), so it's drawn with the very shaders the screen already uses: before, the six faces needed a second,
   // linear copy of nearly every shader in the house built for them (~50 more, on the loading screen). The glass reads it
   // back to linear (envSrgb below))
-  const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); };
+  const envAt = (p, glass) => { const m = glass.material; m.reflectivity = 0; const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); m.reflectivity = SHINE; };
     // (and it's taken once the loading screen has built every shader and sent every picture (main.js afterWarm), so the six
     // faces draw straight away rather than each one stopping to build what it needs)
     // (GET IN SOONER: the details are built while you're playing now, so the six faces are drawn one at a time, a few frames apart, not
     // all at once: one glass, then the next, once everything else is in, so what they show is the finished room)
     // (and for a headset they're drawn behind the hallway, before the door opens: main.js, rehearse. Each is the whole house once more)
-    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, wait = 30;
-      const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(); }), go = () => { D.mirror = rt; wait = 3; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
+    // (its shadows are the ones the last picture had, a sixtieth of a second old. Everything that casts one was being drawn all over again for each bit, near enough a third of what it took)
+    // (if they aren't done by the time you're in, nobody can see them till the telly's switched off, so that's when: a quarter of one at a time, the same picture dot for dot, but only what's in that quarter is drawn for it. The glass is plain
+    // black for that second, and then the room comes up in it. They used to be drawn in your first minute, whatever you were doing, telly on or not, and they were most of the late pictures there were)
+    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, q = 0, wait = 2, some = false;
+      const u = D.tick((dt) => { if (f > 5) { m.reflectivity = Math.min(SHINE, m.reflectivity + dt * SHINE); if (m.reflectivity === SHINE) u.on = false; return; } if (!glass.visible) { if (some) { some = false; D.mirror = null; } return; } if (!some) { f = q = 0; wait = 2; some = true; } if (!D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(true); }),      // (from the start each time it's switched off till it's whole, so it's never half one moment and half another)
+        go = (bit = false) => { const cam = cc.children[f], N = 32, x = q % 2 * N, y = (q >> 1) * N, last = !bit || q === 3; let left = false; D.mirror = rt; wait = 1; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
         const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
-        r.xr.enabled = false; if (f < 5) rt.texture.generateMipmaps = false; r.setRenderTarget(rt, f, 0); const mw = D.scene.matrixWorldAutoUpdate; D.scene.matrixWorldAutoUpdate = false; try { r.render(D.scene, cc.children[f]); } finally { D.scene.matrixWorldAutoUpdate = mw; } rt.texture.generateMipmaps = gm;      // (where everything is was worked out for the picture you've just had: not again for this)
-       
-        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; } if (++f > 5) { u.on = false; D.mirror = null; } };
+        r.xr.enabled = false; if (f < 5 || !last) rt.texture.generateMipmaps = false; if (bit) { cam.setViewOffset(64, 64, x, y, N, N); rt.viewport.set(x, 64 - N - y, N, N); rt.scissor.copy(rt.viewport); rt.scissorTest = true; } const sm = r.shadowMap, cast = sm.render; if (bit && D.room.sun && D.room.sun.shadow && D.room.sun.shadow.map) sm.render = () => {}; r.setRenderTarget(rt, f, 0); const mw = D.scene.matrixWorldAutoUpdate; D.scene.matrixWorldAutoUpdate = false; try { r.render(D.scene, cam); } finally { sm.render = cast; D.scene.matrixWorldAutoUpdate = mw; }      // (where everything is was worked out for the picture you've just had: not again for this)
+        rt.texture.generateMipmaps = gm; if (bit) { cam.clearViewOffset(); rt.viewport.set(0, 0, 64, 64); rt.scissor.set(0, 0, 64, 64); rt.scissorTest = false; }
+        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; left = true; } if (!last && !left) { q++; return; } q = 0; if (++f > 5) { D.mirror = null; if (!bit) { u.on = false; m.reflectivity = SHINE; } } };
       (D.mirrors || (D.mirrors = [])).push(() => { if (f > 5) return false; go(); wait = 60; return true; }); };
     if (D.game.afterWarm) D.game.afterWarm.push(snap); else faces(); return rt.texture; };
   const envSrgb = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_fragment>', THREE.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]*;)/, '$1 envColor = sRGBTransferEOTF( envColor );')); }; m.customProgramCacheKey = () => 'xm-envsrgb'; return m; };
   if (tv) {
     const ry = tv.ry || 0, nx = Math.sin(ry), nz = Math.cos(ry), c = new THREE.Vector3(tv.x + nx * 0.006, tv.y, tv.z + nz * 0.006);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), envSrgb(new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: 0.32, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 })));
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), envSrgb(new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: SHINE, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 })));
     glass.position.copy(c); glass.rotation.y = ry; glass.visible = false; glass.userData.details = true; D.scene.add(glass);
-    try { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); } catch (e) {}
+    try { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5), glass); } catch (e) {}
     let on = true, babT = 2, stT = 30;
-    D.taps.add({ pos: c, r: Math.min(tv.w || 1.2, tv.h || 0.7) * 0.5, reach: 6, onTap: () => { on = !on; if (!on && !glass.material.envMap) { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); glass.material.needsUpdate = true; } glass.visible = !on; D.snd('click', c, 0.6); toast(D, on ? '📺 TV on' : '📺 TV off (look: you can see the room in it)', 2.5); if (on) D.snd('tvSting', c, 0.4); } });
+    D.taps.add({ pos: c, r: Math.min(tv.w || 1.2, tv.h || 0.7) * 0.5, reach: 6, onTap: () => { on = !on; if (!on && !glass.material.envMap) { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5), glass); glass.material.needsUpdate = true; } glass.visible = !on; D.snd('click', c, 0.6); toast(D, on ? '📺 TV on' : '📺 TV off (look: you can see the room in it)', 2.5); if (on) D.snd('tvSting', c, 0.4); } });
     D.tick((dt) => { D.tvOn = on; if (!on) return; if ((babT -= dt) < 0) { babT = 1.4 + Math.random() * 1.6; if (D.near(c, 7)) D.tvBabble(c, 0.25); } if ((stT -= dt) < 0) { stT = 40 + Math.random() * 40; if (D.near(c, 7)) D.snd('tvSting', c, 0.25); } }, c, 9);
     n++;
   }

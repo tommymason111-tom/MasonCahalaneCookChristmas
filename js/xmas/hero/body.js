@@ -3,7 +3,7 @@
 // Worked out before the player's own update, so the hands you see, and what's in them, are always where you've got to.
 //   In the headset only the room moves: never the way you're looking, never a tilt, and speeding up and slowing down are eased. Really leaning and stepping still work in the air
 import * as THREE from 'three';
-import { Tops } from './tops.js'; import { Street, FLY as ALONG } from './street.js';
+import { slowly } from '../../pace.js'; import { Tops } from './tops.js'; import { Street, FLY as ALONG } from './street.js';
 const V = () => new THREE.Vector3(), _h = V(), _d = V(), _a = V(), _b = V(), _e = V(), _x = V(), _o = { d: 0, nx: 0, ny: 0, nz: 0 }, _at = { x: 0, z: 0 }, _r = {}, clamp = THREE.MathUtils.clamp, STILL = () => {}, NONE = 1e-9;
 const G = 9.8, HEAD = 0.14, WIDE = 0.24, STEP = 0.2, QUICK = 1.55, LEAP = 7.6, LEAP_VR = 6.4, STRIDE = 0.45, SKY = 17, LOW = 1, ROOF = 4.4, swell = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x, 0, 1));      // (WIDE: how far off a wall he's kept. QUICK: how much faster he walks. LEAP: how hard he pushes off, m/s: about 3 m up, 2 in the headset. STRIDE: up a step or a slope without stopping. SKY: nothing's as high as this. LOW: this near the ground it's the game's own walls that stop him)
 export const FLY = { easy: 14, fast: 46, flat: 100 };      // (m/s: setting off, one fist, both: flight.js. Over the park; along Tewkes Road: street.js. body.FLY is whichever it is)
@@ -21,6 +21,8 @@ export class Body {
   get swift() { if (this.inside) return 5; const h = this.pos.y - this.floor(this.pos.x, this.pos.z), k = clamp(h / (this.room.park ? 14 : 10), 0, 1), s = k * k * (3 - 2 * k), low = this.room.park ? 26 : 15; return low + (this.FLY.flat * 1.15 - low) * s; }
   get ceiling() { return this.room.park ? 130 : 45; }
 
+  // (how high everything is, before the first time he's in one: hero.js warm)
+  ahead() { if (!this.tops) this.tops = new Tops(this.room); return slowly(this.tops.ahead()); }
   // ---------------------------------------------------------------- a suit's on, or it's off
   on() { if (this.live) return; this.live = true; if (!this.street) { this.street = new Street(this.H); if (!this.room.park) this.FLY = ALONG; } this.street.on(); if (!this.tops) this.tops = new Tops(this.room); this.fresh = true; this.own = false; this.air = 'walk'; this.vel.set(0, 0, 0); const p = this.p; p.stride = QUICK; p.jump = () => this.H.jump(); this.stood(); }
   // (up in the air when it comes off: he's put down on the ground under him, and never left on a roof. quick: he's into another one, and he stays where he is)

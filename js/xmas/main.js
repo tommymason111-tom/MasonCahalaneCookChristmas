@@ -71,7 +71,7 @@ import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newP
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, dropShaders, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
-import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
+import { floorTop } from './floortop.js'; import { nearDoor } from './doornear.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { press as pressHigh } from './stretch.js';      // (what's up high, for your hand)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
@@ -664,7 +664,7 @@ let traffic = null, trafficking = false; const wakeTraffic = () => { if (traffic
 const _dr = new THREE.Ray();
 const _dbox = new THREE.Box3(), _dpt = new THREE.Vector3();
 function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false; const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
-  for (const dr of room.doors) { const t = dr.rayHit(_dr); if (!(t < d - 0.03)) continue;
+  for (const dr of room.doors) { if (!nearDoor(dr, a, b)) continue; const t = dr.rayHit(_dr); if (!(t < d - 0.03)) continue;
     // (only if the hit really is on that door: some openers' rayHit answer for a door across the house)
     if (dr.group) { _dbox.setFromObject(dr.group).expandByScalar(0.12); if (!_dbox.containsPoint(_dr.at(t, _dpt))) continue; }
     return true; }
@@ -694,7 +694,7 @@ player.canGrabNow = (a, p, box = null) => { if (!reachable(a, p)) return false;
 player.canReach = (p) => reachable(player.head, p);
 // a door's handle, for a hand in the headset: not through a wall or another shut door
 function handleBlocked(a, b, own) { const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
-  for (const dr of room.doors) { if (dr === own || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
+  for (const dr of room.doors) { if (dr === own || !nearDoor(dr, a, b) || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
   if (d < 0.25) return false; _rb.copy(b).addScaledVector(_dr.direction, -0.12); return sweep(room, a, _rb, 0, _rs, true, b); }
 new Reach(game, { mode: () => mode, fling: SEL.mode === 'fling', doorBlocked: handleBlocked });
 // VR: a hand reaching for something: not through a wall (head to hand), and nothing between the hand and the thing
@@ -1265,7 +1265,7 @@ async function settle(p, last = false) {
   else hud.objective('');
   makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (antics) antics.stop(); else if (XM.allIn) calmly(wakeAntics, 400, () => W.dead); if (roam && XM.allIn) wakeTraffic(); if (roam && extras) { extras.dispose(); extras = game.extras = null; calmly(wakeExtras, 1500, () => W.dead); } if (roam) { if (hero) hero.dispose(); hero = game.hero = null; heroAsked = false; }      // (some of the surprises are only there in Free Roam)
 }
-function startDetails() { PM('details'); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
+function startDetails() { PM('details'); game.ownMs = () => (late() ? 99 : ownMs); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
 const bringing = (async () => {
   await pause();
   PM('family');
@@ -1284,7 +1284,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(() => import('./firsts.js').then(m => m.firsts(game, gone)).catch(e => console.warn('firsts', e)), 1200, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);

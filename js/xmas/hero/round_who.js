@@ -18,7 +18,7 @@ export class Who {
   // from the start: whoever's still on their way home from the last one is gone, and the helicopter turns round and comes back
   go() {
     const R = this.H.raid, A = R.army; for (const M of [...R.L]) { const f = M.f; if (!f.alive || (M.st !== 'leave' && f.st !== 'leave')) continue; if (f.kind === 'heli') { if (!f.doomed) { f.st = 'come'; f.sT = 0; } continue; } if (M.F !== R.F && M.A !== A) continue; if (this.H.fx) this.H.fx.dust(_a.copy(f.pos).setY(f.pos.y + 0.6), 12, 1); if (M.F === R.F) M.F.leave(f); else A.gone(M); }
-    this.wait.heli = this.wait.jet = this.wait.truck = 0; this.next = 3; this.lookT = 0; this.led = false; R.due.length = 0; R.came = 0; R.due.push({ k: 'walker', t: 0, easy: true, y: 21 }, { k: 'walker', t: 0.25, easy: true, y: 23 }, { k: 'flyer', t: 0.7, easy: true, y: 21 }); }
+    this.wait.heli = this.wait.jet = this.wait.truck = 0; this.next = 3; this.lookT = 0; this.k = -1; this.led = false; R.due.length = 0; R.came = 0; R.due.push({ k: 'walker', t: 0, easy: true, y: 21 }, { k: 'walker', t: 0.25, easy: true, y: 23 }, { k: 'flyer', t: 0.7, easy: true, y: 21 }); }
   // (the army's own part in it. It may still be being made, the very first time: then it's when it's ready)
   lead(A) { this.led = true; A.fresh(); A.on = true; A.due.push({ k: 'shield', t: 0.1 }, { k: 'swat', t: 0.4 }, { k: 'swat', t: 0.7 }); }
   update(dt) {
@@ -40,10 +40,10 @@ export class Who {
     const add = (x, y, z, nx, nz, w) => { const c = V().set(x, y, z); for (const s of w > 1.1 ? [-0.6, 0.6] : [0]) for (const d of [1.5, 2.1, 2.9]) { const X = x + nx * d - nz * s, Z = z + nz * d + nx * s; if (!R.open(X, Z)) continue; L.push({ x: X, z: Z, y: y + 0.35, at: V().set(X, 0, Z), c, see: false, by: null }); break; }
       for (const d of [3.7, 4.4]) { const X = x + nx * d, Z = z + nz * d; if (!R.open(X, Z)) continue; L.push({ x: X, z: Z, y: y + 0.6, at: V().set(X, 0, Z), c, see: false, by: null }); break; } };      // (and one more behind them)
     for (const q of N.windows || []) if (!q.frosted && q.name !== 'bath' && q.c && q.n) add(q.c.x, Math.max(q.c.y, 1.3), q.c.z, -q.n.x, -q.n.z, q.w || 1); for (const d of [...this.doors, N.frenchDoors]) if (d && d.nx != null) add(d.x, (d.y || 0) + 1.4, d.z, d.nx, d.nz, d.w || 1); }
-  // which of them he can see just now, from where he is; and which door's the nearest
+  // which of them he can see just now, from where he is; and which door's the nearest. (One window a picture, all the way round twice a second: all of them together was half a picture's worth)
   look(dt) {
-    const R = this.H.raid, B = this.H.body, e = this.H.g.player.head; if (!R.inside) { this.way = null; return; } if ((this.lookT -= dt) > 0) return; this.lookT = 0.5; if (this.home !== this.H.g.room || !this.spots.length) this.places();
-    let was = null, y = false; for (const p of this.spots) { if (p.c !== was) { was = p.c; _b.subVectors(p.c, e); const d = _b.length(); y = d < 0.6 || !B.ray(e, _b.divideScalar(d), Math.max(0.1, d - 0.45), HIT); } p.see = y; if (p.by && (!p.by.f.alive || p.by.post !== p || !R.L.includes(p.by))) p.by = null; }
+    const R = this.H.raid, B = this.H.body, e = this.H.g.player.head; if (!R.inside) { this.way = null; this.k = -1; return; } this.lookT -= dt; if (this.home !== this.H.g.room || (!this.spots.length && this.lookT <= 0)) { this.places(); this.k = -1; if (this.spots.length) return; } if (!(this.k >= 0)) { if (this.lookT > 0) return; this.lookT = 0.5; this.k = 0; }
+    const L = this.spots, c = L.length ? L[this.k].c : null; let y = false; if (c) { _b.subVectors(c, e); const d = _b.length(); y = d < 0.6 || !B.ray(e, _b.divideScalar(d), Math.max(0.1, d - 0.45), HIT); } for (; this.k < L.length && L[this.k].c === c; this.k++) { const p = L[this.k]; p.see = y; if (p.by && (!p.by.f.alive || p.by.post !== p || !R.L.includes(p.by))) p.by = null; } if (this.k < L.length) return; this.k = -1;
     let b = null, bd = 1e9; for (const d of this.doors) { const q = Math.hypot(d.x - e.x, d.z - e.z); if (q < bd) { bd = q; b = d; } } this.way = b && bd > 1 ? this.out : null; if (b) this.out.f.pos.set(b.x, (b.y || 0) + 1, b.z); }
   post(M) {
     const p = M.f.pos, m = M.post; if (m && m.by === M && (m.see || M.postT > this.Q.t)) return m; let b = null, bd = 1e9; for (const q of this.spots) { if (q.by && q.by !== M) continue; const d = Math.hypot(q.x - p.x, q.z - p.z) + (q.see ? 0 : 60) - (q === m ? 2 : 0); if (d < bd) { bd = d; b = q; } } if (m && m.by === M) m.by = null; M.post = b; M.postT = this.Q.t + 2.5; if (b) b.by = M; return b; }

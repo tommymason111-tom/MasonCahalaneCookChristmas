@@ -358,18 +358,19 @@ export function rescueFood(game, dt) {
     const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && !o.heldBy && Math.hypot(o.pos.x - f.pos.x, o.pos.z - f.pos.z) < 0.07 && Math.abs(o.pos.y - f.pos.y) < 0.16));
     if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
     fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
-  const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) { if (s.t > 1.5 || !reachBit(game.room)) boxNext(game); return 0; } s.t = 2;
-  const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
-  let n = 0;
-  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
+  const s = game.__nhRescue || (game.__nhRescue = { t: 2, i: -1 });
+  // (all of it's looked over every two seconds, a few bits to a picture)
+  if (s.i < 0) { if ((s.t -= dt) > 0) { if (s.t > 1.5 || !reachBit(game.room)) boxNext(game); return 0; } s.t = 2; s.i = game.items.items.length - 1; }
+  const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) { s.i = -1; return 0; }
+  for (let i = Math.min(s.i, items.items.length - 1), to = Math.max(0, i - 5); (s.i = i) >= to; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
     if (room.park && room.park.club && room.park.club.near && room.park.club.inside(it.pos.x, it.pos.z)) continue;      // (in the clubhouse, with you there: it stays where it landed till you've gone)
     if (room.park && room.park.pool && room.park.pool.keeps(it.pos.x, it.pos.z)) continue;      // (on the bottom of the pool with the plug out)
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
-      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; return 1; }      // (one to a picture: finding it a place is a good look round)
+      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; s.i = -1; return 1; }      // (one to a picture: finding it a place is a good look round)
     if (itemReachable(room, it) && !(inKeepClear(room, it.pos, 0) && !nearFixedSpot(room, it.pos) && !it.thrownByPlayer)) continue;
-    const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; return 1; }
-  return n;
+    const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; s.i = -1; return 1; }
+  return 0;
 }
 
 // ---------------------------------------------------------------- the ragdoll pose helpers (as habits.js)

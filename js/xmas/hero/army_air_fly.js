@@ -6,13 +6,13 @@ const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _d = V(), _n 
 const may = (A, f) => { const Y = A.H.raid.army; if (A.H.raid.spent || A.H.raid.inside || !A.H.on) return false; return !(Y && Y.may) || !!Y.may(f); };
 const set = (f, st) => { f.st = st; f.sT = 0; };
 export const upright = (f) => f.q.setFromEuler(_e.set(f.pitch, f.yaw, f.roll));
-// (the highest thing under it, looked at a few times a second)
-function under(A, f, x, z, r, dt) { if ((f.lookT = (f.lookT || 0) - dt) > 0) return f.low; f.lookT = 0.12; const B = A.H.body; let h = B.top(x, z); for (let i = 0; i < 6; i++) { const a = i * 1.047; h = Math.max(h, B.top(x + Math.sin(a) * r, z + Math.cos(a) * r)); } return f.low = f.low == null ? h : h > f.low ? h : f.low + (h - f.low) * 0.3; }
+// (the highest thing under it, looked at a few times a second. Not in the very picture it turns up in, which has enough to do: it's far off and high up then)
+function under(A, f, x, z, r, dt) { if ((f.lookT = (f.lookT || 0) - dt) > 0) return f.low ?? -99; f.lookT = 0.12; const B = A.H.body; let h = B.top(x, z); for (let i = 0; i < 6; i++) { const a = i * 1.047; h = Math.max(h, B.top(x + Math.sin(a) * r, z + Math.cos(a) * r)); } return f.low = f.low == null ? h : h > f.low ? h : f.low + (h - f.low) * 0.3; }
 
 // ---------------------------------------------------------------- where it comes from
 export function start(A, f, x, z) {
   const e = A.H.eye, l = Math.atan2(A.H.look.x, A.H.look.z), bd = A.H.body; f.to.set(x ?? e.x, 0, z ?? e.z); f.asked = x != null;
-  if (f.kind === 'heli') { const a = l + rnd(-0.7, 0.7); f.pos.set(e.x + Math.sin(a) * 120, e.y + 30, e.z + Math.cos(a) * 120); f.yaw = a + Math.PI; f.vel.set(-Math.sin(a) * 20, 0, -Math.cos(a) * 20); f.dir = Math.random() < 0.5 ? 1 : -1; f.cool = 3; f.lowT = rnd(9, 13); set(f, 'come'); f.spin = 1; }
+  if (f.kind === 'heli') { const a = l + rnd(-0.7, 0.7); f.pos.set(e.x + Math.sin(a) * 120, e.y + 30, e.z + Math.cos(a) * 120); f.yaw = a + Math.PI; f.vel.set(-Math.sin(a) * 20, 0, -Math.cos(a) * 20); f.dir = Math.random() < 0.5 ? 1 : -1; f.cool = 3; f.lowT = rnd(9, 13); f.lookT = 0.06; set(f, 'come'); f.spin = 1; }
   else if (f.kind === 'jet') { f.pos.set(e.x, e.y + 32, e.z); aimPass(A, f); const L = f.line; f.pos.set(L.x - L.dx * 170, e.y + 34, L.z - L.dz * 170); f.yaw = Math.atan2(L.dx, L.dz); f.sp = 46; set(f, 'pass'); f.hot = 1; }
   else { if (!f.asked && !A.spot(f.to, 2.4, 8, 15)) f.to.set(e.x + Math.sin(l) * 9, 0, e.z + Math.cos(l) * 9); f.yaw = Math.atan2(e.x - f.to.x, e.z - f.to.z) + rnd(-0.9, 0.9); f.pos.set(f.to.x, bd.floor(f.to.x, f.to.z) + 46, f.to.z); f.vel.set(0, -12, 0); f.open3 = 0; f.back = f.front = 0; f.cool = 2.5; set(f, 'drop'); } upright(f); }
 

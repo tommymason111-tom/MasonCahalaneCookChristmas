@@ -58,7 +58,7 @@ export function buildMore2(D, run) {
     D.taps.add({ pos: P, r: 0.16, onTap: () => { on = !on; set(); D.snd('click', P, 0.6); } }); lampTop = { g, y: real ? LAMP_SHADE + 0.216 : 0.488 }; return true; });
   run('M43', 'Christmas cards stood on the side (tap to open)', function* () { const s = yield* spot(D, [A.lounge && [...A.lounge, 2.8], ...side], 0.4, 0.12, 0.2, { lo: 0.5, hi: 1.4, hard: true }); if (!s) return 'no room';
     const grp = new THREE.Group(); grp.position.set(s.x, s.y, s.z); grp.rotation.y = s.ry; D.scene.add(grp); const cards = [];
-    for (let i = 0; i < 3; i++) { const k = 3 + i * 2, w = 0.1, h = 0.13, front = cardArt(D, k), ins = cardInside(D, k);
+    for (let i = 0; i < 3; i++) { const k = 3 + i * 2, w = 0.1, h = 0.13, front = cardArt(D, k); yield 1; const ins = cardInside(D, k); yield 1;
       const c = new THREE.Group(); c.position.set(-0.13 + i * 0.13, 0, (i % 2) * 0.02); c.rotation.y = (i - 1) * 0.15; grp.add(c);
       const back = new THREE.Group(); back.rotation.y = 0.45; c.add(back); const bb = D.builder(); bb.print(ins, w, h, [-w / 2, h / 2, 0.0006], [0, 0, 0]); bb.box(w, h, 0.001, -w / 2, h / 2, 0, 0xfbf8f0); back.add(bb.mesh(D.atlas));
       const fr = new THREE.Group(); fr.rotation.y = -0.45; c.add(fr); const fb = D.builder(); fb.print(front, w, h, [w / 2, h / 2, 0.0006], [0, 0, 0]); fb.print(ins, w, h, [w / 2, h / 2, -0.0006], [0, Math.PI, 0]); fr.add(fb.mesh(D.atlas));
@@ -155,10 +155,10 @@ export function buildMore2(D, run) {
     D.tick((dt) => { if (t <= 0) return; t -= dt; body.rotation.z = Math.sin(t * 14) * 0.25; body.rotation.y = Math.sin(t * 5) * 0.6; body.position.y = 0.03 + Math.abs(Math.sin(t * 14)) * 0.01; if (t <= 0) body.rotation.set(0, 0, 0); }, P, 8);
     D.taps.add({ pos: P, r: 0.1, onTap: () => { if (t > 0) return; t = 4.4; D.snd('tune', P, 0.55); } }); return true; });
   run('M53', 'a board game with dice (tap: roll)', function* () { const s = yield* spot(D, [A.table, A.ct, ...side], 0.42, 0.42, 0.06, { lo: 0.35, hi: 1.0 }); if (!s) return 'no room';
-    const board = print(D, 256, 256, (g, w, h) => { g.fillStyle = '#f4efe2'; g.fillRect(0, 0, w, h); const C = ['#c8102e', '#2a8a3a', '#e8c020', '#1e5ac8']; const q = w / 15;
+    const mono = things.size('monopoly'), board = mono ? null : print(D, 256, 256, (g, w, h) => { g.fillStyle = '#f4efe2'; g.fillRect(0, 0, w, h); const C = ['#c8102e', '#2a8a3a', '#e8c020', '#1e5ac8']; const q = w / 15;
       [[0, 0], [9, 0], [9, 9], [0, 9]].forEach(([x, y], i) => { g.fillStyle = C[i]; g.fillRect(x * q, y * q, 6 * q, 6 * q); g.fillStyle = '#fff'; g.fillRect((x + 1) * q, (y + 1) * q, 4 * q, 4 * q); });
       g.strokeStyle = '#555'; for (let i = 0; i < 15; i++) for (let j = 6; j < 9; j++) { g.strokeRect(i * q, j * q, q, q); g.strokeRect(j * q, i * q, q, q); } g.fillStyle = '#1a1a1a'; g.font = 'bold 18px Georgia'; g.textAlign = 'center'; g.fillText('LUDO', w / 2, h / 2 + 6); });
-    const mono = things.size('monopoly'), b = D.builder(); if (mono) b.thing('monopoly', [0, 0, 0], [0, 0, 0], 0.41 / Math.max(mono[0], mono[2])); else { b.box(0.4, 0.008, 0.4, 0, 0.004, 0, 0x8a5a32); b.flat(board, 0.39, 0.39, 0, 0.0085, 0, 0); const R = rng(8);
+    const b = D.builder(); if (mono) b.thing('monopoly', [0, 0, 0], [0, 0, 0], 0.41 / Math.max(mono[0], mono[2])); else { b.box(0.4, 0.008, 0.4, 0, 0.004, 0, 0x8a5a32); b.flat(board, 0.39, 0.39, 0, 0.0085, 0, 0); const R = rng(8);
     for (let i = 0; i < 8; i++) { const c = [0xc8102e, 0x2a8a3a, 0xe8c020, 0x1e5ac8][i % 4]; b.cyl(0.008, 0.01, 0.022, -0.17 + R() * 0.34, 0.019, -0.17 + R() * 0.34, c, 10); b.sph(0.007, 0, 0, 0, c); } }
     put(D, b, s.x, s.y, s.z, s.ry);
     const pip = print(D, 384, 64, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 384, 64); g.fillStyle = '#111'; const L = [[[32, 32]], [[16, 16], [48, 48]], [[16, 16], [32, 32], [48, 48]], [[16, 16], [48, 16], [16, 48], [48, 48]], [[16, 16], [48, 16], [32, 32], [16, 48], [48, 48]], [[16, 16], [48, 16], [16, 32], [48, 32], [16, 48], [48, 48]]];

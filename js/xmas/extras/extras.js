@@ -34,7 +34,7 @@ export class Extras {
   async load() {
     if (this.o.app && this.o.app.ui) try { await this.ready(this.pop.make()); } catch (e) { console.warn('extras pop-up', e); }      // (the headset's card: made and sent to the chip now, not the moment it's wanted)
     for (const n of WHICH) { if (this.dead) return; try { const m = await import(`./${n}.js`); if (this.dead) return; if (!m.default) continue; const it = new m.default(this); it.id = n; if (it.load) await it.load(); if (this.dead) { it.dispose && it.dispose(); return; } this.all.push(it); this.by[n] = it; } catch (e) { console.warn('extras ' + n, e); }
-      await new Promise(r => setTimeout(r, 60)); }      // (one at a time, with room for a few pictures between)
+      await new Promise(r => setTimeout(r, 60)); await picture(); }      // (one at a time, with room for a few pictures between)
   }
   get calm() { const d = this.g.dream, D = this.o.driving; return !!((d && d.phase !== 'off') || (D && D.driving)); }
   near(x, z, r) { const h = this.g.player.head; return Math.hypot(h.x - x, h.z - z) < r; }
