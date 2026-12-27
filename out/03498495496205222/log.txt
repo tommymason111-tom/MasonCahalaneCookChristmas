@@ -1,9 +1,0 @@
-soloP1t 12s SAYS sharper: strips could not be checked
-soloP1t 31s old open 146 shaders, headset true
-soloP1t 73s new open 148 shaders, headset true
-soloP1t 176s == START old: usual 13.50 (thinking 4.60, drawing 8.90) one in 20 38.9 late 45.3% draws 272 triangles 1016k | new: usual 13.50 (thinking 4.40, drawing 9.10) one in 20 22.8 late 45.3% draws 270 triangles 987k | new minus old, each round: -2.8 -1.0 0.7 0.6 0.0 0.0
-soloP1t 230s == GARDEN old: usual 15.20 (thinking 4.90, drawing 10.30) one in 20 33.4 late 57.1% draws 232 triangles 720k | new: usual 13.00 (thinking 3.70, drawing 9.30) one in 20 33.2 late 45.9% draws 234 triangles 697k | new minus old, each round: 2.1 2.3 -3.3 -2.2 -2.9 1.3
-soloP1t 239s old suit on mighty, bad 7
-soloP1t 249s new suit on mighty, bad 7
-soloP1t 303s == SUIT old: usual 11.50 (thinking 4.10, drawing 7.40) one in 20 19.3 late 27.9% draws 258 triangles 848k | new: usual 11.90 (thinking 4.20, drawing 7.70) one in 20 21.6 late 30.6% draws 269 triangles 911k | new minus old, each round: -7.0 9.6 0.1 0.8 -3.4 0.0
-soloP1t 304s PROBLEMS 1 warning sharper: strips could not be checked
