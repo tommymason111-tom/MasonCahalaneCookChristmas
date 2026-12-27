@@ -1554,14 +1554,17 @@ async function chosen() {
 //  with no warning. One that's shut it in the last day starts afresh every time)
 async function readyAhead(pick) {
   const most = blackbox.lately() ? 0 : 2; let changes = 0; const afresh = (p) => { location.href = addressOf(p); };
+  // (how much of each picture it's given. Nobody touching the menu: most of two, as all that's moving on it (the snow, the lights) is moved by the browser, not by this page, and doesn't wait for it. From a tap or a swipe till just after what it did
+  //  has come in: half of one. It was half of one all the time, and nothing was done with the rest)
+  let touched = -1e9; const touch = () => { touched = performance.now(); }, TOUCH = ['pointerdown', 'click', 'touchmove', 'wheel', 'scroll', 'keydown', 'xm-pick'], bit = () => (performance.now() - touched < 400 ? 8 : 26); for (const k of TOUCH) addEventListener(k, touch, { capture: true, passive: true });
   let went = null, W = null; const wrong = () => { if (!W || W.off) return; W.off = W.dead = true; const p = went || PH.now(); line.guess(null); itsThis(p.place); callOff(true); W.sure(p); };      // (another house after all: it stops at its next step)
   PH.settled.then(p => { went = p; PM('go'); setPace(null); blackbox.begin([p.me, p.place, p.mode].join(' ')); W.early = false; if (changes >= most && (W.off || !sameHouse(p, W.pick))) { afresh(p); return; } if (W.off || !sameHouse(p, W.pick)) { window.__lp && window.__lp(0); wrong(); return; } window.__lp && window.__lp(W.p || 0); W.sure(p); });
   try { for (let again = false; ; again = true) { if (again) changes++;
     begun = pick = APP.pick = { ...pick }; const w = W = { first: true, early: !went, again, pick }; let sure, bad = null; w.settled = new Promise(r => { sure = r; }); w.sure = sure; if (went) sure(went); else PH.change(pick, () => { if (W !== w || (changes >= most && w.up)) return; if (changes >= most) begun = null; wrong(); if (!begun) soon(); }, () => (w.up ? 900 : 350));      // (it's all there? Then it's kept a bit longer, in case they come back to it)
-    setPace(went ? null : nextFrame, 8); const world = await buildWorld(pick, w).catch(e => { bad = e; return null; }); if (world) { APP.pick = pick; return world; }
+    setPace(went ? null : nextFrame, bit); const world = await buildWorld(pick, w).catch(e => { bad = e; return null; }); if (world) { APP.pick = pick; return world; }
     callOff(false); if (!w.off) { console.warn('built ahead', bad); W.off = true; setPace(null); afresh(await PH.settled); return new Promise(() => {}); }      // (it went wrong by itself: LET'S GO loads the page again, as a phone always used to)
     PM('put-away'); piccache.release(); await clearHouse(null); PM('cleared'); if (changes >= most) { PH.over(); setPace(null); afresh(await PH.settled); return new Promise(() => {}); } pick = went || PH.now();
-  } } finally { PH.over(); }
+  } } finally { PH.over(); for (const k of TOUCH) removeEventListener(k, touch, { capture: true }); }
 }
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)
 function devPanel() { let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) {}
