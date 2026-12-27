@@ -69,7 +69,7 @@ import { earlyFor, shaders as oneByOne } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
 import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, setPace, whilePlaying, callOff, orOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
-import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
+import { sweep as clearChip, dropShaders, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { press as pressHigh } from './stretch.js';      // (what's up high, for your hand)
@@ -1403,7 +1403,7 @@ async function clearHouse(hall) {
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
   for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
-  const n = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); return n;
+  const n = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); if (quality.PHONE) { dropShaders(renderer); if (AHEADS) AHEADS.forget(); } return n;
 }
 const sayWait = () => "Getting Nan's house ready";
 const tunes = (on) => { if (on != null && !!on !== !!carols.on) { carols.toggle(); try { localStorage.setItem('xm_music', carols.on ? '1' : '0'); } catch (e) {} } return !!carols.on; };
