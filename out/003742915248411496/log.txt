@@ -1,9 +1,0 @@
-FL2 6s SAYS sharper: strips could not be checked
-FL2 60s floor seen false
-FL2 60s round you: 0 new of 144, 0.00 millionths each
-FL2 60s garden: 0 new of 144, 0.00 millionths each
-FL2 60s front: 0 new of 144, 400.00 millionths each
-FL2 60s road: 0 new of 144, 100.00 millionths each
-FL2 60s lounge: 0 new of 144, 0.00 millionths each
-FL2 60s a fight, 2160 pictures: 752 new half metres, in 480 of the pictures, most 17; bad guys 8, suit mighty
-FL2 60s PROBLEMS 1 warning sharper: strips could not be checked
