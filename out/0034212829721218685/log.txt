@@ -4,3 +4,36 @@ ct6 12s there 1: begun 1, all there 1, put away 0
 ct6 23s there 2: begun 2, all there 2, put away 1
 ct6 31s there 3: begun 3, all there 3, put away 2
 ct6 35s SAYS sharper: strips could not be checked
+ct6 123s new sharp {"strips":0,"whole":31,"soft":0,"why":0,"most":[0,0,0]}
+ct6 123s new first turn 0 -3.7,-5.1
+ct6 136s new first turn 1 -3.7,-5.1
+ct6 139s new first turn 2 -3.7,-5.1
+ct6 144s new first turn 3 -3.7,-5.1
+ct6 147s new first garden 
+ct6 150s new first joan 
+ct6 154s new first michael 
+ct6 157s new first charli 
+ct6 160s new first worn 263, on the chip 448, never filled 0; files let go of 26, 221 MB: all right
+ct6 160s new first suits here
+ct6 160s new first mighty 1 mighty true
+ct6 164s new first tinsel 1 tinsel true
+ct6 168s new first snow 1 snow true
+ct6 171s new first sunny 1 sunny true
+ct6 175s new first mighty 2 mighty true
+ct6 175s new first tinsel 2 tinsel true
+ct6 176s new first snow 2 snow true
+ct6 176s new first sunny 2 sunny true
+ct6 176s new first mighty 3 mighty true
+ct6 180s new first tinsel 3 tinsel true
+ct6 183s new first snow 3 snow true
+ct6 186s new first sunny 3 sunny true
+ct6 190s new first off 
+ct6 190s new first after the suits worn 271, on the chip 450, never filled 0; files let go of 26, 221 MB: all right
+ct6 191s page loaded alhost:44167/index.html?go=1&me=jimmy&place=tewkes&mode=roam
+ct6 192s new lost: the page loaded again http://localhost:44167/index.html?go=1&me=jimmy&place=tewkes&mode=roam
+ct6 292s new back turn 0 -3.7,-5.1
+ct6 308s new back turn 1 -3.7,-5.1
+ct6 312s new back turn 2 -3.7,-5.1
+ct6 317s new back turn 3 -3.7,-5.1
+ct6 323s new back garden 
+ct6 325s new back joan 

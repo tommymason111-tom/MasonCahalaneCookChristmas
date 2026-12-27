@@ -1,0 +1,29 @@
+dr3 8s SAYS sharper: strips could not be checked
+dr3 133s in {"walls":621,"near":48,"from":36,"asked":159,"hid":67,"ready":true} headset true
+dr3 176s SETTLED, 146 of 146 views, draws/triangles: old middle 260/1142k most 636/2690k; pieces middle 202/614k most 620/2464k; pieces drew more than old in 0 views, less in 146
+dr3 176s    air (10): old middle 622/2626k most 636/2690k; pieces middle 584/2317k most 620/2464k
+dr3 176s    lounge (8): old middle 310/1704k most 424/1910k; pieces middle 276/957k most 368/1421k
+dr3 176s    kitchen (8): old middle 318/1607k most 374/1966k; pieces middle 272/860k most 328/1087k
+dr3 176s    hall (8): old middle 262/1448k most 388/2192k; pieces middle 208/557k most 306/995k
+dr3 176s    corridor (8): old middle 262/1258k most 384/1577k; pieces middle 212/767k most 288/943k
+dr3 176s    bathroom (8): old middle 262/1230k most 296/1511k; pieces middle 200/507k most 232/598k
+dr3 176s    redBedroom (8): old middle 278/1091k most 344/1622k; pieces middle 216/526k most 258/737k
+dr3 176s    ensuite (8): old middle 248/1013k most 284/1180k; pieces middle 174/448k most 180/476k
+dr3 176s    yellowBedroom (8): old middle 248/1122k most 322/1461k; pieces middle 192/522k most 222/694k
+dr3 176s    bedrooms (8): old middle 248/1032k most 306/1273k; pieces middle 172/477k most 200/539k
+dr3 176s    deck (8): old middle 292/1378k most 352/1776k; pieces middle 234/803k most 266/955k
+dr3 176s    garden (8): old middle 280/1140k most 422/1850k; pieces middle 244/696k most 358/1076k
+dr3 176s    lawn (8): old middle 264/1031k most 452/2070k; pieces middle 222/638k most 380/1203k
+dr3 176s    sheds (8): old middle 240/806k most 414/1747k; pieces middle 188/529k most 304/865k
+dr3 176s    drive (8): old middle 232/925k most 260/978k; pieces middle 148/484k most 176/510k
+dr3 176s    green (8): old middle 272/964k most 472/2363k; pieces middle 202/570k most 376/1281k
+dr3 176s    front (8): old middle 290/1438k most 424/1848k; pieces middle 250/870k most 330/1143k
+dr3 176s    road (8): old middle 240/903k most 514/2352k; pieces middle 220/654k most 434/1587k
+dr3 176s    pieces WHOLE THINGS OLD LEFT OUT, WORST front 1.2,1.6,6.4 facing 4.91: old 290/1632k pieces 250/1037k; drawn by pieces and not by old: 3 [no name (somebody, 27905 triangles); no name (somebody, 20849 triangles); no name (Mesh, 10 triangles)]; the other way round: 6 [no name (Mesh, 2 triangles); no name (Mesh, 2 triangles); no name (Mesh, 2 triangles)]
+dr3 176s    pieces WHOLE THINGS OLD LEFT OUT, WORST yellowBedroom -6.6,1.6,2.1 facing 4.13: old 262/1461k pieces 204/694k; drawn by pieces and not by old: 5 [stood (Mesh, 11751 triangles); details things (Mesh, 10500 triangles); park ground < park (Mesh, 5435 triangles); park ground < park (Mesh, 3352 triangles); signs (Mesh, 4 triangles)]; the other way round: 4 [no name (Mesh, 60 triangles); no name (Mesh, 12 triangles); forearm < wrist (Mesh, 1040 triangles)]
+dr3 176s    pieces WHOLE THINGS OLD LEFT OUT, WORST corridor 0.2,1.6,1.4 facing 1.77: old 210/941k pieces 162/497k; drawn by pieces and not by old: 2 [car ecosport (Mesh, 18898 triangles); car ecosport (Mesh, 11934 triangles)]; the other way round: 1 [no name (Mesh, 4 triangles)]
+dr3 176s    pieces WHOLE THINGS OLD LEFT OUT, WORST yellowBedroom -6.6,1.6,2.1 facing 5.70: old 322/1326k pieces 222/561k; drawn by pieces and not by old: 7 [details things (Mesh, 10500 triangles); park ground < park (Mesh, 5435 triangles); park ground (Mesh, 5198 triangles); park ground < park (Mesh, 3352 triangles); park ground < park (Mesh, 856 triangles)]; the other way round: 14 [left wrist: the watch < wrist (Mesh, 26 triangles); no name (Mesh, 2 triangles); no name (Mesh, 2 triangles)]
+dr3 176s    pieces WHOLE THINGS OLD LEFT OUT, WORST redBedroom -6.6,1.6,-3.9 facing 2.56: old 188/665k pieces 156/445k; drawn by pieces and not by old: 5 [park ground < park (Mesh, 5667 triangles); park ground (Mesh, 5389 triangles); park ground < park (Mesh, 5375 triangles); details things (Mesh, 4720 triangles); park ground < park (Mesh, 3997 triangles)]; the other way round: 3 [no name (Mesh, 36 triangles); no name (Mesh, 12 triangles); no name (Mesh, 1440 triangles)]
+dr3 176s pieces: 14.9 of a picture's drawings are only part drawn, in 50 runs altogether
+dr3 176s what pieces drew that old did not, how many times: 12 x details things (Mesh, 4720 triangles); 9 x park ground < park (Mesh, 3352 triangles); 7 x details things (Mesh, 10500 triangles); 7 x park ground < park (Mesh, 856 triangles); 6 x park ground < park (Mesh, 5435 triangles); 5 x park ground < park (Mesh, 818 triangles); 4 x details things (Mesh, 5790 triangles); 4 x park ground (Mesh, 5198 triangles)
+dr3 176s PROBLEMS 1 warning sharper: strips could not be checked
