@@ -26,3 +26,40 @@ iA_iphone 128s NEW IPHONE jimmy:sandybay:roam SECOND VISIT (last time jimmy:tewk
 iA_iphone 128s    from opening: menu-done 0.98, models-in 0.98, begun 1.16, files 1.88, level 2.09, atlas 5.62, spawns 6.13, photos 6.26, light 6.65, warmup 6.65, put-away 7.00, cleared 7.03, begun 7.04, files 7.38, level 7.39
 iA_iphone 128s    after it: (pressed) 283 | atlas 326 | spawns 85 | photos 193 | light 0 | warmup 523 | compiled 52 | linked 61 | warm-tex 392 | warm-refl 6 | warm-geo 416 | shapes-gone 0 | warm-frame 80 | family-ahead 538 | waiting 0 | chosen 1 | family 2 | in-lisa 3 | in-joan 10 | in-tommy 2 | in-charli 1 | in-karen 2 | in-paul 1 | in-michael 2 | in-sophie 8 | family-sent 168 | details 15 | all-in 7 | ready 173
 iA_iphone 128s    the first 1.5 s in: pictures 36, over 16.7 ms of the page's own 21 (117 at 0.00, 33 at 0.17, 31 at 0.23, 58 at 0.28, 37 at 0.37, 46 at 0.43, 51 at 0.51, 84 at 0.62, 35 at 0.74, 39 at 0.80, 17 at 0.86, 21 at 0.89); jobs over 50 ms 7 (151 at -0.00, 72 at 0.28, 62 at 0.43, 69 at 0.51, 112 at 0.62, 53 at 0.80, 60 at 1.60). While choosing: jobs over 50 ms 6, worst 299
+iA_iphone 146s OLD IPHONE jimmy:sandybay:roam SECOND VISIT (last time jimmy:tewkes:roam), 2.5 s a card: LAST BUTTON TO IN 5.94 s (the page was loaded again) (LET'S GO to the ready screen 5.90, PLAY to in 0.03). The first button could be pressed 0.00 s after opening; the last was -0.00 s after. 8 there. Fetched: 0.0 MB before the last button, 56.6 after it, 36.1 once in
+iA_iphone 146s    from opening: 
+iA_iphone 146s    after it: (pressed) 683 | menu-done 1 | models-in 99 | begun 352 | files 31 | level 1963 | atlas 157 | spawns 126 | photos 291 | light 0 | warmup 251 | compiled 36 | linked 442 | warm-tex 369 | warm-refl 0 | warm-geo 266 | shapes-gone 0 | warm-frame 40 | family 1 | in-lisa 120 | in-joan 89 | in-tommy 50 | in-charli 71 | in-karen 62 | in-paul 46 | in-michael 53 | in-sophie 67 | family-sent 107 | details 7 | all-in 5 | ready 152
+iA_iphone 146s    the first 1.5 s in: pictures 40, over 16.7 ms of the page's own 20 (38 at 0.12, 27 at 0.18, 38 at 0.23, 38 at 0.29, 21 at 0.34, 42 at 0.38, 46 at 0.46, 25 at 0.54, 22 at 0.61, 21 at 0.66, 28 at 0.71, 24 at 0.76); jobs over 50 ms 5 (108 at -0.00, 55 at 0.38, 68 at 0.46, 55 at 0.54, 56 at 1.55). While choosing: jobs over 50 ms 0, worst 0
+iA_iphone 160s NEW IPHONE jimmy:sandybay:roam SECOND VISIT (last time jimmy:tewkes:roam), 2.5 s a card: LAST BUTTON TO IN 2.12 s (LET'S GO to the ready screen 2.10, PLAY to in 0.02). The first button could be pressed 0.74 s after opening; the last was 9.85 s after. 8 there. Fetched: 78.3 MB before the last button, 2.0 after it, 26.6 once in
+iA_iphone 160s    from opening: menu-done 0.72, models-in 0.73, begun 0.84, files 1.23, level 1.35, atlas 3.99, spawns 4.30, photos 4.37, light 4.86, warmup 4.86, compiled 5.11, linked 5.13, warm-tex 5.39, warm-refl 6.37, warm-geo 6.37, shapes-gone 6.66, warm-frame 6.66, put-away 6.79, cleared 6.83, begun 6.83, files 7.08, level 7.08
+iA_iphone 160s    after it: (pressed) 32 | atlas 196 | spawns 40 | photos 96 | light 0 | warmup 196 | compiled 152 | linked 120 | warm-tex 267 | warm-refl 0 | warm-geo 216 | shapes-gone 1 | warm-frame 186 | family-ahead 373 | waiting 0 | chosen 1 | family 1 | in-lisa 6 | in-joan 1 | in-tommy 1 | in-charli 1 | in-karen 1 | in-paul 1 | in-michael 1 | in-sophie 4 | family-sent 93 | details 5 | all-in 1 | ready 131
+iA_iphone 160s    the first 1.5 s in: pictures 33, over 16.7 ms of the page's own 25 (39 at 0.14, 39 at 0.19, 70 at 0.26, 30 at 0.36, 34 at 0.44, 25 at 0.50, 25 at 0.54, 20 at 0.61, 20 at 0.78, 30 at 0.82, 17 at 0.94, 23 at 0.97); jobs over 50 ms 4 (100 at -0.00, 54 at 0.19, 92 at 0.26, 65 at 0.36). While choosing: jobs over 50 ms 5, worst 201
+iA_iphone 160s PROBLEMS 18 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning stars Error: called off
+    at CALLED_OFF (http://localhost:34227/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:34227/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:34227/_ol
+   warning the evening Error: called off
+    at CALLED_OFF (http://localhost:34227/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:34227/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:342
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:34227/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:34227/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:34227/js/pace.js?v=6
+   warning light out of doors Error: called off
+    at CALLED_OFF (http://localhost:34227/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:34227/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localh
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:34227/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:34227/_old/js/pace.js?v=2a95373092:54:32)
+    at yieldF (http://localhost:34227
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:34227/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:34227/_old/js/pace.js?v=2a95373092:54:32)
+    at yieldF (http://localhost:34227/
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:34227/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:34227/js/pace.js?v=6aca8a6b6f:56:32)
+    at yieldF (http://localhost:34227/js/xmas/ma
