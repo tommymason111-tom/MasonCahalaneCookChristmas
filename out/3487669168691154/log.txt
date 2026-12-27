@@ -1,1 +1,9 @@
 llb1 6s SAYS sharper: strips could not be checked
+llb1 152s in headset true; 3666 things put in place both ways: 0 numbers different, (0 that three.js's own way did not give the same twice)
+llb1 200s lounge 
+   old   871 pictures: usual 9.40 average 9.90 one in 20 13.90 over 13.9 5.1% over 11.1 22.0% | 279 draws 1588k | moved 7.56 of the family a picture; within 5 m 7.00, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 9.5 8.4 8.7 11.4 10.8 9.8
+   eye   877 pictures: usual 9.30 average 9.88 one in 20 14.80 over 13.9 6.5% over 11.1 21.0% | 280 draws 1582k | moved 5.76 of the family a picture; within 5 m 7.00, left till later 1.80, IN VIEW AND NOT MOVED 6 {"karen":1,"michael":2,"sophie":1,"charli":1,"paul":1} | go by go 8.2 8.8 10.2 11.6 9.8
+llb1 248s garden 
+   old   905 pictures: usual 8.20 average 8.54 one in 20 12.00 over 13.9 1.3% over 11.1 10.1% | 242 draws 1072k | moved 4.72 of the family a picture; within 5 m 0.20, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 9.2 7.6 8.0 8.3 8.4 8.4
+   eye   922 pictures: usual 8.20 average 8.48 one in 20 11.80 over 13.9 0.3% over 11.1 8.8% | 240 draws 1062k | moved 4.62 of the family a picture; within 5 m 0.22, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 7.7 7.6 8.6 8.5 8.4
+llb1 248s PROBLEMS 1 warning sharper: strips could not be checked
