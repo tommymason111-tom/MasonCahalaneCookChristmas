@@ -1,1 +1,19 @@
 so1s 16s SAYS sharper: strips could not be checked
+so1s 138s sandybay, 2048: put together after 0.0 s: {"shapes":3,"inside":77,"alone":57,"draws":1787,"skips":17}
+so1s 138s nothing: was 21 drawn of 21, usual 138 draws (most 138), 723k triangles, 1.90 ms (most 5.9) || now 22 drawn of 22, usual 62 draws (most 62), 713k triangles, 1.30 ms (most 2.2)
+so1s 138s a door opened: was 16 drawn of 16, usual 139 draws (most 139), 723k triangles, 2.90 ms (most 20.2) || now 21 drawn of 21, usual 62 draws (most 63), 713k triangles, 1.60 ms (most 5.6)
+so1s 138s shut again: was 13 drawn of 13, usual 139 draws (most 139), 723k triangles, 2.40 ms (most 202.1) || now 22 drawn of 22, usual 63 draws (most 63), 714k triangles, 1.50 ms (most 5.4)
+so1s 138s picked up: was 21 drawn of 21, usual 138 draws (most 139), 723k triangles, 1.90 ms (most 6.4) || now 19 drawn of 19, usual 63 draws (most 66), 714k triangles, 1.80 ms (most 4.0)
+so1s 138s thrown: was 21 drawn of 21, usual 138 draws (most 138), 723k triangles, 1.80 ms (most 5.4) || now 19 drawn of 19, usual 65 draws (most 65), 723k triangles, 1.80 ms (most 4.3)
+so1s 138s {"shapes":3,"inside":76,"alone":69,"draws":1914,"skips":17}
+so1s 138s BY THEMSELVES: park: trees | park: trees, far | park: the far shore | park: gates, from afar | park: the park's gates, from afar | park: the far view | signs | MeshLambertMaterial | MeshLambertMaterial | MeshPhongMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | windy indoor 0,-1 | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | stood | stood | stood | windy stood | windy stood | windy stood | stood | windy stood | windy stood | windy stood | windy stood | the plants | MeshPhongMaterial | MeshPhongMaterial | MeshPhongMaterial | extra Lisa's scanner | extra wrapping paper | extra wrapping paper | Charli's suitcase | MeshLambertMaterial | MeshLambertMaterial | extra Phone | MeshLambertMaterial | MeshLambertMaterial | headset controllers | headset controllers | extra Tommy's headset | shadows together | shadows together | shadows together | teddy[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | dog biscuit[person] | car captur[lots] | car ecosport[lots] | car juke[lots] | car bmw[lots] | scooter[lots] | door-batch[batch] | door-batch[batch] | door-batch[batch] | door-batch[batch] | door-batch[batch] | loose-batch[batch] | loose-batch[batch] | mover-batch[batch] | loose-batch[batch]
+so1s 138s LOOK: 27610 of 513537 not the very same number, 0 of them by over 5 mm (the rest at most 4.182 mm)
+so1s 138s LOOK: 27610 of 513621 not the very same number, 0 of them by over 5 mm (the rest at most 4.182 mm)
+so1s 138s LOOK: 27610 of 513689 not the very same number, 0 of them by over 5 mm (the rest at most 4.182 mm)
+so1s 138s LOOK: 27610 of 514878 not the very same number, 0 of them by over 5 mm (the rest at most 4.182 mm)
+so1s 138s LOOK: 27610 of 514882 not the very same number, 0 of them by over 5 mm (the rest at most 4.182 mm)
+so1s 138s LOOK: 27610 of 514896 not the very same number, 0 of them by over 5 mm (the rest at most 4.182 mm)
+so1s 138s lost false
+so1s 138s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
