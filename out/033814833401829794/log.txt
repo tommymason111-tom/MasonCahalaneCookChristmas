@@ -27,3 +27,38 @@ gR_iphone 91s    the first 1.5 s in: pictures 26, over 16.7 ms of the page's own
 gR_iphone 91s    memory, pictures and shapes: most 434 MB (at ready: bmp 53 cv 72 tex 194 rb 46 buf 70), at the end 434, the page's own things 264
 gR_iphone 91s    the whole browser, from outside: most 1947 MB, at the end 1557
 gR_iphone 91s    the browser before it opens: 260 MB
+gR_iphone 107s NEW IPHONE jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandybay:roam), 2.5 s a card: LAST BUTTON TO IN 3.94 s (LET'S GO to the ready screen 3.88, PLAY to in 0.06). The first button could be pressed 0.74 s after opening; the last was 10.00 s after. 8 there. Fetched: 79.9 MB before the last button, 2.0 after it, 14.3 once in
+gR_iphone 107s    from opening: menu-done 0.64, models-in 0.64, begun 0.70, files 1.11, level 1.15, atlas 4.12, spawns 4.32, photos 4.48, light 4.86, warmup 4.86, compiled 5.45, linked 5.47, warm-tex 5.48, warm-refl 6.78, warm-geo 6.78, shapes-gone 6.86, warm-frame 6.86, put-away 7.14, cleared 7.19, begun 7.19, files 7.63, level 7.65
+gR_iphone 107s    after it: (pressed) 308 | atlas 524 | spawns 71 | photos 147 | light 0 | warmup 565 | compiled 29 | linked 41 | warm-tex 243 | warm-refl 0 | warm-geo 548 | shapes-gone 0 | warm-frame 43 | family-ahead 777 | waiting 0 | chosen 1 | family 1 | in-lisa 22 | in-joan 10 | in-tommy 1 | in-charli 1 | in-karen 6 | in-paul 1 | in-michael 1 | in-sophie 7 | family-sent 487 | details 26 | all-in 14 | ready 66
+gR_iphone 107s    the first 1.5 s in: pictures 21, over 16.7 ms of the page's own 16 (100 at 0.28, 78 at 0.40, 59 at 0.51, 60 at 0.60, 37 at 0.69, 28 at 0.75, 62 at 0.85, 46 at 0.94, 30 at 1.05, 68 at 1.17, 28 at 1.27, 37 at 1.35); jobs over 50 ms 13 (264 at -0.00, 111 at 0.28, 92 at 0.40, 72 at 0.51, 78 at 0.60, 55 at 0.69, 78 at 0.85, 79 at 0.94, 86 at 1.17, 69 at 1.35, 51 at 1.48, 51 at 1.63, 61 at 1.69). While choosing: jobs over 50 ms 6, worst 209
+gR_iphone 107s    memory, pictures and shapes: most 466 MB (at ready: bmp 49 cv 104 tex 197 rb 46 buf 70), at the end 466, the page's own things 284
+gR_iphone 107s    the whole browser, from outside: most 1839 MB, at the end 1619
+gR_iphone 107s PROBLEMS 14 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning the evening Error: called off
+    at CALLED_OFF (http://localhost:41393/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:41393/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:41393/js/pace
+   warning the plants Error: called off
+    at CALLED_OFF (http://localhost:41393/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:41393/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:4139
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:41393/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:41393/_old/js/pace.js?v=2a95373092:54:32)
+    at standAll (http://localhost:41393/_old/
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:41393/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:41393/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:41393/js/pa
+   warning light out of doors Error: called off
+    at CALLED_OFF (http://localhost:41393/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:41393/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:41393/
+   warning stars Error: called off
+    at CALLED_OFF (http://localhost:41393/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:41393/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:41393/_ol
+   warning the evening Error: called off
+    at CALLED_OFF (http://localhost:41393/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:41393/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:413
