@@ -1,6 +1,0 @@
-dwc1 9s old SAYS sharper: strips could not be checked
-dwc1 141s old in walls true {"walls":621,"near":48,"from":36,"asked":231,"hid":60,"ready":true} hide undefined shaders 202 things 37 lost false
-dwc1 213s old counted 15 spots
-dwc1 347s new in walls true {"walls":621,"near":48,"from":36,"asked":111,"hid":56,"ready":true} hide undefined shaders 199 things 38 lost false
-dwc1 420s FAILED page.evaluate: Target page, context or browser has been closed
-dwc1 420s PROBLEMS 1 warning sharper: strips could not be checked
