@@ -179,8 +179,8 @@ export function setupTouch(cb) {
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
     // (not in the middle of a superhero round: hero/round.js)
     hush(on) { hushed = on; if (on) hint.classList.remove('on'); },
-    hint(txt) { if (hushed) return; hint.textContent = mine(txt); hint.classList.add('on');
+    hint(txt) { if (hushed) return; hint.textContent = mine(txt); hint.classList.add('on'); clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); if (hint._p) return; hint._p = true; requestAnimationFrame(() => setTimeout(() => { hint._p = false;      // (measured once the picture's up, when the page has been laid out anyway: hud.js placeSoon)
       // (under the HUD's top line, and whatever else is up there where it'd be: never over it)
-      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; const r = hint.getBoundingClientRect(); let y = r.top; if (r.height) for (const el of document.querySelectorAll('#hud-toast.on, #satnav, #xpop.on, #nh-gps, #nh-dzb')) { const q = el.getBoundingClientRect(); if (q.height && q.left < r.right && q.right > r.left && q.bottom + 8 > y && q.top < y + r.height) y = q.bottom + 8; } if (y > r.top) hint.style.top = Math.round(y) + 'px'; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
+      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; const r = hint.getBoundingClientRect(); let y = r.top; if (r.height) for (const el of document.querySelectorAll('#hud-toast.on, #satnav, #xpop.on, #nh-gps, #nh-dzb')) { const q = el.getBoundingClientRect(); if (q.height && q.left < r.right && q.right > r.left && q.bottom + 8 > y && q.top < y + r.height) y = q.bottom + 8; } if (y > r.top) hint.style.top = Math.round(y) + 'px'; }, 0)); },
   };
 }

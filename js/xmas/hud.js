@@ -63,8 +63,11 @@ export class Hud {
   hold(on, drop = false) { if (this.held === on) return; this.held = on; const k = this.kept; this.kept = null; if (on) { clearTimeout(this._tt); $('#hud-toast').classList.remove('on'); } else if (k && !drop) this.tip(...k); }
   fight(text, secs) { const h = this.held; this.held = false; this.toast(text, secs); this.held = h; }
   toast(text, secs = 3) { if (this.held) return; if (this.vr) { this.vr.say(text, secs); return; }      // (in the headset the page can't be seen: and measuring it stops everything for a moment)
-    const t = $('#hud-toast'); t.textContent = mine(text); t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
+    const t = $('#hud-toast'); t.textContent = mine(text); t.classList.add('on'); this.placeSoon(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
   // toasts never cover a HUD panel: below the lowest panel they'd overlap (the objective, Nan's meter, the board)
+  // (measured once the picture's been put up: by then the browser's laid the page out, and asking where things are costs nothing. Asked for there and then, it had to lay it all out again in the
+  //  middle of the game's own picture: up to 15 thousandths of a second on a phone, every time there was something to say. It's still fading in, so nobody sees it moved)
+  placeSoon() { if (this._pl) return; this._pl = true; requestAnimationFrame(() => setTimeout(() => { this._pl = false; this.placeToast(); }, 0)); }
   placeToast() { const t = $('#hud-toast'); if (t.classList.contains('on')) this.clearOf(t, $('#xpop.on')); }
   // (t moved down below any of them it'd be over. also: one more to keep clear of: a toast goes under a surprise's pop-up, extras/popup.js)
   clearOf(t, also) { t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
@@ -100,5 +103,5 @@ export class Hud {
     r.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) act[b.dataset.r](); };
   }
   // (looked at eight times a second, not every picture: measuring the page makes the browser lay it all out again there and then)
-  update() { if (!this._tt) return; const now = performance.now(); if (now - (this._pt || 0) < 125) return; this._pt = now; this.placeToast(); }
+  update() { if (!this._tt) return; const now = performance.now(); if (now - (this._pt || 0) < 125) return; this._pt = now; if ($('#hud-toast').classList.contains('on')) this.placeSoon(); }
 }
