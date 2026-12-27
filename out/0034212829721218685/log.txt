@@ -32,3 +32,21 @@ ct6 207s new first after the suits worn 272, on the chip 462, never filled 0; fi
 ct6 208s page loaded alhost:37983/index.html?go=1&me=jimmy&place=tewkes&mode=roam
 ct6 209s new lost: the page loaded again http://localhost:37983/index.html?go=1&me=jimmy&place=tewkes&mode=roam
 ct6 308s new back turn 0 -3.7,-5.1
+ct6 328s new back turn 1 -3.7,-5.1
+ct6 331s new back turn 2 -3.7,-5.1
+ct6 338s new back turn 3 -3.7,-5.1
+ct6 344s new back garden 
+ct6 346s new back joan 
+ct6 349s new back michael 
+ct6 352s new back charli 
+ct6 354s new given back worn 268, on the chip 469, never filled 0; files let go of 25, 214 MB: all right
+ct6 354s new made to go wrong on purpose FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'width')
+    at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+    at WebGLTextures.setTexture2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24790:5)
+    at T.setTexture2D (http://localhost:37983/js/quiet.js?v=c24a7e452b:40:256)
+    at WebGLRenderer.initTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:31676:14)
+    at eval (eval at evalu
+ct6 354s new the check finds it: YES TO BE SENT AGAIN Mesh/MeshLambertMaterial .map lists 0
+ct6 355s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   made to go wrong on purpose failed

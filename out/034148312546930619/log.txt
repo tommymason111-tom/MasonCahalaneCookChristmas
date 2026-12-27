@@ -7,3 +7,7 @@ soloMT_iphone 78s    ! warning [.WebGL-0x179c0128c000]GL Driver Message (OpenGL,
 soloMT_iphone 78s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
 soloMT_iphone 78s    ! warning [.WebGL-0x179c0128c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 soloMT_iphone 78s   (files not kept by the tester)
+soloMT_iphone 98s 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 376; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 43 + 224, whole browser 1508 (main 116, zygote 6+6, gpu-process 740, renderer 568, utility 63+13); pictures 211 shapes 212 shaders 92 (on the chip 317), page bits 2995; still held: none
+soloMT_iphone 98s       clocks 4, ears 52, sounds going 0
+soloMT_iphone 115s 2. tewkes all ready behind the menu: pictures and shapes 272 MB (most 376; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 43 + 194, whole browser 1308 (main 132, zygote , gpu-process 568, renderer 520, utility 66+12); pictures 181 shapes 263 shaders 96 (on the chip 332), page bits 2995; still held: none
+soloMT_iphone 115s       clocks 4, ears 52, sounds going 0
