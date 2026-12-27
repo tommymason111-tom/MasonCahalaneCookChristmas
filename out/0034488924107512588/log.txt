@@ -1,0 +1,6 @@
+soloA2s 7s SAYS sharper: strips could not be checked
+soloA2s 17s old in 148 shaders, quality medium, headset true, version 2.130.0
+soloA2s 17s old opened after 17.2 s
+soloA2s 37s old FIRST 20 s, turning pictures 925 usual 9.7 one in 20 16.7 one in 100 20.0 worst 29 28 26 over 13.9 14.6% over 25 3 | gaps one in 100 52.7 worst 62
+soloA2s 57s old GARDEN 20 s, turning pictures 1080 usual 7.5 one in 20 13.5 one in 100 19.7 worst 40 37 30 over 13.9 4.4% over 25 4 | gaps one in 100 44.4 worst 76
+soloA2s 97s old SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 3 pictures 2119 usual 7.8 one in 20 13.9 one in 100 17.8 worst 37 36 23 over 13.9 5.0% over 25 2 | gaps one in 100 42.3 worst 97
