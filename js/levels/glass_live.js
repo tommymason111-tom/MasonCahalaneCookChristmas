@@ -81,7 +81,7 @@ export class GlassLive {
     if (this.worn) { this.worn.forEach(BARE); this.light = (this.light || []).filter(l => l[1] !== this.worn); } D.glass = { k: c[0].map(ix => geo(D.k.geometry, ix)), h: c[1].map(ix => geo(D.head, ix)) }; this.worn = [...D.glass.k, ...D.glass.h]; (this.light = this.light || []).push([{}, this.worn]); this.stale = true; }
   async simpler(L) {
     let W = null; const all = []; try { const u = URL.createObjectURL(new Blob([WORK(import.meta.resolve('meshoptimizer/simplifier'))], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 10000);
-      for (const [g, ks] of L) { const A = g.attributes.position, n = A.count, P = new Float32Array(n * 3), I = new Uint32Array(g.index.array); for (let i = 0; i < n; i++) { P[i * 3] = A.getX(i); P[i * 3 + 1] = A.getY(i); P[i * 3 + 2] = A.getZ(i); }
+      for (const [g, ks] of L) { await picture(); if (this.dead) return null; const A = g.attributes.position, n = A.count, P = new Float32Array(n * 3), I = new Uint32Array(g.index.array); if (A.array instanceof Float32Array && !A.isInterleavedBufferAttribute && A.itemSize === 3) P.set(A.array.subarray(0, n * 3)); else for (let i = 0; i < n; i++) { P[i * 3] = A.getX(i); P[i * 3 + 1] = A.getY(i); P[i * 3 + 2] = A.getZ(i); }
         const out = await new Promise((ok) => { W.onmessage = (e) => ok(e.data); W.onerror = () => ok(null); W.postMessage([P, I, ks], [P.buffer, I.buffer]); }); if (!out || this.dead) return null; all.push(out.map(ix => (n > 65535 ? ix : new Uint16Array(ix)))); await picture(); }
     } catch (e) { console.warn('mirror: a lighter suit', e); return null; } finally { if (W) W.terminate(); } return all; }
 
@@ -115,7 +115,8 @@ export class GlassLive {
 
   // a suit's gone on (or come off), and there's no mirror about: a moment later, whoever you are in the glass gets changed too, and it's sent to the chip, so it's all done by the time you go and look
   dressed(dt) { const me = this.me, H = this.g.hero, S = H && H.on && H.suit && H.suit.S ? H.suit : null, id = S ? S.id : null; if (me.wearing === id || this.changing) { this.wait = 1.5; return; } if (me.wearing == null && id == null) return; if ((this.wait -= dt) > 0) return; this.changing = true; this.change().catch(() => {}).then(() => { this.changing = false; }); }
-  async change() { const me = this.me; me.suit(); const D = me.rag.suited, t = D && this.twin(D.k, me); if (!t) return; if (!D.glass) await this.cut(D); if (t.userData.ok || this.dead || me.rag.suited !== D) return; if (!t.userData.asked) this.ok(t); for (let i = 0; i < 600 && !t.userData.ok && !this.dead; i++) await picture(); if (this.dead || this.on || !t.userData.ok || t.userData.src !== D.k) return;
+  // (and never while you've got hold of somebody, or in the same picture as anything else that's being got ready)
+  async change() { const me = this.me; await picture(); if (this.dead) return; me.suit(); await picture(); if (this.dead) return; const D = me.rag.suited, t = D && this.twin(D.k, me); if (!t) return; if (!D.glass) await this.cut(D); if (t.userData.ok || this.dead || me.rag.suited !== D) return; if (!t.userData.asked) this.ok(t); for (let i = 0; i < 600 && !t.userData.ok && !this.dead; i++) await picture(); if (this.dead || this.on || !t.userData.ok || t.userData.src !== D.k) return;
     for (const r of this.U.mgR.value) r.set(0, 0, -1, -1); this.sending = t.visible = this.root.visible = true; await picture(); await picture(); this.sending = false; if (this.dead) return; if (!this.on) { t.visible = false; this.root.visible = false; } }
 
   // ---------------- the people ----------------
