@@ -23,7 +23,7 @@
 //   miss         nothing there to stick to                        zip          straight to a spot                               yank         something whipped out of somebody's hand (who)
 //   wrap         somebody tied up in cord (who)                   unwrap       they're out of it (who)                          hang         hung gently from a branch (who)
 //   hammock      a hammock between two posts                      bounce       bouncing on it
-//   decorated    somebody's stuck to a wall (who; or 'stuck')   dress        cord all round a whole room                      dress.car    ...or round a car (owner)
+//   stick    somebody's stuck to a wall (who; or 'stuck')   dress        cord all round a whole room                      dress.car    ...or round a car (owner)
 //   lasso        a runaway trolley, or whatever it is, caught
 // VANISHING (snow)
 //   vanish       gone in a puff of smoke, and there in another     combo        three in a row                                   boo          turned up right beside somebody (who)

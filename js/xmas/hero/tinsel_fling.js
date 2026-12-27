@@ -9,12 +9,12 @@
 //
 //   q[0], q[1] what's on each hand's line: { kind 'folk' | 'foe' | 'car' | 'prop', c | M | o, part, h, l the line, up it's off its feet, L how long, tx where it's wanted, tv how fast that's going, v how fast it is }
 import * as THREE from 'three';
-import { Folk } from './folk.js'; import { Lock, SOFT, ON, bone } from './tinsel_lock.js'; import { WORDS } from './folkhit_lines.js'; import { cuttable } from './who_cut.js'; import { ouch } from '../ouch.js';
+import { Folk } from './folk.js'; import { Stuck } from './tinsel_stuck.js'; import { Haul } from './tinsel_haul.js'; import { Lock, SOFT, ON, bone } from './tinsel_lock.js'; import { WORDS } from './folkhit_lines.js'; import { cuttable } from './who_cut.js'; import { ouch } from '../ouch.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _p = V(), _r = V(), _q = new THREE.Quaternion(), HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, GR = 9.8, TURN = [0, 0.4, -0.4, 0.85, -0.85, 1.4, -1.4, 2.2, -2.2, 3.1];
 const UPARM = { armL: 'uArmL', armR: 'uArmR', legL: 'uLegL', legR: 'uLegR', head: 'chest', body: 'pelvis' }, pick = (L) => L[Math.floor(Math.random() * L.length)];
 
 export class Fling extends Folk {
-  constructor(H, T) { super(H, 26); this.T = T; this.q = [null, null]; this.away = []; this.air = []; this.lock = new Lock(H, T); this.stuck = this.haul = null; this.clap = 0; this.gap = this.gapV = 0; this.wide = 0; this.hitT = 0; this.t = 0; this.n = 0; }
+  constructor(H, T) { super(H, 26); this.T = T; this.q = [null, null]; this.away = []; this.air = []; this.lock = new Lock(H, T); this.stuck = new Stuck(H, T, this); this.haul = new Haul(H, T); this.clap = 0; this.gap = this.gapV = 0; this.wide = 0; this.hitT = 0; this.t = 0; this.n = 0; this.goes = _a; }
   get on() { return !!(this.q[0] || this.q[1]); }
   has(M) { const [a, b] = this.q; return !!(a && a.M === M || b && b.M === M); }
   locked(i) { return this.lock.on(i); }
@@ -85,7 +85,7 @@ export class Fling extends Folk {
   bang(at, dir, v) { const H = this.H, k = clamp(v / 12, 0.35, 1); H.noise('thump', at, k); H.g.sfx('punch', at, k); if (H.fx) { H.fx.ring(at, dir, 0.7 + k, '#fff4d8', 0.3, 0.6); H.fx.dust(at, 5, 0.5); } if (H.g.words && this.t > (this.wordT || 0)) { this.wordT = this.t + 0.8; H.g.words.show(pick(WORDS.hit), _a.copy(at).setY(at.y + 0.6), '#ffd400', 0.26, 1.1); } }
   // what it does to one of them. (dir: the way it knocks them)
   hurt(q, at, dir, v) {
-    const H = this.H; if (q.kind === 'foe') { if (q.up) q.v.addScaledVector(dir, v * 0.6); H.raid.P.punch(q.M.f, 'torso', at, _e.copy(dir), v > 9 ? 9 : v > 5.5 ? 1.7 : 1); return; } if (q.kind !== 'folk') { q.v.addScaledVector(dir, v * 0.12); return; }
+    const H = this.H; if (q.kind === 'foe') { if (q.up) q.v.addScaledVector(dir, v * 0.6); H.raid.P.punch(q.M.f, 'torso', at, _e.copy(dir), v > 9 ? 9 : v > 5.5 ? 1.7 : 1); return; } if (q.kind !== 'folk') { q.v.addScaledVector(dir, v * 0.12); this.haul.knock(q, v); return; }
     const c = q.c; if (v > 9 && H.raid.gore && cuttable(c) && H.folk) { this.lose(q); c.released(); if (H.folk.one(c, at, dir, 'fly', v, 0)) return; } for (const p of c.rag.list) { const b = p.body.velocity; b.x += dir.x * v * 0.55; b.y += dir.y * v * 0.55 + 0.6; b.z += dir.z * v * 0.55; } ouch(c, v > 6 ? 'ow' : 'oof'); if (c.neighbour) return; if (this.t > (this.sayT || 0)) { this.sayT = this.t + 5; H.say('blown', { who: c, pos: at }); } }
   // swung into whoever else is stood about
   sweep(q, v = q.v) {
@@ -99,7 +99,7 @@ export class Fling extends Folk {
     const c = q.c; if (!q.up) { if (q.took) this.free(c, 0.5); if (c.id !== SOFT && this.ok(c)) this.T.parcels.wrap(c, h); return true; } if (c.state !== 'grabbed') return true; const o = this.off3(q, 9, 16.5); c.rag.pos('chest', _b);
     if (o > 0 && !q.sticky) { const n = Math.hypot(_a.x, _a.z) || 1, k = this.safe(_b, _a.x / n, _a.z / n, n, _a.y); _a.set(k.x, k.y, k.z); } c.released(); c.rag.flung = true; if (o > 0) { _a.sub(q.v); for (const p of c.rag.list) { const b = p.body.velocity; b.x += _a.x; b.y += _a.y; b.z += _a.z; } H.noise('twang', _b, 1); H.noise('whoosh', _b, 0.7); H.buzz(h, 1, 150); H.did('throw'); this.air.push({ kind: 'folk', c, h, t: 0, v: V(), was: V(), sticky: !!q.sticky }); } this.gone(c, q.from); return true; }
   gone(c, from) { if (!this.away.some(a => a.c === c)) this.away.push({ c, ...from, t: 0, up: 0 }); }
-  // -> how fast it goes, 0 if it's only let down gently; and which way, in _a. Its own speed first, and what his hand was doing on top of that. (A flick's a good one. And never back into your own face: round the side of you)
+  // -> how fast it goes, 0 if it's only let down gently; and which way, in _a (goes). Its own speed first, and what his hand was doing on top of that. (A flick's a good one. And never back into your own face: round the side of you)
   off3(q, least, most) {
     const H = this.H; this.mid(q, _b); if (H.xr) { _a.copy(q.v).multiplyScalar(1.08); const s = Math.max(q.pv.length(), q.h.vel.length()); if (s > 0.9) _a.addScaledVector(q.pv.length() > q.h.vel.length() ? q.pv : q.h.vel, 1.7); let sp = _a.length(); if (sp < 2.4) return 0; if (sp < least && s > 1.6) _a.multiplyScalar(least / sp); } else _a.copy(H.look).multiplyScalar(least + 4).addScaledVector(q.v, 0.3);
     let x = _a.x, z = _a.z; const n = Math.hypot(x, z) || 1e-3; _c.subVectors(_b, H.eye).setY(0).normalize(); if ((x * _c.x + z * _c.z) / n < -0.45) { const w = _c.z * x - _c.x * z > 0 ? 1 : -1; x = _c.z * w * n; z = -_c.x * w * n; } _a.set(x, clamp(_a.y + 1.6, Math.min(4, n * 0.3), 9.5), z); const sp = _a.length(); if (sp > most) _a.multiplyScalar(most / sp); return Math.min(sp, most); }
