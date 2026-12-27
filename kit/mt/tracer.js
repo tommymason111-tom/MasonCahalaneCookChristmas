@@ -1,0 +1,21 @@
+// tracer.js: what the browser itself was doing (its own trace, not a profile), on every one of its threads, between two moments of the page's clock.
+const CATS = ['toplevel', 'devtools.timeline', 'disabled-by-default-devtools.timeline', 'blink.user_timing', 'v8', 'blink', 'gpu', 'cc', 'loading', 'mojom', 'viz', 'disabled-by-default-v8.gc'];
+class Tracer {
+  constructor(cdp) { this.c = cdp; this.L = []; this.n = 0; this.names = new Map(); }
+  async start() { this.on = (e) => { for (const v of e.value) this.take(v); }; this.c.on('Tracing.dataCollected', this.on); await this.c.send('Tracing.start', { transferMode: 'ReportEvents', bufferUsageReportingInterval: 0, traceConfig: { recordMode: 'recordAsMuchAsPossible', includedCategories: CATS, excludedCategories: ['*'] } }); }
+  take(v) { this.n++; if (v.ph === 'M') { if (v.name === 'thread_name') this.names.set(v.pid + ':' + v.tid, v.args.name); return; } if (v.ph === 'X' && v.dur >= 20) { const d = v.args && (v.args.data || v.args); this.L.push([v.pid + ':' + v.tid, v.ts, v.dur, v.name, this.why(v, d)]); } else if (/user_timing/.test(v.cat) && /^xm:begun/.test(v.name)) this.mark = [v.ts, v.args && v.args.data && v.args.data.startTime]; else if (v.ph === 'B' || v.ph === 'E') this.be = (this.be || 0) + 1; }
+  why(v, d) { if (!d) return ''; if (v.name === 'ThreadControllerImpl::RunTask' || /RunTask|SimpleWatcher|MessagePipe|Mojo|Receive /.test(v.name)) return (v.args.src_func ? (v.args.src_file || '').split('/').pop() + ':' + v.args.src_func : '') || d.info || v.args.info || ''; if (v.name === 'FunctionCall') return ''; if (d.type && v.name === 'EventDispatch') return d.type; return ''; }
+  async stop() { const done = new Promise(r => this.c.once('Tracing.tracingComplete', r)); await this.c.send('Tracing.end'); await done; this.c.off('Tracing.dataCollected', this.on); }
+  // from, to: the page's clock (ms). marks: xm:begun's own start time if the trace doesn't say
+  say(from, to, begunAt, log) {
+    if (!this.mark) { log('   TRACE: no mark in it, ' + this.n + ' events'); return; } const base = this.mark[0] - (this.mark[1] || begunAt) * 1000, A = base + from * 1000, Z = base + to * 1000, by = new Map(); for (const e of this.L) { if (e[1] + e[2] < A || e[1] > Z) continue; (by.get(e[0]) || by.set(e[0], []).get(e[0])).push(e); }
+    const f = (v) => Math.round(v / 1000), T = []; for (const [id, L] of by) { L.sort((a, b) => a[1] - b[1] || b[2] - a[2]); const self = new Map(), inc = new Map(), st = []; let top = 0; const put = (M, k, d) => { const w = M.get(k) || [0, 0]; w[0] += d; w[1]++; M.set(k, w); };
+      const JS = /^(FunctionCall|RunMicrotasks|EvaluateScript|v8\.callFunction|V8\.|v8\.run)/; let js = 0;
+      const shut = (e) => { const own = Math.max(0, e[2] - e.kids); const k = e[3] + (e[4] ? ' [' + e[4] + ']' : ''); put(self, k, own); if (!st.some(q => q[3] === e[3])) put(inc, e[3], e[2]); const p = st[st.length - 1]; if (p) p.kids += e[2]; else top += e[2]; if (e[3] === 'FunctionCall' && !st.some(q => q[3] === 'FunctionCall' || q[3] === 'RunMicrotasks') || e[3] === 'RunMicrotasks' && !st.some(q => q[3] === 'FunctionCall' || q[3] === 'RunMicrotasks')) js += e[2]; };
+      for (const e of L) { while (st.length && st[st.length - 1][1] + st[st.length - 1][2] <= e[1] + 1) shut(st.pop()); e.kids = 0; st.push(e); } while (st.length) shut(st.pop()); T.push({ name: this.names.get(id) || id, top, js, self, inc, n: L.length }); }
+    T.sort((a, b) => b.top - a.top); log(`   TRACE ${f(Z - A)} ms, ${this.n} events. Threads: ${T.slice(0, 14).map(t => t.name + ' ' + f(t.top)).join(' | ')}`);
+    const list = (M, k, min) => [...M].sort((a, b) => b[1][0] - a[1][0]).slice(0, k).filter(e => e[1][0] > min * 1000).map(([n, w]) => `${f(w[0])} (${w[1]}) ${n}`).join(' | ');
+    const main = T.filter(t => t.name === 'CrRendererMain'); for (const t of main.slice(0, 2)) { log(`   TRACE page's thread: busy ${f(t.top)}, of it running script ${f(t.js)}, not script ${f(t.top - t.js)}`); log('   TRACE page, by itself: ' + list(t.self, 60, 5)); log('   TRACE page, with all in it: ' + list(t.inc, 60, 8)); }
+    for (const t of T.filter(t => t.name !== 'CrRendererMain').slice(0, 9)) log(`   TRACE ${t.name} busy ${f(t.top)}: ${list(t.self, 14, 5)}`); }
+}
+module.exports = { Tracer };
