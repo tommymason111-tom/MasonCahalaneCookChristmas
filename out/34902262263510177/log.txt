@@ -13,3 +13,7 @@ rcp_t 89s heroes:  tinsel on after 3 ms (suit 2, moves 3) (flew 3.6 m up) snow o
 rcp_t 89s after heroes at 88.4 s: the list has made 200 (188 early), 221 left; three.js asked for 235, there 190
 rcp_t 115s round:  about 11 | 103 s in
 rcp_t 115s after round at 114.5 s: the list has made 200 (188 early), 221 left; three.js asked for 235, there 190
+rcp_t 193s the rest of three minutes: 46 more looks round | 182 s in
+rcp_t 193s THREE MINUTES IN at 193.3 s: the list has made 200 (188 early), 221 left; three.js asked for 241, there 196
+rcp_t 195s SAVED 245 shaders; made on the spot from the door on: 15, in the first 25 s 11
+rcp_t 195s PROBLEMS 1 warning sharper: strips could not be checked
