@@ -1,1 +1,8 @@
 kPs1_iphone 0s   (files not kept by the tester)
+kPs1_iphone 13s OLD 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 272; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 50 + 175, whole browser 1295 (main 101, zygote 7+7, gpu-process 563, renderer 532, utility 69+15); pictures 183 shapes 263 shaders 90 (on the chip 312), page bits 2987; still held: none
+kPs1_iphone 13s       clocks 4, ears 52, sounds going 0
+kPs1_iphone 71s OLD in at tewkes after 0.4 s, till all its pictures are in: pictures and shapes 764 MB (most 764; bmp 0, cv 52, tex 567, rb 46, buf 99), page's own 83 + 320, whole browser 3678 (main 298, zygote 6+6, gpu-process 2579, renderer 714, utility 62+13); pictures 456 shapes 463 shaders 200 (on the chip 431), page bits 3143; still held: 1 XM, 1 room, 1 scene, 1 physics, 1 player, 1 items
+kPs1_iphone 71s       clocks 3, ears 62, sounds going 4
+kPs1_iphone 71s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+kPs1_iphone 71s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

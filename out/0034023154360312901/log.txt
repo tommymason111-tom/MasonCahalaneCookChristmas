@@ -1,1 +1,2 @@
 cn1 12s SAYS sharper: strips could not be checked
+cn1 102s SAYS sunside: the lighting code has changed

@@ -1,0 +1,3 @@
+kPs2_iphone 0s   (files not kept by the tester)
+kPs2_iphone 19s OLD 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 376; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 53 + 224, whole browser 1513 (main 114, zygote 6+6, gpu-process 715, renderer 588, utility 70+13); pictures 211 shapes 212 shaders 92 (on the chip 279), page bits 2987; still held: none
+kPs2_iphone 19s       clocks 4, ears 52, sounds going 0
