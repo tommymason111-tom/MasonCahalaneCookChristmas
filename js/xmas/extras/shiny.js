@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { part, merge, cyl, sph, vcPhong } from '../../geo.js';
 import { EXTRA_GEO } from '../../foods.js';
-import { step } from '../../pace.js';
+import { step } from '../../pace.js'; import { borrow } from '../../sunview.js';
 
 const V3 = THREE.Vector3, _a = new V3(), _b = new V3(), _c = new V3(), _d = new V3(), _h = new V3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), X = new V3(1, 0, 0), Y = new V3(0, 1, 0), Z = new V3(0, 0, 1);
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ease = (k) => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => { let i = (Math.random() * a.length) | 0; if (a.length > 1 && i === a.last) i = (i + 1) % a.length; a.last = i; return a[i]; };      // (never the same line twice running)
@@ -100,7 +100,7 @@ export default class Shiny {
       const big = (g.room.blockers || []).filter(b => !b.soft && !(b.y0 > 0.4) && b.x1 > K.x0 && b.x0 < K.x1 && b.z1 > K.z0 && b.z0 < K.z1 && (b.y1 ?? 3) - this.base > 0.6 && (b.x1 - b.x0) * (b.z1 - b.z0) > 0.3).sort((a, b) => (b.x1 - b.x0) * (b.z1 - b.z0) - (a.x1 - a.x0) * (a.z1 - a.z0)).slice(0, 6); big.forEach((b, i) => { this.mat.uniforms.uA.value[i].set(b.x0, b.z0, b.x1, b.z1); this.mat.uniforms.uH.value[i] = b.y1 ?? 3; }); }
     const cc = this.eye, rt = this.cube, gone = [this.mesh, this.e.mesh, g.player.rig, ...g.cast.map(c => c.rag.mesh), ...g.scene.children.filter(o => o.isSprite)].filter(o => o && o.visible), was = { rt: r.getRenderTarget(), face: r.getActiveCubeFace(), mip: r.getActiveMipmapLevel(), xr: r.xr.enabled, shade: S.render, clear: r.autoClear };
     if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); } cc.updateMatrixWorld(true); for (const o of gone) o.visible = false;
-    try { r.xr.enabled = false; S.render = () => {}; r.autoClear = true; rt.texture.generateMipmaps = this.face === 5; r.setRenderTarget(rt, this.face, 0); r.render(g.scene, cc.children[this.face]); } catch (e) { console.warn('shiny', e); this.face = 9; } finally { rt.texture.generateMipmaps = true; for (const o of gone) o.visible = true; S.render = was.shade; r.autoClear = was.clear; r.setRenderTarget(was.rt, was.face, was.mip); r.xr.enabled = was.xr; }
+    try { r.xr.enabled = false; S.render = borrow(); r.autoClear = true; rt.texture.generateMipmaps = this.face === 5; r.setRenderTarget(rt, this.face, 0); r.render(g.scene, cc.children[this.face]); } catch (e) { console.warn('shiny', e); this.face = 9; } finally { rt.texture.generateMipmaps = true; for (const o of gone) o.visible = true; S.render = was.shade; r.autoClear = was.clear; r.setRenderTarget(was.rt, was.face, was.mip); r.xr.enabled = was.xr; }
     if (++this.face === 6) this.mat.uniforms.uE.value = rt.texture;
   }
   at(x, z) { const K = this.K, i = Math.round((x - K.x0) / this.sx), j = Math.round((z - K.z0) / this.sz); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -1 : j * this.nx + i; }

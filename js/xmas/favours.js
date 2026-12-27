@@ -21,6 +21,7 @@ import { MORE, kitMore } from './favours2.js';
 import { DARE } from './favours3.js';
 import { SHAKE, SAY_SHAKE } from './favshake.js';
 import { letGo } from './favprops.js';
+import { borrow } from '../sunview.js';
 // (the floor you see, its planks and rugs, not the bare boards under it: floortop.js. The footprints, the mop and the lights lie on it)
 const floorY = (room, x, z) => (room.floorUnder ? room.floorUnder(x, z) : boardsY(room, x, z));
 
@@ -114,7 +115,7 @@ export class FavourKit {
     this.load(); const g = this.g, r = g.renderer, p = g.player, S = r.shadowMap, cam = this.lens || (this.lens = new THREE.PerspectiveCamera(46, 672 / 376, 0.06, 400)), off = [], was = { rt: r.getRenderTarget(), xr: r.xr.enabled, shade: S.render, clear: r.autoClear }, hide = (o) => { if (o && o.visible) { o.visible = false; off.push(o); } };
     it.obj.updateMatrixWorld(true); it.obj.matrixWorld.decompose(cam.position, cam.quaternion, _a); cam.far = p.camera.far; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
     hide(it.obj); for (const o of p.rig.children) if (!o.isLight) hide(o); hide(this.mark); hide(this.side); for (const n of ['headset cards', 'nan markers']) hide(g.scene.getObjectByName(n)); g.scene.traverseVisible(o => { if (o.isSprite || (o.material && o.material.depthTest === false)) off.push(o); }); for (const o of off) o.visible = false; for (const c of g.cast) if (c.bubble) hide(c.bubble);
-    try { r.xr.enabled = false; S.render = () => {}; r.autoClear = true; r.setRenderTarget(this.film); r.render(g.scene, cam); } finally { r.setRenderTarget(was.rt); r.xr.enabled = was.xr; S.render = was.shade; r.autoClear = was.clear; for (const o of off) o.visible = true; }
+    try { r.xr.enabled = false; S.render = borrow(); r.autoClear = true; r.setRenderTarget(this.film); r.render(g.scene, cam); } finally { r.setRenderTarget(was.rt); r.xr.enabled = was.xr; S.render = was.shade; r.autoClear = was.clear; for (const o of off) o.visible = true; }
     this.shotM.material.map = this.film.texture;
   }
   unload() { if (!this.film) return; this.shotM.material.map = this.noFilm; this.film.dispose(); this.film = null; }
