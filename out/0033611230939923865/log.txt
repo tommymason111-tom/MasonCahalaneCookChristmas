@@ -1,0 +1,4 @@
+cb1 6s SAYS sharper: strips could not be checked
+cb1 41s old medium suit put on 4 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"2.2","first bad guy":"2.2","army":"5.1","five":"5.5"}; now 7 bad, round run, broke false, warmed going, stages files 0, mighty 0, bad guys 0, shaders 3718; the 20 s after: 943 pictures, over 25 ms 141, over 40 15; usual 19.9, one in 20 31.4, one in 100 45.0, worst 67; before it: 0, 0, 0; pictures 1200, usual 8.3 one in 100 17.1
+cb1 81s new medium suit put on 4 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"1.7","first bad guy":"1.7","army":"2.9","five":"3.3"}; now 7 bad, round run, broke false, warmed going, stages files 0, mighty 0, bad guys 0, shaders 3839, tinsel 7992; the 20 s after: 837 pictures, over 25 ms 255, over 40 16; usual 22.6, one in 20 35.6, one in 100 47.3, worst 60; before it: 0, 0, 0; pictures 1087, usual 9.8 one in 100 22.4
+cb1 81s PROBLEMS 1 warning sharper: strips could not be checked
