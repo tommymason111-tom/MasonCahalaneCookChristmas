@@ -8,9 +8,8 @@
 import * as THREE from 'three';
 import { Together } from './shadeone.js';
 import { onLeave } from './pace.js';
-import { casters, forget } from './casters.js';
 
-const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, LOTS = 40, LONG = 360, NONE = [], PLAIN = THREE.Object3D.prototype.onBeforeShadow, LOOSE = /^(loose|mover|door)-batch$|^car |^scooter/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
+const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, LOTS = 40, NONE = [], LOOSE = /^(loose|mover|door)-batch$|^car |^scooter/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
 // (K: the two kept, and id: which drawing of each it is. inK: how many things are in each. add: what's come to each since, and up: what's to go from the second into the first)
 const S = { scene: null, was: null, house: [], loose: [], moving: [], add: [[], []], up: [], K: [null, null], id: [0, 0], ids: 0, inK: [0, 0], sun: NaN, hm: NaN, calm: 0, n: 0, turn: 0, upTo: UP_TO }, N = { skips: 0, draws: 0, house: 0, loose: 0, added: 0 }, swapped = [], lent = [];
 let raw = null;
@@ -19,11 +18,10 @@ export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loo
 
 const rank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0), byRank = (a, b) => rank(a) - rank(b);
 // where it is, as a number: any move, turn, new shape, or one of a lot moved within it, changes it (as quality.js has it; and which of its triangles are drawn, and from which side: a second hole in a wall's only a change to its list of them, and
-// the house used to be drawn again soon enough for that not to matter. Not for one that sees to that itself, for its shadow: what's left of it to draw goes by where you're stood)
+// the house used to be drawn again soon enough for that not to matter)
 function whereIs(o) {
   const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position, r = g.drawRange, k = o.material;
-  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9 + (k.visible === false ? 0.9 : 0);
-  if (o.onBeforeShadow === PLAIN) h += r.start * 0.013 + (r.count === Infinity ? 0 : r.count * 0.017) + (g.index ? g.index.version * 3.1 : 0);
+  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9 + (k.side || 0) * 0.71 + (k.shadowSide || 0) * 0.43 + (k.alphaTest || 0) * 0.77 + (k.visible === false ? 0.9 : 0) + r.start * 0.013 + (r.count === Infinity ? 0 : r.count * 0.017) + (g.index ? g.index.version * 3.1 : 0);
   if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
   const I = o.morphTargetInfluences; if (I) for (let i = 0; i < I.length; i++) h += I[i] * 5.3;
   if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
@@ -36,9 +34,10 @@ const big = (g) => (g.index ? g.index.count : g.attributes.position ? g.attribut
 // (in, at: which drawing it's in, and where it was then. rest: how long it's got to be still for: longer each time it's off again, so a sign that swings on and off isn't put away and fetched out all day)
 let hm = 0, left0 = 0, left1 = 0, fresh = 0;
 function each(o) {
+  if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return;
   const h = whereIs(o), calm = S.calm > CALM; let w = S.was.get(o);
   if (!w) { const B = big(o.geometry); fresh += B ? 9 : 1; S.was.set(o, w = { h, t: calm ? 0 : STILL, rest: STILL, loose: LOOSE.test(o.name) || (o.userData.live && !B), late: B ? 0 : calm ? 2 : 1, off: 0, seen: S.turn, in: 0, at: NaN }); }
-  else { if (w.h !== h) { w.h = h; if (w.t >= w.rest) { w.off++; if (calm && w.rest < LONG) w.rest *= 2; } w.t = 0; if (calm || w.off > 1) w.loose = true; } else if (w.t < w.rest) w.t++; if (calm && w.seen !== S.turn - 1 && !big(o.geometry)) w.loose = true; w.seen = S.turn; }
+  else { if (w.h !== h) { w.h = h; if (w.t >= w.rest) { w.off++; if (w.rest < 700) w.rest *= 2; } w.t = 0; if (calm || w.off > 1) w.loose = true; } else if (w.t < w.rest) w.t++; if (calm && w.seen !== S.turn - 1 && !big(o.geometry)) w.loose = true; w.seen = S.turn; }
   if (o.isSkinnedMesh || w.t < w.rest || o.customDepthMaterial) { hm += h * (1 + S.moving.push(o) * 1e-3); return; }      // (a plant in the wind sways in its own shader: it's always on the move)
   if (w.at === h && w.in === S.id[0]) { left0--; S.house.push(o); }
   else if (w.at === h && w.in === S.id[1]) { left1--; if (calm && !w.loose && S.many > (w.late > 1 ? LOTS * 2 : LOTS) && S.up.length < 6) { S.many--; w.late = 0; S.up.push(o); S.house.push(o); } else S.loose.push(o); }
@@ -46,7 +45,7 @@ function each(o) {
 }
 function sort(scene, light) {
   if (S.scene !== scene) { S.scene = scene; S.was = new WeakMap(); S.sun = S.hm = NaN; S.calm = 0; } S.many = S.loose.length; S.turn++;
-  S.house.length = S.loose.length = S.moving.length = S.add[0].length = S.add[1].length = S.up.length = hm = fresh = 0; left0 = S.inK[0]; left1 = S.inK[1]; casters(scene, each); hm += S.moving.length * 1e6; if (fresh > 3) S.calm = 0; else S.calm++;
+  S.house.length = S.loose.length = S.moving.length = S.add[0].length = S.add[1].length = S.up.length = hm = fresh = 0; left0 = S.inK[0]; left1 = S.inK[1]; scene.traverseVisible(each); hm += S.moving.length * 1e6; if (fresh > 3) S.calm = 0; else S.calm++;
   const l = light.matrixWorld.elements, c = light.shadow.camera.projectionMatrix.elements, t = light.target.matrixWorld.elements;
   return l[12] * 11.3 + l[13] * 12.7 + l[14] * 13.9 + t[12] * 15.1 + t[13] * 16.3 + t[14] * 17.9 + c[0] * 19.7 + c[5] * 21.1 + c[10] * 23.3 + c[12] * 25.7 + c[13] * 27.1;
 }
@@ -70,7 +69,7 @@ function copy(renderer, from, to) {
 }
 const NEAREST = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
 // (you've left that house: the two kept go off the graphics chip, and nothing of it's held on to)
-onLeave(() => { for (let i = 0; i < 2; i++) { if (S.K[i]) S.K[i].dispose(); S.K[i] = null; S.id[i] = S.inK[i] = S.add[i].length = 0; } S.scene = S.was = null; S.house.length = S.loose.length = S.moving.length = S.up.length = 0; S.sun = S.hm = NaN; if (S.one) S.one.leave(); forget(); });
+onLeave(() => { for (let i = 0; i < 2; i++) { if (S.K[i]) S.K[i].dispose(); S.K[i] = null; S.id[i] = S.inK[i] = S.add[i].length = 0; } S.scene = S.was = null; S.house.length = S.loose.length = S.moving.length = S.up.length = 0; S.sun = S.hm = NaN; if (S.one) S.one.leave(); });
 export function keepShade(renderer) {
   const sm = renderer && renderer.shadowMap; if (!sm || !raw || sm.__shadeKept) return; S.one = new Together(draw, whereIs, holed); const theirs = sm.__shadeKept = sm.render;
   sm.render = function (lights, scene, cam) {
