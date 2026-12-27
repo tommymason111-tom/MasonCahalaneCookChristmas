@@ -45,6 +45,11 @@ def tidy():
             try:
                 if f.endswith(('.jpg', '.png')) and os.path.relpath(p, S) not in kit and os.path.getmtime(p) < hour: os.remove(p)
             except OSError: pass
+    for k in range(SLOTS):      # (nothing's running when this is asked: the runner's own copies of the game are made fresh for every test)
+        if k not in run:
+            shutil.rmtree(f'{W}/root{k}', ignore_errors=True)
+            for x in (f'{W}/ix.{k}', f'{W}/ix.{k}.lock'):
+                if os.path.exists(x): os.remove(x)
     if tip: git('update-ref', 'refs/far/in', tip)
     if outtip: git('update-ref', 'refs/far/out', outtip); git('fetch', '-q', '--depth', '1', 'origin', f'far-out-{N}', ok=True)
     git('reflog', 'expire', '--expire=now', f'refs/remotes/origin/far-out-{N}', ok=True); git('prune', '--expire=10.minutes.ago', ok=True)
@@ -66,6 +71,10 @@ while True:
         if jobs and free and time.time() - laststart > 22 and mem() > 6200 and not any(q['heavy'] for q in run.values()):
             i = jobs[0]; j = json.loads(git('show', f'{tip}:jobs/{i}/job.json')); heavy = i in solo or bool(HEAVY.search(j['script']))
             if not heavy or not run: go = i
+        if go:      # (does it fit? A test that would fill the disk is sent back, not begun)
+            big = sum(int(l.split()[3]) for l in git('ls-tree', '-r', '-l', f'{tip}:jobs/{go}/root').split('\n') if ' blob ' in l)
+            if big > min(12e9, space() - 3e9):
+                d = f'{O}/out/{go}'; os.makedirs(d, exist_ok=True); open(d + '/log.txt', 'w').write(f'TOO BIG FOR THIS COMPUTER: {big / 1e9:.1f} GB to unpack and {space() / 1e9:.1f} GB free. Not run\n'); tarfile.open(d + '/files.tgz', 'w:gz').close(); open(d + '/code', 'w').write('1'); done.add(go); pend.append(go); say('too big', go, round(big / 1e9, 1), 'GB'); go = None
         if go:
             k = free[0]; R = f'{W}/root{k}'; os.makedirs(R, exist_ok=True); ix = dict(os.environ, GIT_INDEX_FILE=f'{W}/ix.{k}', GIT_WORK_TREE=R, GIT_DIR=git('rev-parse', '--absolute-git-dir')); subprocess.check_call(['git', 'read-tree', '--reset', '-u', f'{tip}:jobs/{i}/root'], cwd=R, env=ix); subprocess.check_call(['git', 'clean', '-fdxq'], cwd=R, env=ix)
             d = f'{O}/out/{i}'; os.makedirs(d, exist_ok=True); mark = time.time(); o0 = oom(); log = open(d + '/log.txt', 'wb'); sc = j['script']; sc = f'{S}/{sc}'
