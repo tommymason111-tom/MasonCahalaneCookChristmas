@@ -6,6 +6,7 @@ import { Held } from './held.js';
 import { noise } from './noises.js';
 import { FAMILY } from '../family.js';
 import { KEYS } from '../hud.js';
+import { picture } from '../../pace.js';
 import { TILE, ROLL, BOX, PAPERS, bitsOf, paperTex, tagTex, rollGeo, coreGeo, boxGeo, ribbonGeo, ribbonFor, nameOn } from './wrap_shapes.js';
 
 // where it's been left: [x, how high its middle is, z, which way it lies]
@@ -26,11 +27,11 @@ export default class Wrap {
   constructor(E) { this.E = E; this.g = E.g; this.T = null; this.on = []; this.box = []; this.paper = 0; this.cool = new Map(); this.look = 0; this.seen = 0; this.told = false; this.fallT = 0; }
   get roam() { return this.g.modeId === 'roam'; }
   async load() {
-    const E = this.E, g = this.g, S = SPOT[g.room.placeId] || SPOT.sandybay, rest = () => new Promise(r => setTimeout(r, 40)); this.tex = []; this.mats = [];
+    const E = this.E, g = this.g, S = SPOT[g.room.placeId] || SPOT.sandybay, rest = () => new Promise(r => setTimeout(r, 40)).then(picture); this.tex = []; this.mats = [];
     for (let i = 0; i < PAPERS; i++) { const t = paperTex(i); this.tex.push(t); this.mats.push(new THREE.MeshStandardMaterial({ map: t, roughness: 0.42, metalness: 0 })); await rest(); }
     this.names = [...new Set([...Object.keys(FAMILY)])].slice(0, 9); this.tags = tagTex(this.names.map(called)); this.kit = new THREE.MeshStandardMaterial({ vertexColors: true, map: this.tags, roughness: 0.36, metalness: 0 }); this.sheetMat = this.mats.map(m => { const q = m.clone(); q.side = THREE.DoubleSide; return q; }); await rest();
     // the roll. (its paper, with the cardboard tube on it)
-    this.rollG = rollGeo(); this.coreG = coreGeo(); const m = this.mesh = new THREE.Mesh(this.rollG, this.mats[0]), core = new THREE.Mesh(this.coreG, this.kit); m.add(core); m.castShadow = core.castShadow = true; m.receiveShadow = true;
+    this.rollG = rollGeo(); await rest(); this.coreG = coreGeo(); await rest(); const m = this.mesh = new THREE.Mesh(this.rollG, this.mats[0]), core = new THREE.Mesh(this.coreG, this.kit); m.add(core); m.castShadow = core.castShadow = true; m.receiveShadow = true;
     const q = new THREE.Quaternion().setFromAxisAngle(UP, S[3]).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2)), at = V(0, -ROLL.up, 0).applyQuaternion(q).add(_a.set(S[0], S[1], S[2])); this.held = new Held(E, { name: 'wrapping paper', mesh: m, mass: 0.25, at: at.toArray(), quat: q, lean: 12, curl: POSE, nudge: [0, 0, 0], word: () => (this.roam && this.could() ? 'WRAP' : ''), go: (r, h) => this.twirl(r, h), took: () => this.took(), left: () => { this.look = 0; } });
     // the paper on its way round them: one sheet, its shape worked out as it goes
     { const n = (COLS + TAIL) * 2, b = this.sg = new THREE.BufferGeometry(), at2 = (k, s) => { const a = new THREE.BufferAttribute(new Float32Array(n * s), s); a.setUsage(THREE.DynamicDrawUsage); b.setAttribute(k, a); return a; }; this.sp = at2('position', 3); this.sn = at2('normal', 3); this.su = at2('uv', 2); const ix = []; for (let i = 0; i < COLS + TAIL - 1; i++) { const a = i * 2; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); } b.setIndex(ix); this.sheet = new THREE.Mesh(b, this.sheetMat[0]); this.sheet.frustumCulled = false; this.sheet.visible = false; this.sheet.castShadow = true; this.sheet.userData.live = true; this.ys = new Float32Array(COLS); g.scene.add(this.sheet); }

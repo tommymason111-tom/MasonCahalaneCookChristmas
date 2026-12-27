@@ -21,7 +21,7 @@
 import * as THREE from 'three';
 import { quality } from '../quality.js';
 import { SMALL_DEVICE } from '../letgo.js';
-import { step as pace, onLeave } from '../pace.js';
+import { step as pace, onLeave } from '../pace.js'; import { whenFree } from '../handsfull.js';
 import { early } from '../early.js';
 import { tables as unpacked, few } from './crowd_table.js';
 import { SQUAD } from '../squad.js';
@@ -114,7 +114,7 @@ export class Crowd {
   dye(p) { const used = new Set(this.rowsOfDye.values()); let y = 0; while (used.has(y)) y++; if (y >= this.max) throw new Error('too many'); this.rowsOfDye.set(p.id, y); p.dyeRow = y; const k = new THREE.Color(), d = this.dyes.image.data, D = p.P.dye || {}; ['', 'top', 'under', 'legs', 'hair', 'shoes', '', ''].forEach((n, i) => { const h = n && D[n]; if (h) k.set(h); d.set(h ? [Math.sqrt(k.r) * 255, Math.sqrt(k.g) * 255, Math.sqrt(k.b) * 255, i === 1 && D.white ? 255 : 0] : [191, 191, 191, 0], (y * 8 + i) * 4); }); this.dyes.needsUpdate = true; }
 
   // ---- made: each model's moves, a full one of each to be whoever's wanted, the shapes, the things in their hands, and all of it to the chip
-  async ready(step = pace, want = () => true) {
+  async ready(wait = pace, want = () => true) { const step = () => whenFree(wait);      // (not while he's got hold of somebody)
     const g = this.g, R = g.renderer, ok = () => !this.gone && want(); this.npc = g.npc; if (!this.npc) return false; const need = [...new Set([...this.all.map(p => p.m), ...(this.o.models || [])])];
     for (const m of need) { if (this.models.has(m)) continue; const M = { m, T: null, lods: [], spares: [], live: 0, S: null, box: new THREE.Sphere(V(), 1) }; this.models.set(m, M);
       const packs = this.o.packs || ['core'], key = packs.join() + '|' + m; let K = STOCK.get(key); if (!K) STOCK.set(key, K = { n: 0, key, T: null, coming: null }); K.n++; M.K = K; if (!K.T) await (K.coming || (K.coming = tables(packs, m, step).then(T => { K.T = T; })));      // (two crowds with the same moves: the one table)

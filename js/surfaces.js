@@ -97,7 +97,7 @@ function open(name) {
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
 const names = (place) => ['both', 'finish', place, { tewkes: 'mirrors', sandybay: 'mirrors_sb' }[place], place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
-export async function ready(place) { if (!OFF && canAstc()) for (const n of names(place)) await unpack(await get(at(n + '.lo.tex'))); }      // (another house's, fetched and unzipped and no more: spare.js)
+export async function ready(place, turn = async () => true) { if (!OFF && canAstc()) for (const n of names(place)) if (await turn()) await unpack(await get(at(n + '.lo.tex'))); if (await turn()) await round.ready(place); }      // (another house's, fetched and unzipped and no more: spare.js)
 export function start(place) { if (OFF) return; if (place) round.start(place); try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all([...want.map(n => open(n).in.catch(() => {})), round.load(place)]); }
