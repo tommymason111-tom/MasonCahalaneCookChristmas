@@ -2,3 +2,4 @@ L2s 7s SAYS sharper: strips could not be checked
 L2s 22s old in 148 shaders, quality medium, headset true, version 2.130.0
 L2s 22s old opened after 21.8 s
 L2s 42s old FIRST 20 s, turning pictures 767 usual 12.3 one in 20 22.0 one in 100 33.6 worst 58 44 40 over 13.9 32.5% over 25 17 | gaps one in 100 65.4 worst 103
+L2s 62s old GARDEN 20 s, turning pictures 1151 usual 7.1 one in 20 11.4 one in 100 15.0 worst 34 26 24 over 13.9 1.4% over 25 2 | gaps one in 100 36.6 worst 63
