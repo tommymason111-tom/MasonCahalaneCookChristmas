@@ -71,7 +71,7 @@ import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newP
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
-import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
+import { floorTop } from './floortop.js'; import { nearDoor } from './doornear.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { press as pressHigh } from './stretch.js';      // (what's up high, for your hand)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
@@ -663,7 +663,7 @@ let traffic = null, trafficking = false; const wakeTraffic = () => { if (traffic
 const _dr = new THREE.Ray();
 const _dbox = new THREE.Box3(), _dpt = new THREE.Vector3();
 function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false; const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
-  for (const dr of room.doors) { const t = dr.rayHit(_dr); if (!(t < d - 0.03)) continue;
+  for (const dr of room.doors) { if (!nearDoor(dr, a, b)) continue; const t = dr.rayHit(_dr); if (!(t < d - 0.03)) continue;
     // (only if the hit really is on that door: some openers' rayHit answer for a door across the house)
     if (dr.group) { _dbox.setFromObject(dr.group).expandByScalar(0.12); if (!_dbox.containsPoint(_dr.at(t, _dpt))) continue; }
     return true; }
@@ -693,7 +693,7 @@ player.canGrabNow = (a, p, box = null) => { if (!reachable(a, p)) return false;
 player.canReach = (p) => reachable(player.head, p);
 // a door's handle, for a hand in the headset: not through a wall or another shut door
 function handleBlocked(a, b, own) { const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
-  for (const dr of room.doors) { if (dr === own || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
+  for (const dr of room.doors) { if (dr === own || !nearDoor(dr, a, b) || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
   if (d < 0.25) return false; _rb.copy(b).addScaledVector(_dr.direction, -0.12); return sweep(room, a, _rb, 0, _rs, true, b); }
 new Reach(game, { mode: () => mode, fling: SEL.mode === 'fling', doorBlocked: handleBlocked });
 // VR: a hand reaching for something: not through a wall (head to hand), and nothing between the hand and the thing
