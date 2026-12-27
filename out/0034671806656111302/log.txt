@@ -1,0 +1,16 @@
+pn2 6s SAYS sharper: strips could not be checked
+pn2 22s in walls found at 18393 ms (looked from 18393), pieces ready at 18393; {"walls":534,"near":48,"from":81,"asked":143,"hid":92,"ready":true}{"made":140,"pieces":2667,"waiting":0} many true presenting false zones lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road
+pn2 118s looked 72 of 72 ways: 8 with more than 3 dots different, 18 with any; dots in all {"missing":0,"speck":67,"unsure":1} of 86000 a picture
+pn2 118s hall 0.1,1.6,-1.3 facing 5.70: 5 dots differ (0 by themselves), the first picture of it 5: {"missing":0,"speck":5,"unsure":0}
+pn2 118s gardenroom -6.4,1.6,-15.8 facing 3.34: 7 dots differ (0 by themselves), the first picture of it 7: {"missing":0,"speck":7,"unsure":0}
+pn2 118s hall 0.1,1.6,-1.3 facing 0.20: 4 dots differ (0 by themselves), the first picture of it 4: {"missing":0,"speck":3,"unsure":1}
+pn2 118s garden 4.7,1.6,-14.3 facing 4.91: 8 dots differ (0 by themselves), the first picture of it 0: {"missing":0,"speck":8,"unsure":0}
+pn2 118s study -6.9,1.6,-5.3 facing 4.91: 5 dots differ (0 by themselves), the first picture of it 3: {"missing":0,"speck":5,"unsure":0}
+pn2 118s lounge -2.9,1.6,-3.7 facing 4.91: 5 dots differ (0 by themselves), the first picture of it 5: {"missing":0,"speck":5,"unsure":0}
+pn2 118s front 0.4,1.6,3.4 facing 0.20: 13 dots differ (0 by themselves), the first picture of it 13: {"missing":0,"speck":13,"unsure":0}
+pn2 118s dining -6.4,1.6,-11.8 facing 4.13: 7 dots differ (0 by themselves), the first picture of it 7: {"missing":0,"speck":7,"unsure":0}
+pn2 118s draws: middle 138 (most 331) > 66 (most 250); triangles: middle 382820 (most 1144009) > 114286 (most 892506); more than before in 0 views, less in 72
+pn2 118s out (25 ways): draws 142 > 74, triangles 397k > 160k
+pn2 118s in (44 ways): draws 154 > 71, triangles 466k > 129k
+pn2 118s air (3 ways): draws 315 > 245, triangles 1020k > 734k
+pn2 118s PROBLEMS 1 warning sharper: strips could not be checked
