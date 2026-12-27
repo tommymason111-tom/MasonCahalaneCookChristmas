@@ -2,7 +2,7 @@
 import path from 'node:path'; import fs from 'node:fs'; import crypto from 'node:crypto'; import { pathToFileURL } from 'node:url';
 const { scene, room, THREE } = globalThis.HOUSE, ROOT = process.argv[3], I = (f) => import(pathToFileURL(path.join(ROOT, 'js', f)).href), h = (a) => crypto.createHash('md5').update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest('hex').slice(0, 10);
 const DET = await I('xmas/details.js'); room.built = await DET.asBuilt(scene); const was = new Set(); scene.traverse(o => was.add(o));
-const player = { rig: new THREE.Group(), head: new THREE.Vector3(room.start.x, 1.6, room.start.z), hands: [], pos: new THREE.Vector3() }, game = { scene, room, player, cast: [], items: { items: [] }, renderer: null, hud: { toast() {} }, modeId: 'roam', camera: new THREE.PerspectiveCamera() };
+const player = { rig: new THREE.Group(), head: new THREE.Vector3(room.start.x, 1.6, room.start.z), hands: [], pos: new THREE.Vector3() }, game = { scene, room, player, cast: [], items: { items: [] }, renderer: null, hud: { toast() {} }, modeId: process.argv[5], camera: new THREE.PerspectiveCamera() };
 const warns = []; console.warn = (...a) => warns.push(a.map(x => (x && x.stack ? x.stack.split('\n').slice(0, 3).join(' ') : String(x))).join(' ').slice(0, 260));
 let CU = null; const t0 = performance.now(), det = DET.initDetails(game); if (process.env.CPU) { const { Session } = await import('node:inspector'); CU = new Session(); CU.connect(); await new Promise(r => CU.post('Profiler.enable', r)); await new Promise(r => CU.post('Profiler.setSamplingInterval', { interval: 200 }, r)); }
 // (the map first, on its own)
