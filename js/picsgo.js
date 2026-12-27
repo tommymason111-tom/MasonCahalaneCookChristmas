@@ -4,6 +4,8 @@
 // gone, and somebody wants it after all (.image), it's read back from the chip there and then, and it stays after that. (That makes the page wait, so one that's been painted on again even once is left alone for good.)
 // (Computers have the room. And a phone that loses its chip starts the page afresh: main.js, again. So there they're never wanted for that)
 //   watchPics(renderer)             once, as the page starts: a scrap of a picture's sent and read back. If what comes back isn't what went, on this phone, nothing's ever let go of
+//                                  From then on, too: the big list of numbers three.js makes of how somebody's shape can change (their blinks, their bellies), for the chip and nobody else, goes once it's there.
+//                                  (Thrown away and wanted again, it's made afresh from the shape)
 //   letPicsGo(scene, o)             goes round what's in the house, a little of it each time it's called. o: { ms: how long it may take, old: how long it's to have been left alone first, every: how long from one time round to the next }. Gives back how many went
 //   said                            for the tests
 // (userData.redrawn on a picture: it'll be painted on again one day, by way of .image, so it's left alone: vrcards.js, popup.js, npc.js, steal_car.js)
@@ -14,6 +16,8 @@ const seen = new WeakMap(), again = new WeakSet(), lent = new Set(), bin = new S
 // (thrown away while we've only the chip's: it waits there till nobody can ask for it)
 const over = ON ? new FinalizationRegistry((tex) => over1(tex)) : null, over1 = (tex) => { lent.delete(tex); if (bin.delete(tex)) real.call(gl, tex); };
 export function watchPics(renderer) { if (!ON || gl) return; R = renderer; gl = R.getContext(); real = gl.deleteTexture; gl.deleteTexture = function (t) { if (lent.has(t)) bin.add(t); else real.call(this, t); };
+  // (nobody but three.js can get at one of those: it's the only list of layers there is with fractions in it)
+  const gone = (t) => { const i = t.source.data; if (i && i.data) t.source.data = { data: null, width: i.width, height: i.height, depth: i.depth }; }, told = new WeakMap(); Object.defineProperty(THREE.DataArrayTexture.prototype, 'onUpdate', { configurable: true, set(f) { told.set(this, f); }, get() { return told.get(this) || (this.type === THREE.FloatType && !this.userData.keep ? gone : null); } });
   const c = document.createElement('canvas'), n = c.width = c.height = 16, g = c.getContext('2d', { willReadFrequently: true }); for (let i = 0; i < 16; i++) { g.fillStyle = `rgb(${i * 17},${255 - i * 9},${(i * 83) % 256})`; g.fillRect((i % 4) * 4, (i >> 2) * 4, 4, 4); } g.clearRect(12, 12, 4, 4);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; try { R.initTexture(t); const a = g.getImageData(0, 0, n, n).data, b = read(R.properties.get(t).__webglTexture, n, n, t.flipY).data; sure = a.every((v, i) => Math.abs(v - b[i]) < 2); } catch (e) {} t.dispose(); if (!sure) { said.bad++; console.warn('pictures: what came back was wrong'); } }
 function read(tex, w, h, flip) { const was = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), pb = gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING), a = new Uint8ClampedArray(w * h * 4); if (!fb) fb = gl.createFramebuffer(); if (pb) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);

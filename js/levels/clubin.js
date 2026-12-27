@@ -78,6 +78,7 @@ function material(under) {
 
 // ---------------------------------------------------------------- fetching it
 const get = async (f) => { const u = BASE + f + '?v=' + (FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
+const bare = () => {};      // (out here: made down there, it held on to the whole file: park.js)
 async function open(buf, zipped) { if (zipped) buf = await unzip(new Blob([buf])); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
 async function pictures() {
@@ -123,7 +124,7 @@ export class ClubInside {
   async fetch() {
     const g = ++this.gen; this.state = 'coming'; let T = null; const made = [];
     try { const pics = pictures(); pics.catch(() => {}); const F = await open(await get('clubin.tex'), true); await step(); const L = {};
-      for (const lv of ['far', 'near']) for (const [k, r] of Object.entries(F.list[lv])) { if (g !== this.gen) throw null; const geo = await shape(F, r); if (g !== this.gen) { geo.dispose(); throw null; } const m = new THREE.Mesh(geo, material(k === 'under')); made.push(m); m.name = `clubhouse: ${k}, ${lv}`; m.userData.live = m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.visible = false; m.renderOrder = k === 'under' ? 3 : 0; (L[k] || (L[k] = { lv: -1, near: null, far: null, box: geo.boundingBox }))[lv] = m; await step(); }
+      for (const lv of ['far', 'near']) for (const [k, r] of Object.entries(F.list[lv])) { if (g !== this.gen) throw null; const geo = await shape(F, r); if (g !== this.gen) { geo.dispose(); throw null; } const m = new THREE.Mesh(geo, material(k === 'under')); made.push(m); m.name = `clubhouse: ${k}, ${lv}`; m.userData.live = m.userData.park = true; m.raycast = bare; m.matrixAutoUpdate = false; m.visible = false; m.renderOrder = k === 'under' ? 3 : 0; (L[k] || (L[k] = { lv: -1, near: null, far: null, box: geo.boundingBox }))[lv] = m; await step(); }
       T = await pics; if (g !== this.gen) throw null; const u = uniforms(); u.tWear.value = T.wear; u.tLight.value = T.light; u.tRound.value = T.round; u.uTop.value.set(...BARTOP);
       for (const [k, q] of Object.entries(L)) { if (k === 'work') q.off = !!this.idle; q.fine = k === 'room' ? 12 : k === 'pool' ? 5.5 : k === 'work' ? 6 : k === 'under' ? 4 : k === 'bits' ? 9 : k === 'back' ? 9 : k === 'end' ? 6.5 : FINE; for (const m of [q.near, q.far]) if (m) { this.group.add(m); m.updateMatrixWorld(true); } this.pieces.push(q); }
       await early(this.group, Object.values(T), () => g === this.gen); if (g !== this.gen) throw null; this.pics = T; this.pool = new ClubPool(this.group, uniforms(), ROOM); this.state = 'here'; }
