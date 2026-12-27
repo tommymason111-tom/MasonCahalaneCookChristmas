@@ -1,0 +1,44 @@
+nd3 5s SAYS sharper: strips could not be checked
+nd3 105s in {"walls":621,"near":48,"from":36,"asked":116,"hid":61,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+nd3 105s headset true
+nd3 105s doors 45
+nd3 177s WHOSE, a door: the living room door, from 4.93,1.60,1.74: THROUGH A SOLID WALL: 1 dots of stood (58227 corners) [offset none, side 2]: the nearest of it is 1.42 m off, what is round it 0.49 m, the chip says 0.05
+nd3 212s WHOSE, a door: the living room door, from 6.37,1.60,2.06: THROUGH A SOLID WALL: 1 dots of no name (57762 corners) [offset none, side 0]: the nearest of it is 2.63 m off, what is round it 0.19 m, the chip says 0.05
+nd3 219s REAL a door: the living room door, picture 11, from 6.37,1.60,2.06: 1 dots (as things were 0): 1 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 298,204: 0.05 m off, what is round it 0.19 m; was 3,3,4 now 76,53,34
+nd3 221s REAL a door: the living room door, picture 12, from 6.37,1.60,2.06: 1 dots (as things were 0): 1 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 298,204: 0.05 m off, what is round it 0.19 m; was 3,3,4 now 75,52,33
+nd3 223s REAL a door: the living room door, picture 13, from 6.37,1.60,2.06: 1 dots (as things were 0): 1 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 298,204: 0.05 m off, what is round it 0.19 m; was 3,3,4 now 75,52,33
+nd3 225s REAL a door: the living room door, picture 14, from 6.37,1.60,2.06: 1 dots (as things were 0): 1 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 298,204: 0.05 m off, what is round it 0.19 m; was 3,3,4 now 75,52,33
+nd3 226s REAL a door: the living room door, picture 15, from 6.37,1.60,2.06: 1 dots (as things were 0): 1 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 298,204: 0.05 m off, what is round it 0.19 m; was 3,3,4 now 76,53,34
+nd3 283s WHOSE, a door: the wardrobe, from -10.94,1.60,-3.90: REALLY THERE: 3 dots (it is 0.05 m off, round it 1.25, the chip says 0.05; it is 0.05 m off, round it 1.21, the chip says 0.05; it is 0.05 m off, round it 1.20, the chip says 0.05) of no name (38778 corners) [offset none, side 0]
+nd3 301s WHOSE, a door: the red bedroom door, from -6.55,1.60,-2.52: THROUGH A SOLID WALL: 2 dots of no name (38778 corners) [offset none, side 0]: the nearest of it is 2.37 m off, what is round it 1.44 m, the chip says 0.05
+nd3 336s SAYS gave up on myrtle.eb950d22f1.bin
+nd3 336s SAYS ready-made assets/ready/myrtle.eb950d22f1.bin gone quiet: ./assets/ready/myrtle.eb950d22f1.bin
+nd3 385s a door: shed 2: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the freezer's door: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the fridge's door: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the living room door: 20 pictures, 0 wrong (most dots 1; as things were most 0)
+nd3 385s a door: the airing cupboard: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the back door: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the wardrobe: 10 pictures, 0 wrong (most dots 3; as things were most 0)
+nd3 385s a door: the red bedroom door: 10 pictures, 0 wrong (most dots 2; as things were most 0)
+nd3 385s a door: the yellow bedroom door: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the en-suite door: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the bathroom door: 10 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s a door: the French doors: 20 pictures, 0 wrong (most dots 0; as things were most 0)
+nd3 385s ALL: 140 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 5 real, 0 through a gap, 30 on the glass (of those asked whose they are: 20 were showing THROUGH A SOLID WALL, 0 PUT TOO NEAR BY THE CHIP, 15 are REALLY THERE; 4 pictures had some); by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":129,"pieces":2787,"waiting":0}
+nd3 385s picture rd_nd3_0.png a door: the living room door 1 
+      1 dots; drawn again with everything 0 different
+      IT IS stood (Mesh, 58227 corners, MeshLambertMaterial things own shader), 1 dots; see-through false, side 2, drawn 0
+         dot 3,162 eye 0: at 3.01,1.41,0.67, 2.18 m off; the triangle 3.01,1.41,0.61 | 3.01,1.41,0.61 | 3.01,1.41,0.79
+nd3 385s picture rd_nd3_1.png a door: the living room door 11 
+      1 dots; drawn again with everything 0 different
+      IT IS no name (Mesh, 57762 corners, MeshLambertMaterial own shader), 1 dots; see-through false, side 0, drawn 0
+         dot 298,204 eye 1: at 4.18,2.10,-1.57, 4.25 m off; the triangle 4.17,2.53,-1.56 | 4.17,1.87,-1.56 | 4.18,1.88,-1.57
+nd3 385s PROBLEMS 3 warning sharper: strips could not be checked
+   warning gave up on myrtle.eb950d22f1.bin
+   warning ready-made assets/ready/myrtle.eb950d22f1.bin gone quiet: ./assets/ready/myrtle.eb950d22f1.bin
