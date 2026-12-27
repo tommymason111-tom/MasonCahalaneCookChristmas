@@ -4,3 +4,5 @@ on1 28s old opened after 28.3 s
 on1 48s old FIRST 20 s, turning pictures 793 usual 11.1 one in 20 22.4 one in 100 30.4 worst 50 43 39 over 13.9 30.6% over 25 22 | gaps one in 100 77.4 worst 118
 on1 68s old GARDEN 20 s, turning pictures 821 usual 10.2 one in 20 21.0 one in 100 27.6 worst 40 37 34 over 13.9 21.2% over 25 14 | gaps one in 100 66.5 worst 136
 on1 108s old SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 1639 usual 10.6 one in 20 21.0 one in 100 27.5 worst 71 51 48 over 13.9 27.0% over 25 32 | gaps one in 100 70.1 worst 175
+on1 134s new in 151 shaders, quality medium, headset true, version 2.130.0
+on1 134s new opened after 24.9 s
