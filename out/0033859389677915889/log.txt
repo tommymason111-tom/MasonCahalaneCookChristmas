@@ -1,9 +1,0 @@
-sw3 13s SAYS sharper: strips could not be checked
-sw3 159s bit: at the end 54 868342.283; all of it there and then 54 868342.432: DIFFERENT
-sw3 159s all: at the end 70 868459.083; all of it there and then 70 868459.232: DIFFERENT
-sw3 159s all: at the end 70 868459.083; all of it there and then 70 868459.232: DIFFERENT
-sw3 159s bit: at the end 70 869759.546; all of it there and then 70 869759.658: DIFFERENT
-sw3 159s last but 0: usual 0.10 95th 0.3 most 4.3 | last but 1: usual 0.20 95th 0.4 most 4.3 | last but 2: usual 0.00 95th 0.1 most 4.5 | last but 3: usual 0.20 95th 0.4 most 4.2 | last but 4: usual 0.00 95th 0.1 most 0.1 | last but 5: usual 0.00 95th 0.1 most 2.6 | step 0: usual 0.20 95th 0.3 most 5.1 | step 1: usual 0.10 95th 0.3 most 4.4 | step 2: usual 0.00 95th 0.1 most 0.4 | step 3: usual 0.00 95th 0.1 most 4.1
-sw3 159s all: [2967 pictures, usual 0.00 ms, 99th 1.2, most 4.4; over 2 ms 14, over 4 2; looks 128] [2967 pictures, usual 0.00 ms, 99th 1.1, most 4.8; over 2 ms 12, over 4 5; looks 130]
-sw3 159s bit: [2967 pictures, usual 0.00 ms, 99th 1.1, most 3.0; over 2 ms 3, over 4 0; looks 135] [2967 pictures, usual 0.00 ms, 99th 1.6, most 5.7; over 2 ms 26, over 4 10; looks 131]
-sw3 159s PROBLEMS 1 warning sharper: strips could not be checked
