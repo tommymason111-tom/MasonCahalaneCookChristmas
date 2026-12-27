@@ -1,0 +1,23 @@
+{
+ "what": "the shade round the park",
+ "make": "tools/parkmap/shade.py",
+ "files": [
+  "assets/park/shade.bin"
+ ],
+ "from": [
+  "tools/parkmap/shade.py",
+  "js/levels/outsun.js",
+  "assets/park/near.sqs",
+  "assets/park/rest.sqs"
+ ],
+ "made": {
+  "assets/park/shade.bin": "98b302425f"
+ },
+ "was": {
+  "tools/parkmap/shade.py": "5323ab011c",
+  "js/levels/outsun.js": "083a2e47b0",
+  "assets/park/near.sqs": "8b0267ed7a",
+  "assets/park/rest.sqs": "6019585f22"
+ },
+ "same": "only how bright the sun and sky are, not where the sun is"
+}
