@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 export const MOST = 524288; const GOING = new WeakMap(), HALF = new WeakSet(), ROOM = new WeakMap(), nap = (ms) => new Promise(r => setTimeout(r, ms));
 export const halfSent = (g) => HALF.has(g.index) || Object.values(g.attributes).some(a => HALF.has(a));
+export const inParts = (a) => HALF.has(a);      // (one list)
 export const whole = (g) => { for (const a of [g.index, ...Object.values(g.attributes)]) if (HALF.delete(a)) { ROOM.delete(a.array); a.clearUpdateRanges(); a.needsUpdate = true; } };
 // (ROOM: a list whose room's to be made empty, and how many bytes of it go in at once, or a function that says)
 function door(gl) { if (gl.__room) return; gl.__room = true; const real = gl.bufferData; gl.bufferData = function (t, a, ...r) { let n = a && typeof a === 'object' ? ROOM.get(a) : undefined; if (n === undefined) return real.call(this, t, a, ...r); ROOM.delete(a); if (typeof n === 'function') n = n(); real.call(this, t, a.byteLength, ...r); if (n) this.bufferSubData(t, 0, a, 0, n / a.BYTES_PER_ELEMENT); }; }
