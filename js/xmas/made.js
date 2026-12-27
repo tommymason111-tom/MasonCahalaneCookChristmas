@@ -15,10 +15,11 @@ const NONE = (() => { try { return /[?&](noready|nomade)/.test(location.search);
 const LIST = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, i16: Int16Array, u8: Uint8Array, i8: Int8Array }, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
 const open = async (f) => { const r = await fetch(`./assets/made/${f}?v=${FILES[f]}`); if (!r.ok) throw new Error(f + ' ' + r.status); const buf = await unzip(await r.blob()), n = new DataView(buf).getUint32(0, true); return { ...JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 const good = (F) => Object.entries(F.from).every(([f, h]) => ver(f) === h);
+const OWN = new Set(['scanner', 'tricks']);      // (nothing but own pictures in these: a phone's no use for the file, so it isn't fetched)
 export const stats = {};      // (for the tests: which were read in, and which had to be made)
 export async function made(name) {
-  if (NONE || !HEADSET || !FILES[name + '.bin']) return null;      // (the headset's, for now: it's not been shown to be quicker on a phone)
-  try { const [S, P] = await Promise.all([open(name + '.bin'), FILES[name + '.tex'] && canAstc() ? open(name + '.tex') : null]); stats[name] = good(S); if (!stats[name]) return null; await step(); return new Made(S, P); } catch (e) { stats[name] = false; if (/called off/.test(e && e.message)) throw e; console.warn('ready-made ' + name, e && e.message); return null; }
+  if (NONE || !FILES[name + '.bin']) return null;
+  try { const [S, P] = await Promise.all([open(name + '.bin'), FILES[name + '.tex'] && canAstc() && (HEADSET || !OWN.has(name)) ? open(name + '.tex') : null]); stats[name] = good(S); if (!stats[name]) return null; await step(); return new Made(S, P); } catch (e) { stats[name] = false; if (/called off/.test(e && e.message)) throw e; console.warn('ready-made ' + name, e && e.message); return null; }
 }
 class Made {
   constructor(S, P) { this.S = S; this.P = P; this.told = S.told || {}; }
