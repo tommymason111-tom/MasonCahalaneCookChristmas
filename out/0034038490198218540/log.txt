@@ -1,1 +1,15 @@
 sg1 6s SAYS sharper: strips could not be checked
+sg1 115s in ready
+sg1 147s dots different from everything drawn: as this has it 92, as live has it 0; left out 43 and 39
+sg1 147s 26 dots: signs < Group order 0 MeshLambertMaterial  side 0 offset true -2 -4 see-through false writes true own false box -0.087,2.060,-1.640 to 0.033,2.440,-1.140 live hides it false memory 602 wall z=-1.050 facing 1 -2.603..0.075 0.654..2.945 of no name MeshLambertMaterial side 0 offset false order 0
+sg1 147s 52 dots: signs < Group order 0 MeshLambertMaterial  side 0 offset true -2 -4 see-through false writes true own false box -0.087,1.292,-1.626 to 0.033,2.157,-1.146 live hides it false memory 602 wall z=-1.050 facing 1 -2.603..0.075 0.654..2.945 of no name MeshLambertMaterial side 0 offset false order 0
+sg1 147s 14 dots: signs < Group order 0 MeshLambertMaterial  side 0 offset true -2 -4 see-through false writes true own false box -0.087,1.062,-1.620 to 0.033,1.338,-1.160 live hides it false memory 602 wall z=-1.050 facing 1 -2.603..0.075 0.654..2.945 of no name MeshLambertMaterial side 0 offset false order 0
+sg1 147s they're at eye 0: 46, eye 1: 46; across 163..166 up 138..196
+sg1 147s    dot 163,141 eye 1: was 88,83,81 now 121,110,92: no name at 2.481 m 0.005,1.258,-1.050 | no name at 2.582 m -0.004,1.243,-1.150 | door-batch at 2.622 m -0.007,1.237,-1.189 | signs (LEFT OUT) at 2.841 m -0.027,1.205,-1.405 | door-batch at 3.067 m -0.048,1.172,-1.627
+sg1 147s    dot 163,152 eye 1: was 64,77,54 now 123,112,94: no name at 2.459 m 0.003,1.473,-1.050 | no name at 2.559 m -0.006,1.467,-1.150 | door-batch at 2.596 m -0.009,1.465,-1.186 | signs (LEFT OUT) at 2.793 m -0.027,1.453,-1.382 | door-batch at 3.038 m -0.050,1.438,-1.625
+sg1 147s    dot 166,163 eye 0: was 85,67,67 now 127,115,96: no name at 2.463 m -0.004,1.686,-1.050 | no name at 2.564 m -0.011,1.688,-1.150 | door-batch at 2.596 m -0.014,1.689,-1.182 | signs (LEFT OUT) at 2.792 m -0.027,1.694,-1.377 | door-batch at 3.043 m -0.045,1.701,-1.628
+sg1 147s    dot 163,176 eye 1: was 64,72,80 now 131,119,100: no name at 2.474 m -0.000,1.933,-1.050 | no name at 2.576 m -0.010,1.946,-1.150 | door-batch at 2.609 m -0.013,1.950,-1.182 | signs (LEFT OUT) at 2.763 m -0.027,1.969,-1.335 | door-batch at 3.030 m -0.052,2.003,-1.599
+sg1 147s    dot 163,185 eye 1: was 94,80,48 now 133,121,102: no name at 2.502 m -0.002,2.102,-1.050 | no name at 2.604 m -0.011,2.122,-1.150 | door-batch at 2.637 m -0.014,2.128,-1.182 | signs (LEFT OUT) at 2.776 m -0.027,2.155,-1.318 | door-batch at 3.044 m -0.052,2.207,-1.580
+sg1 147s    dot 166,193 eye 0: was 83,62,43 now 124,113,95: no name at 2.542 m -0.010,2.251,-1.050 | no name at 2.646 m -0.018,2.277,-1.150 | door-batch at 2.679 m -0.020,2.285,-1.182 | signs (LEFT OUT) at 2.787 m -0.027,2.312,-1.286 | door-batch at 3.136 m -0.052,2.398,-1.623
+sg1 147s picture rd_sg1.png
+sg1 147s PROBLEMS 1 warning sharper: strips could not be checked
