@@ -27,3 +27,11 @@ jo4s 126s list: hung from somewhere else: itself changed 0 dots by over 5 cm || 
 jo4s 126s list: taken out: itself changed 1286 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 72, loose 39, moving 5]
 jo4s 126s list: 3 bits of food dropped: itself changed 80 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 72, loose 39, moving 5]
 jo4s 126s list: and gone: itself changed 61 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 72, loose 39, moving 5]
+jo4s 133s turn BROKE page.evaluate: TypeError: Cannot read properties of undefined (reading 'shapes')
+    at eval (eval at evaluate (:311:30), <anonymous>:2:718)
+    at async <anonymous>:337:30
+jo4s 169s suit: strong suit on mighty: itself changed 323 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 71, loose 40, moving 7]
+jo4s 169s suit: tinsel on tinsel: itself changed 587 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 71, loose 40, moving 7]
+jo4s 169s suit: snow on snow: itself changed 189 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 71, loose 40, moving 7]
+jo4s 169s suit: sunny on sunny: itself changed 456 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 71, loose 40, moving 8]
+jo4s 169s suit: mighty on mighty: itself changed 4287 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 71, loose 40, moving 8]
