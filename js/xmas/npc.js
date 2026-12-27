@@ -57,7 +57,7 @@ let CUEMAT = null; export const cueMat = () => CUEMAT || (CUEMAT = new THREE.Mes
 function tagArt(cv, name, col) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 64); g.font = '900 34px Arial Black, Arial'; const w = Math.min(244, g.measureText(name).width + 40); g.fillStyle = 'rgba(20,4,8,0.78)'; g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.roundRect((256 - w) / 2, 8, w, 48, 24); g.fill(); g.stroke();
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 128, 33); }
 export const tagPic = (s, name, col) => { tagArt(s.material.map.image, name, col); s.material.map.needsUpdate = true; };      // (somebody else's name on it: crowd.js)
-function tagOf(name, col) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; tagArt(cv, name, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
+function tagOf(name, col) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; tagArt(cv, name, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.userData.redrawn = true; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
 
 // ---------------------------------------------------------------- ONE OF THEM
 export class Local extends SquadMember {
