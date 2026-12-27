@@ -1,0 +1,6 @@
+// the same corners joined up by the old words and by the new number? and how long each takes
+const R = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), N = 30000, P = new Float32Array(N * 3), o = [-31.7, 1.02, 44.3];
+for (let i = 0; i < N; i++) for (let j = 0; j < 3; j++) P[i * 3 + j] = o[j] + (R() < 0.3 && i ? P[(i - 1) * 3 + j] - o[j] : Math.round(R() * 60) / 60 * 0.5 - 0.25 + (R() - 0.5) * 1e-5);
+const run = (kf) => { const key = new Map(), out = []; let n = 0; const t = performance.now(); for (let i = 0; i < N; i++) { const k = kf(i); let v = key.get(k); if (v === undefined) key.set(k, v = n++); out.push(v); } return [out, performance.now() - t, n]; };
+let bx, by, bz; const A = (i) => Math.round(P[i * 3] * 8000) + ',' + Math.round(P[i * 3 + 1] * 8000) + ',' + Math.round(P[i * 3 + 2] * 8000), B = (i) => { const X = Math.round(P[i * 3] * 8000), Y = Math.round(P[i * 3 + 1] * 8000), Z = Math.round(P[i * 3 + 2] * 8000); if (bx === undefined) { bx = X; by = Y; bz = Z; } return ((X - bx + 65536) * 131072 + (Y - by + 65536)) * 131072 + (Z - bz + 65536); };
+for (let k = 0; k < 3; k++) { const a = run(A), b = run(B); console.log('same', a[0].every((v, i) => v === b[0][i]), 'corners', a[2], 'words', a[1].toFixed(1), 'number', b[1].toFixed(1)); }
