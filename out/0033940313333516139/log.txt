@@ -23,3 +23,26 @@ ru7 186s garden thousandths of a ms a picture: old all 21634, the walls' own 899
       27 / 0 / 0  hidesCopies OLD occlude.js:189
       0 / 0 / 26  runs bits.js:51
       0 / 25 / 7  shown occlude.js:75
+ru7 216s lounge lounge: old 321 draws 1128k triangles, 53.2 left out; new 312 draws 1067k triangles, 59.3 left out; pieces 258 draws 496k triangles, 59.4 left out
+   old     284 pictures: usual 13.40 average 14.98 one in 20 25.50 over 13.9 45.1%
+   new     278 pictures: usual 14.00 average 15.22 one in 20 28.40 over 13.9 50.7%
+   pieces  306 pictures: usual 12.40 average 13.80 one in 20 23.50 over 13.9 39.9%
+ru7 216s lounge thousandths of a ms a picture: old all 17962, the walls' own 686; new all 17710, the walls' own 317; pieces all 16407, the walls' own 431
+      194 / 0 / 0  lay OLD occlude.js:144
+      111 / 0 / 0  look OLD occlude.js:207
+      93 / 0 / 0  hidesBox OLD occlude.js:164
+      67 / 0 / 0  begin OLD occlude.js:98
+      0 / 65 / 45  which occlude.js:226
+      0 / 54 / 61  again occlude.js:197
+      0 / 32 / 54  hides occlude.js:254
+      48 / 0 / 0  hides OLD occlude.js:196
+      0 / 48 / 32  look occlude.js:268
+      0 / 0 / 43  some bits.js:38
+      40 / 0 / 0  copies OLD occlude.js:182
+      38 / 0 / 4  cut bits.js:74
+      29 / 0 / 0  work bits.js:73
+      0 / 13 / 23  hidesCopies occlude.js:246
+      0 / 2 / 22  up occlude.js:196
+      21 / 0 / 0  faces OLD occlude.js:142
+      0 / 21 / 11  fit occlude.js:221
+      20 / 0 / 0  over OLD occlude.js:80
