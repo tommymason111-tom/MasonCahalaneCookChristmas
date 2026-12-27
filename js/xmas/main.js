@@ -908,16 +908,27 @@ function handsSeen(draw) {
 // they're stood back where they were
 // (after the first house the browser knows the game by heart: half as long does)
 const REHEARSE = APP.rehearsed ? 12 : 26, FLOP = APP.rehearsed ? 7 : 14, rehCam = camera.clone(false); XM.rehearsed = [];
-async function rehearse(aside, REHEARSE) {
+// (what can be practised before there's anybody in the house, and what can't)
+const ALONE = [(d) => player.update(d, G.time), (d) => items.update(d), (d) => physics.step(d, false), (d) => { if (teddy) teddy.update(d); if (life) life.update(d); }, (d) => room.update && room.update(d), (d) => { lit.tick(d, cast, room.floorAt, driving && driving.cars); if (eve) eve.tick(d, driving); }, () => items.keepUp()];
+const ONCE = APP.rehearsed ? [] : [...ALONE, updateCast, (d) => details && details.update(d), () => renderer.xr.isPresenting && APP.ui && APP.ui.late()];
+// (PRACTISED WHILE THE CHIP'S BUSY. The house's pictures go to the chip so much a picture, a couple of seconds of it with little else to do, and all of this used to wait till the end of that, with you at the door. So what can be is begun beside
+//  them, or while you're at the cards: sums only, nothing's drawn, one piece a picture and never two, in its turn with everything else that's going on; the first go at each, the long one, when you're stood still. Four times round. Whatever's not had
+//  its first go by the time everybody's in has it then, as it always did)
+let onStage = false; async function practise() {
+  if (!ONCE.length) return; const no = () => W.dead || W.enough || onStage; if (!renderer.xr.isPresenting) { while (!renderer.xr.isPresenting) { if (no()) return; await nextFrame(); } await sleep(1500); }      // (just put the headset on: the hallway has its first moments to itself)
+  for (let n = 0; n < 4; n++) for (const f of ALONE) { if (n) { await nextFrame(); await step(); } else await still(); if (no() || !renderer.xr.isPresenting) return; const say = Character.sayGate, lock = player.menuLock; Character.sayGate = () => false; player.menuLock = true;
+    try { f(1 / 72); } finally { Character.sayGate = say; player.menuLock = lock; } if (!n) ONCE.splice(ONCE.indexOf(f), 1); }
+  PM('practised');
+}
+async function rehearse(aside, REHEARSE) { onStage = true;
   const D = details && details.D, face = () => !!(D && D.mirrors && D.mirrors.some(go => go())), FL = Math.min(FLOP, REHEARSE), U = APP.ui && APP.ui.made && APP.ui.W ? APP.ui : null;      // (face: one side of what the oven and the telly reflect, in place of a look round. They used to be drawn over your first two seconds in here)
   const gap = () => (waiting() && APP.wait.choosing ? breath() : nextFrame());      // (still at the cards: not till the chip's done with the last one. At the door, waiting for it to open: straight on with the next)
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
-  // (the very first go at any of it takes several times as long as the next. All of it in one picture was a tenth of a second with the hallway stopped, just as the door's about to open: so the big pieces are each run once on their own first, a picture apiece)
-  const once = APP.rehearsed ? [] : [(d) => player.update(d, G.time), (d) => items.update(d), (d) => physics.step(d, false), updateCast, (d) => { if (teddy) teddy.update(d); if (life) life.update(d); }, (d) => room.update && room.update(d), (d) => { lit.tick(d, cast, room.floorAt, driving && driving.cars); if (eve) eve.tick(d, driving); }, (d) => details && details.update(d), () => items.keepUp(), () => renderer.xr.isPresenting && APP.ui && APP.ui.late()];
+  // (the very first go at any of it takes several times as long as the next. All of it in one picture was a tenth of a second with the hallway stopped, just as the door's about to open: so the big pieces are each run once on their own first, a picture apiece: ONCE)
   // (the last card's in, so it's only the door you're waiting for: once all the way round and a few floppy ones is what the game needs, as it is for a second house. It used to be three times round, a second or more of standing there; each round's no quicker after the first six or so)
   const LEAST = 13, door = () => AHEAD && waiting() && !APP.wait.choosing; let flop = -1;
   let last = 9;      // (how long the last look round took: two halves that'd make this picture late between them go in one each, and it's no slower for it)
-  try { for (const f of once) { if (W.dead || W.enough) break; f(1 / 72); await gap(); }
+  try { while (ONCE.length) { if (W.dead || W.enough) break; ONCE.shift()(1 / 72); await gap(); }
     for (let k = 0; k < REHEARSE && !W.dead && !W.enough && !(k >= LEAST && flop >= 0 && k - flop >= 5 && door()); k++) { const t0 = performance.now();
     if (flop < 0 && (k === FLOP || (k >= 8 && door()))) { flop = k; for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); } }      // ('enter': just come in, about to say hello. Everybody is, the first time)
     frame(1 / 72); if (!k) await gap(); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && ((APP.wait.steady.moving && APP.wait.choosing) || performance.now() - t0 + last > 11)) await gap(); const t1 = performance.now(); if (k >= (door() ? 6 : FL) || !face()) into(aside, () => stereo.through(scene, rehCam)); last = performance.now() - t1;      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about at the cards: standing still, only the ones that need it)
@@ -991,6 +1002,7 @@ async function warmUp(again = false) {
   if (lit.near()) await Promise.race([LIGHTIN, orOver(W, 2500)]);
   await by('the pictures of things', W, things.pictures());      // (a phone: they came while the house was being built. Nothing's been drawn, or given to the graphics chip, before this)
   const shapesGo = async () => { if (AHEAD) try { for (let i = 0; i < 400 && names(); i++) await feed(); } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); } PM('warm-geo'); await drawAside(warmDraw, long, yieldF); PM('shapes-gone'); }, GEO = BESIDE ? shapesGo() : null; if (GEO) GEO.catch(() => {});      // (BESIDE: its shapes, and every way of drawing it, beside the last of its pictures)
+  if (BESIDE) practise().catch(e => { if (!W.dead) console.warn('practise', e); });
   lp(87); PM('warm-tex'); if (PIX) await PIX;
   try { const texs = new Set();
     scene.traverse(o => { picsOf(o, texs); });
