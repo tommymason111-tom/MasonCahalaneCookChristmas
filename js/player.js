@@ -387,7 +387,7 @@ export class Player {
     if (h.body) {
       h.body.position.set(h.palm.x, h.palm.y, h.palm.z);
       h.body.velocity.set(h.vel.x, h.vel.y, h.vel.z);
-      h.body.collisionResponse = !h.heldPart;
+      h.body.collisionResponse = !h.heldPart && !(this.gentle && this.gentle(h));      // (gentle: a hero's open hand never knocks anybody. hero/folkhit.js)
       h.body.shapes[0].radius = 0.05 * this.scale; h.body.updateBoundingRadius();
     }
 
@@ -451,19 +451,19 @@ export class Player {
   }
 
   // Grab whichever bit of Tommy is in your hand and hang on with a springy joint.
-  grabTommy(h) {
+  // (who, part, at: that one, by that bit, at that very spot: hero/folkhit.js take)
+  grabTommy(h, who = null, part = null, at = null) {
     if (!this.cast || !this.physics || !h.body) return;
-    let part = null, who = null;
-    for (const c of this.cast) { part = c.partAt(h.pos, 0.07 * this.scale); if (part) { who = c; break; } }
+    if (!part) for (const c of this.cast) { part = c.partAt(h.pos, 0.07 * this.scale); if (part) { who = c; break; } }
     if (!part) return;
     // one of the host's people (a joining player's game): the host's game does the holding, following this hand
     if (who.netDriven && this.remoteGrab) { h.remoteGrab = { who, part }; h.pulse(0.8, 60); this.remoteGrab(h, who, part, 'start'); return; }
     h.heldWho = who;
     const b = part.body;
     _q.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w).invert();
-    _v.set(h.pos.x - b.position.x, h.pos.y - b.position.y, h.pos.z - b.position.z).applyQuaternion(_q);
-    h.body.position.set(h.pos.x, h.pos.y, h.pos.z);
-    h.joint = new CANNON.PointToPointConstraint(h.body, new CANNON.Vec3(h.pos.x - h.palm.x, h.pos.y - h.palm.y, h.pos.z - h.palm.z), b, new CANNON.Vec3(_v.x, _v.y, _v.z), 4000);
+    const g = at || h.pos; _v.set(g.x - b.position.x, g.y - b.position.y, g.z - b.position.z).applyQuaternion(_q);
+    if (at) h.body.position.set(h.palm.x, h.palm.y, h.palm.z); else h.body.position.set(h.pos.x, h.pos.y, h.pos.z);
+    h.joint = new CANNON.PointToPointConstraint(h.body, new CANNON.Vec3(g.x - h.palm.x, g.y - h.palm.y, g.z - h.palm.z), b, new CANNON.Vec3(_v.x, _v.y, _v.z), 4000);
     this.physics.world.addConstraint(h.joint);
     part.grabbed = true;
     h.heldPart = part;

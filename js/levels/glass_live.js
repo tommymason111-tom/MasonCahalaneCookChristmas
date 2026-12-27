@@ -11,7 +11,7 @@ import { LIST as SB } from './sandybay_mirrors.js';
 import { LIST as TW, SC } from './tewkes_mirrors.js';
 import { D as PLAN } from './tewkes_plan.js';
 import { shaders } from '../early.js';
-import { onLeave, picture } from '../pace.js';
+import { onLeave, picture, favour } from '../pace.js'; import { piecemeal } from '../piecemeal.js'; import { whenFree } from '../handsfull.js';
 import { Me } from '../xmas/me.js';
 
 const FAR = 5, MOST = 3, DOORS = 4, BITS = 4, TINT = '0.90, 0.93, 0.92';      // metres; how many besides you; panes in one mirror; pieces of furniture that can be in the way; the glass's own colour (mirrors.js)
@@ -60,7 +60,8 @@ export class GlassLive {
     const me = new Me(this.g, this.g.me); await me.load(this.g.renderer, picture); if (this.dead) { me.dispose(); return; } me.watch(0.016); me.update(0.016); this.me = me; await picture(); await this.lighter([me, ...this.g.cast]); if (this.dead) return;
     for (const c of this.g.cast) { this.twin(c.rag.mesh); if (this.dead) return; } this.gather(me, me.hold); const W = new THREE.Group(); W.name = 'in the mirror: ahead'; for (const t of this.twins.values()) W.add(t); this.soft(); if (this.dark) W.add(this.dark);
     await shaders(W, () => !this.dead); if (this.dead) return;
-    // (and its shape's sent to the chip: drawn for one picture, with no glass for any of it to be seen in)
+    // (and its shape's sent to the chip: its lists first, half a megabyte to a picture (three of them all told, and they went in the one), and then it's drawn for one picture, with no glass for any of it to be seen in)
+    for (const t of W.children) if (t.userData.of === me && !await this.sendOff(t)) return;
     for (const t of [...W.children]) { t.visible = false; t.userData.ok = true; this.root.add(t); } if (this.dark) this.dark.visible = true; for (const t of this.root.children.slice()) { if (t.userData.of !== me) continue; t.visible = this.root.visible = this.sending = true; await picture(); await picture(); if (this.dead) return; t.visible = false; } this.sending = false; this.root.visible = false; this.ready = true;
     // (and everybody else's, one at a time in the quiet, or the first look with somebody stood behind you was all of theirs at once)
     for (const t of this.root.children.slice()) { if (t.userData.of === me || !t.isSkinnedMesh) continue; for (let i = 0; this.on && i < 9000; i++) await picture(); if (this.dead) return; const D = t.userData, G = t.geometry, L = [G]; if (D.rag && D.src === D.rag.mesh && D.rag.qlod && D.rag.qlod.glass) L.push(...D.rag.qlod.glass); for (const g of L) { if (this.on || t.userData.src !== D.src) break; t.geometry = g; for (const r of this.U.mgR.value) r.set(0, 0, -1, -1); this.sending = t.visible = this.root.visible = true; await picture(); this.sending = false; if (this.dead) return; if (!this.on) { t.visible = this.root.visible = false; t.geometry = G; } } await picture(); if (this.dead) return; } this.sent = true;
@@ -139,7 +140,10 @@ export class GlassLive {
   gather(of, top, shift = null) { if (!top) return; top.traverse(o => { if (!o.isMesh || o.isBatchedMesh || o.isInstancedMesh || !o.material || !o.geometry || !o.geometry.attributes.position) return; const t = this.twin(o, of); t.userData.top = top; t.userData.shift = shift; t.userData.rag = of.rag || null; t.userData.seen = this.seen; this.now.push(t); }); }
   now = []; seen = 0;
   // (one that's new: its shader's made first, and it's there a moment later)
-  ok(t) { const D = t.userData; if (D.ok || D.asked) return D.ok; D.asked = true; const W = new THREE.Group(); W.add(t); shaders(W, () => !this.dead).then(() => { if (this.dead) return; this.root.add(t); D.ok = true; }).catch(() => {}); return false; }
+  ok(t) { const D = t.userData; if (D.ok || D.asked) return D.ok; D.asked = true; const W = new THREE.Group(); W.add(t); shaders(W, () => !this.dead).then(() => this.dead || D.of !== this.me || (D.top && D.top !== this.me.hold) || this.sendOff(t)).then(() => { if (this.dead) return; this.root.add(t); D.ok = true; }).catch(() => {}); return false; }
+
+  // (what you're wearing's only ever drawn in here (what's in your hand's drawn there too), so its numbers haven't gone: half a megabyte of them to a picture, and till the last of them's there the glass shows what it showed before. Stood at a mirror, it's being waited for: it goes in front)
+  async sendOff(t) { await piecemeal(this.g.renderer, this.g.scene, t.geometry, () => !this.dead, () => (this.on ? favour() : whenFree(picture))); return !this.dead; }
 
   // (anything wrong in here, and the mirrors go back to being just the room: never the game stopped for them)
   update(dt) { if (!this.me || this.sending || this.dead) return; try { this.turn(dt); } catch (e) { console.warn('mirror: off', e); this.dispose(); } }

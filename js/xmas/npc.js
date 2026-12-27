@@ -19,9 +19,9 @@ import { Item } from '../foods.js';
 import { pintSoon } from '../pint.js';
 import { shapeSoon } from './moves.js';
 import { quality } from '../quality.js';
-import * as famtex from '../famtex.js'; import { early } from '../early.js';
+import * as famtex from '../famtex.js'; import { early } from '../early.js'; import { piecemeal } from '../piecemeal.js';
 import { sfx } from '../audio.js';
-import { onLeave } from '../pace.js';
+import { onLeave, picture } from '../pace.js'; import { whenFree } from '../handsfull.js';
 import { SMALL_DEVICE } from '../letgo.js';
 import { giveData } from '../piccache.js';
 import { FOLK_EYES } from './folk_eyes.js';      // (where each of their eyes are, found beforehand: it was a stop of its own as each one first came in)
@@ -57,7 +57,7 @@ let CUEMAT = null; export const cueMat = () => CUEMAT || (CUEMAT = new THREE.Mes
 function tagArt(cv, name, col) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 64); g.font = '900 34px Arial Black, Arial'; const w = Math.min(244, g.measureText(name).width + 40); g.fillStyle = 'rgba(20,4,8,0.78)'; g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.roundRect((256 - w) / 2, 8, w, 48, 24); g.fill(); g.stroke();
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 128, 33); }
 export const tagPic = (s, name, col) => { tagArt(s.material.map.image, name, col); s.material.map.needsUpdate = true; };      // (somebody else's name on it: crowd.js)
-function tagOf(name, col) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; tagArt(cv, name, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
+function tagOf(name, col) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; tagArt(cv, name, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.userData.redrawn = true; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
 
 // ---------------------------------------------------------------- ONE OF THEM
 export class Local extends SquadMember {
@@ -237,6 +237,7 @@ export class Neighbours {
       if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return null; } this.seat(spot); c = new Local(this, P, this.bodies[P.m], spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; if (c.rag.finKey && c.rag.rig && c.rag.rig.lids) { giveData('eyes|' + c.rag.finKey, FOLK_EYES[P.m]); c.rag.rig.lids.set(0); await pace(); } await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       if (!(c.solid.map && c.solid.map.userData.astc)) { const S = this.shapes.get(P.m); if (S) S.crowd = (S.crowd || 0) + 1; try { await early(c.rag.mesh, [], () => !gone()); } finally { if (S) S.crowd--; } if (gone()) throw null; }      // (plain pictures, 32 MB of them, and their shape: to the chip a bit at a time, or they'd all go in the first picture you see them in. A headset's come packed, and small: they're no trouble, and waiting for this only kept whoever it was from coming)
+      else { const S = this.shapes.get(P.m); if (S) { S.crowd = (S.crowd || 0) + 1; try { await piecemeal(g.renderer, g.scene, S.g0, () => !gone(), () => whenFree(picture)); } finally { S.crowd--; } } if (gone()) throw null; }      // (but their shape's over a megabyte, and it did go in the first picture: so that's sent by itself, in three)
       c.faded = 0.99; c.fade(0); c.skip = 0; famtex.settle(url, g.renderer, pace).catch(() => {}).then(() => { const S = famtex.setOf(url); if (S && S.full) S.hi = null; }); return c;      // (S.hi: the file it came in, not wanted once it's sent)
     } catch (e) { if (c) c.dispose(); throw e; }
   }

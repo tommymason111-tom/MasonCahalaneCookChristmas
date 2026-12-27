@@ -53,7 +53,7 @@ import { Driving, carsAhead } from './drive.js';      // (the family's cars, and
 import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails, asBuilt } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
-import { SMALL_DEVICE, letGo } from '../letgo.js';
+import { SMALL_DEVICE, letGo } from '../letgo.js'; import { watchPics, letPicsGo } from '../picsgo.js'; import { watchShapes, letShapesGo } from '../shapesgo.js';
 import * as surfaces from '../surfaces.js';      // (the floors and walls, close up)
 import { Evening } from '../evening.js'; import * as day from '../daylight.js';      // (the time of day goes round while you play)
 import * as lit from '../lightvol.js';      // (the light in a house as it really falls: worked out beforehand)
@@ -164,7 +164,7 @@ renderer.xr.setReferenceSpaceType('local-floor');
 renderer.xr.setFoveation(1); sortByShader(renderer);
 // (asking the chip whether each shader has a mistake in it makes everything wait for the answer: only in developer mode, where someone would read it)
 try { renderer.debug.checkShaderErrors = sessionStorage.getItem('xm_dev') === '1'; } catch (e) { renderer.debug.checkShaderErrors = false; }
-inTurns(renderer); const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext());
+inTurns(renderer); const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext()); watchPics(renderer); watchShapes(renderer);
 // (the headset: the house's shaders, started from here on, long before the house wants them: shaderahead.js)
 const pickNow = () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick);      // (a phone has its own list, made behind the title page and the loading screen)
 const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : !APP.wait.choosing ? 'go' : APP.gotReady ? 'idle' : APP.wait.steady.moving ? 'hall' : 'still') : renderer.xr.isPresenting ? 'go' : 'title'), also: () => { const p = pickNow(), h = APP.wait; return p.me === 'jimmy' && p.mode === 'roam' && h && !h.steady.moving && h.menus.settled ? [3] : null; } }) : quality.PHONE && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => pickNow().place, how: () => (APP.lost || document.hidden ? 'no' : !document.getElementById('ready-screen').hidden ? 'idle' : window.XM && XM.allIn && !APP.busy ? 'in' : document.getElementById('menu').hidden ? 'go' : APP.built ? 'idle' : 'title'), list: PHONELIST, blind: true, mode: () => pickNow().mode, also: () => { const p = pickNow(); return p.me === 'jimmy' && p.mode === 'roam' ? [2, 3] : null; } }) : null; APP_API.shaders = AHEADS;
@@ -191,7 +191,8 @@ let againNow = () => {};      // (main.js's own way back, if the headset's can't
 if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden || APP.mending) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
     location.replace(location.pathname + (l.length > 2 || (begun && PH.early) ? '' : `?go=1&me=${encodeURIComponent(APP.pick.me)}&place=${encodeURIComponent(APP.pick.place)}&mode=${encodeURIComponent(APP.pick.mode)}${APP.pick.test ? '&test=1' : ''}`)); };
   againNow = () => { gone = true; again(); };
-  renderer.domElement.addEventListener('webglcontextlost', () => { if (leaving) return; blackbox.step('graphics lost'); if (begun && PH.early) PH.never(); if (renderer.xr.isPresenting) { chipLost(); return; } gone = true; setTimeout(again, 600); }); document.addEventListener('visibilitychange', () => setTimeout(again, 300)); }
+  renderer.domElement.addEventListener('webglcontextlost', () => { if (leaving) return; blackbox.step('graphics lost'); if (begun && PH.early) PH.never(); if (renderer.xr.isPresenting) { chipLost(); return; } gone = true; if (PHONE) renderer.setAnimationLoop(null); setTimeout(again, 600); });      // (a phone: nothing more's drawn till the page has started afresh. It'd be sending the whole house again, for half a second)
+  document.addEventListener('visibilitychange', () => setTimeout(again, 300)); }
 const look = new Look(renderer), AO0 = look.opts.ao, carols = new Carols(); try { if (localStorage.getItem('xm_music') === '0') carols.toggle(false); } catch (e) {}
 
 // ---------------- the loop: one, for as long as the page is open ----------------
@@ -984,7 +985,7 @@ async function spareTime() {
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
-if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
+if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, special: () => !!hero && hero.special(0, true), hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
 PM('light'); const lightCome = () => lit.dress(scene, step).then(() => W.dead ? false : lit.use(scene, room, { step, fade: APP.world === null || hid() ? 0 : 0.8 })).catch(e => console.warn('light', e)); const outCome = () => W.dead || lit.outside(scene, { step, fade: APP.world === null || hid() ? 0 : 0.8 }); const LIGHTIN = (lit.here() ? lightCome() : lit.come().then(ok => ok && !W.dead && lightCome())).then(outCome);      // (worked out aside while the shaders are built, and waited for before any shape goes to the chip. It's nearly always here by now. If it isn't nobody waits for it: it's faded up when it comes. Then the same out of doors)
 PM('warmup');
 const seenIn = () => PHONE && quality.postOn() && !renderer.xr.isPresenting, asSeen = (fn) => (seenIn() ? look.aside(fn) : fn());      // (a phone: into the picture the house is really drawn in. look.js)
@@ -1143,7 +1144,8 @@ function frame(simDt) {
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();
   if (glassy) glassy.update(dt);      // (you, and whoever's in the room, in the mirrors: levels/glass_live.js. Last of all: everything's where it'll be drawn)
-  if (simDt == null) look.render(scene, camera);
+  if (PHONE && details && details.ready && !letPicsGo(scene)) letShapesGo(scene);      // (what the chip's got and nobody's going to paint on, or look at, again: picsgo.js, shapesgo.js)
+  if (simDt == null) { if (hero) hero.tilt(true); look.render(scene, camera); if (hero) hero.tilt(false); }
 }
 function wakeGlass() { if (glassy || W.dead) return; import('../levels/glass_live.js').then(m => { if (!W.dead) glassy = XM.glass = new m.GlassLive(game); }).catch(e => console.warn('mirrors', e)); }
 

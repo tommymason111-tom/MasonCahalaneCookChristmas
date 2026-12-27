@@ -31,14 +31,16 @@ export class Comfort {
     this.inside = false; this.eyes = 0;      // (inside: their real head's in a wall, and there's nothing to see in there: lean.js)
     this.dark = 0; this.todo = null; this.stoodT = 0; this.on = null;
     this.fade = shade(); this.parts = [this.fade];      // (the headset's for good, like your hands: main.js clearHouse keeps them)
+    this.flip = true;      // (SpiderJim's backflip takes your view over with it: hero/tinsel_flip.js. The owner asked for it; it's the only thing that ever does)
     this.hop = false; this.turn = 30;      // (hop: from spot to spot instead of walking. turn: how far one flick of the right stick takes you)
-    try { const f = localStorage.getItem('xm_vr_feel'); if (FEEL[f]) this.feel = f; this.hop = localStorage.getItem('xm_vr_hop') === '1'; if (localStorage.getItem('xm_vr_turn') === '45') this.turn = 45; } catch (e) {}
+    try { const f = localStorage.getItem('xm_vr_feel'); if (FEEL[f]) this.feel = f; this.hop = localStorage.getItem('xm_vr_hop') === '1'; if (localStorage.getItem('xm_vr_turn') === '45') this.turn = 45; this.flip = localStorage.getItem('xm_vr_flip') !== '0'; } catch (e) {}
   }
   get F() { return FEEL[this.feel]; }
   setFeel(f) { if (!FEEL[f]) return; this.feel = f; try { localStorage.setItem('xm_vr_feel', f); } catch (e) {} }
   // SOMEONE NEW'S PUTTING IT ON: the gentlest again, and their own height
   newPerson() { this.setFeel('gentle'); this.setHop(false); this.setTurn(30); this.sit = null; }
   setHop(on) { this.hop = !!on; try { localStorage.setItem('xm_vr_hop', on ? '1' : '0'); } catch (e) {} }
+  setFlip(on) { this.flip = !!on; try { localStorage.setItem('xm_vr_flip', on ? '1' : '0'); } catch (e) {} }
   setTurn(d) { this.turn = d; try { localStorage.setItem('xm_vr_turn', String(d)); } catch (e) {} }
   get sat() { return this.sit ?? this.sitting; }
 

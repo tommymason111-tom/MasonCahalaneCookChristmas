@@ -88,7 +88,7 @@ const tick = () => { TIME.value = ((performance.now() - T0) / 1000) % 7200; };
 const base = new THREE.PlaneGeometry(1, 1), ATTR = { iPos: 3, iSize: 1, iColor: 3, iTo: 4, iMore: 4 };
 export class Air {
   constructor(lights = [], pools = [], { room = 0, intensity = 0.55, flat = false } = {}) { this.n = 0; const N = this.max = lights.length + pools.length + room, g = this.g = new THREE.InstancedBufferGeometry(); g.index = base.index; g.setAttribute('position', base.attributes.position); g.setAttribute('uv', base.attributes.uv);
-    for (const k in ATTR) { const a = this[k] = new THREE.InstancedBufferAttribute(new Float32Array(N * ATTR[k]), ATTR[k]); g.setAttribute(k, a); }
+    for (const k in ATTR) { const a = this[k] = new THREE.InstancedBufferAttribute(new Float32Array(N * ATTR[k]), ATTR[k]); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); }
     for (const [l, w] of [[lights, KIND.halo], [pools, KIND.pool]]) for (const [x, y, z, s, r, gg, b] of l) this.put(w, x, y, z, s, r, gg, b);
     g.instanceCount = this.n; this.mat = material(flat, intensity); }
   put(kind, x, y, z, s, r, g, b, tx = 0, ty = 0, tz = 0, a = 0, c = 0, d = 0, e = 0) { if (this.n >= this.max) return -1; const i = this.n++; this.iPos.setXYZ(i, x, y, z); this.iSize.setX(i, s); this.iColor.setXYZ(i, r, g, b); this.iTo.setXYZW(i, tx, ty, tz, kind); this.iMore.setXYZW(i, a, c, d, e); return i; }
