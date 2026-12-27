@@ -1,0 +1,26 @@
+hswingD 5s SAYS sharper: strips could not be checked
+hswingD 15s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+hswingD 15s --- chain suit tinsel
+hswingD 22s line to line, speed as it fires > fastest > as it ends: 4.1>7.1>7.2 | 7.8>17.4>17.3 | 17.9>18.2>14.7 | 14.2>18.0>17.9 | 17.7>18.2>15.8 | 14.6>18.6>18.7 most push 1283.0 2 at 0.38 (ran into something)
+hswingD 22s --- shot suit tinsel
+hswingD 23s pull two lines true rope true
+hswingD 23s pull was -0.5,0.6,0.2 fastest 28.8 now -28.0,3.9,-3.0 forwards 28.0 lines left 0 over true biggest step 0.40 m, most push 203.7
+hswingD 26s uncross two lines true rope true
+hswingD 26s uncross was -1.4,-1.0,-0.4 fastest 29.1 now -28.6,3.3,0.2 forwards 28.6 lines left 0 over true biggest step 0.40 m, most push 204.0
+hswingD 27s --- heli suit tinsel
+hswingD 31s on true line 8.4/8.0
+hswingD 31s held by the grip alone true false,true
+hswingD 33s climbed from 8.0 to 2.4 in 8 pulls, slips 2 really 3.7 | 7.4 2.5 biggest step 0.28 m, most push 36.0 on false
+hswingD 33s caught up: line 3.7/2.4 on false false,false spot 1.0,-1.7,0.1
+hswingD 33s skid is 5.9 m off his eye
+hswingD 33s one hand 0 false,false after 60 pictures, line gone true
+hswingD 35s hanging 0 his hand is 70.85 m off the skid, me -10.3 biggest step 0.31 m, most push 32.3
+hswingD 35s NOT HANGING
+hswingD 35s --- jet suit tinsel
+hswingD 38s on true line 74.4/9.5
+hswingD 38s held by the grip alone true false,true
+hswingD 42s climbed from 9.5 to 2.9 in 16 pulls, slips 4 really 4.0 | 9.5 9.5 4.7 biggest step 0.39 m, most push 36.0 on false
+hswingD 42s jet: taken hold? 0 line still false on false
+hswingD 44s worst picture 12.3 ms, over 12: 1
+hswingD 44s off, left in the scene 0
+hswingD 44s PROBLEMS 1 warning sharper: strips could not be checked
