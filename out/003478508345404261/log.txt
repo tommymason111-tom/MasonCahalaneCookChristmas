@@ -1,1 +1,3 @@
 ds7 10s SAYS sharper: strips could not be checked
+ds7 119s in {"walls":534,"near":48,"from":81,"asked":200,"hid":124,"ready":true} home undefined
+ds7 119s headset true
