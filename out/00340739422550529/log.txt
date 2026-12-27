@@ -1,2 +1,3 @@
 G2s 19s old SAYS sharper: strips could not be checked
 G2s 150s old in ice true food 37 neighbours 2 walls true hide undefined shaders 188 tier undefined garden -5.7,-10.4
+G2s 309s new in ice true food 38 neighbours 1 walls true hide undefined shaders 189 tier undefined garden -5.7,-10.4
