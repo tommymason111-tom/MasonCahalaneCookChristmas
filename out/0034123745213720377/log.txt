@@ -1,1 +1,8 @@
 hq4 23s SAYS sharper: strips could not be checked
+hq4 145s in {"walls":621,"near":48,"from":36,"asked":112,"hid":59,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hq4 268s yellowBedroom from -6.60,1.62,2.10 facing 5.70: 8 dots wrong (0 by themselves; by the dots round them 0 MISSING, 8 specks gone, 0 unsure), 112 things left out; with all of them put back 8
+hq4 268s bedrooms from -4.95,1.62,0.75 facing 4.13: 8 dots wrong (0 by themselves; by the dots round them 0 MISSING, 8 specks gone, 0 unsure), 87 things left out; with all of them put back 8
+hq4 268s deck from 5.00,1.62,4.40: 2 dots: 0 missing, 1 specks gone, 1 unsure: unsure eye 0 dot 299,177 was 39,20,7 (183 from its neighbours) now 206,188,162 (28)
+hq4 268s dots that differ at all, in 13 ways: 0 missing, 51 specks gone, 1 unsure
+hq4 268s looked 48 of 48 ways, 2 with something wrong, 0 came out blank
+hq4 268s PROBLEMS 1 warning sharper: strips could not be checked

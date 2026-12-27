@@ -1,0 +1,2 @@
+solo_gs1 10s old SAYS sharper: strips could not be checked
+solo_gs1 133s old in ice true food 37 neighbours 2 walls true hide undefined shaders 199 tier undefined garden -5.7,-10.4
