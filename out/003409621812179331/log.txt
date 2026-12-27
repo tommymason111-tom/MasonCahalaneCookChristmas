@@ -4,3 +4,9 @@ cq1 134s   why: 16s approaching global allocation limit holding 758 of 784 MB; t
        27s approaching global allocation limit holding 769 of 802 MB; the game's own things 98 of 149
        41s approaching global allocation limit holding 875 of 901 MB; the game's own things 102 of 146
        79s missing reason holding 794 of 990 MB; the game's own things 99 of 164
+cq1 247s old (/_old/index.html) 2238 pictures: BIG 5, 95 ms: 12 at 5s, 24 at 22s, 13 at 32s, 22 at 45s, 24 at 53s | small 25, 97 ms, longest 7.5
+cq1 247s   why: 5s global allocation limit reached holding 847 of 847 MB; the game's own things 105 of 169
+       22s approaching global allocation limit holding 797 of 815 MB; the game's own things 103 of 153
+       32s approaching global allocation limit holding 807 of 831 MB; the game's own things 100 of 157
+       45s approaching global allocation limit holding 876 of 897 MB; the game's own things 106 of 173
+       52s approaching global allocation limit holding 928 of 944 MB; the game's own things 106 of 159
