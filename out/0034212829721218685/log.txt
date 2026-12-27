@@ -1,0 +1,15 @@
+ct6 0s page loaded http://localhost:37983/version.json
+ct6 0s page loaded http://localhost:37983/index.html
+ct6 11s there 1: begun 1, all there 1, put away 0
+ct6 23s there 2: begun 2, all there 2, put away 1
+ct6 30s there 3: begun 3, all there 3, put away 2
+ct6 34s SAYS sharper: strips could not be checked
+ct6 121s new sharp {"strips":0,"whole":31,"soft":0,"why":0,"most":[0,0,0]}
+ct6 122s new first turn 0 -3.7,-5.1
+ct6 145s new first turn 1 -3.7,-5.1
+ct6 148s new first turn 2 -3.7,-5.1
+ct6 155s new first turn 3 -3.7,-5.1
+ct6 161s new first garden 
+ct6 163s new first joan 
+ct6 167s new first michael 
+ct6 170s new first charli 

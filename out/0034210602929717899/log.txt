@@ -1,0 +1,29 @@
+ct4 0s page loaded http://localhost:36077/version.json
+ct4 0s page loaded http://localhost:36077/index.html
+ct4 10s there 1: begun 1, all there 1, put away 0
+ct4 19s there 2: begun 2, all there 2, put away 1
+ct4 25s there 3: begun 3, all there 3, put away 2
+ct4 29s SAYS sharper: strips could not be checked
+ct4 117s new sharp {"strips":0,"whole":32,"soft":0,"why":0,"most":[0,0,0]}
+ct4 117s new first turn 0 -3.7,-5.1
+ct4 144s new first turn 1 -3.7,-5.1
+ct4 147s new first turn 2 -3.7,-5.1
+ct4 155s new first turn 3 -3.7,-5.1
+ct4 163s new first garden 
+ct4 166s new first joan 
+ct4 169s new first michael 
+ct4 173s new first charli 
+ct4 177s new first worn 270, on the chip 467, never filled 0; files let go of 27, 223 MB: all right
+ct4 177s new first suits here
+ct4 177s new first mighty 1 mighty true
+ct4 181s new first tinsel 1 tinsel true
+ct4 185s new first snow 1 snow true
+ct4 189s new first sunny 1 sunny true
+ct4 192s new first mighty 2 mighty true
+ct4 193s new first tinsel 2 tinsel true
+ct4 193s new first snow 2 snow true
+ct4 194s new first sunny 2 sunny true
+ct4 194s new first mighty 3 mighty true
+ct4 197s new first tinsel 3 tinsel true
+ct4 200s new first snow 3 snow true
+ct4 204s new first sunny 3 sunny true
