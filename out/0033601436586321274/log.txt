@@ -1,0 +1,6 @@
+phA 10s IN 100 made
+phA 13s set up: links 114, night 0
+phA 82s round the house: lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road; waited 69 s, links 165 > 173, glass true details true
+phA 89s mirrors: 11 panes, 7 new
+phA 90s things in hand: , 1 new
+phA 130s a while longer: 23 new, traffic false, npc true
