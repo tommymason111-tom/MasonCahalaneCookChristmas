@@ -1,0 +1,2 @@
+sg2 6s SAYS sharper: strips could not be checked
+sg2 113s in ready

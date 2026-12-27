@@ -1,0 +1,5 @@
+L1s 16s SAYS sharper: strips could not be checked
+L1s 37s new in 150 shaders, quality medium, headset true, version 2.130.0
+L1s 37s new opened after 36.7 s
+L1s 57s new FIRST 20 s, turning pictures 769 usual 11.8 one in 20 21.7 one in 100 29.9 worst 58 35 33 over 13.9 31.2% over 25 21 | gaps one in 100 68.1 worst 105
+L1s 77s new GARDEN 20 s, turning pictures 917 usual 8.2 one in 20 19.6 one in 100 28.5 worst 57 49 43 over 13.9 16.7% over 25 17 | gaps one in 100 72.8 worst 117
