@@ -25,10 +25,10 @@ const list = []; for (const id in PRICES) PRICES[id].forEach((s, i) => { cellOf[
 // where a cell is on it: [u0, v0, u1, v1] (a hair inside its edges)
 export const uvOf = (n, out = []) => { const c = n % COLS, r = Math.floor(n / COLS), e = 1.2; out[0] = (c * CW + e) / (COLS * CW); out[1] = 1 - ((r + 1) * CH - e) / (ROWS * CH); out[2] = ((c + 1) * CW - e) / (COLS * CW); out[3] = 1 - (r * CH + e) / (ROWS * CH); return out; };
 const F = '"Arial Black", "Helvetica Neue", Arial, sans-serif', fit = (g, t, x, y, w, size, col, weight = 900, face = F) => { let s = size; do g.font = `${weight} ${s}px ${face}`; while (g.measureText(t).width > w && (s -= 1) > 6); g.fillStyle = col; g.fillText(t, x, y); return s; };
-// (a few at a time, so it's never a wait: await rest() between rows)
+// (one or two at a time, so it's never a wait: await rest() between them)
 export async function drawSheet(rest) {
   const c = document.createElement('canvas'); c.width = COLS * CW; c.height = ROWS * CH; const g = c.getContext('2d'); g.fillStyle = '#ffe11a'; g.fillRect(0, 0, c.width, c.height); g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let n = 0; n < list.length; n++) { if (n % COLS === 0) await rest(); const x = (n % COLS) * CW, y = Math.floor(n / COLS) * CH, [top, price, small] = list[n], red = /REDUCED|OFFER/.test(top), up = /UP|SPECIAL|1ST|STAFF|FAMILY|GOOD/.test(top);
+  for (let n = 0; n < list.length; n++) { if (n % 2 === 0) await rest(); const x = (n % COLS) * CW, y = Math.floor(n / COLS) * CH, [top, price, small] = list[n], red = /REDUCED|OFFER/.test(top), up = /UP|SPECIAL|1ST|STAFF|FAMILY|GOOD/.test(top);
     g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, CW, CH); g.clip(); const f = g.createLinearGradient(0, 0, 0, CH); f.addColorStop(0, '#fff04a'); f.addColorStop(1, '#ffd800'); g.fillStyle = f; g.fillRect(0, 0, CW, CH);
     g.fillStyle = red ? '#d3121b' : up ? '#0d6b34' : '#1b1b1b'; g.fillRect(6, 6, CW - 12, 24); fit(g, top, CW / 2, 19, CW - 22, 18, '#ffffff');
     const word = price.length > 7; fit(g, price, CW / 2, 51, CW - 14, word ? 30 : /p$/.test(price) ? 34 : 38, '#141414');

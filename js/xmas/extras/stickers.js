@@ -3,6 +3,7 @@
 // They go either side of a shirt's collar, on the tummy, the back, the arms and the legs, and never anywhere you'd not put one on your own nan (or anybody's face).
 import * as THREE from 'three';
 import { shellGeo } from '../../quality.js';
+import { straight } from '../../pace.js';
 import { uvOf } from './scanner_prices.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _n = V(), _u = V(), _r = V(), _p = V(), _q = V(), _m = new THREE.Matrix4(), NX = 5, NY = 4, PER = NX * NY, MAX = 9, SPOTS = 420;
@@ -16,11 +17,13 @@ export class Stickers {
     const m = this.mesh = new THREE.SkinnedMesh(g, mat); m.name = 'stickers'; m.frustumCulled = false; m.visible = false; m.receiveShadow = !!this.rag.mesh.receiveShadow; m.bind(this.rag.mesh.skeleton, this.rag.mesh.bindMatrix); this.rag.group.add(m);
   }
   // where on them a sticker could go: a few hundred points of their own clothes, picked out once, all over. (S: where they are on them, which way they face, which way's up there)
-  find() {
+  find() { return straight(this.finding()); }
+  // (the same, a bit at a time: a person's twenty to thirty-five thousandths of a second of it, and it's done while you're playing)
+  *finding() {
     const r = this.rag, G = shellGeo(r), P = G.attributes.position, N = G.attributes.normal, I = G.attributes.skinIndex, W = G.attributes.skinWeight, D = r.defs, K = r.height / 1.7, by = {}; D.forEach(d => { by[d.name] = d; }); const nb = D.length, own = nb + (r.extraBones ? r.extraBones.length : 0), sh = Math.min(by.uArmL.a.y, by.uArmR.a.y), hip = by.uLegL.a.y, knee = by.lLegL.a.y, dress = DRESS.has(this.c.id) || !!(r.cloth || r.clothObj || r.underlay);
     const seg = (d, v) => { const L = d.a.distanceTo(d.b) || 1, t = _b.subVectors(d.b, d.a).normalize().dot(_a.subVectors(v, d.a)) / L, k = Math.max(0, Math.min(1, t)); return [t, _a.copy(d.a).lerp(d.b, k).distanceTo(v)]; };
-    const L = [], n = P.count, step = Math.max(1, Math.floor(n / 9000)); let q = 0;
-    for (let i = 0; i < n; i += step) { let b = 0, w = -1; for (let k = 0; k < 4; k++) if (W.getComponent(i, k) > w) { w = W.getComponent(i, k); b = I.getComponent(i, k); } if (b >= nb && b < own) continue;      // (hands, feet, the hang of a dress)
+    const L = [], n = P.count, step = Math.max(1, Math.floor(n / 9000)); let q = 0, seen = 0;
+    for (let i = 0; i < n; i += step) { if (++seen > 200) { seen = 0; yield 1; } let b = 0, w = -1; for (let k = 0; k < 4; k++) if (W.getComponent(i, k) > w) { w = W.getComponent(i, k); b = I.getComponent(i, k); } if (b >= nb && b < own) continue;      // (hands, feet, the hang of a dress)
       _p.fromBufferAttribute(P, i); let nm = b < nb ? D[b].name : ''; if (!nm) { let bd = 1e9; for (const d of D) { const s = seg(d, _p)[1] - (d.name === 'chest' || d.name === 'pelvis' ? 0.09 * K : 0); if (s < bd) { bd = s; nm = d.name; } } } if (nm === 'head') continue; _n.fromBufferAttribute(N, i);
       let k = 1; const y = _p.y;
       if (nm === 'chest' || nm === 'pelvis') { if (y > sh + 0.005 * K || Math.abs(_p.x - by.chest.center.x) > 0.17 * K) continue; if (_n.z < -0.35) { if (y < hip + 0.17 * K || y > sh - 0.05 * K) continue; } else if (!dress && y > sh - 0.10 * K && y < sh - 0.045 * K && Math.abs(_p.x - by.head.a.x) > 0.075 * K && Math.abs(_p.x - by.head.a.x) < 0.135 * K) k = 1.05;      // (either side of a shirt's collar. In a dress: the tummy, the sleeves and the back)
