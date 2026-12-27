@@ -322,3 +322,301 @@ plph5s 170s before shaders made: before: ? make (js/shaderahead.js:57:320) < run
 plph5s 171s before old files handed over 24
 plph5s 180s now in after 9 s; tier undefined, touch 1, 430x739
 plph5s 267s now SAYS UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().
+plph5s 338s now told:
+   slap 2: sophie not down, idle
+   slap 9: sophie not down, idle
+   slap 10: tommy not down, walk
+   slap 11: sophie not down, idle
+   things a little snowman, the carriage clock, the other remote, Jimmy's controller, a little Santa, a phone, a glass, a bottle, a mug, the TV remote, Phone
+   food 
+   neighbours: 1 at spot 1 of 15
+   warmed done files 0, sunny 0, bad guys 5449, roofs 0, shaders 7763, mighty 4021, tinsel 1878, snow 1777, people and cars 18671, sunny the rest 8391, mighty the rest 128, tinsel the rest 232, snow the rest 574, solid 0
+   suit on mighty: whole true after 8 ms
+   moves fly,eyes,clap,bang,punch,lift,stomp,bend, used clap
+   suit another tinsel: whole true after 7 ms
+   suit change #1 snow: whole true after 8 ms
+   suit change #2 sunny: whole true after 3 ms
+   suit change #3 mighty: whole true after 2 ms
+   suit change #4 tinsel: whole true after 2 ms
+   suit change #5 snow: whole true after 2 ms
+   suit change #6 sunny: whole true after 2 ms
+   suit change #7 mighty: whole true after 2 ms
+   suit change #8 tinsel: whole true after 2 ms
+   suit change #9 snow: whole true after 2 ms
+   suit change #10 sunny: whole true after 2 ms
+plph5s 338s now 5318 pictures, an ordinary one 13.7 ms with the side work (15.3 itself); over by 10: 172, by 25: 10, by 50: 1
+plph5s 338s now getting there        usual  14.1 | THE FIRST: worst  33.8 over the usual, catches 21 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now pick up              usual  16.5 | THE FIRST: worst  11.0 over the usual, catches 1 | then 10 more: worst of each  11.2 in the middle,  30.2 at most, catches 17
+plph5s 338s now carry                usual  15.7 | THE FIRST: worst  18.7 over the usual, catches 5 | then 10 more: worst of each  11.4 in the middle,  33.7 at most, catches 16
+plph5s 338s now throw                usual  13.8 | THE FIRST: worst  20.3 over the usual, catches 4 | then 10 more: worst of each  16.6 in the middle,  22.3 at most, catches 15
+plph5s 338s now slap                 usual  13.1 | THE FIRST: worst  12.4 over the usual, catches 1 | then 10 more: worst of each   8.4 in the middle,  22.4 at most, catches 10
+plph5s 338s now nudge                usual  11.4 | THE FIRST: worst   6.5 over the usual, catches 0 | then 10 more: worst of each   7.7 in the middle,  15.4 at most, catches 2
+plph5s 338s now thing up             usual  13.4 | THE FIRST: worst   4.2 over the usual, catches 0 | then 10 more: worst of each   9.3 in the middle,  23.1 at most, catches 4
+plph5s 338s now thing thrown         usual  13.2 | THE FIRST: worst   6.1 over the usual, catches 0 | then 10 more: worst of each  10.9 in the middle,  18.1 at most, catches 7
+plph5s 338s now food up              usual  10.9 | THE FIRST: worst   6.7 over the usual, catches 0 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now food thrown          usual  12.1 | THE FIRST: worst  11.2 over the usual, catches 1 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now to the neighbours    usual  12.6 | THE FIRST: worst  15.8 over the usual, catches 2 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now neighbour slap       usual  10.7 | THE FIRST: worst   5.6 over the usual, catches 0 | then  4 more: worst of each   6.8 in the middle,  12.2 at most, catches 1
+plph5s 338s now neighbour nudge      usual  10.1 | THE FIRST: worst   5.8 over the usual, catches 0 | then  4 more: worst of each   7.8 in the middle,  12.6 at most, catches 1
+plph5s 338s now neighbour pick up    usual  13.0 | THE FIRST: worst  15.6 over the usual, catches 1 | then  4 more: worst of each  11.5 in the middle,  15.3 at most, catches 4
+plph5s 338s now neighbour carry      usual  12.2 | THE FIRST: worst   9.1 over the usual, catches 0 | then  4 more: worst of each   9.5 in the middle,  10.3 at most, catches 1
+plph5s 338s now neighbour throw      usual  12.1 | THE FIRST: worst  15.4 over the usual, catches 4 | then  4 more: worst of each   9.2 in the middle,  12.4 at most, catches 1
+plph5s 338s now suit menu on         usual  11.1 | THE FIRST: worst   6.1 over the usual, catches 0 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now suit on              usual  14.6 | THE FIRST: worst  29.9 over the usual, catches 5 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now suit punch           usual  17.2 | THE FIRST: worst  15.0 over the usual, catches 8 | then  3 more: worst of each  17.1 in the middle,  29.7 at most, catches 6
+plph5s 338s now suit menu another    usual  21.2 | THE FIRST: worst   5.1 over the usual, catches 0 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now suit another         usual  20.1 | THE FIRST: worst  27.0 over the usual, catches 7 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now suit menu change     usual  16.7 | THE FIRST: worst  26.4 over the usual, catches 4 | then  9 more: worst of each   5.4 in the middle,  17.1 at most, catches 4
+plph5s 338s now suit change          usual  17.8 | THE FIRST: worst  13.9 over the usual, catches 1 | then  9 more: worst of each  16.9 in the middle,  56.8 at most, catches 15
+plph5s 338s now suit off             usual  19.0 | THE FIRST: worst  16.6 over the usual, catches 3 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now end                  usual  20.4 | THE FIRST: worst   1.5 over the usual, catches 0 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+plph5s 338s now   pick up #1 +52: 11.0 over the usual 19.1; itself 32.7, till the next 61.6; shaders 0, ask 0.0, pics 0.20 MB, shapes 0.01
+      +4.8 _loadModel ragdoll.js:487 | +1.9 update character.js:480 | +1.7 rq.onsuccess piccache.js:129 | +1.7 turning levels/park.js:219 | +1.7 update levels/park.js:202 | +1.7 room.update levels/sandybay.js:1419 | +1.7 room.update levels/sandybay_garden.js:121 | +1.5 update xmas/teddy.js:374 | +1.4 Rig rig.js:900 | +1.3 Rig.hemStep hemquick.js:6 | +1.2 marked xmas/teddyfetch.js:220 | +1.2 update xmas/teddyplay.js:215 | +1.2 (anon) xmas/details_more2.js:108
+      itself: +1.2 marked xmas/teddyfetch.js:220 | +1.2 (anon) xmas/details_more2.js:108 | +1.2 copy 3:5277 | +1.2 _loadModel ragdoll.js:487 | +1.1 pick greens.js:175 | +1.0 rq.onsuccess piccache.js:129
+plph5s 338s now   carry #1 +334: 12.2 over the usual 21.5; itself 27.3, till the next 51.2; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +2.7 WebGLRenderer.render 3:29998 | +2.7 renderer.render lightvol.js:56 | +2.7 R.render turns.js:32 | +2.7 renderer.render stereo.js:88 | +2.7 R.render early.js:21 | +2.6 render look.js:140 | +2.1 probe 3:1565 | +2.0 aviary xmas/details_25b.js:274 | +2.0 flock xmas/details_25b.js:288 | +2.0 birds xmas/details_25b.js:310 | +2.0 (anon) xmas/details_25b.js:33 | +2.0 J xmas/details.js:123 | +1.7 internalStep cannon:12553
+      itself: +2.1 probe 3:1565 | +1.7 control ragdoll.js:1896 | +1.3 update xmas/details.js:156 | +1.2 update lightfeet.js:32 | +1.1 talkPose character.js:408 | +1.1 texParameterf :0
+plph5s 338s now   carry #1 +936: 18.5 over the usual 21.2; itself 54.7, till the next 77.6; shaders 0, ask 0.0, pics 0.20 MB, shapes 0.00
+      +11.4 WebGLRenderer.render 3:29998 | +11.4 renderer.render lightvol.js:56 | +11.3 R.render turns.js:32 | +11.3 renderer.render stereo.js:88 | +11.3 R.render early.js:21 | +11.2 render look.js:140 | +9.9 sm.render quality.js:503 | +9.8 WebGLShadowMap.render 3:22381 | +9.8 base quality.js:502 | +9.2 J xmas/details.js:123 | +8.9 (anon) xmas/details_more1.js:184 | +8.7 renderObject 3:22640 | +8.1 (anon) xmas/details_25.js:52
+      itself: +7.2 measureText :0 | +2.9 renderObject 3:22640 | +1.6 pick greens.js:175 | +1.6 setProgram 3:30647 | +1.2 scissor :0 | +1.2 renderer.renderBufferDirect stereo.js:70
+plph5s 338s now   carry #1 +1131: 18.5 over the usual 21.2; itself 43.6, till the next 58.5; shaders 0, ask 0.0, pics 0.10 MB, shapes 0.00
+      +17.5 WebGLRenderer.render 3:29998 | +17.5 renderer.render lightvol.js:56 | +17.4 R.render turns.js:32 | +17.4 renderer.render stereo.js:88 | +17.4 R.render early.js:21 | +17.4 render look.js:140 | +8.3 WebGLRenderer.renderBufferDirect 3:29609 | +7.9 renderer.renderBufferDirect stereo.js:70 | +7.3 renderObjects 3:30446 | +7.3 renderScene 3:30298 | +6.7 renderObject 3:30469 | +6.1 setProgram 3:30647 | +5.2 sm.render quality.js:503
+      itself: +2.9 updateMatrix 3:7803 | +2.7 seek xmas/details_more1.js:52 | +2.0 update 3:13833 | +1.8 v1 quiet.js:17 | +1.7 setProgram 3:30647 | +1.6 update 3:18104
+plph5s 338s now   carry #1 +1189: 10.1 over the usual 21.3; itself 42.2, till the next 62.1; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +5.7 J xmas/details.js:123 | +5.6 work2 xmas/details.js:140 | +5.6 work xmas/details.js:139 | +5.4 update xmas/details.js:156 | +5.1 (anon) xmas/details_more1.js:242 | +3.3 thing xmas/details_core.js:264 | +3.2 applyMatrix4 3:10728 | +3.1 render look.js:140 | +2.9 WebGLRenderer.render 3:29998 | +2.9 renderer.render lightvol.js:56 | +2.8 R.render turns.js:32 | +2.8 renderer.render stereo.js:88 | +2.8 R.render early.js:21
+      itself: +1.7 shape things.js:126 | +1.3 (anon) xmas/details_more1.js:84 | +1.3 getZ 3:10230 | +1.2 room foods.js:675 | +1.2 skin motion.js:270 | +1.0 getY 3:10210
+plph5s 338s now   carry #1 +1251: 18.7 over the usual 21.3; itself 56.4, till the next 74.5; shaders 0, ask 0.0, pics 0.28 MB, shapes 0.00
+      +8.5 R.render turns.js:32 | +8.5 renderer.render stereo.js:88 | +8.5 R.render early.js:21 | +8.4 render look.js:140 | +8.0 WebGLRenderer.render 3:29998 | +8.0 renderer.render lightvol.js:56 | +6.0 J xmas/details.js:123 | +4.8 (anon) xmas/details_more1.js:255 | +4.4 update xmas/details.js:156 | +4.3 (anon) xmas/details_more1.js:261 | +3.6 work2 xmas/details.js:140 | +3.6 work xmas/details.js:139 | +3.1 renderObjects 3:30446
+      itself: +1.2 sweep sweep.js:27 | +1.2 now :0 | +1.2 swingDress ragdoll.js:2006 | +1.2 sync bodyquick.js:79 | +1.2 shape things.js:126 | +1.2 clip :0
+plph5s 338s now   throw #1 +4: 10.2 over the usual 21.5; itself 20.2, till the next 51.2; shaders 0, ask 0.0, pics 0.10 MB, shapes 0.00
+      +6.9 dress things.js:187 | +4.7 (garbage collector) :0 | +3.9 shape things.js:126 | +1.2 update xmas/npc.js:137 | +1.2 update xmas/npc.js:196 | +1.1 control ragdoll.js:1896 | +1.1 Ragdoll._ctrl ragdoll.js:360 | +1.1 dispatchEvent cannon:1442 | +1.1 step physics.js:118 | +1.0 update character.js:480 | +0.9 (anon) xmas/nantalk.js:47 | +0.9 update xmas/nantalk.js:58
+      itself: +4.7 (garbage collector) :0 | +3.9 shape things.js:126 | +2.4 dress things.js:187 | +1.1 control ragdoll.js:1896
+plph5s 338s now   throw #1 +826: 11.3 over the usual 22.4; itself 37.2, till the next 55.3; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +12.4 WebGLRenderer.render 3:29998 | +12.4 renderer.render lightvol.js:56 | +12.3 R.render turns.js:32 | +12.3 renderer.render stereo.js:88 | +12.3 R.render early.js:21 | +12.2 render look.js:140 | +5.5 WebGLRenderer.renderBufferDirect 3:29609 | +5.5 renderer.renderBufferDirect stereo.js:70 | +5.3 sm.render quality.js:503 | +4.4 renderObject 3:22640 | +4.3 WebGLShadowMap.render 3:22381 | +4.3 base quality.js:502 | +4.2 setProgram 3:30647
+      itself: +2.5 updateMatrixWorld 3:7811 | +1.4 uniformMatrix4fv :0 | +1.3 (anon) quality.js:452 | +1.2 v3 quiet.js:21 | +1.2 requestAnimationFrame :0 | +1.2 renderObject 3:22640
+plph5s 338s now   throw #1 +967: 11.8 over the usual 22.3; itself 26.4, till the next 44.8; shaders 0, ask 0.0, pics 0.10 MB, shapes 0.00
+      +6.1 load levels/seein.js:54 | +5.8 add levels/seein.js:53 | +4.6 setGeometryAt 3:34173 | +4.6 addGeometry 3:34095 | +4.4 WebGLRenderer.render 3:29998 | +4.4 renderer.render lightvol.js:56 | +4.4 R.render turns.js:32 | +4.4 renderer.render stereo.js:88 | +4.4 R.render early.js:21 | +3.8 render look.js:140 | +3.0 seek xmas/details_more1.js:52 | +3.0 spot xmas/details_more1.js:59 | +3.0 (anon) xmas/details_more2.js:149
+      itself: +3.5 setGeometryAt 3:34173 | +1.7 setProgram 3:30647 | +1.2 setVisibleAt 3:34568 | +1.1 seek xmas/details_more1.js:52 | +1.0 getX 3:10190
+plph5s 338s now   throw #1 +1709: 20.3 over the usual 23.1; itself 48.5, till the next 75.2; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +14.8 render look.js:140 | +13.9 WebGLRenderer.render 3:29998 | +13.9 renderer.render lightvol.js:56 | +13.8 R.render turns.js:32 | +13.8 renderer.render stereo.js:88 | +13.8 R.render early.js:21 | +8.5 WebGLRenderer.renderBufferDirect 3:29609 | +8.5 renderer.renderBufferDirect stereo.js:70 | +6.1 sm.render quality.js:503 | +5.4 setProgram 3:30647 | +5.1 renderObject 3:22640 | +4.9 WebGLShadowMap.render 3:22381 | +4.9 base quality.js:502
+      itself: +4.5 (garbage collector) :0 | +3.6 together levels/seein.js:28 | +2.4 by :4 | +2.3 bindTexture :0 | +2.1 uniformMatrix4fv :0 | +1.4 update xmas/antics.js:272
+plph5s 338s now   slap #1 +886: 12.4 over the usual 10.8; itself 17.5, till the next 33.8; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +5.0 renderer.render stereo.js:88 | +5.0 R.render early.js:21 | +5.0 render look.js:140 | +4.7 WebGLRenderer.render 3:29998 | +4.7 renderer.render lightvol.js:56 | +4.7 R.render turns.js:32 | +3.6 tap :13 | +3.6 smack :9 | +3.4 renderObjects 3:30446 | +3.4 renderScene 3:30298 | +3.2 onTap xmas/main.js:571 | +3.2 endLook touch.js:132 | +3.2 dispatchEvent :0
+      itself: +1.1 (anon) levels/seein.js:99 | +1.1 renderObjects 3:30446 | +1.1 updateMatrixWorld 3:7811 | +1.0 bindVertexArray :0
+plph5s 338s now   food thrown #1 +183: 11.2 over the usual 11.5; itself 28.6, till the next 47.3; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +7.6 WebGLRenderer.render 3:29998 | +7.6 renderer.render lightvol.js:56 | +7.5 R.render turns.js:32 | +7.5 renderer.render stereo.js:88 | +7.5 R.render early.js:21 | +7.4 render look.js:140 | +5.4 renderScene 3:30298 | +5.1 renderObject 3:30469 | +5.0 renderObjects 3:30446 | +4.4 WebGLRenderer.renderBufferDirect 3:29609 | +4.4 renderer.renderBufferDirect stereo.js:70 | +3.2 setProgram 3:30647 | +2.1 sm.render quality.js:503
+      itself: +1.2 advance gait.js:255 | +1.2 idx xmas/details_core.js:40 | +1.2 over xmas/floortop.js:39 | +1.2 renderObject 3:30469 | +1.0 setTexture2D 3:24770
+plph5s 338s now   neighbour pick up #1 +69: 15.6 over the usual 16.8; itself 43.1, till the next 62.2; shaders 0, ask 0.0, pics 0.31 MB, shapes 0.00
+      +8.6 WebGLRenderer.render 3:29998 | +8.6 renderer.render lightvol.js:56 | +8.6 R.render turns.js:32 | +8.6 renderer.render stereo.js:88 | +8.6 R.render early.js:21 | +8.3 render look.js:140 | +3.6 renderer.renderBufferDirect stereo.js:70 | +3.5 room.update levels/sandybay.js:1419 | +3.5 room.update levels/sandybay_garden.js:121 | +3.3 WebGLRenderer.renderBufferDirect 3:29609 | +3.1 renderObject 3:30469 | +3.1 renderObjects 3:30446 | +3.1 renderScene 3:30298
+      itself: +1.9 upload 3:19366 | +1.5 setMaterial 3:23490 | +1.4 top levels/park_near.js:36 | +1.2 frame quality.js:591 | +1.2 mesh.onBeforeShadow levels/twin.js:31 | +1.2 gl.pixelStorei turns.js:34
+plph5s 338s now   neighbour throw #1 +2: 11.4 over the usual 15.4; itself 31.4, till the next 48.2; shaders 0, ask 0.0, pics 0.11 MB, shapes 0.00
+      +10.3 WebGLRenderer.render 3:29998 | +10.3 renderer.render lightvol.js:56 | +10.3 R.render turns.js:32 | +10.3 renderer.render stereo.js:88 | +10.3 R.render early.js:21 | +10.3 render look.js:140 | +7.5 renderObjects 3:30446 | +7.5 renderScene 3:30298 | +7.3 renderObject 3:30469 | +6.6 WebGLRenderer.renderBufferDirect 3:29609 | +6.6 renderer.renderBufferDirect stereo.js:70 | +5.7 setProgram 3:30647 | +3.3 projectObject 3:30184
+      itself: +2.2 intersectsObject 3:13499 | +2.1 multiplyMatrices 3:6301 | +1.9 uniform3fv :0 | +1.2 bufferSubData :0 | +1.2 needsUpdate 3:15387 | +1.1 bend bonesums.js:23
+plph5s 338s now   neighbour throw #1 +170: 13.9 over the usual 16.4; itself 41.8, till the next 64.8; shaders 0, ask 0.0, pics 1.30 MB, shapes 0.00
+      +9.0 render look.js:140 | +8.6 WebGLRenderer.render 3:29998 | +8.6 renderer.render lightvol.js:56 | +8.6 R.render turns.js:32 | +8.6 renderer.render stereo.js:88 | +8.6 R.render early.js:21 | +5.2 WebGLRenderer.renderBufferDirect 3:29609 | +5.2 renderer.renderBufferDirect stereo.js:70 | +5.1 setProgram 3:30647 | +4.1 renderObject 3:30469 | +3.9 renderObjects 3:30446 | +3.9 renderScene 3:30298 | +3.3 setValue 3:19350
+      itself: +1.5 setValue 3:19350 | +1.3 renderObject 3:22640 | +1.3 compose 3:6648 | +1.2 height levels/park.js:302 | +1.2 copy 3:2480 | +1.2 uniform1fv :0
+plph5s 338s now   neighbour throw #1 +1273: 15.4 over the usual 15.1; itself 45.4, till the next 57.5; shaders 0, ask 0.0, pics 0.12 MB, shapes 0.00
+      +4.2 updateCast xmas/main.js:1028 | +4.1 Brawl.N.update xmas/brawl.js:55 | +3.7 sync bodyquick.js:79 | +3.7 Ragdoll.sync still.js:26 | +3.7 WebGLRenderer.render 3:29998 | +3.7 renderer.render lightvol.js:56 | +3.7 R.render turns.js:32 | +3.7 renderer.render stereo.js:88 | +3.7 R.render early.js:21 | +3.6 update xmas/npc.js:196 | +3.5 render look.js:140 | +3.4 WebGLRenderer.renderBufferDirect 3:29609 | +3.4 renderer.renderBufferDirect stereo.js:70
+      itself: +1.5 F.update motion.js:282 | +1.5 toArray 3:9158 | +1.5 test 3:7221 | +1.2 updateCast xmas/main.js:1028 | +1.2 finger bodyquick.js:6 | +1.2 get pos character.js:134
+plph5s 338s now   neighbour throw #1 +1330: 10.3 over the usual 15.1; itself 26.0, till the next 34.9; shaders 0, ask 0.0, pics 1.29 MB, shapes 0.00
+      +6.0 WebGLRenderer.render 3:29998 | +6.0 renderer.render lightvol.js:56 | +6.0 R.render turns.js:32 | +6.0 renderer.render stereo.js:88 | +6.0 R.render early.js:21 | +5.9 render look.js:140 | +4.6 WebGLRenderer.renderBufferDirect 3:29609 | +4.6 renderer.renderBufferDirect stereo.js:70 | +3.5 renderObject 3:30469 | +3.3 renderObjects 3:30446 | +3.3 renderScene 3:30298 | +2.4 setProgram 3:30647 | +2.1 sync bodyquick.js:79
+      itself: +1.5 finger bodyquick.js:6 | +1.5 flee xmas/brawl.js:209 | +1.2 renderInstances 3:15861 | +1.2 needsUpdate 3:15387 | +0.9 update 3:17944
+plph5s 338s now   suit on #1 +8: 23.8 over the usual 14.8; itself 37.0, till the next 53.8; shaders 0, ask 0.0, pics 0.47 MB, shapes 0.04
+      +18.3 update xmas/hero/hero.js:157 | +17.3 guard xmas/hero/hero.js:171 | +12.2 update xmas/hero/raid.js:144 | +5.2 arrive xmas/hero/raid.js:103 | +4.3 spot xmas/hero/raid.js:87 | +4.3 land xmas/hero/raid.js:102 | +3.5 WebGLRenderer.render 3:29998 | +3.5 renderer.render lightvol.js:56 | +3.5 R.render turns.js:32 | +3.5 renderer.render stereo.js:88 | +3.5 R.render early.js:21 | +3.5 render look.js:140 | +3.0 open xmas/hero/raid.js:85
+      itself: +1.7 update xmas/hero/foe.js:172 | +1.6 renderObject 3:22640 | +1.4 near xmas/hero/tops.js:31 | +1.2 projectObject 3:30184 | +1.2 b xmas/hero/theme.js:26 | +1.0 update 3:17944
+plph5s 338s now   suit on #1 +168: 17.2 over the usual 15.0; itself 42.3, till the next 81.4; shaders 0, ask 0.0, pics 0.11 MB, shapes 0.05
+      +7.6 update xmas/hero/hero.js:157 | +5.9 guard xmas/hero/hero.js:171 | +5.5 WebGLRenderer.render 3:29998 | +5.5 renderer.render lightvol.js:56 | +5.5 R.render turns.js:32 | +5.5 renderer.render stereo.js:88 | +5.5 R.render early.js:21 | +5.4 render look.js:140 | +3.9 WebGLRenderer.renderBufferDirect 3:29609 | +3.9 sm.render quality.js:503 | +3.9 renderer.renderBufferDirect stereo.js:70 | +3.7 c.update xmas/ouch.js:99 | +3.7 updateCast xmas/main.js:1028
+      itself: +2.7 setProgram 3:30647 | +2.1 traverseVisible 3:7773 | +2.0 enable :0 | +1.9 guard xmas/hero/hero.js:171 | +1.5 update 3:13833 | +1.2 hangs hemquick.js:76
+plph5s 338s now   suit on #1 +249: 29.9 over the usual 15.6; itself 60.7, till the next 95.6; shaders 0, ask 0.0, pics 0.23 MB, shapes 0.02
+      +11.7 R.render turns.js:32 | +11.7 renderer.render stereo.js:88 | +11.7 R.render early.js:21 | +11.6 render look.js:140 | +11.0 WebGLRenderer.render 3:29998 | +11.0 renderer.render lightvol.js:56 | +8.3 WebGLRenderer.renderBufferDirect 3:29609 | +8.3 renderer.renderBufferDirect stereo.js:70 | +7.7 guard xmas/hero/hero.js:171 | +7.6 update xmas/hero/hero.js:157 | +5.7 renderObjects 3:30446 | +5.7 renderScene 3:30298 | +5.5 renderObject 3:22640
+      itself: +2.5 build xmas/hero/cars_cut.js:17 | +2.4 get alphaTest 3:9290 | +2.1 ready xmas/hero/folk_bits.js:88 | +1.9 update xmas/hero/folkhit.js:166 | +1.9 bindVertexArray :0 | +1.6 updateMatrix 3:7803
+plph5s 338s now   suit on #1 +345: 14.0 over the usual 15.6; itself 53.9, till the next 74.2; shaders 0, ask 0.0, pics 0.29 MB, shapes 0.02
+      +8.6 update xmas/hero/hero.js:157 | +6.7 guard xmas/hero/hero.js:171 | +4.9 update xmas/npc.js:196 | +4.8 Brawl.N.update xmas/brawl.js:55 | +3.9 update xmas/hero/cars.js:184 | +3.8 update xmas/npc.js:137 | +3.8 sync bodyquick.js:79 | +3.8 Ragdoll.sync still.js:26 | +3.1 renderer.renderBufferDirect stereo.js:70 | +2.7 WebGLRenderer.renderBufferDirect 3:29609 | +2.7 build xmas/hero/cars_cut.js:17 | +2.7 tend xmas/hero/cars.js:37 | +2.6 update character.js:480
+      itself: +1.9 turn bonesums.js:15 | +1.2 parts things.js:177 | +1.2 update xmas/hero/cars.js:184 | +1.2 update xmas/hero/fx.js:33 | +1.2 copy 3:4066 | +1.2 update xmas/details_fx.js:53
+plph5s 338s now   suit on #1 +505: 10.3 over the usual 15.8; itself 33.9, till the next 66.7; shaders 0, ask 0.0, pics 0.11 MB, shapes 0.00
+      +3.4 WebGLRenderer.render 3:29998 | +3.4 renderer.render lightvol.js:56 | +3.4 R.render turns.js:32 | +3.4 renderer.render stereo.js:88 | +3.4 R.render early.js:21 | +3.2 render look.js:140 | +3.2 update xmas/hero/hero.js:157 | +3.1 guard xmas/hero/hero.js:171 | +2.9 WebGLRenderer.renderBufferDirect 3:29609 | +2.9 renderer.renderBufferDirect stereo.js:70 | +2.7 setProgram 3:30647 | +2.4 tend xmas/hero/cars.js:37 | +2.4 update xmas/hero/cars.js:184
+      itself: +2.1 span xmas/hero/cars_cut.js:14 | +1.2 apart bonesums.js:27 | +1.2 room.indoors levels/sandybay.js:1409 | +1.2 table quiet.js:28 | +1.2 projectObject 3:30184 | +1.0 (anon) chipload.js:43
+plph5s 338s now   suit punch #1 +131: 10.9 over the usual 15.6; itself 27.1, till the next 34.8; shaders 0, ask 0.0, pics 0.15 MB, shapes 0.00
+      +5.0 clap xmas/hero/tricks.js:20 | +5.0 update xmas/hero/tricks.js:26 | +5.0 update xmas/hero/mighty.js:29 | +4.8 guard xmas/hero/hero.js:171 | +4.7 update xmas/hero/hero.js:157 | +4.2 update1 foods.js:730 | +4.2 update foods.js:714 | +3.7 flats xmas/solid.js:64 | +3.7 on xmas/floortop.js:40 | +3.7 (anon) levels/park.js:299 | +3.7 (anon) xmas/drive.js:169 | +3.2 blow xmas/hero/sky.js:70 | +3.0 floor foods.js:779
+      itself: +3.7 flats xmas/solid.js:64 | +1.3 updateBuffer 3:13732 | +1.2 blankTex paintaside.js:102 | +0.9 requestAnimationFrame :0
+plph5s 338s now   suit punch #1 +202: 11.9 over the usual 15.8; itself 28.8, till the next 37.8; shaders 0, ask 0.0, pics 0.55 MB, shapes 0.00
+      +11.1 update1 foods.js:730 | +11.1 update foods.js:714 | +10.6 (anon) xmas/drive.js:169 | +10.3 flats xmas/solid.js:64 | +10.3 on xmas/floortop.js:40 | +10.3 (anon) levels/park.js:299 | +9.6 floor foods.js:779 | +7.7 sunk foods.js:910 | +2.4 update character.js:480 | +2.0 c.update xmas/ouch.js:99 | +2.0 updateCast xmas/main.js:1028 | +1.5 over xmas/floortop.js:39 | +1.0 skin motion.js:270
+      itself: +8.8 flats xmas/solid.js:64 | +1.5 over xmas/floortop.js:39 | +1.0 skin motion.js:270
+plph5s 338s now   suit punch #1 +278: 14.4 over the usual 15.8; itself 30.4, till the next 41.3; shaders 0, ask 0.0, pics 0.55 MB, shapes 0.00
+      +12.8 update foods.js:714 | +12.2 update1 foods.js:730 | +12.2 flats xmas/solid.js:64 | +12.2 on xmas/floortop.js:40 | +12.2 (anon) levels/park.js:299 | +12.2 (anon) xmas/drive.js:169 | +9.3 floor foods.js:779 | +7.2 sunk foods.js:910 | +2.3 over xmas/floortop.js:39 | +1.9 seat foods.js:624 | +1.2 updateWristParent player.js:986 | +1.2 update player.js:280 | +1.2 (garbage collector) :0
+      itself: +10.0 flats xmas/solid.js:64 | +2.3 over xmas/floortop.js:39 | +1.2 updateWristParent player.js:986 | +1.2 (garbage collector) :0
+plph5s 338s now   suit punch #1 +319: 13.4 over the usual 15.8; itself 29.4, till the next 37.6; shaders 0, ask 0.0, pics 0.14 MB, shapes 0.00
+      +13.2 update foods.js:714 | +12.9 on xmas/floortop.js:40 | +12.9 (anon) levels/park.js:299 | +12.9 (anon) xmas/drive.js:169 | +12.6 flats xmas/solid.js:64 | +12.5 update1 foods.js:730 | +10.4 floor foods.js:779 | +8.3 sunk foods.js:910 | +1.8 seat foods.js:624 | +1.4 setValue 3:19350 | +1.2 hits xmas/solid.js:49 | +1.2 ray xmas/hero/body.js:136 | +1.2 look xmas/hero/round_who.js:44
+      itself: +12.0 flats xmas/solid.js:64 | +1.2 hits xmas/solid.js:49
+plph5s 338s now   suit punch #1 +392: 14.0 over the usual 15.3; itself 41.5, till the next 49.7; shaders 0, ask 0.0, pics 0.54 MB, shapes 0.00
+      +12.9 update foods.js:714 | +12.3 update1 foods.js:730 | +11.6 flats xmas/solid.js:64 | +11.6 on xmas/floortop.js:40 | +11.6 (anon) levels/park.js:299 | +11.6 (anon) xmas/drive.js:169 | +9.9 floor foods.js:779 | +8.5 sunk foods.js:910 | +2.6 WebGLRenderer.render 3:29998 | +2.6 renderer.render lightvol.js:56 | +2.4 R.render turns.js:32 | +2.4 renderer.render stereo.js:88 | +2.4 R.render early.js:21
+      itself: +11.2 flats xmas/solid.js:64 | +1.5 bindVertexArray :0 | +1.4 update1 foods.js:730 | +1.2 updateMatrixWorld 3:7811 | +1.2 inBatch foods.js:613 | +1.1 placeTags xmas/main.js:372
+plph5s 338s now   suit punch #1 +442: 15.0 over the usual 15.3; itself 33.9, till the next 43.2; shaders 0, ask 0.0, pics 0.55 MB, shapes 0.00
+      +10.8 update1 foods.js:730 | +10.8 update foods.js:714 | +10.7 on xmas/floortop.js:40 | +10.7 (anon) levels/park.js:299 | +10.7 (anon) xmas/drive.js:169 | +9.7 flats xmas/solid.js:64 | +9.1 floor foods.js:779 | +8.2 sunk foods.js:910 | +3.3 WebGLRenderer.renderBufferDirect 3:29609 | +3.3 renderer.renderBufferDirect stereo.js:70 | +2.4 over xmas/floortop.js:39 | +2.3 renderObject 3:30469 | +2.3 renderObjects 3:30446
+      itself: +8.3 flats xmas/solid.js:64 | +2.4 over xmas/floortop.js:39 | +1.4 bindVertexArray :0 | +1.2 put xmas/hero/army_air_sound.js:4 | +1.2 drive xmas/traffic.js:52 | +1.2 setValueAtTime :0
+plph5s 338s now   suit punch #1 +485: 12.8 over the usual 15.3; itself 27.7, till the next 36.3; shaders 0, ask 0.0, pics 0.14 MB, shapes 0.00
+      +6.2 flats xmas/solid.js:64 | +6.2 on xmas/floortop.js:40 | +6.2 (anon) levels/park.js:299 | +6.2 (anon) xmas/drive.js:169 | +6.0 update1 foods.js:730 | +6.0 update foods.js:714 | +4.8 floor foods.js:779 | +4.5 sunk foods.js:910 | +2.1 WebGLRenderer.render 3:29998 | +2.1 renderer.render lightvol.js:56 | +1.9 R.render turns.js:32 | +1.9 renderer.render stereo.js:88 | +1.9 R.render early.js:21
+      itself: +6.2 flats xmas/solid.js:64 | +1.1 renderObject 3:22640 | +1.0 update xmas/hero/foe.js:172
+plph5s 338s now   suit punch #1 +586: 10.3 over the usual 15.2; itself 23.8, till the next 37.0; shaders 0, ask 0.0, pics 0.55 MB, shapes 0.00
+      +5.0 flats xmas/solid.js:64 | +5.0 on xmas/floortop.js:40 | +5.0 (anon) levels/park.js:299 | +5.0 (anon) xmas/drive.js:169 | +5.0 update1 foods.js:730 | +5.0 update foods.js:714 | +4.3 floor foods.js:779 | +3.3 sunk foods.js:910 | +2.8 WebGLRenderer.render 3:29998 | +2.8 renderer.render lightvol.js:56 | +2.6 R.render turns.js:32 | +2.6 renderer.render stereo.js:88 | +2.6 R.render early.js:21
+      itself: +4.7 flats xmas/solid.js:64 | +1.2 pointsOf xmas/mygrips.js:18 | +1.1 setValue 3:19240 | +1.0 bindVertexArray :0
+plph5s 338s now   suit another #1 +71: 12.0 over the usual 20.8; itself 46.4, till the next 68.0; shaders 0, ask 0.0, pics 0.16 MB, shapes 0.00
+      +6.9 internalStep cannon:12553 | +6.9 step cannon:12508 | +6.9 step physics.js:118 | +5.6 world.solver.solve physfast.js:115 | +5.6 world.solver.solve physics.js:106 | +5.1 R.render turns.js:32 | +5.1 renderer.render stereo.js:88 | +5.1 R.render early.js:21 | +4.9 WebGLRenderer.render 3:29998 | +4.9 renderer.render lightvol.js:56 | +4.8 render look.js:140 | +4.1 computeB cannon:6601 | +2.4 multiplyMatrices 3:6301
+      itself: +4.1 computeB cannon:6601 | +2.4 multiplyMatrices 3:6301 | +1.2 planeOf physfast.js:20 | +1.2 world.solver.solve physfast.js:115 | +1.2 bend bonesums.js:23 | +1.2 WebGLRenderer.setRenderTarget 3:31129
+plph5s 338s now   suit another #1 +473: 12.0 over the usual 20.8; itself 59.8, till the next 92.1; shaders 0, ask 0.0, pics 0.28 MB, shapes 0.00
+      +11.3 WebGLRenderer.render 3:29998 | +11.3 renderer.render lightvol.js:56 | +11.2 render look.js:140 | +11.2 R.render turns.js:32 | +11.2 renderer.render stereo.js:88 | +11.2 R.render early.js:21 | +9.1 WebGLRenderer.renderBufferDirect 3:29609 | +9.1 renderer.renderBufferDirect stereo.js:70 | +7.4 setProgram 3:30647 | +4.8 renderScene 3:30298 | +4.5 sm.render quality.js:503 | +4.4 renderObject 3:30469 | +4.3 renderObjects 3:30446
+      itself: +3.0 uniformMatrix4fv :0 | +2.1 bindVertexArray :0 | +1.5 update 3:18104 | +1.2 update xmas/crash_over.js:194 | +1.2 probe xmas/crash.js:81 | +1.2 among levels/park_trees.js:108
+plph5s 338s now   suit another #1 +780: 13.1 over the usual 21.3; itself 40.9, till the next 56.8; shaders 0, ask 0.0, pics 0.28 MB, shapes 0.00
+      +10.0 R.render turns.js:32 | +10.0 renderer.render stereo.js:88 | +10.0 R.render early.js:21 | +9.9 render look.js:140 | +9.7 WebGLRenderer.render 3:29998 | +9.7 renderer.render lightvol.js:56 | +4.0 renderer.renderBufferDirect stereo.js:70 | +3.7 WebGLRenderer.renderBufferDirect 3:29609 | +3.5 update xmas/details.js:156 | +3.0 renderObjects 3:30446 | +3.0 renderScene 3:30298 | +2.6 (anon) xmas/details_25.js:237 | +2.5 renderObject 3:30469
+      itself: +1.8 WebGLRenderer.renderBufferDirect 3:29609 | +1.6 createBiquadFilter :0 | +1.4 renderObject 3:22640 | +1.4 updateMatrixWorld 3:7811 | +1.2 update 3:13833 | +1.2 bend bonesums.js:23
+plph5s 338s now   suit another #1 +1796: 18.6 over the usual 20.8; itself 40.4, till the next 62.9; shaders 0, ask 0.0, pics 0.28 MB, shapes 0.00
+      +5.3 WebGLRenderer.render 3:29998 | +5.3 renderer.render lightvol.js:56 | +5.2 R.render turns.js:32 | +4.9 dress xmas/hero/suit.js:154 | +4.9 suit xmas/me.js:168 | +4.9 change levels/glass_live.js:119 | +4.8 renderer.render stereo.js:88 | +4.8 R.render early.js:21 | +4.7 render look.js:140 | +4.6 headFor xmas/hero/suit.js:90 | +4.6 dress xmas/hero/suit.js:91 | +3.7 update character.js:480 | +3.1 headOnly xmas/hero/suit.js:87
+      itself: +2.8 headOnly xmas/hero/suit.js:87 | +1.8 update character.js:480 | +1.7 multiplyMatrices 3:6301 | +1.5 headFor xmas/hero/suit.js:90 | +1.5 setFromEuler 3:3489 | +1.2 aim ragdoll.js:1870
+plph5s 338s now   suit another #1 +1859: 14.1 over the usual 20.7; itself 44.6, till the next 61.6; shaders 0, ask 0.0, pics 0.28 MB, shapes 0.00
+      +5.3 WebGLRenderer.render 3:29998 | +5.3 renderer.render lightvol.js:56 | +5.2 R.render turns.js:32 | +5.1 renderer.render stereo.js:88 | +5.1 R.render early.js:21 | +5.1 render look.js:140 | +2.3 update xmas/hero/hero.js:157 | +2.3 c.update xmas/ouch.js:99 | +2.1 range xmas/hero/army_mind.js:44 | +2.1 update xmas/hero/army_mind.js:27 | +2.1 renderObject 3:30469 | +2.1 renderObjects 3:30446 | +2.1 renderScene 3:30298
+      itself: +1.5 uniformMatrix4fv :0 | +1.5 getBindingState 3:15320 | +1.3 onBeforeRender 3:34900 | +1.2 createGain :0 | +1.2 update xmas/hero/suit.js:159 | +1.2 headPos character.js:135
+plph5s 338s now   suit another #1 +1980: 14.3 over the usual 20.5; itself 42.9, till the next 63.3; shaders 0, ask 0.0, pics 0.29 MB, shapes 0.00
+      +4.3 update character.js:480 | +4.2 R.render turns.js:32 | +4.2 renderer.render stereo.js:88 | +4.2 R.render early.js:21 | +4.2 render look.js:140 | +4.0 updateCast xmas/main.js:1028 | +3.4 WebGLRenderer.render 3:29998 | +3.4 renderer.render lightvol.js:56 | +3.4 c.update xmas/ouch.js:99 | +2.9 Brawl.N.update xmas/brawl.js:55 | +2.3 projectObject 3:30184 | +2.1 pos ragdoll.js:2036 | +2.1 get pos character.js:134
+      itself: +2.1 pos ragdoll.js:2036 | +1.5 copy 3:4066 | +1.2 F.update motion.js:282 | +1.2 off levels/park_near.js:18 | +1.2 initTexture 3:24920 | +1.2 saveCache 3:15432
+plph5s 338s now   suit another #1 +2175: 27.0 over the usual 20.2; itself 58.5, till the next 77.8; shaders 0, ask 0.0, pics 0.27 MB, shapes 0.00
+      +12.4 WebGLRenderer.render 3:29998 | +12.4 renderer.render lightvol.js:56 | +12.1 R.render turns.js:32 | +12.1 renderer.render stereo.js:88 | +12.1 R.render early.js:21 | +12.1 render look.js:140 | +8.5 WebGLRenderer.renderBufferDirect 3:29609 | +8.5 renderer.renderBufferDirect stereo.js:70 | +6.7 renderObject 3:30469 | +6.7 renderObjects 3:30446 | +6.7 renderScene 3:30298 | +5.7 setProgram 3:30647 | +3.7 sm.render quality.js:503
+      itself: +2.9 setValue 3:19350 | +1.6 projectObject 3:30184 | +1.5 nearBlockers perf.js:176 | +1.4 renderObject 3:22640 | +1.3 upload 3:19366 | +1.2 house xmas/lean.js:29
+plph5s 338s now   suit menu change #1 +465: 12.2 over the usual 19.4; itself 38.8, till the next 57.0; shaders 0, ask 0.0, pics 0.24 MB, shapes 0.00
+      +13.9 R.render turns.js:32 | +13.9 renderer.render stereo.js:88 | +13.9 R.render early.js:21 | +13.9 render look.js:140 | +13.4 WebGLRenderer.render 3:29998 | +13.4 renderer.render lightvol.js:56 | +7.6 renderer.renderBufferDirect stereo.js:70 | +6.6 renderObject 3:30469 | +6.4 WebGLRenderer.renderBufferDirect 3:29609 | +6.3 renderObjects 3:30446 | +6.2 renderScene 3:30298 | +5.9 setProgram 3:30647 | +3.4 updateMatrix 3:7803
+      itself: +2.5 setProgram 3:30647 | +2.1 compose 3:6648 | +1.7 bindTexture :0 | +1.6 update 3:13833 | +1.6 updateMatrix 3:7803 | +1.2 renderer.renderBufferDirect stereo.js:70
+plph5s 338s now   suit menu change #1 +522: 26.4 over the usual 19.4; itself 56.4, till the next 85.1; shaders 0, ask 0.0, pics 0.14 MB, shapes 0.00
+      +24.9 R.render turns.js:32 | +24.9 renderer.render stereo.js:88 | +24.9 R.render early.js:21 | +24.9 render look.js:140 | +24.1 WebGLRenderer.render 3:29998 | +24.1 renderer.render lightvol.js:56 | +14.0 setProgram 3:30647 | +13.9 WebGLRenderer.renderBufferDirect 3:29609 | +13.9 renderer.renderBufferDirect stereo.js:70 | +11.7 renderObject 3:30469 | +11.4 renderObjects 3:30446 | +11.3 renderScene 3:30298 | +6.6 setValue 3:19350
+      itself: +4.4 setProgram 3:30647 | +3.5 uniformMatrix4fv :0 | +2.8 multiplyMatrices 3:6301 | +2.5 bindTexture :0 | +1.9 texSubImage2D :0 | +1.6 projectObject 3:30184
+plph5s 338s now   suit menu change #1 +607: 13.4 over the usual 19.4; itself 41.3, till the next 67.0; shaders 0, ask 0.0, pics 0.26 MB, shapes 0.00
+      +9.8 R.render turns.js:32 | +9.8 renderer.render stereo.js:88 | +9.8 R.render early.js:21 | +9.8 render look.js:140 | +9.5 WebGLRenderer.render 3:29998 | +9.5 renderer.render lightvol.js:56 | +3.4 update 3:18104 | +3.0 sm.render quality.js:503 | +2.7 renderObject 3:30469 | +2.5 multiplyMatrices 3:6301 | +2.4 renderObject 3:22640 | +2.4 renderObjects 3:30446 | +2.4 renderScene 3:30298
+      itself: +2.5 multiplyMatrices 3:6301 | +1.7 updateMatrixWorld 3:7811 | +1.6 onQuaternionChange 3:7287 | +1.5 WebGLRenderer.renderBufferDirect 3:29609 | +1.3 traverseVisible 3:7773 | +1.0 hits xmas/solid.js:49
+plph5s 338s now   suit menu change #1 +807: 14.3 over the usual 19.4; itself 34.9, till the next 58.6; shaders 0, ask 0.0, pics 0.19 MB, shapes 0.02
+      +6.6 wear :15 | +6.3 wear xmas/hero/hero.js:134 | +6.3 pick xmas/hero/hero.js:98 | +6.3 click xmas/hero/screen.js:77 | +6.3 (anon) xmas/hero/screen.js:35 | +6.3 click :0 | +6.0 into xmas/hero/hero.js:137 | +5.8 render look.js:140 | +5.4 R.render turns.js:32 | +5.4 renderer.render stereo.js:88 | +5.4 R.render early.js:21 | +5.4 WebGLRenderer.render 3:29998 | +5.4 renderer.render lightvol.js:56
+      itself: +1.7 update 3:13833 | +1.6 at xmas/hero/tops.js:33 | +1.6 updateMatrix 3:7803 | +1.3 getBindingState 3:15320 | +1.2 carols xmas/folk/out.js:83 | +1.2 P.removeEventListener xmas/ledger.js:15
+plph5s 338s now   suit change #1 +404: 13.9 over the usual 19.0; itself 60.3, till the next 75.0; shaders 0, ask 0.0, pics 0.24 MB, shapes 0.00
+      +10.4 WebGLRenderer.render 3:29998 | +10.4 renderer.render lightvol.js:56 | +10.2 R.render turns.js:32 | +10.2 renderer.render stereo.js:88 | +10.2 R.render early.js:21 | +10.2 render look.js:140 | +8.8 setProgram 3:30647 | +8.5 WebGLRenderer.renderBufferDirect 3:29609 | +8.5 renderer.renderBufferDirect stereo.js:70 | +6.8 setValue 3:19350 | +5.8 gl.texSubImage2D turns.js:35 | +5.8 gl.<computed> chipload.js:39 | +5.8 gl.<computed> :4
+      itself: +5.8 texSubImage2D :0 | +1.8 uniform3fv :0 | +1.6 bindTexture :0 | +1.4 traverseVisible 3:7773 | +1.3 bufferSubData :0 | +1.2 setValue 3:19240
+plph5s 338s now   suit off #1 +962: 13.4 over the usual 18.9; itself 37.5, till the next 51.2; shaders 0, ask 0.0, pics 0.17 MB, shapes 0.00
+      +9.3 render look.js:140 | +8.9 R.render turns.js:32 | +8.9 renderer.render stereo.js:88 | +8.9 R.render early.js:21 | +8.6 WebGLRenderer.render 3:29998 | +8.6 renderer.render lightvol.js:56 | +5.8 WebGLRenderer.renderBufferDirect 3:29609 | +5.8 renderer.renderBufferDirect stereo.js:70 | +5.1 setProgram 3:30647 | +4.4 updateCast xmas/main.js:1028 | +4.3 T.setTexture2D quiet.js:40 | +4.1 c.update xmas/ouch.js:99 | +4.0 setValueT1 3:18794
+      itself: +1.8 texSubImage2D :0 | +1.2 fingers motion.js:309 | +1.2 (anon) xmas/moves.js:331 | +1.2 compose 3:6648 | +1.1 limb xmas/teddybody.js:274 | +1.1 bindTexture :0
+plph5s 338s now   suit off #1 +1079: 16.6 over the usual 18.9; itself 39.7, till the next 51.0; shaders 0, ask 0.0, pics 0.15 MB, shapes 0.00
+      +12.5 R.render turns.js:32 | +12.5 renderer.render stereo.js:88 | +12.5 R.render early.js:21 | +12.4 render look.js:140 | +12.0 WebGLRenderer.render 3:29998 | +12.0 renderer.render lightvol.js:56 | +8.3 WebGLRenderer.renderBufferDirect 3:29609 | +8.3 renderer.renderBufferDirect stereo.js:70 | +6.4 setProgram 3:30647 | +5.6 renderObject 3:30469 | +5.4 renderObjects 3:30446 | +5.4 renderScene 3:30298 | +3.6 gl.useProgram lightvol.js:55
+      itself: +2.6 useProgram :0 | +1.7 swings hemquick.js:91 | +1.7 send quiet.js:34 | +1.3 compose 3:6648 | +1.2 c.update xmas/ouch.js:99 | +1.1 updateMatrixWorld 3:7811
+plph5s 338s now   suit off #1 +1130: 11.5 over the usual 18.4; itself 31.1, till the next 39.9; shaders 0, ask 0.0, pics 0.26 MB, shapes 0.00
+      +7.2 R.render turns.js:32 | +7.2 renderer.render stereo.js:88 | +7.2 R.render early.js:21 | +7.1 render look.js:140 | +7.0 WebGLRenderer.render 3:29998 | +7.0 renderer.render lightvol.js:56 | +4.6 renderObject 3:30469 | +4.6 renderObjects 3:30446 | +4.6 renderScene 3:30298 | +4.4 WebGLRenderer.renderBufferDirect 3:29609 | +4.4 renderer.renderBufferDirect stereo.js:70 | +2.2 setup 3:15263 | +1.4 update xmas/hero/hero.js:157
+      itself: +1.6 WebGLRenderer.renderBufferDirect 3:29609 | +1.5 renderObject 3:30469 | +1.2 lamp xmas/hero/army_air_boom.js:70 | +1.0 bindVertexArray :0 | +1.0 updateMatrixWorld 3:7811
+plph5s 338s now   suit change #8 +844: 56.8 over the usual 18.7; itself 111.6, till the next 159.5; shaders 0, ask 0.0, pics 0.25 MB, shapes 0.00
+      +54.7 (garbage collector) :0 | +4.2 texSubImage2D :0 | +3.8 WebGLRenderer.initTexture 3:31660 | +3.8 gl.texSubImage2D turns.js:35 | +3.8 gl.<computed> chipload.js:39 | +3.8 gl.<computed> :4 | +3.8 send quiet.js:34 | +3.5 T.setTexture2D quiet.js:40 | +2.2 R.render turns.js:32 | +2.2 renderer.render stereo.js:88 | +2.2 R.render early.js:21 | +1.8 flatten 3:18309 | +1.8 render look.js:140
+      itself: +54.7 (garbage collector) :0 | +4.2 texSubImage2D :0 | +1.8 flatten 3:18309 | +1.2 afterPose squad.js:655 | +1.2 neutral gait.js:207 | +1.2 setTimeout :0
+plph5s 338s now   getting there #1 +13: 33.8 over the usual 16.8; itself 60.9, till the next 80.4; shaders 0, ask 0.0, pics 3.21 MB, shapes 0.00
+      +16.4 R.render turns.js:32 | +16.4 renderer.render stereo.js:88 | +16.4 R.render early.js:21 | +16.4 render look.js:140 | +15.9 WebGLRenderer.render 3:29998 | +15.9 renderer.render lightvol.js:56 | +11.3 renderObject 3:30469 | +10.9 renderObjects 3:30446 | +10.9 renderScene 3:30298 | +10.6 WebGLRenderer.renderBufferDirect 3:29609 | +10.5 renderer.renderBufferDirect stereo.js:70 | +10.1 setProgram 3:30647 | +8.6 turn levels/glass_live.js:146
+      itself: +6.7 update 3:17944 | +2.5 copyToChannel :0 | +2.3 turn levels/glass_live.js:146 | +1.8 bindTexture :0 | +1.5 D rig.js:915 | +1.5 terminate :0
+plph5s 338s now   carry #3 +51: 33.7 over the usual 18.6; itself 30.0, till the next 67.9; shaders 0, ask 0.0, pics 0.41 MB, shapes 0.00
+      +13.9 go xmas/details_25b.js:516 | +13.9 (anon) xmas/details_25b.js:516 | +13.6 update xmas/details.js:156 | +12.4 R.render turns.js:32 | +12.4 renderer.render stereo.js:88 | +12.4 R.render early.js:21 | +11.4 renderer.render lightvol.js:56 | +11.1 WebGLRenderer.render 3:29998 | +11.1 getBufferSubData :0 | +11.1 WebGLRenderer.readRenderTargetPixelsAsync 3:31328 | +6.6 WebGLRenderer.renderBufferDirect 3:29609 | +6.6 renderer.renderBufferDirect stereo.js:70 | +5.8 setProgram 3:30647
+      itself: +11.1 getBufferSubData :0 | +1.6 compressedTexSubImage2D :0 | +1.5 uniformMatrix4fv :0 | +1.3 multiplyMatrices 3:6301 | +1.2 pixelStorei :0 | +1.2 getProgramParameter :0
+plph5s 338s now   getting there #1 +7: 31.7 over the usual 16.8; itself 75.6, till the next 121.4; shaders 0, ask 0.0, pics 0.75 MB, shapes 0.00
+      +16.5 (garbage collector) :0 | +9.5 R.render turns.js:32 | +9.5 renderer.render stereo.js:88 | +9.5 R.render early.js:21 | +9.2 WebGLRenderer.render 3:29998 | +9.2 renderer.render lightvol.js:56 | +9.1 render look.js:140 | +7.9 renderObject 3:30469 | +7.9 renderObjects 3:30446 | +7.9 renderScene 3:30298 | +5.0 renderer.renderBufferDirect stereo.js:70 | +4.7 WebGLRenderer.renderBufferDirect 3:29609 | +3.8 setProgram 3:30647
+      itself: +16.5 (garbage collector) :0 | +1.8 bindTexture :0 | +1.6 ground greens_sandybay.js:67 | +1.3 fetch :0 | +1.2 connect :0 | +1.2 near xmas/extras/scooter.js:73
+plph5s 338s now   pick up #6 +570: 30.2 over the usual 16.3; itself 33.0, till the next 64.7; shaders 0, ask 0.0, pics 0.22 MB, shapes 0.00
+      +19.2 gl.<computed> chipload.js:39 | +19.2 compressedTexSubImage2D :0 | +19.2 sharper sharper.js:21 | +19.1 gl.<computed> :4 | +11.4 R.render turns.js:32 | +11.4 renderer.render stereo.js:88 | +11.4 R.render early.js:21 | +11.4 render look.js:140 | +11.2 WebGLRenderer.render 3:29998 | +11.2 renderer.render lightvol.js:56 | +6.5 projectObject 3:30184 | +5.7 computeBoundingSphere 3:34019 | +5.6 getBoundingSphereAt 3:34453
+      itself: +19.2 compressedTexSubImage2D :0 | +2.3 setValue 3:19350 | +1.9 getBoundingBoxAt 3:34414 | +1.6 uniform3fv :0 | +1.2 getY 3:10210 | +1.2 get texture 3:3085
+plph5s 338s now   suit punch #2 +257: 29.7 over the usual 14.6; itself 24.2, till the next 59.5; shaders 0, ask 0.0, pics 0.56 MB, shapes 0.00
+      +23.1 (garbage collector) :0 | +4.2 WebGLRenderer.render 3:29998 | +4.2 renderer.render lightvol.js:56 | +4.1 R.render turns.js:32 | +4.1 renderer.render stereo.js:88 | +4.1 R.render early.js:21 | +4.1 render look.js:140 | +3.2 updateMatrixWorld 3:7811 | +2.7 setProgram 3:30647 | +2.6 person still.js:24 | +2.2 scene.updateMatrixWorld still.js:29 | +2.1 WebGLRenderer.renderBufferDirect 3:29609 | +2.1 renderer.renderBufferDirect stereo.js:70
+      itself: +23.1 (garbage collector) :0 | +3.9 updateMatrixWorld 3:7811 | +1.2 update xmas/traffic.js:145 | +1.2 setFromAxisAngle 3:3563 | +1.2 sync bodyquick.js:79 | +1.2 update gait.js:176
+plph5s 338s now   carry #5 +104: 29.0 over the usual 14.7; itself 50.9, till the next 70.3; shaders 0, ask 0.0, pics 0.21 MB, shapes 0.00
+      +20.9 R.render turns.js:32 | +20.9 renderer.render stereo.js:88 | +20.9 R.render early.js:21 | +20.9 render look.js:140 | +20.7 WebGLRenderer.render 3:29998 | +20.7 renderer.render lightvol.js:56 | +13.9 renderObjects 3:30446 | +13.8 renderScene 3:30298 | +13.5 renderObject 3:30469 | +8.9 renderer.renderBufferDirect stereo.js:70 | +8.7 WebGLRenderer.renderBufferDirect 3:29609 | +5.9 setProgram 3:30647 | +5.8 upload 3:19366
+      itself: +2.3 decompose 3:6684 | +2.2 update 3:33215 | +1.8 uniform3fv :0 | +1.7 applyMatrix4 3:4207 | +1.6 s.onBeforeRender greens.js:161 | +1.5 sync bodyquick.js:79
+plph5s 338s now   pick up #4 +377: 23.9 over the usual 16.5; itself 70.8, till the next 84.3; shaders 0, ask 0.0, pics 0.09 MB, shapes 0.00
+      +14.5 (garbage collector) :0 | +5.5 R.render turns.js:32 | +5.5 renderer.render stereo.js:88 | +5.5 R.render early.js:21 | +5.5 render look.js:140 | +5.2 WebGLRenderer.render 3:29998 | +5.2 renderer.render lightvol.js:56 | +2.7 WebGLRenderer.renderBufferDirect 3:29609 | +2.6 renderer.renderBufferDirect stereo.js:70 | +2.2 renderObject 3:30469 | +2.2 upload 3:19366 | +2.2 renderObjects 3:30446 | +2.1 renderScene 3:30298
+      itself: +14.5 (garbage collector) :0 | +1.2 refresh physics.js:54 | +1.2 watch xmas/atit.js:12 | +1.2 pose xmas/teddy.js:308 | +1.2 copy 3:4066 | +1.2 upload 3:19366
+plph5s 338s now WHAT THE CATCHES WENT ON, all told (over the usual): 1154 renderer.render stereo.js:88 x156 | 1154 R.render early.js:21 x156 | 1154 R.render turns.js:32 x156 | 1118 renderer.render lightvol.js:56 x155 | 1115 WebGLRenderer.render 3:29998 x155 | 1062 render look.js:140 x148 | 560 renderer.renderBufferDirect stereo.js:70 x132 | 557 WebGLRenderer.renderBufferDirect 3:29609 x132 | 467 renderScene 3:30298 x128 | 463 renderObjects 3:30446 x127 | 458 renderObject 3:30469 x125 | 382 setProgram 3:30647 x114 | 287 sm.render quality.js:503 x101 | 267 update character.js:480 x104 | 243 base quality.js:502 x97 | 243 WebGLShadowMap.render 3:22381 x97 | 238 renderObject 3:22640 x95 | 234 updateCast xmas/main.js:1028 x93 | 230 c.update xmas/ouch.js:99 x88 | 218 (garbage collector) :0 x24 | 169 projectObject 3:30184 x89 | 161 update xmas/details.js:156 x32 | 155 updateMatrixWorld 3:7811 x82 | 147 upload 3:19366 x69 | 132 scene.updateMatrixWorld still.js:29 x74 | 131 T.setTexture2D quiet.js:40 x69 | 119 Ragdoll.sync still.js:26 x67 | 115 sync bodyquick.js:79 x66 | 113 setValue 3:19350 x52 | 111 (anon) xmas/details_25b.js:516 x8 | 110 go xmas/details_25b.js:516 x8 | 107 update foods.js:714 x23 | 103 update1 foods.js:730 x21 | 102 update 3:18104 x61 | 102 setup 3:15263 x60 | 99 update xmas/hero/hero.js:157 x31 | 98 guard xmas/hero/hero.js:171 x30 | 96 flats xmas/solid.js:64 x18 | 93 room.update levels/sandybay.js:1419 x53 | 93 gl.<computed> chipload.js:39 x36 | 92 room.update levels/sandybay_garden.js:121 x53 | 90 gl.<computed> :4 x34 | 89 (anon) xmas/drive.js:169 x12 | 89 on xmas/floortop.js:40 x12 | 89 (anon) levels/park.js:299 x12 | 87 setValueT1 3:18794 x50 | 86 update levels/park.js:202 x49 | 79 update xmas/npc.js:196 x41 | 79 Brawl.N.update xmas/brawl.js:55 x40 | 73 floor foods.js:779 x11 | 71 lay levels/park.js:229 x41 | 68 look levels/park.js:228 x39 | 66 F.update motion.js:282 x43 | 60 sunk foods.js:910 x11 | 60 update rig.js:916 x40 | 58 gl.texSubImage2D turns.js:35 x26 | 57 multiplyMatrices 3:6301 x40 | 57 update gait.js:176 x35 | 57 send quiet.js:34 x30 | 56 setTexture2D 3:24770 x33
+plph5s 339s now details: done true, after 9260 ms, work 581 ms, placed 102, skipped 6: M42 a table lamp you can switch on and off: no room / M63 the Christmas pudding (tap: light the brandy): no room / M8 the After Eights: just the empty envelopes: no clear surf / M30 Nan's bingo dabbers and her bingo book: no clear surface / M65 party popper streamers on the table: no clear surface fo / A5 a bit of dirt washed up along the kerbs: the park has its
+     ready-made read: tricks.bin scanner.bin suitcase.bin suitcase.tex headset.bin headset.tex wood.bin
+plph5s 339s now hands: ready to hold 42 of 48, within 9 m 11 of 11; gadgets in: sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase phone scooter plug headset stars clubhouse decor glue comics
+plph5s 339s now shaders made: before: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     before: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     before: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     before: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     before: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     getting there: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #1: tap water make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #1: water in the sink make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #1: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #1: things make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #1: things: glass make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     getting there: things: glass make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #2: in the mirror: MeshLambertMaterial make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #2: in the mirror: MeshLambertMaterial make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #2: in the mirror: MeshBasicMaterial make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #2: snow lying make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #2: snowing make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #2: antics make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #2: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     getting there: draught make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #3: the light behind the coats make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #3: the light behind the coats make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #3: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     getting there: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     getting there: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     getting there: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     pick up #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     carry #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+     throw #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+plph5s 339s getting there        before: first 27.3 (29) then 0.0 (0) usual 16.8   now: first 33.8 (21) then 0.0 (0) usual 14.1
+plph5s 339s pick up              before: first 12.5 (1) then 12.8 (16) usual 15.1   now: first 11.0 (1) then 11.2 (17) usual 16.5
+plph5s 339s carry                before: first 18.4 (3) then 14.9 (17) usual 15.2   now: first 18.7 (5) then 11.4 (16) usual 15.7
+plph5s 339s throw                before: first 19.1 (3) then 20.1 (24) usual 14.8   now: first 20.3 (4) then 16.6 (15) usual 13.8
+plph5s 339s slap                 before: first 7.6 (0) then 12.5 (20) usual 18.6   now: first 12.4 (1) then 8.4 (10) usual 13.1
+plph5s 339s nudge                before: first 12.6 (1) then 11.2 (12) usual 18.8   now: first 6.5 (0) then 7.7 (2) usual 11.4
+plph5s 339s thing up             before: first 10.0 (0) then 13.1 (11) usual 16.9   now: first 4.2 (0) then 9.3 (4) usual 13.4
+plph5s 339s thing thrown         before: first 27.4 (3) then 10.6 (8) usual 17.0   now: first 6.1 (0) then 10.9 (7) usual 13.2
+plph5s 339s food up              before: first 5.4 (0) then 0.0 (0) usual 16.1   now: first 6.7 (0) then 0.0 (0) usual 10.9
+plph5s 339s food thrown          before: first 19.7 (2) then 0.0 (0) usual 16.5   now: first 11.2 (1) then 0.0 (0) usual 12.1
+plph5s 339s to the neighbours    before: first 9.1 (0) then 0.0 (0) usual 17.1   now: first 15.8 (2) then 0.0 (0) usual 12.6
+plph5s 339s neighbour slap       before: first 8.1 (0) then 7.7 (0) usual 14.2   now: first 5.6 (0) then 6.8 (1) usual 10.7
+plph5s 339s neighbour nudge      before: first 9.2 (0) then 11.0 (2) usual 15.0   now: first 5.8 (0) then 7.8 (1) usual 10.1
+plph5s 339s neighbour pick up    before: first 44.9 (7) then 10.6 (3) usual 14.8   now: first 15.6 (1) then 11.5 (4) usual 13.0
+plph5s 339s neighbour carry      before: first 10.3 (1) then 10.1 (2) usual 14.4   now: first 9.1 (0) then 9.5 (1) usual 12.2
+plph5s 339s neighbour throw      before: first 12.8 (1) then 11.6 (6) usual 16.0   now: first 15.4 (4) then 9.2 (1) usual 12.1
+plph5s 339s suit menu on         before: first 4.2 (0) then 0.0 (0) usual 22.9   now: first 6.1 (0) then 0.0 (0) usual 11.1
+plph5s 339s suit on              before: first 62.5 (10) then 0.0 (0) usual 27.9   now: first 29.9 (5) then 0.0 (0) usual 14.6
+plph5s 339s suit punch           before: first 25.2 (7) then 17.2 (8) usual 26.4   now: first 15.0 (8) then 17.1 (6) usual 17.2
+plph5s 339s suit menu another    before: first 13.0 (1) then 0.0 (0) usual 24.1   now: first 5.1 (0) then 0.0 (0) usual 21.2
+plph5s 339s suit another         before: first 40.6 (13) then 0.0 (0) usual 23.5   now: first 27.0 (7) then 0.0 (0) usual 20.1
+plph5s 339s suit menu change     before: first 8.7 (0) then 9.3 (4) usual 19.3   now: first 26.4 (4) then 5.4 (4) usual 16.7
+plph5s 339s suit change          before: first 35.5 (7) then 17.7 (21) usual 20.7   now: first 13.9 (1) then 16.9 (15) usual 17.8
+plph5s 339s suit off             before: first 11.5 (1) then 0.0 (0) usual 19.9   now: first 16.6 (3) then 0.0 (0) usual 19.0
+plph5s 339s end                  before: first 0.0 (0) then 0.0 (0) usual 18.7   now: first 1.5 (0) then 0.0 (0) usual 20.4
+plph5s 339s PROBLEMS 3 warning sharper: strips could not be checked
+   warning UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().
