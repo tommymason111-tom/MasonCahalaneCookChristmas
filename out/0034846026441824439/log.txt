@@ -1,1 +1,7 @@
 dp1 10s SAYS sharper: strips could not be checked
+dp1 118s in {"walls":621,"near":48,"from":36,"asked":116,"hid":65,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+dp1 118s headset true
+dp1 270s people here 8
+dp1 270s somebody by the front door: 64 pictures, 0 wrong (most dots 0; as things were most 0)
+dp1 270s ALL: 64 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 0 real, 0 through a gap; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":131,"pieces":2887,"waiting":0}
+dp1 270s PROBLEMS 1 warning sharper: strips could not be checked
