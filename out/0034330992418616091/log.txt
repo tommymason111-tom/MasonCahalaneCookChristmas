@@ -107,3 +107,15 @@ ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this c
 ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
 ct7 384s new lost back in 10.3 s
 ct7 384s new hands ok
+ct7 454s new back turn 0 8.6,-3.2
+ct7 462s new back turn 1 8.6,-3.2
+ct7 466s new back turn 2 8.6,-3.2
+ct7 469s new back turn 3 8.6,-3.2
+ct7 471s new back garden 
+ct7 472s new back joan 
+ct7 473s new back michael 
+ct7 475s new back charli 
+ct7 476s new given back worn 308, on the chip 430, never filled 0; files let go of 37, 302 MB: all right
+ct7 476s new back suits here
+ct7 476s new back mighty 1 mighty true
+ct7 478s new back tinsel 1 tinsel true

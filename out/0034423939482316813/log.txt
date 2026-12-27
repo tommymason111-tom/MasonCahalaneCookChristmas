@@ -1,0 +1,3 @@
+ct12 27s new hands ok
+ct12 87s new sharp {"strips":8,"whole":0,"soft":0,"why":0,"most":[231,0.063,12]}
+ct12 87s new first turn 0 -3.7,-5.1
