@@ -7,3 +7,16 @@ on5 68s new SUIT AND FIGHT 40 s, turning suit on 10 ms, bad 0 pictures 738 usual
 on5 93s old in 149 shaders, quality medium, headset true, version 2.130.0
 on5 93s old opened after 24.3 s
 on5 103s old FIRST 20 s, turning pictures 348 usual 13.9 one in 20 21.6 one in 100 25.8 worst 45 35 28 over 13.9 49.7% over 25 6 | gaps one in 100 66.3 worst 123
+on5 113s old GARDEN 20 s, turning pictures 439 usual 10.4 one in 20 15.3 one in 100 19.9 worst 28 25 22 over 13.9 10.3% over 25 1 | gaps one in 100 49.0 worst 58
+on5 133s old SUIT AND FIGHT 40 s, turning suit on 16 ms, bad 0 pictures 897 usual 10.1 one in 20 14.8 one in 100 17.9 worst 34 22 19 over 13.9 8.8% over 25 1 | gaps one in 100 45.4 worst 87
+on5 150s new in 148 shaders, quality medium, headset true, version 2.130.0
+on5 150s new opened after 17.4 s
+on5 160s new FIRST 20 s, turning pictures 421 usual 11.2 one in 20 15.7 one in 100 22.5 worst 38 28 27 over 13.9 16.9% over 25 3 | gaps one in 100 51.6 worst 63
+on5 170s new GARDEN 20 s, turning pictures 447 usual 10.4 one in 20 14.1 one in 100 16.2 worst 28 19 17 over 13.9 6.0% over 25 1 | gaps one in 100 44.2 worst 50
+on5 190s new SUIT AND FIGHT 40 s, turning suit on 10 ms, bad 0 pictures 913 usual 10.4 one in 20 14.3 one in 100 16.6 worst 28 21 19 over 13.9 7.3% over 25 1 | gaps one in 100 41.8 worst 74
+on5 215s old in 149 shaders, quality medium, headset true, version 2.130.0
+on5 215s old opened after 24.6 s
+on5 225s old FIRST 20 s, turning pictures 383 usual 12.0 one in 20 20.2 one in 100 26.4 worst 38 34 27 over 13.9 28.2% over 25 5 | gaps one in 100 62.7 worst 73
+on5 235s old GARDEN 20 s, turning pictures 400 usual 11.7 one in 20 18.8 one in 100 22.8 worst 27 26 23 over 13.9 26.5% over 25 2 | gaps one in 100 55.4 worst 60
+on5 255s old SUIT AND FIGHT 40 s, turning suit on 12 ms, bad 0 pictures 709 usual 13.4 one in 20 23.9 one in 100 32.3 worst 45 40 40 over 13.9 44.0% over 25 27 | gaps one in 100 75.1 worst 111
+on5 256s PROBLEMS 1 warning sharper: strips could not be checked
