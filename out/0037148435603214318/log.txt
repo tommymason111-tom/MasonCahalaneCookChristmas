@@ -1,0 +1,38 @@
+nn5 6s SAYS sharper: strips could not be checked
+nn5 113s in {"walls":621,"near":48,"from":36,"asked":122,"hid":66,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+nn5 113s headset true
+nn5 141s SAYS gave up on builds.tex?v=5b60db46
+nn5 158s SAYS gave up on myrtle.lo.tex
+nn5 167s SAYS gave up on builds.tex?v=5b60db46
+nn5 175s SAYS gave up on myrtle.lo.tex
+nn5 176s SAYS gave up on hazel.lo.tex
+nn5 188s SAYS gave up on builds.tex?v=5b60db46
+nn5 193s SAYS gave up on myrtle.lo.tex
+nn5 193s SAYS gave up on hazel.lo.tex
+nn5 206s SAYS gave up on builds.tex?v=5b60db46
+nn5 207s SAYS gave up on hazel.lo.tex
+nn5 209s SAYS park buildings Error: gone quiet: ./assets/park/builds.tex?v=5b60db46
+    at http://localhost:33687/js/line.js?v=ff667c1990:56:360
+nn5 210s SAYS gave up on myrtle.lo.tex
+nn5 215s SAYS ready-made pictures Error: gone quiet: ./assets/folk/astc/myrtle.lo.tex
+    at http://localhost:33687/js/line.js?v=ff667c1990:56:360
+nn5 230s SAYS gave up on myrtle.glb
+nn5 246s SAYS gave up on myrtle.glb
+nn5 260s SAYS gave up on myrtle.glb
+nn5 260s SAYS gave up on myrtle.hi.tex
+nn5 273s SAYS gave up on myrtle.hi.tex
+nn5 275s SAYS gave up on myrtle.glb
+nn5 900s FAILED page.evaluate: Target page, context or browser has been closed
+nn5 900s PROBLEMS 63 warning sharper: strips could not be checked
+   warning gave up on builds.tex?v=5b60db46
+   warning gave up on myrtle.lo.tex
+   warning gave up on hazel.lo.tex
+   warning park buildings Error: gone quiet: ./assets/park/builds.tex?v=5b60db46
+    at http://localhost:33687/js/line.js?v=ff667c1990:56:360
+   warning ready-made pictures Error: gone quiet: ./assets/folk/astc/myrtle.lo.tex
+    at http://localhost:33687/js/line.js?v=ff667c1990:56:360
+   warning gave up on myrtle.glb
+   warning gave up on myrtle.hi.tex
+lder.glb
+   warning the porches Error: gone quiet: ./assets/folk/alder.glb
+    at http://localhost:44931/js/line.js?v=ff667c1990:56:360
