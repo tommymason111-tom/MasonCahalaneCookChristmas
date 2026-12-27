@@ -13,6 +13,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as things from '../../things.js'; import { ownFor } from '../../perf.js';
 import { fxBus } from '../../audio.js';
 import { shapeOf } from '../../levels/carshape.js';
+import { picture } from '../../pace.js';
 import { Car, CARS } from '../drive.js';
 
 // where they stand (metres, the park's own map), and which way they face
@@ -94,7 +95,7 @@ export default class Scooters {
     const d = this.E.g.dream, bar = !!(d && d.phase !== 'off'); if (bar !== this.bar) { this.bar = bar; for (const c of this.list) c.barred = bar; }
   }
   async bring() {
-    const { E } = this, rest = () => new Promise(r => setTimeout(r, 40)); await things.extra('scooter'); if (this.dead) return; const K = this.K = new Kit(E); await rest();
+    const { E } = this, rest = () => new Promise(r => setTimeout(r, 40)).then(picture); await things.extra('scooter'); if (this.dead) return; const K = this.K = new Kit(E); await rest();
     for (const s of SPOTS) { if (this.dead) return; const c = new Scooter({ ...s, blocks: [] }, E, K, this); c.barred = !!this.bar; if (!this.list.length) { await E.ready(c.group); if (this.dead) { c.dispose(); return; } } this.list.push(c); this.D.cars.push(c); this.D.leave(c); await rest(); }
     things.sharpen(E.o.renderer, { pace: rest }).catch(() => {});
   }
