@@ -1,5 +1,0 @@
-hd9 8s SAYS sharper: strips could not be checked
-hd9 118s in {"walls":534,"near":48,"from":81,"asked":127,"hid":105,"ready":true} home undefined
-hd9 243s dots that differ at all, in 1 ways: 0 missing, 2 specks gone, 0 unsure
-hd9 243s looked 65 of 138 ways, 0 with something wrong, 0 came out blank
-hd9 243s PROBLEMS 1 warning sharper: strips could not be checked
