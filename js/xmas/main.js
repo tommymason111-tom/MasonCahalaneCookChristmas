@@ -191,7 +191,8 @@ let againNow = () => {};      // (main.js's own way back, if the headset's can't
 if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden || APP.mending) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
     location.replace(location.pathname + (l.length > 2 || (begun && PH.early) ? '' : `?go=1&me=${encodeURIComponent(APP.pick.me)}&place=${encodeURIComponent(APP.pick.place)}&mode=${encodeURIComponent(APP.pick.mode)}${APP.pick.test ? '&test=1' : ''}`)); };
   againNow = () => { gone = true; again(); };
-  renderer.domElement.addEventListener('webglcontextlost', () => { if (leaving) return; blackbox.step('graphics lost'); if (begun && PH.early) PH.never(); if (renderer.xr.isPresenting) { chipLost(); return; } gone = true; setTimeout(again, 600); }); document.addEventListener('visibilitychange', () => setTimeout(again, 300)); }
+  renderer.domElement.addEventListener('webglcontextlost', () => { if (leaving) return; blackbox.step('graphics lost'); if (begun && PH.early) PH.never(); if (renderer.xr.isPresenting) { chipLost(); return; } gone = true; if (PHONE) renderer.setAnimationLoop(null); setTimeout(again, 600); });      // (a phone: nothing more's drawn till the page has started afresh. It'd be sending the whole house again, for half a second)
+  document.addEventListener('visibilitychange', () => setTimeout(again, 300)); }
 const look = new Look(renderer), AO0 = look.opts.ao, carols = new Carols(); try { if (localStorage.getItem('xm_music') === '0') carols.toggle(false); } catch (e) {}
 
 // ---------------- the loop: one, for as long as the page is open ----------------

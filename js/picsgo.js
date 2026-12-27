@@ -11,16 +11,16 @@
 // (userData.redrawn on a picture: it'll be painted on again one day, by way of .image, so it's left alone: vrcards.js, popup.js, npc.js, steal_car.js)
 import * as THREE from 'three';
 import { PHONE } from './quality.js'; import { onLeave } from './pace.js'; const HEADSET = typeof navigator !== 'undefined' && /OculusBrowser|Quest/i.test(navigator.userAgent), ON = PHONE && !HEADSET && typeof WeakRef !== 'undefined' && typeof FinalizationRegistry !== 'undefined';
-export const said = { off: false, n: 0, mb: 0, back: 0, backMb: 0, bad: 0, by: [] };
-const seen = new WeakMap(), again = new WeakSet(), lent = new Set(), bin = new Set(); let R = null, gl = null, fb = null, sure = false, real = null;
+export const said = { off: false, n: 0, mb: 0, back: 0, backMb: 0, bad: 0, who: false, by: [] };
+const seen = new WeakMap(), again = new WeakSet(), lent = new Set(), bin = new Set(); let R = null, gl = null, fb = null, sure = false, lost = false, real = null;
 // (thrown away while we've only the chip's: it waits there till nobody can ask for it)
 const over = ON ? new FinalizationRegistry((tex) => over1(tex)) : null, over1 = (tex) => { lent.delete(tex); if (bin.delete(tex)) real.call(gl, tex); };
 export function watchPics(renderer) { if (!ON || gl) return; R = renderer; gl = R.getContext(); real = gl.deleteTexture; gl.deleteTexture = function (t) { if (lent.has(t)) bin.add(t); else real.call(this, t); };
   // (nobody but three.js can get at one of those: it's the only list of layers there is with fractions in it)
   const gone = (t) => { const i = t.source.data; if (i && i.data) t.source.data = { data: null, width: i.width, height: i.height, depth: i.depth }; }, told = new WeakMap(); Object.defineProperty(THREE.DataArrayTexture.prototype, 'onUpdate', { configurable: true, set(f) { told.set(this, f); }, get() { return told.get(this) || (this.type === THREE.FloatType && !this.userData.keep ? gone : null); } });
   const c = document.createElement('canvas'), n = c.width = c.height = 16, g = c.getContext('2d', { willReadFrequently: true }); for (let i = 0; i < 16; i++) { g.fillStyle = `rgb(${i * 17},${255 - i * 9},${(i * 83) % 256})`; g.fillRect((i % 4) * 4, (i >> 2) * 4, 4, 4); } g.clearRect(12, 12, 4, 4);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; try { R.initTexture(t); const a = g.getImageData(0, 0, n, n).data, b = read(R.properties.get(t).__webglTexture, n, n, t.flipY).data; sure = a.every((v, i) => Math.abs(v - b[i]) < 2); } catch (e) {} t.dispose(); if (!sure) { said.bad++; console.warn('pictures: what came back was wrong'); } }
-function read(tex, w, h, flip) { const was = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), pb = gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING), a = new Uint8ClampedArray(w * h * 4); if (!fb) fb = gl.createFramebuffer(); if (pb) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; try { R.initTexture(t); const a = g.getImageData(0, 0, n, n).data, b = read(R.properties.get(t).__webglTexture, n, n, t.flipY).data; sure = a.every((v, i) => Math.abs(v - b[i]) < 2); } catch (e) {} t.dispose(); if (!sure) { said.bad++; console.warn('pictures: what came back was wrong'); } R.domElement.addEventListener('webglcontextlost', () => { lost = true; sure = false; }); }
+function read(tex, w, h, flip) { if (lost) return null; const was = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), pb = gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING), a = new Uint8ClampedArray(w * h * 4); if (!fb) fb = gl.createFramebuffer(); if (pb) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); const ok = gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; if (ok) gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a);
   gl.framebufferTexture2D(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, null, 0); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, was); if (pb) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pb); if (!ok) return null;
   if (flip) { const n = w * 4, L = new Uint8ClampedArray(n); for (let y = 0; y < h >> 1; y++) { const p = y * n, q = (h - 1 - y) * n; L.set(a.subarray(p, p + n)); a.copyWithin(p, q, q + n); a.set(L, q); } } return new ImageData(a, w, h); }
@@ -29,7 +29,7 @@ function go(t, tex) { const s = t.source, c = s.data, w = c.width, h = c.height,
   const ref = new WeakRef(c); lent.add(tex); over.register(s, tex, s); said.n++; said.mb += w * h / 262144;
   const back = (v) => { again.add(s); put(s, v); over.unregister(s); over1(tex); return v; };
   Object.defineProperty(s, 'data', { configurable: true, enumerable: true, set: back, get() { const had = ref.deref(); if (had) return back(had);
-    said.back++; said.backMb += w * h / 262144; if (said.by.length < 40) said.by.push([w + 'x' + h, (new Error().stack || '').split('\n').slice(2, 7).map(l => l.trim().replace(/^at (async )?/, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=\w+/, '')).join(' < ')]);
+    said.back++; said.backMb += w * h / 262144; if (said.who && said.by.length < 40) said.by.push([w + 'x' + h, (new Error().stack || '').split('\n').slice(2, 7).map(l => l.trim().replace(/^at (async )?/, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=\w+/, '')).join(' < ')]);
     const n = document.createElement('canvas'), q = read(tex, w, h, flip); n.width = w; n.height = h; if (q) n.getContext('2d').putImageData(q, 0, 0); return back(n); } });
   return true; }
 let todo = [], mats = new Set(), next = 0; onLeave(() => { todo = []; mats.clear(); next = 0; });      // (the house you've left isn't held on to)
