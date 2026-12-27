@@ -1,1 +1,16 @@
 cm1 5s SAYS sharper: strips could not be checked
+cm1 98s old (/_old/index.html) 3109 pictures: BIG 4, 89 ms: 19 at 15s, 19 at 23s, 22 at 34s, 29 at 71s | small 36, 91 ms, longest 5.8
+cm1 98s   why: 15s approaching global allocation limit holding 902 of 935 MB; the game's own things 119 of 196
+       23s approaching global allocation limit holding 850 of 867 MB; the game's own things 101 of 168
+       26s global allocation limit reached holding 67 of 67 MB; the game's own things 1 of 34
+       26s global allocation limit reached holding 72 of 47 MB; the game's own things 1 of 10
+       30s missing reason holding 32 of 67 MB; the game's own things 1 of 34
+       31s missing reason holding 3 of 13 MB; the game's own things 0 of 10
+       31s global allocation limit reached holding 10 of 10 MB; the game's own things 1 of 10
+       33s global allocation limit reached holding 17 of 17 MB; the game's own things 0 of 10
+       33s global allocation limit reached holding 49 of 49 MB; the game's own things 1 of 10
+       33s global allocation limit reached holding 23 of 22 MB; the game's own things 0 of 10
+       33s global allocation limit reached holding 50 of 25 MB; the game's own things 1 of 10
+       34s global allocation limit reached holding 10 of 10 MB; the game's own things 0 of 10
+       34s global allocation limit reached holding 13 of 13 MB; the game's own things 0 of 10
+       34s global allocation limit reached holding 24 of 21 MB; the game's own things 1 of 10

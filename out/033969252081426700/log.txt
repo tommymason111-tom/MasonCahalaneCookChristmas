@@ -1,1 +1,4 @@
 plc2t 13s now0 SAYS sharper: strips could not be checked
+plc2t 58s now0 pics 1100  usual 13.7  pic 12.5  p95 22.3  p99 29.1  most 57.8  o5 69  o10 12  o20 1  sum5 197.6  gc 152.6  gcm 28.2 old files 0
+plc2t 58s now0 dearest: 24.2 suit on #1 | 19.0 suit punch #1 | 16.0 suit on #1 | 14.0 suit another #1 | 13.5 suit punch #1 | 12.5 getting there #1 | 11.5 thing thrown #1 | 11.5 getting there #1 | 11.1 suit another #1 | 10.3 suit another #1 | 10.3 throw #1 | 10.0 thing up #1 | 9.7 suit another #1 | 9.5 slap #1
+plc2t 58s now0 told: suit another tinsel: whole true after 4 ms
