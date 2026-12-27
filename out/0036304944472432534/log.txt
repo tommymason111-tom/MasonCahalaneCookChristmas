@@ -10,3 +10,9 @@ nn3 227s SAYS gave up on rowan.hi.tex
 nn3 227s SAYS gave up on rowan.lo.tex
 nn3 241s SAYS gave up on rowan.hi.tex
 nn3 242s SAYS gave up on rowan.lo.tex
+nn3 256s SAYS gave up on rowan.hi.tex
+nn3 257s SAYS gave up on rowan.lo.tex
+nn3 261s SAYS ready-made pictures Error: gone quiet: ./assets/folk/astc/rowan.lo.tex
+    at http://localhost:45815/js/line.js?v=ff667c1990:56:360
+nn3 270s SAYS gave up on rowan.hi.tex
+nn3 273s SAYS gave up on rowan.glb
