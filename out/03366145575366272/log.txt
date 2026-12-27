@@ -1,4 +1,0 @@
-phE1 50s turns chip error 0 said {"turned":5459,"same":973,"across":134,"ahead":133} in the house {"turned":5380,"same":973,"across":56,"ahead":55} first -478738015:2260 -986616740:2348 1171891324:2347
-phE1 59s &noturns=1 chip error 0 said {"turned":0,"same":0,"across":0,"ahead":0} in the house {"turned":0,"same":0,"across":0,"ahead":0} first -478738015:2260 -986616740:2348 1171891324:2347
-phE1 59s THE SAME, picture by picture: 40 of 40 different ones among them: 40
-phE1 59s PROBLEMS 1 warning sharper: strips could not be checked
