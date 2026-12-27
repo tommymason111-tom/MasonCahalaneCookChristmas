@@ -1,0 +1,26 @@
+{
+ "what": "inside the clubhouse",
+ "make": "tools/park/clubin.py",
+ "files": [
+  "assets/park/clubin.*"
+ ],
+ "from": [
+  "tools/park/clubin*.py",
+  "tools/park/clubspec.py"
+ ],
+ "made": {
+  "assets/park/clubin.pics.tex": "e7cc98e272",
+  "assets/park/clubin.pics.web": "7b0d9cd1a9",
+  "assets/park/clubin.tex": "fcb53e7257"
+ },
+ "was": {
+  "tools/park/clubin.py": "4adddb80b2",
+  "tools/park/clubin_art.py": "807d882382",
+  "tools/park/clubin_kit.py": "d85adb7519",
+  "tools/park/clubin_left.py": "24befb36e5",
+  "tools/park/clubin_pack.py": "0ad5a75073",
+  "tools/park/clubin_parts.py": "1062cb4035",
+  "tools/park/clubspec.py": "b9de65e0a4"
+ },
+ "same": "only how high each seat is, which is in the game's own list"
+}
