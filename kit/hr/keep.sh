@@ -1,0 +1,2 @@
+# keep.sh : a copy of each picture as it comes, by when it was taken (two tests of mine save under the same names)
+cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/jc/pics; find . -maxdepth 1 -name 'cstw_quest_new_*' -newermt '2026-12-27 04:04:00' -printf '%TH%TM%.2TS %f\n' | while read t f; do [ -f cs_keep/${t}_$f ] || cp -p $f cs_keep/${t}_$f; done; ls cs_keep | wc -l
