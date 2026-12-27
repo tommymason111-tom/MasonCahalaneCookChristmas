@@ -33,9 +33,9 @@ export class Army {
   // ---------------------------------------------------------------- how they turn up
   // on foot: from a good way off, out of sight if there's anywhere, and in at a run
   onFoot(q) {
-    const R = this.R, H = this.H, e = H.eye; if (this.S.list.length >= MOST) return false; if (!q.look) { q.at = new THREE.Vector3(); q.look = this.ground(q, q.at); } let r = null; for (let i = 0; i < 4; i++) if ((r = q.look.next()).done) break; if (!r.done) return null; q.look = null; if (!r.value) return false;
+    const R = this.R, H = this.H, e = H.eye; if (this.S.list.length >= MOST) return false; if (!q.look) { q.at = new THREE.Vector3(); q.look = this.ground(q, q.at); return null; } let r = null; for (let i = 0; i < 2; i++) if ((r = q.look.next()).done) break; if (!r.done) return null; q.look = null; if (!r.value) return false;
     const M = this.man(q.k, q.at.x, q.at.z); if (!M) return false; this.post(M); M.set('out'); return true; }
-  // (four places looked at in each picture: raid.js spotting)
+  // (two places looked at in each picture: raid.js spotting)
   * ground(q, o) { const R = this.R, e = this.H.eye; for (let i = 0; i < 26; i++) { const a = R.front + rnd(-1.1, 1.1) * (0.6 + i / 16), d = rnd(13, 22) - i * 0.3; o.set(e.x + Math.sin(a) * d, 0, e.z + Math.cos(a) * d); if (R.open(o.x, o.z)) return true; yield; } return yield* R.lands(o, q.n || 0, 8, 14); }
   man(k, x, z) { const e = this.H.eye, f = this.S.spawn(k, x, z, Math.atan2(e.x - x, e.z - z)); if (!f) return null; const M = new Trooper(this.R, f, k, this, this.n < 2); this.had++; this.R.add(M); if (!this.boss || !this.boss.f.alive) this.boss = M; return M; }
   // where in the line he's meant to be: shields in front, side by side, and the rifles behind

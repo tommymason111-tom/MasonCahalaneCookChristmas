@@ -85,7 +85,7 @@ export class Raid {
   // open ground, with the sky over it, and nobody stood there
   open(x, z) { const H = this.H, R = H.g.room, B = H.body, O = R.outer || R.bounds; if (O && (x < O.x0 + 2 || x > O.x1 - 2 || z < O.z0 + 2 || z > O.z1 - 2)) return false; if (this.indoors(x, z)) return false; _b.set(x, 0, z); if (this.folk(_b, 2.2)) return false; this.solid(_b, 0.55); if (Math.hypot(_b.x - x, _b.z - z) > 0.05) return false; const f = B.floor(x, z); if (Math.abs(B.top(x, z) - f) > 0.3) return false; return !B.ray(_b.set(x, f + 0.4, z), UP, 14, HIT); }
   // somewhere to land: in front of you, where you'll see it, if there's anywhere
-  // (looking at forty places in the very picture he's put the suit on was the longest stop there was in it: whoever's landing has three or four of them looked at in each picture, arrive(). A place to a go: spotting, lawns, roads)
+  // (looking at forty places in the very picture he's put the suit on was the longest stop there was in it: whoever's landing has two of them looked at in each picture, arrive(), and not in the one it's sent for in. A place to a go: spotting, lawns, roads)
   spot(d0, d1, o, wide = 0.9) { return all(this.spotting(d0, d1, o, wide)); }
   * spotting(d0, d1, o, wide = 0.9) {
     const H = this.H, e = H.eye, a0 = Math.atan2(H.look.x, H.look.z), f = H.body.floor(e.x, e.z); for (let i = 0; i < 40; i++) { const k = i / 40, a = a0 + (Math.random() - 0.5) * 2 * (wide + k * k * 2.4), d = rnd(d0, d1 + k * 5), x = e.x + Math.sin(a) * d, z = e.z + Math.cos(a) * d; if (i) yield; if (!this.open(x, z)) continue; const y = H.body.floor(x, z); if (i < 22 && (Math.abs(y - f) > 1.5 || H.body.ray(_a.copy(e), _b.set(x - e.x, y + 1.3 - e.y, z - e.z).normalize(), d - 0.8, HIT))) continue; o.set(x, y, z); return true; }
@@ -107,7 +107,7 @@ export class Raid {
   * looking(q, n) { return (q.easy && !this.met && (yield* this.lawns(q.at))) || (yield* this.lands(q.at, n)); }
   arrive(q) {
     // (nowhere to land in front of him? Then all the way round him, nearer and further; then the lawn; then anywhere at all with sky over it, the road as well. It keeps on till it's down: none of them's ever lost, and the arrow says where)
-    const H = this.H, fly = q.k === 'flyer', n = q.n || (this.inside ? 2 : 0); if (!q.look) { q.at = V(); q.look = this.looking(q, n); } let ok = null; for (let i = 0; i < 4 && !ok; i++) { const r = q.look.next(); if (r.done) ok = r; } if (!ok) return; q.look = null; ok = ok.value; const o = q.at; if (!ok) { q.t = 0.8; q.n = n + 1; return; }
+    const H = this.H, fly = q.k === 'flyer', n = q.n || (this.inside ? 2 : 0); if (!q.look) { q.at = V(); q.look = this.looking(q, n); return; } let ok = null; for (let i = 0; i < 2 && !ok; i++) { const r = q.look.next(); if (r.done) ok = r; } if (!ok) return; q.look = null; ok = ok.value; const o = q.at; if (!ok) { q.t = 0.8; q.n = n + 1; return; }
     const f = this.F.spawn(q.k, o.x, o.z, Math.atan2(H.eye.x - o.x, H.eye.z - o.z)); if (!f) { q.t = 3; return; } this.due.splice(this.due.indexOf(q), 1); const M = this.add(new this.Mind(this, f, q.k, q.easy));
     // (down out of the sky; or, now and then, over the fence from further off)
     if (!fly && !q.easy && Math.random() < 0.4 && !this.up) { for (let i = 0; i < 12; i++) { const a = Math.atan2(o.x - H.eye.x, o.z - H.eye.z) + rnd(-0.5, 0.5), d = rnd(16, 24), x = H.eye.x + Math.sin(a) * d, z = H.eye.z + Math.cos(a) * d; if (!this.open(x, z)) continue; f.pos.set(x, H.body.floor(x, z), z); if (M.leap(o)) { this.din('spot', f.pos, 1); return; } } }
