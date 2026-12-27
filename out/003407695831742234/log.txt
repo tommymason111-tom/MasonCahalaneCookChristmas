@@ -1,1 +1,2 @@
 lp1 9s SAYS sharper: strips could not be checked
+lp1 118s in {"walls":534,"near":48,"from":81,"asked":147,"hid":103,"ready":true} home undefined
