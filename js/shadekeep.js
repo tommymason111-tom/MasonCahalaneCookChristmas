@@ -1,18 +1,19 @@
 // THE SUN'S SHADOW, WITHOUT THE WHOLE HOUSE AGAIN EVERY TIME SOMETHING SMALL MOVES. The house's part of it is drawn once and kept (quality.js), and what's moving is drawn on top, five or six drawings a picture. But the little
 // things about the place were in the house's part too: pick up a mug, open a door, or let anything come to rest, and all of it was drawn again, a hundred and twenty drawings and half a million triangles in the one picture. That
 // picture was late. So now there are two kept: the house, and the house with everything that can move but isn't moving on top of it. A door opening is that second lot again, a dozen drawings. The shadow's the very same one, dot for dot.
-// (anything that's come to rest, or turned up, is drawn on top of what's kept, by itself: only something going makes a lot be drawn again. For a map of up to 1024, a headset's. A phone's or a computer's is drawn the way it was)
+// (anything that's come to rest, or turned up, is drawn on top of what's kept, by itself: only something going makes a lot be drawn again. For a map of up to 1024, a headset's. A phone's or a computer's is another way: shadeone.js)
 //   before(renderer)       as soon as there is one: three.js's own way of drawing shadows
 //   keepShade(renderer)    once quality.js has had its go at it (attach)
 //   shadeStats()           how many pictures: nothing to do, drawn, the house again, the loose things again, something added to either; and how many things are in each
 import * as THREE from 'three';
+import { Together } from './shadeone.js';
 
 const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, LOTS = 40, NONE = [], LOOSE = /^(loose|mover|door)-batch$|^car |^scooter/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
 // (K: the two kept, and id: which drawing of each it is. inK: how many things are in each. add: what's come to each since, and up: what's to go from the second into the first)
 const S = { scene: null, was: null, house: [], loose: [], moving: [], add: [[], []], up: [], K: [null, null], id: [0, 0], ids: 0, inK: [0, 0], sun: NaN, hm: NaN, calm: 0, n: 0, turn: 0, upTo: UP_TO }, N = { skips: 0, draws: 0, house: 0, loose: 0, added: 0 }, swapped = [], lent = [];
 let raw = null;
 export const before = (renderer) => { raw = renderer.shadowMap.render; };
-export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length, lists: S });
+export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length, one: S.one && S.one.info(), lists: S });
 
 const rank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0), byRank = (a, b) => rank(a) - rank(b);
 // where it is, as a number: any move, turn, new shape, or one of a lot moved within it, changes it (as quality.js has it)
@@ -66,9 +67,10 @@ function copy(renderer, from, to) {
 }
 const NEAREST = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
 export function keepShade(renderer) {
-  const sm = renderer && renderer.shadowMap; if (!sm || !raw || sm.__shadeKept) return; const theirs = sm.__shadeKept = sm.render;
+  const sm = renderer && renderer.shadowMap; if (!sm || !raw || sm.__shadeKept) return; S.one = new Together(draw, whereIs, holed); const theirs = sm.__shadeKept = sm.render;
   sm.render = function (lights, scene, cam) {
-    const light = lights && lights.length === 1 && lights[0]; if (!sm.enabled || !light || !light.isDirectionalLight || !light.shadow || light.shadow.mapSize.x > S.upTo || !scene || !scene.traverseVisible) return theirs.call(this, lights, scene, cam);
+    const light = lights && lights.length === 1 && lights[0]; if (!sm.enabled || !light || !light.isDirectionalLight || !light.shadow || !scene || !scene.traverseVisible) return theirs.call(this, lights, scene, cam);
+    if (light.shadow.mapSize.x > S.upTo) return S.one.render(this, lights, scene, cam, renderer);
     if (!sm.autoUpdate && !sm.needsUpdate) return;
     const P = renderer.properties, K = S.K, sun = sort(scene, light), [A, B] = S.add, U = S.up, had = light.shadow.map, on = (k) => k && k.width === had.width && k.height === had.height && P.get(k).__webglFramebuffer, d = (list, top) => { if (list.length) draw(this, lights, cam, renderer, list, top); };
     const all = !(had && on(K[0]) && on(K[1]) && P.get(had).__webglFramebuffer) || sun !== S.sun || left0 !== 0, lot = all || left1 !== 0, more = A.length + U.length; if (!lot && !more && !B.length && hm === S.hm) { N.skips++; return; } N.draws++;
