@@ -203,7 +203,6 @@ function caughtUp(g, B) { const L = g.L; let j = 0, gone = null; for (let i = 0;
 // scratch each time: a pane of glass is flat, so once is the very same picture.
 //   settleMaterials(root)     go through these things (once they're made; again for anything added later)
 //   sameFor(material, mesh)   the copy of a material for this kind of thing
-//     (its own settings too: three.js's copy puts them back to the ordinary ones, and a robot cut in half on a phone was drawn as two whole ones)
 const kindsOf = new WeakMap(), copies = new WeakMap();      // (copies: a copy -> the one it's a copy of)
 const kindOf = (o, m) => { const g = o.geometry, A = (g && g.attributes) || {}, M = (g && g.morphAttributes) || {};
   return (o.isInstancedMesh ? (o.instanceColor ? 'ic' : 'i') : o.isBatchedMesh ? (o._colorsTexture ? 'bc' : 'b') : o.isSkinnedMesh ? 's' : '') + (m.vertexColors && A.color && A.color.itemSize === 4 ? 'a' : '') + (A.tangent && m.normalMap ? 't' : '') + (M.position || M.normal || M.color ? 'm' + (M.position || M.normal || M.color).length : ''); };
@@ -214,7 +213,7 @@ export function sameFor(m, o) {
   const k = kindOf(o, m); let K = kindsOf.get(m); if (!K) kindsOf.set(m, K = new Map());
   let c = K.get(k); if (c) return c;
   if (!K.size && !m.vertexColors || k === '') c = m;      // (the first kind keeps the material itself, and so does a plain mesh, always)
-  else { const u = m.userData; m.userData = {}; c = m.clone(); if (m.defines) c.defines = { ...m.defines }; m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.set(c, m); }
+  else { const u = m.userData; m.userData = {}; c = m.clone(); m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.set(c, m); }
   K.set(k, c); return c;
 }
 // (something put up once the game's going, in a material that other kinds of thing are in: the park's cars and homes, the porches. The plain ones keep the material itself. Eight times a picture three.js

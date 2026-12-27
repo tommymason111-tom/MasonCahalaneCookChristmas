@@ -13,7 +13,7 @@
 //
 // Outside a headset, or if the headset gives anything but two eyes, three.js draws as it always has.
 import * as THREE from 'three';
-import { Walls } from './occlude.js'; import { Bits } from './bits.js';
+import { Walls } from './occlude.js';
 import { quiet } from './quiet.js';
 
 const _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _p = new THREE.Vector3();
@@ -22,8 +22,7 @@ export function bothEyesAtOnce(renderer) {
   const me = new THREE.PerspectiveCamera(), S = { on: true, last: false, me };      // (me: the left eye's place, with a view wide enough for both, which is what decides what's in the picture)
   me.matrixAutoUpdate = me.matrixWorldAutoUpdate = false; me.viewport = new THREE.Vector4();
   const eye = [0, 1].map(() => ({ port: new THREE.Vector4(), proj: new THREE.Matrix4(), over: new THREE.Matrix4(), view: new THREE.Matrix4(), at: new THREE.Vector3(), shift: new THREE.Vector3() }));
-  let two = null, eyes = null, same = true, cur = 0, mat = null, thing = null, walls = null, here = null, flat = null, runs = 0, many = null;      // (walls: what's behind one isn't drawn: occlude.js. runs: only some of what's being drawn is wanted, in this many runs of its triangles: bits.js. many: the drawing call that takes a list of them. flat: the camera, when it's a phone's or a computer's screen)
-  const bits = S.bits = new Bits();
+  let two = null, eyes = null, same = true, cur = 0, mat = null, thing = null, walls = null, here = null;      // (walls: what's behind one isn't drawn: occlude.js)
 
   // is this one that looks at where the eye is?
   const shiny = (m) => m.isMeshPhongMaterial || m.isMeshStandardMaterial || m.isShaderMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial || !!m.envMap || !!m.userData.eyeOwn;      // (eyeOwn: matt, but its shader moves points along the way the eye's looking: the family, legs.js underMarks)
@@ -41,8 +40,6 @@ export function bothEyesAtOnce(renderer) {
   function twice(host, name) {
     const real = host[name]; if (!real || real.__two) return;
     const f = function (a, b, c, d, e, g, h, i, j) {
-      if (runs === 1 && name === 'drawElements') { b = bits.counts[0]; d = bits.starts[0]; } else if (runs === 1 && name === 'drawArrays') { b = bits.starts[0]; c = bits.counts[0]; }
-      else if (runs && (name === 'drawElements' || name === 'drawArrays')) return name === 'drawElements' ? many.multiDrawElementsWEBGL(a, bits.counts, 0, c, bits.starts, 0, runs) : many.multiDrawArraysWEBGL(a, bits.starts, 0, bits.counts, 0, runs);      // (that comes back here for each eye)
       if (!mat) return real.call(this, a, b, c, d, e, g, h, i, j);
       const U = P.get(mat).currentProgram.getUniforms().map, own = same && (shiny(mat) || !!withEye(thing));
       look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i, j); cur = 1 - cur;
@@ -54,7 +51,7 @@ export function bothEyesAtOnce(renderer) {
   // (if the graphics are taken away and given back, three.js starts all its notes again, and the many-things-at-once call is a new
   // one too: so they're looked up again whenever they've changed)
   function gotIt() { if (P === renderer.properties) return; P = renderer.properties; st = renderer.state; info = renderer.info; waiting.clear(); quiet(renderer);      // (and three.js's numbers go to the chip without any rubbish made)
-    const md = many = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL']) twice(md, n); }
+    const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL']) twice(md, n); }
 
   // (new things: noted as they're missed, built between pictures, a few thousandths of a second's worth at a time)
   const waiting = new Map(), missed = []; let late = 0;
@@ -72,10 +69,9 @@ export function bothEyesAtOnce(renderer) {
   const draw = renderer.renderBufferDirect;
   renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
     const ours = camera === me; if (ours && (!isReady(material, object) || (walls && walls.hides(object, material)))) { if (object.isSkinnedMesh) object.behindAt = performance.now(); return; }      // (behindAt: main.js, updateCast)
-    const one = flat !== null && camera === flat; if (one && walls.hides(object, material)) return; const some = (ours || one) && walls && many ? bits.ask(object, geometry, material) : -1; if (!some) return; const r0 = runs; runs = some > 0 ? some : 0;
     const m0 = mat, o0 = thing; mat = ours ? material : null; thing = object; const c = info.render.calls, t = info.render.triangles;
-    try { draw.call(renderer, camera, scene, geometry, material, object, group); } finally { mat = m0; thing = o0; runs = r0; }
-    if (ours) { info.render.calls += info.render.calls - c; info.render.triangles += info.render.triangles - t; if (some > 0) info.render.triangles = t + bits.tris * 2; } else if (some > 0) info.render.triangles = t + bits.tris;      // (counted as what the chip really does)
+    try { draw.call(renderer, camera, scene, geometry, material, object, group); } finally { mat = m0; thing = o0; }
+    if (ours) { info.render.calls += info.render.calls - c; info.render.triangles += info.render.triangles - t; }      // (counted as what the chip really does)
   };
 
   function begin(cam) {
@@ -85,7 +81,7 @@ export function bothEyesAtOnce(renderer) {
     me.projectionMatrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(L.matrixWorld); me.projectionMatrixInverse.copy(me.projectionMatrix).invert();
     [L, R].forEach((c, k) => { const e = eye[k]; e.port.copy(c.viewport); e.proj.copy(c.projectionMatrix); e.view.copy(c.matrixWorldInverse); e.at.setFromMatrixPosition(c.matrixWorld);
       _m.multiplyMatrices(c.matrixWorldInverse, L.matrixWorld); e.shift.setFromMatrixPosition(_m); if (k) { e.over.multiplyMatrices(c.projectionMatrix, _m); same = Math.abs(_m.elements[8]) + Math.abs(_m.elements[9]) + Math.abs(_m.elements[1]) < 1e-3; } else e.over.copy(c.projectionMatrix); });
-    two = cam; eyes = cam.cameras; cam.cameras = [me]; cur = 0; S.last = true; if (walls) { walls.begin(eye, cam.near, here); bits.begin(walls, here); }
+    two = cam; eyes = cam.cameras; cam.cameras = [me]; cur = 0; S.last = true; if (walls) walls.begin(eye, cam.near, here);
   }
   const end = () => { if (two) { two.cameras = eyes; two = eyes = null; } mat = walls = here = null; };
   const render = renderer.render;
@@ -94,17 +90,9 @@ export function bothEyesAtOnce(renderer) {
     gotIt();
     // (begun once three.js has worked out where the eyes are and the picture's been got ready, and before it draws)
     const before = scene.onBeforeRender; S.last = false; if (waiting.size) buildNew(scene, camera);
-    walls = null; if (S.hide !== false && scene.children.length > 100) { walls = S.walls = scene.userData.walls || (scene.userData.walls = new Walls()); walls.work(scene, 0.4); if (walls.done) bits.work(0.3); here = scene; }      // (the house, not the hallway)
+    walls = null; if (S.hide !== false && scene.children.length > 100) { walls = S.walls = scene.userData.walls || (scene.userData.walls = new Walls()); walls.work(scene, 0.4); here = scene; }      // (the house, not the hallway)
     scene.onBeforeRender = function (r, s, cam, t) { before.call(this, r, s, cam, t); begin(cam); };
     try { render.call(renderer, scene, camera); } finally { scene.onBeforeRender = before; end(); }
-  };
-  // ON A PHONE OR A COMPUTER there's one eye, and three.js draws it all as it always has; but what's behind a wall is left out there as well. look.js asks for its picture of the house by this
-  const single = [eye[0], eye[0]];
-  renderer.look = function (scene, camera) {
-    if (two || flat || renderer.xr.isPresenting || S.hide === false || S.flat === false || !scene.isScene || scene.children.length <= 100) return renderer.render(scene, camera);
-    gotIt(); const w = S.walls = scene.userData.walls || (scene.userData.walls = new Walls()); w.work(scene, 0.4); if (!w.done) return renderer.render(scene, camera); bits.work(0.3);
-    const before = scene.onBeforeRender; scene.onBeforeRender = function (r, s, cam, t) { before.call(this, r, s, cam, t); if (cam !== camera) return; const e = eye[0]; e.proj.copy(cam.projectionMatrix); e.view.copy(cam.matrixWorldInverse); e.at.setFromMatrixPosition(cam.matrixWorld); walls = w; flat = cam; walls.begin(single, cam.near, scene); bits.begin(walls, scene); };
-    try { renderer.render(scene, camera); } finally { scene.onBeforeRender = before; walls = flat = null; }
   };
   // (a picture for both eyes that nobody sees, into the little one off to the side (64 x 64), so the browser's as quick at drawing the
   //  house for the headset as it'll ever be by the time the door opens)

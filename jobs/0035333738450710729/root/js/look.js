@@ -141,11 +141,11 @@ export class Look {
     const r = this.r;
     // (a phone's or computer's picture always goes on the screen, whatever was left pointed elsewhere. A headset has its own, set for every picture)
     if (!r.xr.isPresenting && r.getRenderTarget()) r.setRenderTarget(null);
-    const draw = r.look || r.render; if (!this.enabled || r.xr.isPresenting) { draw.call(r, scene, camera); return; }      // (look: less what's behind a wall: stereo.js)
+    if (!this.enabled || r.xr.isPresenting) { r.render(scene, camera); return; }
     const t0 = performance.now(), db = r.getDrawingBufferSize(_v2), w = db.x | 0, h = db.y | 0;
     if (!this.rt || this.size.x !== w || this.size.y !== h) this.build(w, h);
     const auto = r.autoClear; r.autoClear = true;
-    r.setRenderTarget(this.rt); draw.call(r, scene, camera); this.stats.calls = r.info.render.calls; this.stats.tris = r.info.render.triangles;      // (the scene's own draws, for the stats)
+    r.setRenderTarget(this.rt); r.render(scene, camera); this.stats.calls = r.info.render.calls; this.stats.tris = r.info.render.triangles;      // (the scene's own draws, for the stats)
     const o = this.opts, m = this.m, near = camera.near, far = camera.far, pe = camera.projectionMatrix.elements;
     // the shading in the corners
     if (o.ao > 0) {
