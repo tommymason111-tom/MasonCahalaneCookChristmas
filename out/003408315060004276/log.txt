@@ -1,2 +1,366 @@
 cp2 14s SAYS sharper: strips could not be checked
 cp2 33s old in in
+cp2 93s old sharp {"strips":0,"whole":25,"soft":0,"why":0,"most":[0,0,0]}
+cp2 93s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 93s old turn 0 ,
+cp2 103s ERR TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at out (http://localhost:46677/_old/js/audio.js?v=4c2c677528:116:42)
+    at events (http://localhost:46677/_old/js/audio.js?v=4c2c677528:977:58)
+    at tick (http://localhost:46677/_old/js/audio.js?v=4c2c677528:905:120)
+cp2 106s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 106s old turn 1 ,
+cp2 107s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 107s old turn 2 ,
+cp2 107s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 107s old turn 3 ,
+cp2 108s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 108s old joan 11.5,-8.9
+cp2 110s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 110s old karen 8.0,-1.1
+cp2 110s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 110s old paul 4.9,-1.8
+cp2 110s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 110s old michael 1.7,1.3
+cp2 111s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 111s old charli 1.3,-0.2
+cp2 111s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 111s old garden 0 
+cp2 112s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 112s old garden 1 
+cp2 112s SAYS hero say TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at out (http://localhost:46677/_old/js/audio.js?v=4c2c677528:116:42)
+    at babble (http://localhost:46677/_old/js/audio.js?v=4c2c677528:831:13)
+    at Say.mine (http://localhost:46677/_old/js/xmas/hero/say.js?v=a21f7dd8b3:100:164)
+    at Say.go (http://localhost:46677/_old/js/xmas/hero/say.js?v=a21f7dd8b3:83:199)
+    at Say.say (http://localhost:46677/_old/js/xmas/hero/say.js?v=a21f7dd8b3:75:339)
+    at Hero.guard (http://localhost:46677/_old/js/xmas/hero/hero.js?v=339bbd65ba:17
+cp2 112s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 112s old suits ready
+cp2 112s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 112s old mighty mighty true
+cp2 113s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 113s old tinsel tinsel true
+cp2 114s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 114s old snow snow true
+cp2 115s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/_old/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/_old/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.s
+cp2 115s old sunny sunny true
+cp2 137s new in in
+cp2 197s new sharp {"strips":0,"whole":21,"soft":0,"why":0,"most":[0,0,0]}
+cp2 197s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 197s new turn 0 ,
+cp2 210s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+cp2 211s ERR TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at out (http://localhost:46677/js/audio.js?v=4c2c677528:116:42)
+    at events (http://localhost:46677/js/audio.js?v=4c2c677528:977:58)
+    at tick (http://localhost:46677/js/audio.js?v=4c2c677528:905:120)
+cp2 211s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 211s new turn 1 ,
+cp2 211s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 211s new turn 2 ,
+cp2 212s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 212s new turn 3 ,
+cp2 212s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 212s new joan 2.4,-1.4
+cp2 212s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+cp2 213s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 213s new karen 3.3,-0.1
+cp2 214s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 214s new paul 6.3,0.2
+cp2 214s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 214s new michael 2.4,-0.6
+cp2 215s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 215s new charli 8.2,-1.1
+cp2 215s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 215s new garden 0 
+cp2 216s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 216s new garden 1 
+cp2 216s SAYS hero say TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at out (http://localhost:46677/js/audio.js?v=4c2c677528:116:42)
+    at babble (http://localhost:46677/js/audio.js?v=4c2c677528:831:13)
+    at Say.mine (http://localhost:46677/js/xmas/hero/say.js?v=a21f7dd8b3:100:164)
+    at Say.go (http://localhost:46677/js/xmas/hero/say.js?v=a21f7dd8b3:83:199)
+    at Say.say (http://localhost:46677/js/xmas/hero/say.js?v=a21f7dd8b3:75:339)
+    at Hero.guard (http://localhost:46677/js/xmas/hero/hero.js?v=339bbd65ba:171:79)
+    at Hero.say (http://
+cp2 216s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 216s new suits ready
+cp2 216s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 216s new mighty mighty true
+cp2 217s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 217s new tinsel tinsel true
+cp2 218s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 218s new snow snow true
+cp2 219s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    at http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:205:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:202:13)
+    at Player.update (http://localhost:46677/js/player.js?v=77d1be6ab3:296:34)
+    at frame (http://localhost:46677/js/xmas/main.js?v=ad18fd0970:1076:179)
+    at Object.sim (http://localhost:46677/js/
+cp2 219s new sunny sunny true
+cp2 220s PROBLEMS 39 warning sharper: strips could not be checked
+   error SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/_old/js/xmas/reach.js?v=eb1cb6f911:18
+   PAGEERR Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+   warning hero say TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at out (http://localhost:46677/_old/js/audio.js?v=4c2c677528:116:42)
+    at babble (http://localhost:466
+   error SIM TypeError: Cannot read properties of null (reading 'w')
+    at oneDoor (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:98:48)
+    at Reach.find (http://localhost:46677/js/xmas/reach.js?v=eb1cb6f911:182:41)
+    
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   warning hero say TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at out (http://localhost:46677/js/audio.js?v=4c2c677528:116:42)
+    at babble (http://localhost:46677/js
