@@ -1,0 +1,26 @@
+hswingK 5s SAYS sharper: strips could not be checked
+hswingK 14s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+hswingK 14s --- heli suit tinsel
+hswingK 17s on true line 8.1/8.0
+hswingK 18s held by the grip alone true false,true
+hswingK 22s    [smash heli HIS  hp -2.0 Powers.punch raid_powers.js?v=7494baeab4:35 < Powers.update raid_powers.js?v=7494baeab4:163 < Raid.update raid.js?v=968b54774e:157 < Hero.guard hero.js?v=9061df4d99:173 < Hero.update hero.js?v=9061df4d99:160]
+hswingK 22s    [doom heli HIS fuse hp -2.0 Air.smash army_air.js?v=171be418c9:152 <  < Powers.punch raid_powers.js?v=7494baeab4:35 < Powers.update raid_powers.js?v=7494baeab4:163 < Raid.update raid.js?v=968b54774e:157]
+hswingK 22s    (let flung hands 1 -0.0,-2.2g line 1.4/1.1 state round fuse true false line on true Ride.update:84 < U.update:10 < Tinsel.update:209)
+hswingK 22s climbed from 8.0 to 1.1 in 18 pulls, slips 0 really 1.4 | 7.3 4.8 2.6 biggest step 0.26 m, most push 36.0 on false
+hswingK 22s caught up: line 1.4/1.1 on false false,false spot -1.0,-1.7,0.1
+hswingK 22s skid is 1.3 m off his eye
+hswingK 23s one hand 0 false,false after 60 pictures, line gone true
+hswingK 24s hanging 0 his hand is 57.31 m off the skid, me -25.7 biggest step 0.32 m, most push 341.2
+hswingK 24s NOT HANGING
+hswingK 24s --- jet suit tinsel
+hswingK 27s on true line 12.3/9.5
+hswingK 27s held by the grip alone true false,true
+hswingK 32s    [smash jet HIS  hp -1.0 Powers.punch raid_powers.js?v=7494baeab4:35 < Powers.update raid_powers.js?v=7494baeab4:163 < Raid.update raid.js?v=968b54774e:157 < Hero.guard hero.js?v=9061df4d99:173 < Hero.update hero.js?v=9061df4d99:160]
+hswingK 32s    [doom jet HIS fuse hp -1.0 Air.smash army_air.js?v=171be418c9:152 <  < Powers.punch raid_powers.js?v=7494baeab4:35 < Powers.update raid_powers.js?v=7494baeab4:163 < Raid.update raid.js?v=968b54774e:157]
+hswingK 32s    (let flung hands 1 -0.7g,0.5 line 2.2/2.0 state pass fuse true false line on true Ride.update:84 < U.update:10 < Tinsel.update:209)
+hswingK 32s    missed: cord 9.00 off; hand 0.00 from where I put it, here true grip true mine {"trigger":false,"grip":true} full false out 0.66
+hswingK 32s climbed from 9.5 to 2.0 in 20 pulls, slips 1 really 2.2 | 9.4 6.4 4.2 2.0 biggest step 0.46 m, most push 35.8 on false
+hswingK 32s jet: taken hold? 0 line still false on false
+hswingK 33s worst picture 11.1 ms, over 12: 0
+hswingK 34s off, left in the scene 0
+hswingK 34s PROBLEMS 1 warning sharper: strips could not be checked
