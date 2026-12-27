@@ -1,0 +1,14 @@
+soloF1b_quest 6s    (2 s: pressed play)
+soloF1b_quest 7s    (3 s: pressed jimmy)
+soloF1b_quest 8s    (5 s: pressed sandybay)
+soloF1b_quest 10s    (6 s: pressed roam)
+soloF1b_quest 70s old/sky:0 WENT WRONG page.waitForFunction: Timeout 60000ms exceeded. {"hit":0,"asked":12,"m":["xm:left-done","xm:walls","xm:sent","xm:nearly","xm:rehearsed","xm:vr-frame"]}
+soloF1b_quest 70s    warned: Failed to load resource: the server responded with a status of 404 (Not Found) | sharper: strips could not be checked
+soloF1b_quest 76s    (2 s: pressed play)
+soloF1b_quest 77s    (3 s: pressed jimmy)
+soloF1b_quest 79s    (5 s: pressed sandybay)
+soloF1b_quest 80s    (6 s: pressed roam)
+soloF1b_quest 140s sky:0 WENT WRONG page.waitForFunction: Timeout 60000ms exceeded. {"hit":0,"asked":11,"m":["xm:left-done","xm:walls","xm:sent","xm:nearly","xm:rehearsed","xm:vr-frame"]}
+soloF1b_quest 140s    warned: Failed to load resource: the server responded with a status of 404 (Not Found) | sharper: strips could not be checked
+soloF1b_quest 141s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
