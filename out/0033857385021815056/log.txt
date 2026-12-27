@@ -7,3 +7,6 @@ on4 101s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 2153 usua
 on4 126s new in 149 shaders, quality medium, headset true, version 2.130.0
 on4 126s new opened after 24.7 s
 on4 146s new FIRST 20 s, turning pictures 928 usual 8.9 one in 20 17.6 one in 100 22.4 worst 30 29 27 over 13.9 11.9% over 25 5 | gaps one in 100 54.7 worst 76
+on4 166s new GARDEN 20 s, turning pictures 995 usual 8.1 one in 20 15.0 one in 100 21.3 worst 33 26 24 over 13.9 7.4% over 25 2 | gaps one in 100 52.9 worst 62
+on4 206s new SUIT AND FIGHT 40 s, turning suit on 10 ms, bad 3 pictures 2179 usual 7.8 one in 20 13.2 one in 100 18.1 worst 33 32 28 over 13.9 4.0% over 25 5 | gaps one in 100 46.4 worst 75
+on4 206s PROBLEMS 1 warning sharper: strips could not be checked
