@@ -1,0 +1,14 @@
+rc3_t 4s the list shaders.eaccadfaaf.bin
+rc3_t 7s VR pressed at 6.9 s: the list has made 125 (125 early), 349 left; three.js asked for 19, there 17
+rc3_t 22s THROUGH THE DOOR at 21.6 s: the list has made 259 (126 early), 208 left; three.js asked for 156, there 141
+rc3_t 22s GAME IS ON buildTier medium, in the headset true
+rc3_t 47s 25 s: walked 30.0 m
+rc3_t 47s 25 s in at 46.6 s: the list has made 327 (126 early), 137 left; three.js asked for 187, there 159
+rc3_t 47s ready to steer: true | 26 s in
+rc3_t 47s suit on: on after 7 ms | 26 s in
+rc3_t 104s every room, while they get ready: 33 looked round (16 there are), all of them ready true, warmed going | 83 s in
+rc3_t 105s for the fight: on mighty, warmed going, waited 0 s, shaders 185, shapes 561, pictures 397, tier undefined, raid true army true | 83 s in
+rc3_t 122s more:  NO cars part NO neighbour part false {wall: no way to} {really night 1.00} [night: 1 shaders: (265:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [night, all fighting: 3 shaders: (241:e,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord rope) ; (268:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; suit: hand(227:0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,129,132131,srgb,suit-hand)] (flew 8.3 m up, night 1.00) [night tinsel: 2 shaders: (243:0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord strung) ; (294:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [night snow: 7 shaders: (267:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; suit: his own hand(234:0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,129,132131,srgb,suit-skin) ; (241:e,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord coil) ; (295:9683,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (285:6195,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [night sunny: 3 shaders: (285:4147,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; suit: body(227:0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,129,134179,srgb,suit-body) ; (285:4147,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] | 101 s in
+rc3_t 122s after more at 122.3 s: the list has made 370 (126 early), 92 left; three.js asked for 215, there 182
+rc3_t 127s hole: hole false, holes now 0 | 105 s in
+rc3_t 127s after hole at 126.9 s: the list has made 370 (126 early), 92 left; three.js asked for 215, there 182

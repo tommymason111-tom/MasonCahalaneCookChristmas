@@ -1,1 +1,19 @@
 rc3_s 4s the list shaders.eaccadfaaf.bin
+rc3_s 7s VR pressed at 6.4 s: the list has made 132 (132 early), 344 left; three.js asked for 19, there 19
+rc3_s 14s THROUGH THE DOOR at 13.8 s: the list has made 160 (133 early), 316 left; three.js asked for 160, there 153
+rc3_s 14s GAME IS ON buildTier medium, in the headset true
+rc3_s 39s 25 s: walked 34.4 m
+rc3_s 39s 25 s in at 38.8 s: the list has made 243 (133 early), 228 left; three.js asked for 183, there 163
+rc3_s 39s ready to steer: true | 26 s in
+rc3_s 39s suit on: on after 4 ms | 26 s in
+rc3_s 115s every room, while they get ready: 44 looked round (17 there are), all of them ready false, warmed going | 101 s in
+rc3_s 116s for the fight: on mighty, warmed going, waited 1 s, shaders 182, shapes 509, pictures 429, tier undefined, raid true army true | 102 s in
+rc3_s 134s more:  NO cars part NO neighbour part false {wall: no way to} {really night 1.00} [night: 7 shaders: (267:2097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (264:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (271:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (271:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (265:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (241:e,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord rope) ; (268:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [night, all fighting: 1 shaders: suit: hand(227:0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,129,132131,srgb,suit-hand)] [night, flying: 3 shaders: (267:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] (flew 8.8 m up, night 1.00) [night tinsel: 2 shaders: (243:0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord strung) ; (294:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [night snow: 4 shaders: suit: his own hand(234:0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,129,132131,srgb,suit-skin) ; (241:e,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord coil) ; (295:9683,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (285:6195,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [night sunny: 3 shaders: (285:4147,srgb,onBeforeCompile( /* shaderobjec | 120 s in
+rc3_s 134s after more at 133.7 s: the list has made 282 (133 early), 187 left; three.js asked for 218, there 194
+rc3_s 134s hole: NO WALL | 120 s in
+rc3_s 134s after hole at 133.8 s: the list has made 282 (133 early), 187 left; three.js asked for 218, there 194
+rc3_s 196s the rest of three minutes: 36 more looks round | 182 s in
+rc3_s 196s THREE MINUTES IN at 196.0 s: the list has made 282 (133 early), 187 left; three.js asked for 219, there 195
+rc3_s 197s SAVED 306 shaders; made on the spot from the door on: 17, in the first 25 s 13
+rc3_s 197s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
