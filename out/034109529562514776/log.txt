@@ -1,0 +1,26 @@
+qF_iphone 17s tewkes,sandybay/roam/sandybay: in after 3.1 s; at sandybay, roam, 8 there, everybody in true; begun 3, put away 2; most 554 MB, now 554, pictures 383 shapes 304 things 546
+qF_iphone 17s    ! warning [.WebGL-0x40c034dfa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+qF_iphone 17s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+qF_iphone 17s    ! warning [.WebGL-0x40c034dfa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+qF_iphone 39s tewkes,sandybay,tewkes/roam/sandybay: in after 5.9 s; at tewkes, roam, 8 there, everybody in true; begun 1, put away 0, PAGE LOADED AGAIN; most 443 MB, now 443, pictures 334 shapes 353 things 370
+qF_iphone 39s    ! warning the plants Error: called off
+    at CALLED_OFF (http://localhost:35481/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:35481/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://loca
+qF_iphone 39s    ! warning things Error: called off
+    at CALLED_OFF (http://localhost:35481/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:35481/js/pace.js?v=6aca8a6b6f:56:32)
+    at standAll (http://localhost:3
+qF_iphone 39s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+qF_iphone 66s sandybay,tewkes,sandybay,tewkes,sandybay/hangry/tewkes: in after 6.4 s; at sandybay, Hangry, 8 there, everybody in true; begun 1, put away 0, PAGE LOADED AGAIN; most 513 MB, now 513, pictures 394 shapes 326 things 533
+qF_iphone 66s    ! warning things Error: called off
+    at CALLED_OFF (http://localhost:35481/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:35481/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhos
+qF_iphone 66s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+qF_iphone 67s PROBLEMS 7 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning the plants Error: called off
+    at CALLED_OFF (http://localhost:35481/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:35481/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:35481/js/pace.
