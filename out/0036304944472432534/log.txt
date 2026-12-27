@@ -16,3 +16,12 @@ nn3 261s SAYS ready-made pictures Error: gone quiet: ./assets/folk/astc/rowan.lo
     at http://localhost:45815/js/line.js?v=ff667c1990:56:360
 nn3 270s SAYS gave up on rowan.hi.tex
 nn3 273s SAYS gave up on rowan.glb
+nn3 420s FAILED page.evaluate: Target page, context or browser has been closed
+nn3 420s PROBLEMS 13 warning sharper: strips could not be checked
+   warning gave up on suitcase.bin?v=48e922d847
+   warning ready-made suitcase gone quiet: ./assets/made/suitcase.bin?v=48e922d847
+   warning gave up on rowan.lo.tex
+   warning gave up on rowan.hi.tex
+   warning ready-made pictures Error: gone quiet: ./assets/folk/astc/rowan.lo.tex
+    at http://localhost:45815/js/line.js?v=ff667c1990:56:360
+   warning gave up on rowan.glb
