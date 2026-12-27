@@ -35,3 +35,11 @@ ci1 24s SAYS built Error: Invalid component type.
     at Lots.make (http://localhost:34065/js/levels/park_lots.js:30:94)
     at Lots.show (http://localhost:34065/js/levels/park_lots.js:37:207)
     at Park.lay (http://localhost:34065/js/levels/park.js?v=d
+ci1 241s FAILED page.waitForFunction: Timeout 240000ms exceeded.
+ci1 241s PROBLEMS 5 warning sharper: strips could not be checked
+   warning built ahead Error: Invalid component type.
+    at denormalize (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:566:10)
+    at BufferAttribute.getX (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.
+   error built Error: Invalid component type.
+    at denormalize (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:566:10)
+    at BufferAttribute.getX (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module

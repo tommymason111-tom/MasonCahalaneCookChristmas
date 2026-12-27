@@ -321,3 +321,4 @@ plph5s 170s before shaders made: before: ? make (js/shaderahead.js:57:320) < run
      carry #4: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
 plph5s 171s before old files handed over 24
 plph5s 180s now in after 9 s; tier undefined, touch 1, 430x739
+plph5s 267s now SAYS UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().
