@@ -1,1 +1,37 @@
 llc1 9s SAYS sharper: strips could not be checked
+llc1 127s in headset true
+llc1 135s lounge 448 pictures. listed to draw 186.1, of them behind a wall 44.2 (with a word of their own to say before they're drawn 6.3, people 1.9), drawn 142.5; view across 77 degrees
+   lisa: moved 0.48 of pictures, 10.1 m off, in view by a 3 m ball 0.38, by 1.5 m 0.33; anim idle 
+   joan: moved 1.00 of pictures, 1.0 m off, in view by a 3 m ball 1.00, by 1.5 m 0.82; anim idle 
+   tommy: moved 1.00 of pictures, 1.8 m off, in view by a 3 m ball 1.00, by 1.5 m 0.58; anim idle 
+   charli: moved 1.00 of pictures, 2.3 m off, in view by a 3 m ball 1.00, by 1.5 m 0.48; anim idle sat
+   karen: moved 1.00 of pictures, 1.8 m off, in view by a 3 m ball 0.99, by 1.5 m 0.57; anim idle 
+   paul: moved 1.00 of pictures, 3.2 m off, in view by a 3 m ball 0.62, by 1.5 m 0.34; anim idle sat
+   michael: moved 0.75 of pictures, 5.4 m off, in view by a 3 m ball 0.41, by 1.5 m 0.31; anim idle 
+   sophie: moved 0.65 of pictures, 5.0 m off, in view by a 3 m ball 0.44, by 1.5 m 0.33; anim idle 
+   neighbour hettie: moved 0.58 of pictures, 15.8 m off, in view by a 3 m ball 0.25, by 1.5 m 0.22; anim idle 
+   neighbour geoff: moved 0.33 of pictures, 64.9 m off, in view by a 3 m ball 0.22, by 1.5 m 0.21; anim walk 
+   neighbour des: moved 0.33 of pictures, 64.9 m off, in view by a 3 m ball 0.26, by 1.5 m 0.26; anim walk 
+   neighbour dot: moved 0.35 of pictures, 24.2 m off, in view by a 3 m ball 0.22, by 1.5 m 0.21; anim walk 
+   neighbour len: moved 0.60 of pictures, 17.0 m off, in view by a 3 m ball 0.26, by 1.5 m 0.24; anim walk 
+   neighbour ivy: moved 0.33 of pictures, 33.9 m off, in view by a 3 m ball 0.22, by 1.5 m 0.21; anim idle 
+   hidden 1785, tops 726, with nothing on them 601: 218 Mesh/Group | 104 Sprite/Scene | 65 Mesh/Scene | 64 Group/Scene | 27 Group/Group | 10 a tap's handle/Scene | 10 soot/Scene | 8 stickers/Group | 8 in the mirror/in the mirror | 8 Sprite/what they fight with | 8 cord: tied up/Scene | 7 glue: a splat/Scene | 6 Group/headset cards | 6 Sprite/Group | 6 frizz/Scene | 5 something moved/Scene | 5 cord/Scene | 5 cord: hook/Scene | 5 cord: ring/Scene | 5 cord: splayed out/Scene | 3 food batch/Scene | 3 trick shadow/Scene | 3 glue: a ball/Scene | 2 Line/Scene | 2 army/Scene
+   behind walls: 27.4 Mesh | 3.4 stood | 2.3 signs | 1.9 SkinnedMesh | 1.9 door-batch | 1.5 loose-batch | 1.4 park ground | 0.7 mover-batch | 0.6 food batch | 0.5 details things | 0.3 Sprite | 0.3 a note: taps | 0.3 extra Lisa's scanner | 0.3 the wind chimes | 0.2 a note: fridge | 0.2 a note: teddy | 0.2 park: bares far | 0.2 park: the park's gates, signs | 0.2 birds | 0.1 park: the park's gates, from afar | 0.1 park: changing far | 0.1 something moved | 0.0 park: entrance signs | 0.0 park: clubhouse far | 0.0 park: pool far
+llc1 143s garden 476 pictures. listed to draw 157.8, of them behind a wall 41.7 (with a word of their own to say before they're drawn 7.1, people 1.9), drawn 116.4; view across 77 degrees
+   lisa: moved 1.00 of pictures, 1.0 m off, in view by a 3 m ball 1.00, by 1.5 m 1.00; anim walk 
+   joan: moved 0.53 of pictures, 10.0 m off, in view by a 3 m ball 0.28, by 1.5 m 0.23; anim idle 
+   tommy: moved 0.61 of pictures, 9.1 m off, in view by a 3 m ball 0.29, by 1.5 m 0.24; anim idle 
+   charli: moved 0.63 of pictures, 9.7 m off, in view by a 3 m ball 0.28, by 1.5 m 0.23; anim idle sat
+   karen: moved 0.42 of pictures, 12.0 m off, in view by a 3 m ball 0.26, by 1.5 m 0.22; anim idle 
+   paul: moved 0.42 of pictures, 13.5 m off, in view by a 3 m ball 0.25, by 1.5 m 0.22; anim idle sat
+   michael: moved 0.64 of pictures, 9.2 m off, in view by a 3 m ball 0.29, by 1.5 m 0.24; anim idle 
+   sophie: moved 0.64 of pictures, 8.4 m off, in view by a 3 m ball 0.30, by 1.5 m 0.24; anim idle 
+   neighbour hettie: moved 0.33 of pictures, 23.1 m off, in view by a 3 m ball 0.22, by 1.5 m 0.21; anim walk 
+   neighbour geoff: moved 0.33 of pictures, 35.2 m off, in view by a 3 m ball 0.22, by 1.5 m 0.21; anim walk 
+   neighbour des: moved 0.33 of pictures, 48.9 m off, in view by a 3 m ball 0.30, by 1.5 m 0.29; anim walk 
+   neighbour dot: moved 0.42 of pictures, 22.1 m off, in view by a 3 m ball 0.23, by 1.5 m 0.22; anim walk 
+   neighbour len: moved 0.58 of pictures, 19.7 m off, in view by a 3 m ball 0.24, by 1.5 m 0.21; anim idle 
+   neighbour ivy: moved 0.33 of pictures, 32.2 m off, in view by a 3 m ball 0.22, by 1.5 m 0.21; anim idle 
+   hidden 1839, tops 749, with nothing on them 615: 220 Mesh/Group | 109 Sprite/Scene | 74 Group/Scene | 65 Mesh/Scene | 25 Group/Group | 17 food batch/Scene | 10 a tap's handle/Scene | 10 in the mirror/in the mirror | 10 soot/Scene | 8 stickers/Group | 8 Sprite/what they fight with | 8 cord: tied up/Scene | 7 glue: a splat/Scene | 6 Group/headset cards | 6 frizz/Scene | 5 something moved/Scene | 5 cord/Scene | 5 cord: hook/Scene | 5 cord: ring/Scene | 5 cord: splayed out/Scene | 3 trick shadow/Scene | 3 glue: a ball/Scene | 2 Line/Scene | 2 army/Scene | 2 army: cut/Scene
+   behind walls: 26.2 Mesh | 2.8 door-batch | 2.2 stood | 1.9 SkinnedMesh | 1.6 signs | 1.1 park ground | 1.1 loose-batch | 0.9 details things | 0.7 mover-batch | 0.3 birds | 0.3 food batch | 0.2 park: the park's gates, from afar | 0.2 park: sales far | 0.2 park: the park's gates, signs | 0.2 park: workshop far | 0.2 park: reception far | 0.2 park: reception signs | 0.2 park: sales signs | 0.2 extra wrapping paper | 0.2 extra Lisa's scanner | 0.2 the note | 0.2 extra Jimmy's controller | 0.2 a note: teddy | 0.1 a note: fridge | 0.0 park: lawnside far
+llc1 143s PROBLEMS 1 warning sharper: strips could not be checked
