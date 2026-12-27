@@ -80,11 +80,11 @@ function alike(A, d, n) { for (let i = 0; i < n; i++) if (A[i] !== d[i]) return 
 function over(A, d, n) { for (let i = 0; i < n; i++) d[i] = A[i]; }
 let ticks = 0, turns = 0;      // (ticks: one more each picture, whoever's. turns: so they don't all ask in the same picture)
 // what's kept about each thing that's drawn, all in a row: a few hundred are asked about every picture, and going to a different corner of the memory for each took longer than the asking.
-// M: what hid it last (two each: yours, and the phone in your hand's). F: its box. E: where it was when its box was worked out. A thing's number is its own (hideNo), and the rest of it is in its behindBox
+// M: what hid it last (two each: yours, and the phone in your hand's). F: its box. E: where it was when its box was worked out. few: how seldom it's asked again while it's in sight. A thing's number is its own (hideNo), and the rest of it is in its behindBox
 class Notes {
   constructor() { this.n = 0; this.room(2048); }
-  room(n) { const M = new Int16Array(n * 2).fill(-2), F = new Float64Array(n * 6), E = new Float64Array(n * 16).fill(NaN); if (this.M) { M.set(this.M); F.set(this.F); E.set(this.E); } this.M = M; this.F = F; this.E = E; }
-  add(o) { const no = this.n++; if (no * 2 >= this.M.length) this.room(no * 2); o.hideNo = no; o.behindBox = { no, b: new THREE.Box3(), none: true, kind: o.isBatchedMesh ? 0 : o.isSkinnedMesh ? 1 : o.isInstancedMesh ? 2 : 3, sprite: !!o.isSprite, mesh: !!o.isMesh, m: null, mv: 0, own: false, free: false, g: null, v: -1, v0: -1, n: 0, e: o.isBatchedMesh ? new Float64Array(16).fill(NaN) : null, odd: o.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender }; }
+  room(n) { const M = new Int16Array(n * 2).fill(-2), F = new Float64Array(n * 6), E = new Float64Array(n * 16).fill(NaN), few = new Uint8Array(n); if (this.M) { M.set(this.M); F.set(this.F); E.set(this.E); few.set(this.few); } this.M = M; this.F = F; this.E = E; this.few = few; }
+  add(o) { const no = this.n++; if (no * 2 >= this.M.length) this.room(no * 2); const g = o.geometry, P = g.attributes.position, t = (g.index ? g.index.count : P ? P.count : 0) / 3 * (o.isInstancedMesh ? o.count : 1); this.few[no] = t > 6000 ? 1 : t > 1200 ? 3 : 7; o.hideNo = no; o.behindBox = { no, b: new THREE.Box3(), none: true, kind: o.isBatchedMesh ? 0 : o.isSkinnedMesh ? 1 : o.isInstancedMesh ? 2 : 3, sprite: !!o.isSprite, mesh: !!o.isMesh, m: null, mv: 0, own: false, free: false, g: null, v: -1, v0: -1, n: 0, e: o.isBatchedMesh ? new Float64Array(16).fill(NaN) : null, odd: o.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender }; }
 }
 export class Walls {
   constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.S = new Notes(); this.slot = 0; this.boxes = { delete: (o) => { o.hideNo = undefined; } }; this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1; this.close = 0.1; this.ring = false; this.flat = new Float64Array(6); this.laid = false; this.deep = true; this.trial = 8; this.tick = this.turn = this.charts = this.more = this.used = this.found = this.nOnes = 0; this.eyes = 2; this.last = this.had = this.park = null;
@@ -242,7 +242,7 @@ export class Walls {
   // is this thing behind a wall, or out of sight altogether? (anything it can't be sure of: no)
   hides(o, m) {
     if (!this.ready) return false; const S = this.S, no = o.hideNo; if (no === undefined) { if (m.depthTest) S.add(o); return false; }      // (the first time it's drawn whatever: so everything it needs is on the chip before it's ever in sight)
-    const j = no * 2 + this.slot; if (S.M[j] === 0 && ((no + this.turn) & 15)) return false;      // (it was in sight: asked again one picture in sixteen)
+    const j = no * 2 + this.slot; if (S.M[j] === 0 && ((no + this.turn) & S.few[no])) return false;      // (it was in sight: asked again one picture in two for the biggest shapes, in eight for the smallest)
     if (!m.depthTest || o.userData.withEye) return false;
     this.asked++; const r = o.behindBox, h = this.look(o, m, r, j); if (h) this.hid++; if (!h && r.kind) S.M[j] = 0; else if (S.M[j] === 0) S.M[j] = -2; return h;
   }
