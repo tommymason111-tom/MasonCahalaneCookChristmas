@@ -122,3 +122,9 @@ cj1 132s old shaders made: throw #2: ? make (_old/js/shaderahead.js:39:320) < ru
      punch #8: ? make (_old/js/shaderahead.js:39:320) < run (_old/js/shaderahead.js:55:103)
      punch #8: ? make (_old/js/shaderahead.js:39:320) < run (_old/js/shaderahead.js:55:103)
      punch #8: ? make (_old/js/shaderahead.js:39:320) < run (_old/js/shaderahead.js:55:103)
+cj1 165s new in after 32 s; tier undefined, touch 0, 1024x640
+cj1 194s new SAYS hero, robots ReferenceError: free is not defined
+    at Raid.first (http://localhost:44451/js/xmas/hero/raid.js?v=02b209a408:66:23)
+    at async Raid.robots (http://localhost:44451/js/xmas/hero/raid.js?v=02b209a408:60:5)
+    at async lap (http://localhost:44451/js/xmas/hero/hero.js?v=339bbd65ba:127:293)
+    at async Hero.warm (http://localhost:44451/js/xmas/hero/hero.js?v=339bbd65ba:129:173)
