@@ -1,9 +1,0 @@
-ds5 6s SAYS sharper: strips could not be checked
-ds5 113s in {"walls":621,"near":48,"from":36,"asked":160,"hid":63,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
-ds5 113s headset true
-ds5 164s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')
-    at whose (eval at evaluate (:311:30), <anonymous>:27:156)
-    at see (eval at evaluate (:311:30), <anonymous>:33:1597)
-    at eval (eval at evaluate (:311:30), <anonymous>:44:362)
-    at async <anonymous>:337:30
-ds5 164s PROBLEMS 1 warning sharper: strips could not be checked

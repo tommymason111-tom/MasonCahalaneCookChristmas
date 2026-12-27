@@ -1,0 +1,8 @@
+rc4_t 5s the list shaders.eaccadfaaf.bin
+rc4_t 8s VR pressed at 7.8 s: the list has made 121 (121 early), 353 left; three.js asked for 19, there 17
+rc4_t 29s THROUGH THE DOOR at 28.9 s: the list has made 259 (122 early), 215 left; three.js asked for 156, there 149
+rc4_t 29s GAME IS ON buildTier medium, in the headset true
+rc4_t 54s 25 s: walked 28.4 m
+rc4_t 54s 25 s in at 53.8 s: the list has made 326 (122 early), 145 left; three.js asked for 190, there 168
+rc4_t 55s ready to steer: true | 25 s in
+rc4_t 55s suit on: on after 7 ms | 26 s in
