@@ -1,9 +1,0 @@
-grg7 14s SAYS sharper: strips could not be checked
-grg7 153s sandybay: 21 squares; 21 in one drawing
-up to now 149221k in 17749 goes; most in one picture 19065 14973 14607 10186 7450k; single ones over 700k: 1322k at 17.0s, 882k at 17.0s, 2880k at 17.0s, 960k at 17.0s, 1920k at 17.0s, 960k at 17.0s, 960k at 17.0s, 869k at 17.0s, 1920k at 17.0s, 795k at 17.9s, 795k at 17.9s, 724k at 18.1s, 724k at 18.1s, 724k at 18.1s, 806k at 18.1s, 806k at 18.1s, 1019k at 18.2s, 1019k at 18.2s, 853k at 18.2s, 709k at 25.2s, 707k at 25.3s, 1018k at 41.0s, 722k at 46.8s, 1010k at 60.1s, 695k at 71.8s, 777k at 98.8s
-across the park and back twice at 30 m a second, 2164 pictures, 48 squares came in: sent in all 140572k; the biggest pictures 804 649 575 481 466 353 341 288 279 279 270 256k; biggest single lists 350 288 207 182 173 173 173 173k; pictures over 200k: 113
-the ground's share: 7635k; its biggest pictures 105 104 104 103 103 103 103 83 83 77 77 76 73 73k; pictures with any 288
-804k at picture 0, lap 0, 0 m, 0 squares more: 125n 109n 84n 73n 47 42n 42n 42n 39n 36n 36n 36n 31n 27n; 21 of 21 seated
-649k at picture 118, lap 0, 59 m, 0 squares more: 173 140n 93n 63n 47n 47n 47n 35n 2 1 1 0 0n 0n; 18 of 18 seated
-when it changed whether it was drawn: picture 0, lap 0, 0 m: park: the ground < park < Scene
-grg7 153s PROBLEMS 1 warning sharper: strips could not be checked
