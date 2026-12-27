@@ -53,7 +53,7 @@ import { Driving, carsAhead } from './drive.js';      // (the family's cars, and
 import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails, asBuilt } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
-import { SMALL_DEVICE, letGo } from '../letgo.js';
+import { SMALL_DEVICE, letGo } from '../letgo.js'; import { watchPics, letPicsGo } from '../picsgo.js'; import { watchShapes, letShapesGo } from '../shapesgo.js';
 import * as surfaces from '../surfaces.js';      // (the floors and walls, close up)
 import { Evening } from '../evening.js'; import * as day from '../daylight.js';      // (the time of day goes round while you play)
 import * as lit from '../lightvol.js';      // (the light in a house as it really falls: worked out beforehand)
@@ -164,7 +164,7 @@ renderer.xr.setReferenceSpaceType('local-floor');
 renderer.xr.setFoveation(1); sortByShader(renderer);
 // (asking the chip whether each shader has a mistake in it makes everything wait for the answer: only in developer mode, where someone would read it)
 try { renderer.debug.checkShaderErrors = sessionStorage.getItem('xm_dev') === '1'; } catch (e) { renderer.debug.checkShaderErrors = false; }
-inTurns(renderer); const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext());
+inTurns(renderer); const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext()); watchPics(renderer); watchShapes(renderer);
 // (the headset: the house's shaders, started from here on, long before the house wants them: shaderahead.js)
 const pickNow = () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick);      // (a phone has its own list, made behind the title page and the loading screen)
 const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : !APP.wait.choosing ? 'go' : APP.gotReady ? 'idle' : APP.wait.steady.moving ? 'hall' : 'still') : renderer.xr.isPresenting ? 'go' : 'title'), also: () => { const p = pickNow(), h = APP.wait; return p.me === 'jimmy' && p.mode === 'roam' && h && !h.steady.moving && h.menus.settled ? [3] : null; } }) : quality.PHONE && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => pickNow().place, how: () => (APP.lost || document.hidden ? 'no' : !document.getElementById('ready-screen').hidden ? 'idle' : window.XM && XM.allIn && !APP.busy ? 'in' : document.getElementById('menu').hidden ? 'go' : APP.built ? 'idle' : 'title'), list: PHONELIST, blind: true, mode: () => pickNow().mode, also: () => { const p = pickNow(); return p.me === 'jimmy' && p.mode === 'roam' ? [2, 3] : null; } }) : null; APP_API.shaders = AHEADS;
@@ -1143,6 +1143,7 @@ function frame(simDt) {
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();
   if (glassy) glassy.update(dt);      // (you, and whoever's in the room, in the mirrors: levels/glass_live.js. Last of all: everything's where it'll be drawn)
+  if (PHONE && details && details.ready && !letPicsGo(scene)) letShapesGo(scene);      // (what the chip's got and nobody's going to paint on, or look at, again: picsgo.js, shapesgo.js)
   if (simDt == null) look.render(scene, camera);
 }
 function wakeGlass() { if (glassy || W.dead) return; import('../levels/glass_live.js').then(m => { if (!W.dead) glassy = XM.glass = new m.GlassLive(game); }).catch(e => console.warn('mirrors', e)); }

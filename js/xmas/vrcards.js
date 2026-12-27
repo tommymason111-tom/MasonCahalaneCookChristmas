@@ -12,7 +12,7 @@ let _s = 11; const R = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
 
 export function paint(w, h, draw, k = PX) {
   const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.scale(k / 1000, k / 1000);      // (draw in millimetres)
-  draw(g, w * 1000, h * 1000); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  draw(g, w * 1000, h * 1000); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.redrawn = true; return t;      // (redrawn: some of them are painted on again: picsgo.js)
 }
 // (the same for a solid card (cardMesh): what's pressed and what's foil go in as it's drawn. Flat pictures inside a house (vrparts.js: sheet) must stay solid all over, so only in here)
 let SOLID = false; export const solid = (f) => { const was = SOLID; SOLID = true; try { return f(); } finally { SOLID = was; } };
