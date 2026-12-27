@@ -37,3 +37,22 @@ plq4t 127s now1 the shadow (shapes inside alone draws skips, all draws skips) th
 plq4t 127s now1 came in (s): details 0.2 | sugar 4.4 | suits 9.5 | end 33.1
 plq4t 127s now1 dearest: 23.7 to the neighbours #1 | 21.9 getting there #1 | 17.4 suit on #1 | 14.9 telly off #1 | 14.7 suit off #1 | 13.1 suit on #1 | 12.4 getting there #1 | 12.1 suit on #1 | 12.1 to the telly #1 | 11.5 punch a bad guy #1 | 11.5 getting there #1 | 11.4 getting there #1 | 11.3 telly on #1 | 10.7 to the neighbours #1
 plq4t 127s now1 told: 
+plq4t 184s now2 pics 768  usual 12.6  pic 11.8  p95 18.5  p99 25.5  most 40.3  o5 44  o10 10  o20 3  sum5 142.5  gc 95.5  gcm 20.7 old files 0
+plq4t 184s now2 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     27.3 throw: 0 0 0 0 0 215 28 > 0 0 0 0 0 216 28 > 0 0 0 0 0 217 28
+     23.1 telly off: 0 0 0 0 0 823 28 > 0 0 0 0 0 824 28 > 0 0 0 0 0 825 28
+     21.3 slap: 0 0 0 0 0 310 28 > 0 0 0 0 0 311 28 > 0 0 0 0 0 312 28
+     18.8 suit on: 0 0 0 0 0 600 28 > 0 0 0 0 0 601 28 > 0 0 0 0 0 602 28
+     14.8 getting there: 0 0 0 0 0 108 28 > 0 0 0 0 0 109 28 > 0 0 0 0 0 110 28
+     12.1 slap: 0 0 0 0 0 309 28 > 0 0 0 0 0 310 28 > 0 0 0 0 0 311 28
+     11.1 punch a bad guy: 0 0 0 0 0 651 28 > 0 0 0 0 0 652 28 > 0 0 0 0 0 653 28
+     10.9 telly on: 0 0 0 0 0 869 28 > 0 0 0 0 0 870 28 > 0 0 0 0 0 871 28
+     10.7 to the telly: 0 0 0 0 0 760 28 > 0 0 0 0 0 761 28 > 0 0 0 0 0 762 28
+     10.4 suit on: 0 0 0 0 0 574 28 > 0 0 0 0 0 575 28 > 0 0 0 0 0 576 28
+     8.4 slap: 0 0 0 0 0 308 28 > 0 0 0 0 0 309 28 > 0 0 0 0 0 310 28
+     7.5 suit on: 0 0 0 0 0 577 28 > 0 0 0 0 0 578 28 > 0 0 0 0 0 579 28
+     6.9 getting there: 0 0 0 0 0 104 28 > 0 0 0 0 0 105 28 > 0 0 0 0 0 106 28
+     6.6 telly off: 0 0 0 0 0 817 28 > 0 0 0 0 0 818 28 > 0 0 0 0 0 819 28
+plq4t 184s now2 came in (s): details 0.2 | suits 9.7 | sugar 13.4 | end 33.0
+plq4t 184s now2 dearest: 27.3 throw #1 | 23.1 telly off #1 | 21.3 slap #1 | 18.8 suit on #1 | 14.8 getting there #1 | 12.1 slap #1 | 11.1 punch a bad guy #1 | 10.9 telly on #1 | 10.7 to the telly #1 | 10.4 suit on #1 | 8.4 slap #1 | 7.5 suit on #1 | 6.9 getting there #1 | 6.6 telly off #1
+plq4t 184s now2 told: 
