@@ -1,0 +1,2 @@
+hp2 6s SAYS sharper: strips could not be checked
+hp2 113s in {"walls":621,"near":48,"from":36,"asked":129,"hid":73,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]

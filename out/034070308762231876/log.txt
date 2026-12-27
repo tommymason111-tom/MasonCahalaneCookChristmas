@@ -1,0 +1,4 @@
+plc4t 16s now0 SAYS sharper: strips could not be checked
+plc4t 60s now0 pics 986  usual 15.5  pic 14.2  p95 23.8  p99 32.6  most 44.8  o5 73  o10 18  o20 3  sum5 276.5  gc 179.3  gcm 25.8 old files 0
+plc4t 60s now0 dearest: 26.1 suit on #1 | 23.6 nudge #1 | 22.1 suit punch #2 | 17.6 suit punch #2 | 16.2 suit punch #2 | 16.2 suit menu another #1 | 15.7 suit on #1 | 13.6 slap #1 | 12.7 getting there #1 | 12.6 suit menu on #1 | 12.1 suit punch #2 | 12.1 suit on #1 | 11.9 suit on #1 | 11.3 suit another #1
+plc4t 60s now0 told: suit another tinsel: whole true after 5 ms
