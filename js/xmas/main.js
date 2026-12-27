@@ -1145,7 +1145,7 @@ function frame(simDt) {
   if (xr && APP.ui) APP.ui.late();
   if (glassy) glassy.update(dt);      // (you, and whoever's in the room, in the mirrors: levels/glass_live.js. Last of all: everything's where it'll be drawn)
   if (PHONE && details && details.ready && !letPicsGo(scene)) letShapesGo(scene);      // (what the chip's got and nobody's going to paint on, or look at, again: picsgo.js, shapesgo.js)
-  if (simDt == null) look.render(scene, camera);
+  if (simDt == null) { if (hero) hero.tilt(true); look.render(scene, camera); if (hero) hero.tilt(false); }
 }
 function wakeGlass() { if (glassy || W.dead) return; import('../levels/glass_live.js').then(m => { if (!W.dead) glassy = XM.glass = new m.GlassLive(game); }).catch(e => console.warn('mirrors', e)); }
 

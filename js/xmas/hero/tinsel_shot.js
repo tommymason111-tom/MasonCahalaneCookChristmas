@@ -11,7 +11,7 @@ export class Shot {
   constructor(H, T) { this.H = H; this.T = T; this.on = false; this.o = this.h = this.l = null; this.q = { x: 0, y: 0, z: 0, hx: 0, hz: -1, L: 0, low: 0, best: 0, G: 0, clear: 0 }; this.real = 0; this.hook = V(); this.d = [V(), V()]; this.out = [0, 0]; this.apart = 0; this.v = 0; this.t = -1; this.gone = false; this.to = V(); }
   off() { this.on = false; this.o = this.h = this.l = null; this.t = -1; }
   // a second line's about to go out, with the first still held: that one's kept
-  keep(h) { const T = this.T, o = T.by, l = o && T.cur[o.i]; this.l = null; if (!this.H.xr || !o || o === h || !o.trigger || T.grip.n || !l || !l.on || this.t >= 0) return; const R = T.rope, q = this.q; q.x = R.x; q.y = R.y; q.z = R.z; q.hx = R.hx; q.hz = R.hz; q.L = R.L; q.low = R.low; this.real = T.real; this.hook.copy(T.hook); this.o = o; this.l = l; T.cur[o.i] = null; }
+  keep(h) { const T = this.T, o = T.by, l = o && T.cur[o.i]; this.l = null; if (!this.H.xr || !o || o === h || !o.trigger || !l || !l.on || this.t >= 0) return; const R = T.rope, q = this.q; q.x = R.x; q.y = R.y; q.z = R.z; q.hx = R.hx; q.hz = R.hz; q.L = R.L; q.low = R.low; this.real = T.real; this.hook.copy(T.hook); this.o = o; this.l = l; T.cur[o.i] = null; }
   pair(h) { if (!this.l) return; this.T.cur[this.o.i] = this.l; this.h = h; this.on = true; this.out[0] = this.out[1] = -9; this.apart = 9; this.v = 0; }
   loose(l, h) { const T = this.T; if (l && l.on) l.leave(T.B.vel, T.B.floor(l.end.x, l.end.z)); if (h && T.cur[h.i] === l) T.cur[h.i] = null; }
   stop() { if (this.on) { this.on = false; this.loose(this.l, this.o); } this.l = null; }
