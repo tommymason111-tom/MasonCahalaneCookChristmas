@@ -1,0 +1,101 @@
+ct12 17s new hands ok
+ct12 77s new sharp {"strips":9,"whole":0,"soft":0,"why":0,"most":[122,0.059,12]}
+ct12 77s new first turn 0 -3.7,-5.1
+ct12 86s new pic first_room0 near black 1.5% (first time 1.5%), purple 0.0%, bright 144
+ct12 86s new first turn 1 -3.7,-5.1
+ct12 88s new pic first_room1 near black 3.6% (first time 3.6%), purple 0.0%, bright 177
+ct12 88s new first turn 2 -3.7,-5.1
+ct12 91s new pic first_room2 near black 2.6% (first time 2.6%), purple 0.0%, bright 169
+ct12 92s new first turn 3 -3.7,-5.1
+ct12 94s new pic first_room3 near black 0.6% (first time 0.6%), purple 0.0%, bright 168
+ct12 94s new first garden 
+ct12 95s new pic first_garden near black 4.5% (first time 4.5%), purple 0.0%, bright 132
+ct12 95s new first joan 
+ct12 96s new pic first_joan near black 2.3% (first time 2.3%), purple 0.0%, bright 143
+ct12 96s new first michael 
+ct12 97s new pic first_michael near black 0.0% (first time 0.0%), purple 0.0%, bright 192
+ct12 97s new first charli 
+ct12 99s new pic first_charli near black 0.3% (first time 0.3%), purple 0.0%, bright 162
+ct12 99s new first worn 314, on the chip 457, never filled 0; files let go of 14, 96 MB: all right
+ct12 99s new first light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,908],"dayLit":0.9875,"dayMean":108.2,"wornFb":true,"wornLit":0.9875,"wornMean":108.2,"shaders":17,"told":17,"errs2":0,"ownDraws":784,"rooms":["wait",false,0,null]}
+ct12 99s new first suits here
+ct12 99s new first mighty 1 mighty true
+ct12 100s new pic first_suit_mighty_1 near black 2.1% (first time 2.1%), purple 0.0%, bright 159
+ct12 102s new first tinsel 1 tinsel true
+ct12 104s new pic first_suit_tinsel_1 near black 2.0% (first time 2.0%), purple 0.0%, bright 152
+ct12 104s new first snow 1 snow true
+ct12 105s new pic first_suit_snow_1 near black 2.1% (first time 2.1%), purple 0.0%, bright 155
+ct12 106s new first sunny 1 sunny true
+ct12 107s new pic first_suit_sunny_1 near black 2.3% (first time 2.3%), purple 0.0%, bright 162
+ct12 107s new first mighty 2 mighty true
+ct12 107s new first tinsel 2 tinsel true
+ct12 107s new first snow 2 snow true
+ct12 107s new first sunny 2 sunny true
+ct12 107s new first mighty 3 mighty true
+ct12 109s new pic first_suit_mighty_3 near black 2.3% (first time 2.3%), purple 0.0%, bright 157
+ct12 109s new first tinsel 3 tinsel true
+ct12 110s new pic first_suit_tinsel_3 near black 2.2% (first time 2.2%), purple 0.0%, bright 151
+ct12 110s new first snow 3 snow true
+ct12 111s new pic first_suit_snow_3 near black 2.2% (first time 2.2%), purple 0.0%, bright 154
+ct12 111s new first sunny 3 sunny true
+ct12 112s new pic first_suit_sunny_3 near black 2.2% (first time 2.2%), purple 0.0%, bright 162
+ct12 113s new first off 
+ct12 113s new first after the suits worn 314, on the chip 461, never filled 0; files let go of 14, 96 MB: all right
+ct12 113s new trunk open 0.7
+ct12 114s new pic trunk near black 0.2% (first time 0.2%), purple 0.0%, bright 188
+ct12 114s new trunk worn 317, on the chip 461, never filled 0; files let go of 14, 96 MB: all right
+ct12 114s new trunk shut 
+ct12 126s new e1night dark 1.00, t 0.55
+ct12 127s new e1night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,908],"dayLit":0.9875,"dayMean":108.2,"wornFb":true,"wornLit":0.93,"wornMean":106.2,"shaders":18,"told":0,"errs2":0,"ownDraws":2138,"rooms":["ready",true,1,null]}
+ct12 127s new e1night turn 0 -3.7,-5.1
+ct12 129s new pic e1night_room0 near black 1.4% (first time 1.5%), purple 0.0%, bright 147
+ct12 129s new e1night turn 1 -3.7,-5.1
+ct12 130s new pic e1night_room1 near black 3.6% (first time 3.6%), purple 0.0%, bright 181
+ct12 130s new e1night turn 2 -3.7,-5.1
+ct12 132s new pic e1night_room2 near black 2.4% (first time 2.6%), purple 0.0%, bright 175
+ct12 132s new e1night garden 
+ct12 133s new pic e1night_out near black 2.0% (first time 2.0%), purple 0.0%, bright 75
+ct12 133s new e1night worn 332, on the chip 486, never filled 0; files let go of 25, 211 MB: all right
+ct12 141s new e1day dark 0.00, t 0.00
+ct12 141s new e1day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,908],"dayLit":0.9875,"dayMean":108.2,"wornFb":true,"wornLit":0.9875,"wornMean":108.2,"shaders":18,"told":0,"errs2":0,"ownDraws":3459,"rooms":["ready",false,0,null]}
+ct12 141s new e1day turn 0 -3.7,-5.1
+ct12 143s new pic e1day_room0 near black 1.4% (first time 1.5%), purple 0.0%, bright 144
+ct12 143s new e1day turn 1 -3.7,-5.1
+ct12 144s new pic e1day_room1 near black 3.7% (first time 3.6%), purple 0.0%, bright 177
+ct12 144s new e1day turn 2 -3.7,-5.1
+ct12 145s new pic e1day_room2 near black 2.5% (first time 2.6%), purple 0.0%, bright 174
+ct12 145s new e1day garden 
+ct12 146s new pic e1day_out near black 0.9% (first time 2.0%), purple 0.0%, bright 138
+ct12 146s new e1day worn 338, on the chip 495, never filled 0; files let go of 28, 223 MB: all right
+ct12 156s new change to sandybay 10 s, sandybay
+ct12 156s new hands ok
+ct12 216s new visit1 turn 0 8.6,-3.2
+ct12 223s new pic visit1_room0 near black 0.0% (first time 1.5%), purple 0.0%, bright 152
+ct12 223s new visit1 turn 1 8.6,-3.2
+ct12 227s new pic visit1_room1 near black 0.2% (first time 3.6%), purple 0.0%, bright 166
+ct12 228s new visit1 turn 2 8.6,-3.2
+ct12 229s new pic visit1_room2 near black 0.4% (first time 2.6%), purple 0.0%, bright 163
+ct12 229s new visit1 turn 3 8.6,-3.2
+ct12 231s new pic visit1_room3 near black 0.0% (first time 0.6%), purple 0.0%, bright 175
+ct12 231s new visit1 garden 
+ct12 232s new pic visit1_garden near black 0.0% (first time 4.5%), purple 0.0%, bright 169
+ct12 232s new visit1 joan 
+ct12 234s new pic visit1_joan near black 0.0% (first time 2.3%), purple 0.0%, bright 166
+ct12 234s new visit1 michael 
+ct12 235s new pic visit1_michael near black 1.0% (first time 0.0%), purple 0.0%, bright 167
+ct12 235s new visit1 charli 
+ct12 237s new pic visit1_charli near black 0.1% (first time 0.3%), purple 0.0%, bright 184
+ct12 237s new visit 1 worn 310, on the chip 431, never filled 0; files let go of 46, 372 MB: all right
+ct12 237s new visit1 suits here
+ct12 237s new visit1 mighty 1 mighty true
+ct12 239s new pic visit1_suit_mighty_1 near black 0.4% (first time 2.1%), purple 0.0%, bright 180
+ct12 239s new visit1 tinsel 1 tinsel true
+ct12 241s new pic visit1_suit_tinsel_1 near black 0.4% (first time 2.0%), purple 0.0%, bright 174
+ct12 245s new visit1 snow 1 snow true
+ct12 247s new pic visit1_suit_snow_1 near black 0.4% (first time 2.1%), purple 0.0%, bright 177
+ct12 247s new visit1 sunny 1 sunny true
+ct12 248s new pic visit1_suit_sunny_1 near black 0.5% (first time 2.3%), purple 0.0%, bright 184
+ct12 248s new visit1 off 
+ct12 248s new visit1 after the suits worn 310, on the chip 437, never filled 0; files let go of 47, 374 MB: all right
+ct12 255s new change to tewkes 7 s, tewkes
+ct12 255s new hands ok
