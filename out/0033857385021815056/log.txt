@@ -1,0 +1,3 @@
+on4 8s SAYS sharper: strips could not be checked
+on4 21s old in 146 shaders, quality medium, headset true, version 2.130.0
+on4 21s old opened after 20.7 s
