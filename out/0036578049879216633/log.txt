@@ -1,0 +1,8 @@
+joinPow 4s SAYS sharper: strips could not be checked
+joinPow 10s SAYS hero SyntaxError: Unexpected token '<<'
+joinPow 12s SAYS hero SyntaxError: Unexpected token '<<'
+joinPow 32s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'raid')
+    at eval (eval at evaluate (:311:30), <anonymous>:5:91)
+    at async <anonymous>:337:30
+joinPow 32s PROBLEMS 3 warning sharper: strips could not be checked
+   warning hero SyntaxError: Unexpected token '<<'
