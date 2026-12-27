@@ -1,0 +1,15 @@
+cp1s 19s SAYS sharper: strips could not be checked
+cp1s 23s plain still side0/null: 51, 232395 triangles
+cp1s 23s outside of it: 29, 43050 triangles
+cp1s 23s plain still side2/null: 17, 216636 triangles
+cp1s 23s person still morph side2/null: 8, 463761 triangles
+cp1s 23s plain still holed side2/null: 4, 30722 triangles
+cp1s 23s lot still side2/null: 4, 29410 triangles
+cp1s 23s lot still side0/null: 4, 6656 triangles
+cp1s 23s plain still own-depth side2/null: 4, 5043 triangles
+cp1s 23s copies still side2/1: 4, 6081 triangles
+cp1s 23s plain still own-depth side0/null: 2, 8100 triangles
+cp1s 23s plain still side2/1: 2, 22862 triangles
+cp1s 23s person still side0/null: 1, 24998 triangles
+cp1s 23s shadow asked 4 times, usual 0.0 ms, most 0.0; those that did something 0; map undefined
+cp1s 23s PROBLEMS 1 warning sharper: strips could not be checked
