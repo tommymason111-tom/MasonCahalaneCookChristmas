@@ -5,7 +5,7 @@
 //   const K = new Kept(which, version)     what was kept under that name last time, on its way. (version: ver() of everything that does the sums, so nothing from another version is ever found)
 //     K.get(print)      its list of numbers (part of the one long one: copy what's wanted of it), or undefined: it isn't there, or isn't in yet. Then whoever asked does the sums, and:
 //     K.set(print, a)   that's what came of it
-//     K.save()          when they're all done: if there was anything new they're all kept, in a quiet moment
+//     K.save()          when they're all done: if there was anything new they're all kept, in a quiet moment, and that's the end of K. (Anything asked for after that isn't there)
 // If there's nothing kept, or it's torn (it carries a print of itself) or slow to come, it's as if there never was: the sums are done as they always were
 import { getData, keepData } from './piccache.js';
 const P = new Int32Array(4), N = new Float64Array(64), NI = new Int32Array(N.buffer);
@@ -21,10 +21,10 @@ export function said() { let [a, b, c, d] = P; for (let i = 0; i < 2; i++) { a =
 const sumOf = (r) => { begin(); list(r.at); list(r.all); list(new TextEncoder().encode(r.prints)); return said(); };
 function opened(r) { if (!r || typeof r.prints !== 'string' || !(r.at instanceof Uint32Array) || !ArrayBuffer.isView(r.all) || r.sum !== sumOf(r)) return null; const L = r.prints.split(' '), m = new Map(); if (L.length + 1 !== r.at.length) return null; L.forEach((p, i) => m.set(p, r.all.subarray(r.at[i], r.at[i + 1]))); return m; }
 export class Kept {
-  constructor(which, version) { this.group = 'fin|' + which; this.key = this.group + '|' + version; this.old = null; this.now = new Map(); this.used = this.made = 0; this.in = getData(this.key).then(r => { this.old = opened(r); }).catch(() => {}); }
-  get(p) { const v = this.old && this.old.get(p); if (!v) return undefined; this.used++; this.now.set(p, v); return v; }
-  set(p, v) { if (!this.now.has(p)) this.made++; this.now.set(p, v); }
+  constructor(which, version) { this.group = 'fin|' + which; this.key = this.group + '|' + version; this.old = null; this.now = new Map(); this.over = false; this.used = this.made = 0; this.in = getData(this.key).then(r => { this.old = opened(r); }).catch(() => {}); }
+  get(p) { const v = !this.over && this.old && this.old.get(p); if (!v) return undefined; this.used++; this.now.set(p, v); return v; }
+  set(p, v) { if (this.over) return; if (!this.now.has(p)) this.made++; this.now.set(p, v); }
   // (what wasn't wanted this time is kept as well, up to half as much again: another game in the same house has a few shapes of its own)
-  async save() { await this.in; const { old, now } = this; this.old = null; if (!this.made || !now.size || (old && [...now.keys()].every(p => old.has(p)))) return false; let n = 0; for (const v of now.values()) n += v.length; const most = n * 1.5; if (old) for (const [p, v] of old) if (!now.has(p) && n + v.length < most) { now.set(p, v); n += v.length; }
+  async save() { if (this.over) return false; this.over = true; await this.in; const { old, now } = this; this.old = this.now = null; if (!this.made || !now.size || (old && [...now.keys()].every(p => old.has(p)))) return false; let n = 0; for (const v of now.values()) n += v.length; const most = n * 1.5; if (old) for (const [p, v] of old) if (!now.has(p) && n + v.length < most) { now.set(p, v); n += v.length; }
     const kind = [...now.values()][0].constructor, r = { prints: [...now.keys()].join(' '), at: new Uint32Array(now.size + 1), all: new kind(n) }; let i = 0, at = 0; for (const v of now.values()) { r.all.set(v, at); at += v.length; r.at[++i] = at; } r.sum = sumOf(r); keepData(this.key, this.group, r); return true; }
 }
