@@ -1,0 +1,2 @@
+cp1 8s SAYS sharper: strips could not be checked
+cp1 21s old in in

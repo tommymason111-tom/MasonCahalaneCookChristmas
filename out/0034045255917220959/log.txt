@@ -3,3 +3,10 @@ L2s 22s old in 148 shaders, quality medium, headset true, version 2.130.0
 L2s 22s old opened after 21.8 s
 L2s 42s old FIRST 20 s, turning pictures 767 usual 12.3 one in 20 22.0 one in 100 33.6 worst 58 44 40 over 13.9 32.5% over 25 17 | gaps one in 100 65.4 worst 103
 L2s 62s old GARDEN 20 s, turning pictures 1151 usual 7.1 one in 20 11.4 one in 100 15.0 worst 34 26 24 over 13.9 1.4% over 25 2 | gaps one in 100 36.6 worst 63
+L2s 102s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 2430 usual 6.7 one in 20 11.1 one in 100 13.9 worst 26 23 21 over 13.9 1.0% over 25 1 | gaps one in 100 36.6 worst 94
+L2s 117s new in 151 shaders, quality medium, headset true, version 2.130.0
+L2s 117s new opened after 14.2 s
+L2s 137s new FIRST 20 s, turning pictures 969 usual 9.3 one in 20 15.5 one in 100 19.1 worst 25 25 24 over 13.9 8.7% over 25 0 | gaps one in 100 47.2 worst 66
+L2s 157s new GARDEN 20 s, turning pictures 1034 usual 8.1 one in 20 15.6 one in 100 22.8 worst 35 32 31 over 13.9 7.3% over 25 7 | gaps one in 100 50.0 worst 72
+L2s 197s new SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 3 pictures 1818 usual 9.9 one in 20 18.3 one in 100 23.9 worst 40 39 38 over 13.9 16.6% over 25 17 | gaps one in 100 57.5 worst 134
+L2s 197s PROBLEMS 1 warning sharper: strips could not be checked
