@@ -1,4 +1,0 @@
-# mind.sh ROOT FIRST NEXT from to step: left at every one of those moments; every line but what's held, against the one that was lived in
-S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; export THREE_AT=$S/dknode/node_modules/three UV_THREADPOOL_SIZE=1
-T=$S/t/shade/tools/samehouse.mjs; O=/tmp/mind_$$; mkdir -p $O; node --no-warnings --expose-gc $T --one $1 "$2>$3" roam quest $O/ref.txt
-for ms in $(seq $4 $6 $5); do rm -f $O/x.txt; w=$(SAY=1 timeout 60 node --no-warnings --expose-gc $T --one $1 "$2>$ms>$3" roam quest $O/x.txt | grep "left\|after" | tr '\n' ' ' | sed 's/pictures worn//; s/there were in the first one//'); n=$(diff <(grep -v "^held" $O/ref.txt) <(grep -v "^held" $O/x.txt) | grep -c '^[<>]'); echo "$ms: $n different | $w"; done; rm -rf $O

@@ -1,1 +1,0 @@
-const w = globalThis.__thr; console.log(`thrown away: ${w.ms.toFixed(0)} ms in ${w.n}, putting away ${w.done.toFixed(0)} ms: ` + Object.entries(w.by).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([k, v]) => k + ' ' + v.toFixed(1)).join(', ')); process.exit(0);

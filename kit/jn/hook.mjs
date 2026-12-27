@@ -1,3 +1,0 @@
-// (three.js from a local copy, whoever asks for it)
-const T = new URL('../dknode/node_modules/', import.meta.url).href;
-export async function resolve(s, c, n) { if (s === 'three') return n(T + 'three/build/three.module.js', c); if (s.startsWith('three/addons/')) return n(T + 'three/examples/jsm/' + s.slice(13), c); if (s === 'cannon-es') return n(T + 'cannon-es/dist/cannon-es.js', c); if (s.startsWith('meshoptimizer')) return { url: 'data:text/javascript,export const MeshoptSimplifier={supported:false,ready:Promise.resolve()},MeshoptDecoder={},MeshoptEncoder={}', shortCircuit: true, format: 'module' }; return n(s, c); }
