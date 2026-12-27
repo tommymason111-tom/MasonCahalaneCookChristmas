@@ -1,2 +1,0 @@
-G1s 8s old SAYS sharper: strips could not be checked
-G1s 129s old in ice true food 38 neighbours 4 walls true hide undefined shaders 234 tier undefined garden -5.7,-10.4

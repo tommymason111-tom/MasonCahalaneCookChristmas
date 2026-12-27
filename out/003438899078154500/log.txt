@@ -8,3 +8,10 @@ phW2 108s old:full LET'S GO to the ready screen 0.37 s, everything made 7.2 s af
 phW2 108s old:full the menu: pictures 540, usual 16.7, over 25: 2, over 50: 1, longest 141 | waiting +0
 phW2 108s old:full held by the menu {"heap":212,"js":37,"shapes":41,"pics":159,"all":412} and once in {"heap":398,"js":60,"shapes":85,"pics":542,"all":1024}
 phW2 108s old:full placed 102, ticking 72, solid 181/181/582667/16119367279, floor 0.0089, pad kept true, sure true, roam, 8 people, 495 in the scene; not placed M14 the washing-up waiting by the sink: no room by the sink | M28 Charli's holiday fridge magnets: no fridge doors to stick them to | M65 party popper streamers on the table: no clear surface for it | R17 wind chimes: nowhere on the deck to hang them
+phW2 177s new:mid FAIL page.waitForFunction: Timeout 60000ms exceeded.
+    at busy (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ph_wait.js:18:31)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ph_wait.js:19:53)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+phW2 177s new:mid got to xm:warm-refl 6457, xm:warm-geo 6457, xm:shapes-gone 6911, xm:warm-frame 6911, xm:family-ahead 7018, xm:waiting 7495
+phW2 178s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
