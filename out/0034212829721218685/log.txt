@@ -37,3 +37,16 @@ ct6 312s new back turn 2 -3.7,-5.1
 ct6 317s new back turn 3 -3.7,-5.1
 ct6 323s new back garden 
 ct6 325s new back joan 
+ct6 328s new back michael 
+ct6 332s new back charli 
+ct6 335s new given back worn 262, on the chip 455, never filled 0; files let go of 25, 214 MB: all right
+ct6 335s new made to go wrong on purpose FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'width')
+    at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+    at WebGLTextures.setTexture2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24790:5)
+    at T.setTexture2D (http://localhost:44167/js/quiet.js?v=c24a7e452b:40:256)
+    at WebGLRenderer.initTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:31676:14)
+    at eval (eval at evalu
+ct6 335s new the check finds it: YES TO BE SENT AGAIN Mesh/MeshLambertMaterial .map lists 0
+ct6 335s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   made to go wrong on purpose failed
