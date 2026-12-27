@@ -140,3 +140,14 @@ plph4t 83s before hands: ready to hold 2 of 64, within 9 m 2 of 21; gadgets in: 
 plph4t 83s before shaders made: 
 plph4t 84s before old files handed over 20
 plph4t 94s now in after 10 s; tier undefined, touch 1, 430x739
+plph4t 187s now told:
+   slap 3: joan not down, idle
+   things a vase of winter flowers, a folded towel, Nan's remote, the Head & Shoulders, the Radox
+   warmed going files 0, tinsel 0, bad guys 8066, shaders 1, mighty 12657, snow 4422, sunny 2588
+   suit on mighty: whole true after 17 ms
+   moves fly,eyes,clap,bang,punch,lift,stomp,bend, used clap
+   suit another tinsel: whole true after 7 ms
+   suit change #1 snow: whole true after 3 ms
+   suit change #2 sunny: whole true after 2 ms
+   suit change #3 mighty: whole true after 2 ms
+   suit change #4 tinsel: whole true after 490 ms
