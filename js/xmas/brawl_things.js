@@ -4,9 +4,11 @@ import * as THREE from 'three';
 import { cueMat } from './npc.js';
 const _c = new THREE.Color();
 // shapes put together into one, each its own colour (a function of the point, or just a colour)
+// (what each colour is on the chip: worked out once, not for every corner. It was most of the time the handbag and the paper took)
+const LIN = {}, lin = (c) => LIN[c] || (_c.set(c), LIN[c] = [_c.r, _c.g, _c.b]);
 function build(parts) {
   let n = 0, m = 0; for (const [g] of parts) { n += g.attributes.position.count; m += g.index.count; } const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3), I = new Uint16Array(m); let o = 0, k = 0;
-  for (const [g, col] of parts) { const p = g.attributes.position; P.set(p.array, o * 3); N.set(g.attributes.normal.array, o * 3); for (let i = 0; i < p.count; i++) { _c.set(typeof col === 'function' ? col(p.getX(i), p.getY(i), p.getZ(i)) : col); C.set([_c.r, _c.g, _c.b], (o + i) * 3); } for (let i = 0; i < g.index.count; i++) I[k++] = g.index.getX(i) + o; o += p.count; g.dispose(); }
+  for (const [g, col] of parts) { const p = g.attributes.position; P.set(p.array, o * 3); N.set(g.attributes.normal.array, o * 3); for (let i = 0; i < p.count; i++) { C.set(lin(typeof col === 'function' ? col(p.getX(i), p.getY(i), p.getZ(i)) : col), (o + i) * 3); } for (let i = 0; i < g.index.count; i++) I[k++] = g.index.getX(i) + o; o += p.count; g.dispose(); }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(N, 3)); G.setAttribute('color', new THREE.BufferAttribute(C, 3)); G.setIndex(new THREE.BufferAttribute(I, 1)); return G; }
 // (made round where it's held: the top of the handles, the bottom end of the paper, the corner of the hanky)
 const MAKE = {

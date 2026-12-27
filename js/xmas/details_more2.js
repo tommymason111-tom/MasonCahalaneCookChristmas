@@ -128,8 +128,8 @@ export function buildMore2(D, run) {
         b.v += -b.a * 30 * dt; b.v *= Math.exp(-dt * 1.4); b.a += b.v * dt; o.position.copy(b.p); o.rotation.set(b.a * 0.5, 0, b.a); o.updateMatrix(); im.setMatrixAt(k, o.matrix); }
       im.instanceMatrix.needsUpdate = true; }, new THREE.Vector3(T.x, fy + 1, T.z), 10); return true; });
   run('M49', 'doors creaking as they swing', () => { const ds = (D.room.doors || []).filter(d => (d.h || 2) > 1.5 && d.group && !/fridge/i.test(d.name || '')); if (!ds.length) return 'no doors';
-    const last = new Map(), cool = new Map(); D.tick((dt) => { for (const d of ds) { const a = d.angle ?? 0, p = last.get(d) ?? a; last.set(d, a); const v = Math.abs(a - p) / Math.max(dt, 1e-3); const c = (cool.get(d) || 0) - dt; cool.set(d, c);
-      if (v > 0.6 && c <= 0) { cool.set(d, 1.1); D.snd('creak', worldPos(d.group, _v), /grandad|shed|garden/i.test(d.name || '') ? 0.6 : 0.35); } } }); return true; });
+    const last = new Float64Array(ds.length).fill(NaN), cool = new Float64Array(ds.length); D.tick((dt) => { for (let i = 0; i < ds.length; i++) { const d = ds[i], a = d.angle ?? 0, was = last[i], p = was === was ? was : a; last[i] = a; const v = Math.abs(a - p) / Math.max(dt, 1e-3); const c = cool[i] - dt; cool[i] = c;
+      if (v > 0.6 && c <= 0) { cool[i] = 1.1; D.snd('creak', worldPos(d.group, _v), /grandad|shed|garden/i.test(d.name || '') ? 0.6 : 0.35); } } }); return true; });
   run('M50', "what's left after a cracker's pulled", () => { const hud = D.game.hud; if (!hud || !hud.toast) return 'no hud'; const base = hud.toast.bind(hud);
     hud.toast = (msg, s) => { if (!hud.vr && !document.getElementById('hud-toast')) return; const r = base(msg, s); try { if (typeof msg === 'string' && msg.startsWith('🎉 ') && !msg.includes('Only the')) remains(msg.slice(3)); } catch (e) {} return r; };
     const remains = (joke) => { const p = D.player.head, f = D.player.fwd; if (!D.room.indoors(p.x, p.z)) return;      // (no litter left outside)

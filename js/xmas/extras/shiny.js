@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { part, merge, cyl, sph, vcPhong } from '../../geo.js';
 import { EXTRA_GEO } from '../../foods.js';
+import { step } from '../../pace.js';
 
 const V3 = THREE.Vector3, _a = new V3(), _b = new V3(), _c = new V3(), _d = new V3(), _h = new V3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), X = new V3(1, 0, 0), Y = new V3(0, 1, 0), Z = new V3(0, 0, 1);
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ease = (k) => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => { let i = (Math.random() * a.length) | 0; if (a.length > 1 && i === a.last) i = (i + 1) % a.length; a.last = i; return a[i]; };      // (never the same line twice running)
@@ -60,13 +61,13 @@ export default class Shiny {
   // ---------------------------------------------------------------- the mop, the bucket and the shine, made ready
   async load() {
     const g = this.g, room = g.room, L = this.E.o.loose, at = PLACE[room.placeId || 'sandybay'], z = this.K; if (g.modeId !== 'roam' || !L || !at || !z || !room.nav) return;
-    const mop = new THREE.Mesh(EXTRA_GEO.fvmop ? EXTRA_GEO.fvmop() : merge([part(cyl(0.0125, 0.0125, 1.2, 12), 0x2f7fc4, [0, 0.68, 0]), part(cyl(0.09, 0.12, 0.07, 18), 0xf4f1e8, [0, 0.04, 0])]), vcPhong), pail = new THREE.Mesh(bucket(), vcPhong), fl = (x, y) => this.floor(x, y);
+    const mop = new THREE.Mesh(EXTRA_GEO.fvmop ? EXTRA_GEO.fvmop() : merge([part(cyl(0.0125, 0.0125, 1.2, 12), 0x2f7fc4, [0, 0.68, 0]), part(cyl(0.09, 0.12, 0.07, 18), 0xf4f1e8, [0, 0.04, 0])]), vcPhong); await step(); const pail = new THREE.Mesh(bucket(), vcPhong); await step(); if (this.E.dead) return; const fl = (x, y) => this.floor(x, y);
     const y = fl(at.x, at.z), lean = 0.131; mop.position.set(at.x, y + 0.125, at.z); mop.quaternion.setFromAxisAngle(Y, at.yaw).multiply(_q.setFromAxisAngle(X, -lean)); pail.position.set(at.x, y + 0.002, at.z); pail.rotation.y = at.yaw + 0.5;
     for (const m of [mop, pail]) { m.castShadow = m.receiveShadow = true; g.scene.add(m); } mop.name = 'Mop'; pail.name = 'Bucket of suds';
-    room.loose.push({ mesh: mop, kind: 'object', name: 'Mop', mass: 0.6 }, { mesh: pail, kind: 'object', name: 'Bucket of suds', mass: 0.9 }); L.refresh();
+    room.loose.push({ mesh: mop, kind: 'object', name: 'Mop', mass: 0.6 }, { mesh: pail, kind: 'object', name: 'Bucket of suds', mass: 0.9 }); L.refresh();      // (a piece of it to a picture)
     this.things = [mop, pail].map(m => { const e = L.list.find(o => o.mesh === m); return e && { e, p: m.position.clone(), q: m.quaternion.clone(), up: m.position.y - y }; }).filter(Boolean); const e = this.e = this.things[0] && this.things[0].e; if (!e || !e.shape) return;
     e.restQ = new THREE.Quaternion().setFromAxisAngle(X, 1.5); e.scrub = (ask) => this.scrub(ask); this.grip = e.shape.centre.clone(); this.grip.y += e.shape.size.y * 0.12;      // (put down, it lies on the floor; and how far up the pole your hand goes: grips.js)
-    this.sheet(z); await this.E.ready(this.mesh); this.live = true;
+    await step(); if (this.E.dead) return; this.sheet(z); await this.E.ready(this.mesh); this.live = true;
   }
   floor(x, z) { const r = this.g.room; return r.floorUnder ? r.floorUnder(x, z) : r.floorAt ? r.floorAt(x, z) || 0 : 0; }
   // the sheet over the floor: its corners, and the twinkles on the end. Which bits of it are floor is found out the first time the mop's picked up (survey)

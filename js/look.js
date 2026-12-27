@@ -131,7 +131,11 @@ export class Look {
   }
   free() { for (const t of [this.rt, this.aoA, this.aoB, ...(this.down || []), ...(this.up || [])]) if (t) { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); } this.rt = null; this.down = this.up = null; }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.scene, this.cam); }
-  setEnabled(on) { if (this.enabled === on) return; this.enabled = on; if (!on) this.free(); }
+  setEnabled(on) { if (this.enabled === on) { if (!on && this.rt) this.free(); return; } this.enabled = on; if (!on) this.free(); }
+  // (a phone, getting ready behind its loading screen: whatever fn draws, into the very picture the house is drawn in, not the screen. The last of a shader is only made when it's first drawn into a picture of
+  //  that kind, and an iPhone counts the screen and this as two: so what had been got ready was made over again, a stop for each thing the first time you saw it)
+  aside(fn) { const r = this.r, db = r.getDrawingBufferSize(_v2), w = db.x | 0, h = db.y | 0; if (!this.rt || this.size.x !== w || this.size.y !== h) this.build(w, h); const t = this.rt, was = r.getRenderTarget(); t.viewport.set(0, 0, 64, 64); t.scissor.copy(t.viewport); t.scissorTest = true;      // (just a corner of it: it's only the asking that matters)
+    r.setRenderTarget(t); try { fn(); } finally { t.viewport.set(0, 0, w, h); t.scissor.copy(t.viewport); t.scissorTest = false; r.setRenderTarget(was); } }
   // draw a frame: straight to the screen when off (or in a headset), else the scene and then the finishing passes
   render(scene, camera) {
     const r = this.r;

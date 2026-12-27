@@ -8,8 +8,8 @@
 //   await ahead(g, pics, on, first)  a shape's numbers and its pictures to the chip, side by side: while its shaders are being made, say. inParts() of anything made of that shape waits for it, and sends nothing twice
 //   await inParts(o, on, first)  a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
-import { picture as turn, favour, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
-const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
+import { picture as turn, favour, onLeave } from './pace.js'; import { PHONE } from './quality.js'; import { picInStrips, packedInStrips } from './sharper.js';
+const HEADSET = typeof navigator !== 'undefined' && /OculusBrowser|Quest/i.test(navigator.userAgent), WHITE = new THREE.Color(1, 1, 1), KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); };
 // (one asker at a time, in the order they asked: but one that's being waited for this very moment, first(), goes in front, and whoever's in the middle of a lot of them lets it by)
 let T = { busy: false, L: [] }; onLeave(() => { G = null; T = { busy: false, L: [] }; }); const NO = () => false, go = (Q) => { let i = Q.L.findIndex(r => r.first()); if (i < 0) i = 0; const r = Q.L.splice(i, 1)[0]; if (r) r(); else Q.busy = false; }, mine = (Q, first, front) => { if (!Q.busy) { Q.busy = true; return null; } return new Promise(r => { r.first = first; if (front) Q.L.unshift(r); else Q.L.push(r); }); };
@@ -55,12 +55,17 @@ export async function early(o, pics = [], on = () => true, first = NO) {
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
   for (const t of pics) { if (!on()) return; if (!await picInStrips(renderer, t, strip, () => 1, 5e5) && !await packedInStrips(renderer, t, strip)) renderer.initTexture(t); await room(); }      // (a big one: a strip a picture)
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
-  const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
-  // (the little ones a few to a picture, up to half a megabyte of them: there can be dozens)
+  // (a phone: one triangle of it, squashed to nothing. The last of a shader is only made when something's really drawn with it, and an iPhone stops for that; with none of it drawn, that was still to come. The same goes for crowds of
+  //  one thing and for people, by a stand-in of the same sort)
+  const L = new Map(), P = PHONE && !HEADSET; o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isBatchedMesh && !Array.isArray(m.material) && (P ? !m.geometry.isInstancedBufferGeometry && !m.morphTargetInfluences : !m.isInstancedMesh && !m.isSkinnedMesh)) L.set(m.geometry, m); });
+  const many = async () => { const S = new Set(); o.traverse(m => { if (m.isMesh && (m.isInstancedMesh || m.isSkinnedMesh) && m.geometry.attributes.position) S.add(m.geometry); }); for (const g of S) { if (!on() || !G || G.scene !== scene) return; await sendOff(g, () => on() && !!G && G.scene === scene, picture); } };
+  if (P) await many();      // (a phone: those first, then the triangle of each)
+  // (the little ones a few to a picture, up to half a megabyte of them: there can be dozens. A phone, whose triangle is really drawn, one)
   const all = [...L], big = (g) => { let n = g.index ? g.index.array.byteLength : 0; for (const k in g.attributes) { const a = g.attributes[k]; n += ((a.data ? a.data.array : a.array) || all).byteLength || 0; } return n; };
-  while (all.length) { if (!on() || !G || G.scene !== scene) return; const now = []; let n = 0; do { const [g, m] = all.shift(), b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); n += big(g); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
-    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); now.push(q); } while (all.length && now.length < 5 && n + big(all[0][0]) < 524288);
-    try { await picture(); } finally { for (const q of now) { const b = q.geometry; q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } } }      // (emptied first: or its numbers would go from the chip with it)
+  while (all.length) { if (!on() || !G || G.scene !== scene) return; const now = []; let n = 0; do { const [g, w] = all.shift(), m = w.material, b = new THREE.BufferGeometry(), q = !P ? new THREE.Mesh(b, m) : w.isInstancedMesh ? new THREE.InstancedMesh(b, m, 1) : w.isSkinnedMesh && w.skeleton ? new THREE.SkinnedMesh(b, m) : new THREE.Mesh(b, m); n += big(g); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, P ? 3 : 0);
+    if (P) { q.matrix.makeScale(0, 0, 0); q.matrixWorld.copy(q.matrix); q.receiveShadow = w.receiveShadow; if (q.isInstancedMesh && w.instanceColor) q.setColorAt(0, WHITE); if (q.isSkinnedMesh) { q.skeleton = w.skeleton; q.bindMode = 'detached'; q.bindMatrix.copy(w.bindMatrix); q.bindMatrixInverse.copy(w.bindMatrixInverse); } }
+    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); now.push(q); } while (all.length && now.length < (P ? 1 : 5) && n + big(all[0][0]) < 524288);
+    try { await picture(); } finally { for (const q of now) { const b = q.geometry; q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); if (q.isInstancedMesh) q.dispose(); } } }      // (emptied first: or its numbers would go from the chip with it)
   // (lots of the same thing, or something with bones: the same, but its numbers only. They used to go the moment the first of them was seen)
-  { const S = new Set(); o.traverse(m => { if (m.isMesh && (m.isInstancedMesh || m.isSkinnedMesh) && m.geometry.attributes.position) S.add(m.geometry); }); for (const g of S) { if (!on() || !G || G.scene !== scene) return; await sendOff(g, () => on() && !!G && G.scene === scene, picture); } }
+  if (!P) await many();
 }
