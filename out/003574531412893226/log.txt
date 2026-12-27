@@ -1,0 +1,214 @@
+soloCyh1 5s new SAYS sharper: strips could not be checked
+soloCyh1 12s new in after 12 s; tier undefined, touch 0, 1024x640
+soloCyh1 110s new told:
+   pick up 2: NOT GOT lisa ko 0.44 off
+   punch 1: joan hit, idle
+   punch 2: charli hit, idle
+   punch 3: joan hit, down
+   punch 4: sophie hit, idle
+   punch 5: charli hit, down
+   punch 6: joan hit, idle
+   punch 7: paul hit, down
+   punch 8: charli hit, down
+   punch 9: joan MISSED, down
+   punch 10: paul hit, down
+   slap 1: michael hit, idle
+   slap 2: charli hit, idle
+   slap 3: michael hit, down
+   slap 4: paul hit, idle
+   slap 5: sophie hit, idle
+   slap 6: joan hit, idle
+   slap 7: sophie hit, idle
+   slap 8: joan hit, down
+   slap 9: charli MISSED, down
+   slap 10: michael MISSED, down
+soloCyh1 110s new PROCESSOR TIME. 4256 pictures, an ordinary one 10.8 ms with the side work (8.3 itself); over by 10: 11, by 25: 1, by 50: 0
+soloCyh1 110s new getting there        usual  11.2 | THE FIRST: worst  36.4 over the usual, catches 5 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+soloCyh1 110s new pick up              usual  10.0 | THE FIRST: worst  10.0 over the usual, catches 0 | then  9 more: worst of each   4.2 in the middle,   9.5 at most, catches 0
+soloCyh1 110s new carry                usual   9.8 | THE FIRST: worst   6.5 over the usual, catches 0 | then  8 more: worst of each   6.0 in the middle,  10.9 at most, catches 1
+soloCyh1 110s new throw                usual   9.6 | THE FIRST: worst   4.5 over the usual, catches 0 | then  8 more: worst of each   7.5 in the middle,  10.1 at most, catches 1
+soloCyh1 110s new punch                usual  12.4 | THE FIRST: worst   5.8 over the usual, catches 0 | then  9 more: worst of each   6.0 in the middle,  17.4 at most, catches 3
+soloCyh1 110s new slap                 usual  11.8 | THE FIRST: worst   6.1 over the usual, catches 0 | then  9 more: worst of each   5.6 in the middle,  11.1 at most, catches 1
+soloCyh1 110s new end                  usual  11.8 | THE FIRST: worst   0.4 over the usual, catches 0 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+soloCyh1 110s new   getting there #1 +285: 36.4 over the usual 11.9; itself 32.4, till the next 58.3; clearing up 29.5; shaders 0, ask 0.0, pics 0.06 MB, shapes 0.00
+      +19.1 (garbage collector) :0 | +4.6 onDeviceFrame __iwer.js:6134 | +2.9 WebGLRenderer.render 3:29998 | +2.9 renderer.render lightvol.js:56 | +2.9 renderer.render stereo.js:88 | +2.9 R.render early.js:21 | +2.9 render look.js:140 | +1.3 updateMatrixWorld 3:7811 | +1.0 scene.updateMatrixWorld still.js:29 | +1.0 sync bodyquick.js:79 | +1.0 Ragdoll.sync still.js:26 | +0.9 updateMatrix 3:7803 | +0.9 renderer.renderBufferDirect stereo.js:70
+      itself: +19.1 (garbage collector) :0 | +1.0 sync bodyquick.js:79 | +1.0 projectObject 3:30184
+soloCyh1 110s new   punch #8 +311: 17.4 over the usual 14.3; itself 28.1, till the next 44.6; shaders 0, ask 0.0, pics 0.07 MB, shapes 0.00
+      +16.5 onDeviceFrame __iwer.js:6134 | +9.5 WebGLRenderer.render 3:29998 | +9.5 renderer.render lightvol.js:56 | +9.5 renderer.render stereo.js:88 | +9.5 R.render early.js:21 | +9.5 render look.js:140 | +5.3 renderObject 3:30469 | +5.2 c.update xmas/ouch.js:99 | +5.2 renderObjects 3:30446 | +5.2 renderScene 3:30298 | +5.1 updateCast xmas/main.js:1049 | +4.9 update character.js:480 | +4.7 renderer.renderBufferDirect stereo.js:70
+      itself: +2.1 multiplyMatrices 3:6301 | +1.1 bindVertexArray :0
+soloCyh1 110s new   getting there #1 +2: 12.7 over the usual 11.5; itself 24.4, till the next 41.0; shaders 0, ask 0.0, pics 0.13 MB, shapes 0.00
+      +11.3 onDeviceFrame __iwer.js:6134 | +8.8 WebGLRenderer.render 3:29998 | +8.8 renderer.render lightvol.js:56 | +8.8 renderer.render stereo.js:88 | +8.8 R.render early.js:21 | +8.8 render look.js:140 | +4.8 person still.js:24 | +4.2 multiplyMatrices 3:6301 | +4.1 scene.updateMatrixWorld still.js:29 | +4.0 updateMatrixWorld 3:7811 | +2.8 sm.render quality.js:503 | +2.8 renderObject 3:22640 | +2.8 WebGLShadowMap.render 3:22381
+      itself: +4.2 multiplyMatrices 3:6301
+soloCyh1 110s new   getting there #1 +511: 11.9 over the usual 8.1; itself 7.0, till the next 27.3; shaders 0, ask 0.0, pics 0.02 MB, shapes 0.00
+      +1.6 onDeviceFrame __iwer.js:6134
+      itself: 
+soloCyh1 110s new   punch #8 +385: 11.5 over the usual 14.3; itself 22.1, till the next 38.2; shaders 0, ask 0.0, pics 0.07 MB, shapes 0.00
+      +10.7 onDeviceFrame __iwer.js:6134 | +6.6 WebGLRenderer.render 3:29998 | +6.6 renderer.render lightvol.js:56 | +6.6 renderer.render stereo.js:88 | +6.6 R.render early.js:21 | +6.6 render look.js:140 | +3.5 renderer.renderBufferDirect stereo.js:70 | +3.4 WebGLRenderer.renderBufferDirect 3:29609 | +3.3 renderObject 3:30469 | +3.2 renderObjects 3:30446 | +3.2 renderScene 3:30298 | +2.1 updateCast xmas/main.js:1049 | +1.9 updateMatrixWorld 3:7811
+      itself: +1.4 v3 quiet.js:21
+soloCyh1 110s new   punch #2 +1291: 11.5 over the usual 12.0; itself 19.8, till the next 31.6; shaders 0, ask 0.0, pics 0.07 MB, shapes 0.00
+      +10.9 onDeviceFrame __iwer.js:6134 | +6.3 WebGLRenderer.render 3:29998 | +6.3 renderer.render lightvol.js:56 | +6.3 renderer.render stereo.js:88 | +6.3 R.render early.js:21 | +6.3 render look.js:140 | +3.4 renderObject 3:30469 | +3.4 renderObjects 3:30446 | +3.4 renderScene 3:30298 | +3.3 renderer.renderBufferDirect stereo.js:70 | +2.6 WebGLRenderer.renderBufferDirect 3:29609 | +2.6 update character.js:480 | +2.4 c.update xmas/ouch.js:99
+      itself: +1.3 updateMatrixWorld 3:7811 | +1.1 real shaderahead.js:30 | +1.0 look occlude.js:207 | +0.9 put xmas/hero/trunk.js:14
+soloCyh1 110s new WHAT THE CATCHES WENT ON, all told (over the usual): 99 onDeviceFrame __iwer.js:6134 x10 | 64 WebGLRenderer.render 3:29998 x9 | 64 renderer.render lightvol.js:56 x9 | 64 renderer.render stereo.js:88 x9 | 64 R.render early.js:21 x9 | 64 render look.js:140 x9 | 31 (garbage collector) :0 x2 | 25 renderer.renderBufferDirect stereo.js:70 x9 | 25 renderObjects 3:30446 x7 | 25 renderScene 3:30298 x7 | 24 renderObject 3:30469 x7 | 21 WebGLRenderer.renderBufferDirect 3:29609 x8 | 15 setProgram 3:30647 x8 | 14 projectObject 3:30184 x7 | 14 c.update xmas/ouch.js:99 x6 | 14 updateCast xmas/main.js:1049 x6 | 13 update character.js:480 x5 | 12 updateMatrixWorld 3:7811 x6 | 12 scene.updateMatrixWorld still.js:29 x7 | 8 look levels/park.js:229 x3 | 8 update levels/park.js:203 x3 | 8 room.update levels/sandybay.js:1419 x3 | 8 room.update levels/sandybay_garden.js:121 x3 | 8 lay levels/park.js:230 x3 | 7 computeBoundingSphere 3:34019 x1 | 7 multiplyMatrices 3:6301 x3 | 7 getBoundingSphereAt 3:34453 x1 | 5 T.setTexture2D quiet.js:40 x3 | 5 sync bodyquick.js:79 x3 | 5 Ragdoll.sync still.js:26 x3 | 5 renderObject 3:22640 x3 | 5 WebGLShadowMap.render 3:22381 x3 | 5 base quality.js:502 x3 | 5 drawCasters quality.js:471 x3 | 5 fromBufferAttribute 3:4645 x1 | 5 person still.js:24 x1 | 5 sm.render quality.js:503 x2 | 4 setValueT1 3:18794 x3 | 4 getBoundingBoxAt 3:34414 x1 | 4 denormalize 3:532 x1 | 4 update 3:18104 x3 | 3 setTexture2D 3:24770 x2 | 3 update rig.js:916 x2 | 3 F.update motion.js:282 x2 | 3 upload 3:19366 x2 | 3 getY 3:10210 x1 | 3 update 3:13833 x2 | 3 Rig.hemStep hemquick.js:6 x2 | 3 look occlude.js:207 x2 | 3 hides occlude.js:196 x2 | 2 gl.<computed> chipload.js:39 x1 | 2 gl.<computed> :4 x1 | 2 solve xmas/teddybody.js:249 x1 | 2 step xmas/teddybody.js:169 x1 | 2 pose xmas/teddy.js:308 x1 | 2 update xmas/teddy.js:374 x1 | 2 traverseVisible 3:7773 x1 | 2 sortCasters quality.js:459 x1 | 2 setValue 3:19350 x2 | 2 look stereo.js:31 x2
+soloCyh1 111s new getting there worst of each go, over the usual: 36.4
+soloCyh1 111s new pick up      worst of each go, over the usual: 10.0  9.4  9.5  2.6  7.5  4.1  3.4  4.2  5.3  2.9
+soloCyh1 111s new carry        worst of each go, over the usual: 6.5  10.9  3.0  8.3  3.1  6.0  6.2  4.9  4.2
+soloCyh1 111s new throw        worst of each go, over the usual: 4.5  6.2  9.2  7.5  10.1  4.8  6.3  9.5  3.9
+soloCyh1 111s new punch        worst of each go, over the usual: 5.8  11.5  3.9  6.3  3.9  6.0  5.5  17.4  9.5  5.0
+soloCyh1 111s new slap         worst of each go, over the usual: 6.1  5.0  2.5  6.1  5.6  6.9  5.6  11.1  3.3  6.8
+soloCyh1 111s new end          worst of each go, over the usual: 0.4
+soloCyh1 111s new shaders made: pick up #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #3: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #4: folk bits make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: in the mirror: MeshLambertMaterial make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: in the mirror: MeshLambertMaterial make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: in the mirror: MeshBasicMaterial make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: park: lamp glass make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: in the mirror: suit: body make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: suit: body make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     throw #4: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     getting there: trunk make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     getting there: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     getting there: suit: hand make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     getting there: suit: his own hand make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     getting there: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     pick up #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+     carry #5: ? make (js/shaderahead.js:61:320) < run (js/shaderahead.js:81:106) < go (js/shaderahead.js:70:77)
+soloCyh1 124s old in after 13 s; tier undefined, touch 0, 1024x640
+soloCyh1 215s old told:
+   pick up 3: NOT GOT joan ko 0.00 off
+   pick up 7: NOT GOT lisa walk 0.03 off
+   punch 1: karen MISSED, idle
+   punch 2: michael MISSED, down
+   punch 3: karen hit, idle
+   punch 4: lisa MISSED, walk
+   punch 5: charli hit, idle
+   punch 6: tommy hit, idle
+   punch 7: charli MISSED, idle
+   punch 8: sophie hit, idle
+   punch 9: michael hit, down
+   punch 10: paul hit, idle
+   slap 1: joan hit, down
+   slap 2: paul hit, down
+   slap 3: michael hit, down
+   slap 4: sophie hit, down
+   slap 5: tommy hit, idle
+   slap 6: charli hit, idle
+   slap 7: tommy MISSED, down
+   slap 8: charli hit, idle
+   slap 9: sophie MISSED, down
+   slap 10: michael hit, down
+soloCyh1 215s old PROCESSOR TIME. 4455 pictures, an ordinary one 9.2 ms with the side work (7.0 itself); over by 10: 10, by 25: 0, by 50: 0
+soloCyh1 215s old getting there        usual   9.3 | THE FIRST: worst  16.0 over the usual, catches 4 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+soloCyh1 215s old pick up              usual   9.2 | THE FIRST: worst   9.6 over the usual, catches 0 | then  9 more: worst of each   5.5 in the middle,   6.9 at most, catches 0
+soloCyh1 215s old carry                usual   9.4 | THE FIRST: worst   7.2 over the usual, catches 0 | then  7 more: worst of each   6.1 in the middle,  12.8 at most, catches 1
+soloCyh1 215s old throw                usual   9.1 | THE FIRST: worst   6.1 over the usual, catches 0 | then  7 more: worst of each   7.0 in the middle,  14.5 at most, catches 1
+soloCyh1 215s old punch                usual   9.4 | THE FIRST: worst   5.2 over the usual, catches 0 | then  9 more: worst of each   5.4 in the middle,  19.3 at most, catches 3
+soloCyh1 215s old slap                 usual   8.8 | THE FIRST: worst   3.0 over the usual, catches 0 | then  9 more: worst of each   5.2 in the middle,  13.7 at most, catches 1
+soloCyh1 215s old end                  usual   8.3 | THE FIRST: worst   0.5 over the usual, catches 0 | then  0 more: worst of each   0.0 in the middle,   0.0 at most, catches 0
+soloCyh1 215s old   punch #4 +1141: 19.3 over the usual 9.1; itself 22.8, till the next 37.3; clearing up 26.6; shaders 0, ask 0.0, pics 0.06 MB, shapes 0.00
+      +14.7 (garbage collector) :0 | +1.5 (anon) _old/js/xmas/main.js:241 | +1.5 onDeviceFrame __iwer.js:6134 | +1.2 frame _old/js/xmas/main.js:1055 | +1.1 WebGLRenderer.render 3:29998 | +1.1 renderer.render _old/js/lightvol.js:56 | +1.1 renderer.render _old/js/stereo.js:88 | +1.1 R.render _old/js/early.js:21 | +1.1 render _old/js/look.js:140
+      itself: +14.7 (garbage collector) :0
+soloCyh1 215s old   getting there #1 +418: 16.0 over the usual 9.6; itself 22.3, till the next 38.7; clearing up 20.9; shaders 0, ask 0.0, pics 0.08 MB, shapes 0.00
+      +15.4 (garbage collector) :0
+      itself: +15.4 (garbage collector) :0
+soloCyh1 215s old   throw #6 +555: 14.5 over the usual 8.5; itself 18.6, till the next 30.7; clearing up 19.0; shaders 0, ask 0.0, pics 0.04 MB, shapes 0.00
+      +11.7 (garbage collector) :0
+      itself: +11.7 (garbage collector) :0
+soloCyh1 215s old   getting there #1 +6: 13.7 over the usual 11.1; itself 23.7, till the next 35.0; shaders 0, ask 0.0, pics 0.29 MB, shapes 0.00
+      +15.1 (anon) _old/js/xmas/main.js:241 | +14.9 onDeviceFrame __iwer.js:6134 | +14.9 frame _old/js/xmas/main.js:1055 | +9.5 WebGLRenderer.render 3:29998 | +9.5 renderer.render _old/js/lightvol.js:56 | +9.5 renderer.render _old/js/stereo.js:88 | +9.5 R.render _old/js/early.js:21 | +9.5 render _old/js/look.js:140 | +3.7 renderObject 3:30469 | +3.7 renderObjects 3:30446 | +3.7 renderScene 3:30298 | +2.8 renderer.renderBufferDirect _old/js/stereo.js:70 | +2.6 WebGLRenderer.renderBufferDirect 3:29609
+      itself: +1.7 setValue 3:19240 | +1.3 P.syncDraw _old/js/foodview.js:11 | +1.0 copy 3:3476 | +1.0 update _old/js/xmas/details.js:156 | +1.0 s.onBeforeRender _old/js/greens.js:167
+soloCyh1 215s old   slap #9 +751: 13.7 over the usual 9.4; itself 21.9, till the next 33.9; clearing up 19.7; shaders 0, ask 0.0, pics 0.06 MB, shapes 0.00
+      +14.1 (garbage collector) :0 | +1.5 WebGLRenderer.render 3:29998 | +1.5 renderer.render _old/js/lightvol.js:56 | +1.5 renderer.render _old/js/stereo.js:88 | +1.5 R.render _old/js/early.js:21 | +1.5 render _old/js/look.js:140 | +1.3 frame _old/js/xmas/main.js:1055 | +1.3 (anon) _old/js/xmas/main.js:241 | +1.1 onDeviceFrame __iwer.js:6134 | +1.1 renderObject 3:30469 | +1.0 renderObjects 3:30446 | +1.0 renderScene 3:30298 | +0.9 setProgram 3:30647
+      itself: +14.1 (garbage collector) :0
+soloCyh1 215s old   punch #4 +467: 13.2 over the usual 8.5; itself 17.7, till the next 30.9; shaders 0, ask 0.0, pics 0.06 MB, shapes 0.00
+      +8.7 onDeviceFrame __iwer.js:6134 | +8.5 frame _old/js/xmas/main.js:1055 | +8.5 (anon) _old/js/xmas/main.js:241 | +4.5 update _old/js/xmas/npc.js:137 | +4.5 update _old/js/xmas/npc.js:196 | +4.5 Brawl.N.update _old/js/xmas/brawl.js:55 | +3.2 WebGLRenderer.render 3:29998 | +3.2 renderer.render _old/js/lightvol.js:56 | +3.2 renderer.render _old/js/stereo.js:88 | +3.2 R.render _old/js/early.js:21 | +3.2 render _old/js/look.js:140 | +2.7 go _old/js/xmas/main.js:203 | +2.1 update _old/js/character.js:480
+      itself: +4.1 update _old/js/xmas/npc.js:137 | +2.7 go _old/js/xmas/main.js:203 | +1.4 multiply 3:3775
+soloCyh1 215s old WHAT THE CATCHES WENT ON, all told (over the usual): 68 (garbage collector) :0 x5 | 60 onDeviceFrame __iwer.js:6134 x7 | 58 (anon) _old/js/xmas/main.js:241 x8 | 57 frame _old/js/xmas/main.js:1055 x7 | 40 WebGLRenderer.render 3:29998 x8 | 40 renderer.render _old/js/lightvol.js:56 x8 | 40 renderer.render _old/js/stereo.js:88 x8 | 40 R.render _old/js/early.js:21 x8 | 40 render _old/js/look.js:140 x8 | 16 renderObjects 3:30446 x6 | 16 renderScene 3:30298 x6 | 15 renderObject 3:30469 x6 | 11 renderer.renderBufferDirect _old/js/stereo.js:70 x3 | 10 setProgram 3:30647 x3 | 10 WebGLRenderer.renderBufferDirect 3:29609 x3 | 9 projectObject 3:30184 x2 | 7 computeBoundingSphere 3:34019 x1 | 7 update 3:17944 x1 | 6 getBoundingSphereAt 3:34453 x1 | 5 updateMatrixWorld 3:7811 x2 | 5 go _old/js/xmas/main.js:203 x2 | 5 getBoundingBoxAt 3:34414 x1 | 5 scene.updateMatrixWorld _old/js/still.js:29 x1 | 5 update _old/js/xmas/npc.js:137 x1 | 5 update _old/js/xmas/npc.js:196 x1 | 5 Brawl.N.update _old/js/xmas/brawl.js:55 x1 | 4 c.update _old/js/xmas/ouch.js:99 x2 | 4 updateCast _old/js/xmas/main.js:1032 x2 | 4 upload 3:19366 x2 | 3 lay _old/js/levels/park.js:229 x2 | 3 look _old/js/levels/park.js:228 x2 | 3 update _old/js/levels/park.js:202 x2 | 3 room.update _old/js/levels/sandybay.js:1419 x2 | 3 room.update _old/js/levels/sandybay_garden.js:121 x2 | 3 person _old/js/still.js:24 x1 | 3 update _old/js/character.js:480 x2 | 3 fromArray 3:6817 x1 | 3 sync _old/js/bodyquick.js:79 x2 | 3 Ragdoll.sync _old/js/still.js:26 x2 | 3 update _old/js/levels/glass_live.js:145 x1 | 3 update 3:13833 x2 | 2 update _old/js/xmas/details.js:156 x1 | 2 fromBufferAttribute 3:4645 x1 | 2 setValue 3:19240 x1 | 2 turn _old/js/levels/glass_live.js:146 x1 | 2 scene.onBeforeRender _old/js/stereo.js:94 x1 | 2 fromBufferAttribute 3:2987 x1 | 2 multiplyMatrices 3:6301 x1 | 1 F.update _old/js/motion.js:282 x1 | 1 multiply 3:3775 x1 | 1 sm.render _old/js/quality.js:503 x1 | 1 update 3:18104 x1 | 1 s.onBeforeRender _old/js/greens.js:167 x1 | 1 renderObject 3:22640 x1 | 1 WebGLShadowMap.render 3:22381 x1 | 1 base _old/js/quality.js:502 x1 | 1 drawCasters _old/js/quality.js:471 x1 | 1 P.syncDraw _old/js/foodview.js:11 x1 | 1 scene.onBeforeRender _old/js/xmas/main.js:305 x1 | 1 getX 3:10190 x1
+soloCyh1 216s old getting there worst of each go, over the usual: 16.0
+soloCyh1 216s old pick up      worst of each go, over the usual: 9.6  6.1  6.9  6.6  3.6  6.7  3.4  5.5  2.7  5.1
+soloCyh1 216s old carry        worst of each go, over the usual: 7.2  6.1  12.8  5.3  8.1  6.2  4.0  3.9
+soloCyh1 216s old throw        worst of each go, over the usual: 6.1  8.4  8.5  4.5  14.5  4.6  7.0  6.4
+soloCyh1 216s old punch        worst of each go, over the usual: 5.2  6.8  6.1  19.3  5.3  8.4  4.1  4.8  5.4  2.3
+soloCyh1 216s old slap         worst of each go, over the usual: 3.0  4.2  5.8  7.3  2.8  5.2  3.6  4.7  13.7  5.6
+soloCyh1 216s old end          worst of each go, over the usual: 0.5
+soloCyh1 216s old shaders made: carry #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #2: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     pick up #6: folk bits make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     pick up #6: in the mirror: MeshLambertMaterial make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     pick up #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: in the mirror: MeshLambertMaterial make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: in the mirror: MeshBasicMaterial make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: park: lamp glass make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: in the mirror: suit: body make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: suit: body make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     carry #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: trunk make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: suit: hand make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: suit: his own hand make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+     throw #6: ? make (_old/js/shaderahead.js:60:320) < run (_old/js/shaderahead.js:78:106) < go (_old/js/shaderahead.js:69:77)
+soloCyh1 216s getting there        new: first 36.4 (5) then 0.0 (0) the tenth -1.0 usual 11.2   old: first 16.0 (4) then 0.0 (0) the tenth -1.0 usual 9.3
+soloCyh1 216s pick up              new: first 10.0 (0) then 4.2 (0) the tenth 2.9 usual 10.0   old: first 9.6 (0) then 5.5 (0) the tenth 5.1 usual 9.2
+soloCyh1 216s carry                new: first 6.5 (0) then 6.0 (1) the tenth 4.2 usual 9.8   old: first 7.2 (0) then 6.1 (1) the tenth 3.9 usual 9.4
+soloCyh1 216s throw                new: first 4.5 (0) then 7.5 (1) the tenth 3.9 usual 9.6   old: first 6.1 (0) then 7.0 (1) the tenth 6.4 usual 9.1
+soloCyh1 216s punch                new: first 5.8 (0) then 6.0 (3) the tenth 5.0 usual 12.4   old: first 5.2 (0) then 5.4 (3) the tenth 2.3 usual 9.4
+soloCyh1 216s slap                 new: first 6.1 (0) then 5.6 (1) the tenth 6.8 usual 11.8   old: first 3.0 (0) then 5.2 (1) the tenth 5.6 usual 8.8
+soloCyh1 216s end                  new: first 0.4 (0) then 0.0 (0) the tenth -1.0 usual 11.8   old: first 0.5 (0) then 0.0 (0) the tenth -1.0 usual 8.3
+soloCyh1 216s PROBLEMS 1 warning sharper: strips could not be checked
