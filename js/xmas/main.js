@@ -1429,7 +1429,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch'); line.hurry(true);
     const page = !renderer.xr.isPresenting && !waiting(); APP.cover = page; const hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
-    if (!fresh) T.cleared = await clearHouse(APP.wait); else forgetChip(); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
+    if (!fresh) T.cleared = await clearHouse(APP.wait, to.place); else forgetChip(); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
     hall.at(0.05); APP.pick = to;
     const world = await buildWorld(to, page ? { first: true, again: true } : { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');      // (on a screen: just as the first one's built)
     if (page) await everybody(world); else await letIn(world); lap('people');
@@ -1442,9 +1442,10 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
 // (a screen: the loading screen stays till every one of them's in the house. Not for ever, though: if somebody's still coming down after 40 seconds, on a connection that's all but gone, you're let in and they follow)
 const everybody = (w) => Promise.race([w.peopleIn, sleep(40000)]);
 // (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
-async function clearHouse(hall) {
-  things.forget(); surfaces.forget(); lit.forget(); forgetTeddy(); forgetLife();      // (read again from what's kept on the device)
-  const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
+// (next: a headset, which house is next. The pictures that one has as well stay where they are: things.js)
+async function clearHouse(hall, next = null) {
+  const there = (t) => !!renderer.properties.get(t).__webglTexture, stay = [things, surfaces].flatMap(k => k.forget(AHEAD ? next : null, there)); lit.forget(); forgetTeddy(); forgetLife();      // (read again from what's kept on the device)
+  const keep = new Set(stay); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
   for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
@@ -1593,7 +1594,7 @@ async function chosen() {
       console.error('built', wrong); blackbox.step('could not build'); if (AHEAD && went) { let n = 0; try { n = +sessionStorage.getItem('xm_rebuilt') || 0; sessionStorage.setItem('xm_rebuilt', n + 1); } catch (e) { n = 1; } location.href = n ? location.pathname : addressOf(pick); await new Promise(() => {}); } throw wrong; }
     if (wrong) console.warn('built ahead', wrong);
     PM('changed'); W.dead = true; itsThis(want().place); callOff(true); setPace(null); knew(want()); sure(want()); await done; if (world) await Promise.race([world.nearlyIs(), sleep(3000)]); callOff(false); if (world) await world.dispose();
-    PM('put-away'); setPace(went && !waiting() ? null : frame, bit); await clearHouse(APP.wait); PM('cleared');
+    PM('put-away'); setPace(went && !waiting() ? null : frame, bit); await clearHouse(APP.wait, want().place); PM('cleared');
     while (!went && !waiting()) { const was = want(); await Promise.race([sleep(350), news()]); if (same(was, want())) break; }      // (they've settled on it, not just passing through. The cards in the hallway are only ever pressed on purpose)
   } } finally { setPace(null); removeEventListener('xm-pick', hear); removeEventListener('xm-lean', lean); }
 }
