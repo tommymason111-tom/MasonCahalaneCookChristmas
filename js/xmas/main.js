@@ -254,7 +254,7 @@ const scene = new THREE.Scene(); passBy(scene);
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
+await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS, hall: !quality.PHONE || SEL.place === 'sandybay' }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
 lit.start(SEL.place); if (AHEAD && (hid() || W.early)) lit.ahead(step); PM('level');      // (its light's sent to the chip while the rooms are being worked out)
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
@@ -1547,13 +1547,17 @@ async function chosen() {
     while (!went && !waiting()) { const was = want(); await Promise.race([sleep(350), news()]); if (same(was, want())) break; }      // (they've settled on it, not just passing through. The cards in the hallway are only ever pressed on purpose)
   } } finally { setPace(null); removeEventListener('xm-pick', hear); }
 }
-// (a phone: the house begun behind the menu, ahead.js. Once LET'S GO's pressed, what's left of it as fast as it'll go. If it's another house they want, the page starts again with that one)
+// (a phone: the house begun behind the menu, ahead.js. Once LET'S GO's pressed, what's left of it as fast as it'll go. If it's another house they want, what there is of this one is put away and that one's begun, there
+// and then, while they're still choosing. It used to be left till LET'S GO, and the whole page loaded again: four to seven seconds of it)
 async function readyAhead(pick) {
-  const W = { first: true, early: true }, never = new Promise(() => {}); pick = APP.pick = { ...pick };
-  W.settled = PH.settled.then(p => { APP.pick = pick; W.early = false; setPace(null); PM('go'); blackbox.begin([p.me, p.place, p.mode].join(' ')); if (W.off || !sameHouse(p, pick)) { location.href = addressOf(p); return never; } window.__lp && window.__lp(W.p || 0); return p; });
-  PH.change(pick, () => { if (W.up) return; W.off = W.dead = true; callOff(true); });      // (it's all there? Then it waits, in case they come back to it)
-  setPace(nextFrame, 8);
-  try { const w = await buildWorld(pick, W); return w; } catch (e) { if (!W.off) console.warn('built ahead', e); W.off = true; callOff(false); setPace(null); await W.settled; return never; } finally { PH.over(); }
+  let went = null, W = null; const wrong = () => { if (!W || W.off) return; W.off = W.dead = true; callOff(true); W.sure(went || PH.now()); };      // (another house after all: it stops at its next step)
+  PH.settled.then(p => { went = p; PM('go'); setPace(null); blackbox.begin([p.me, p.place, p.mode].join(' ')); W.early = false; if (W.off || !sameHouse(p, W.pick)) { window.__lp && window.__lp(0); wrong(); return; } window.__lp && window.__lp(W.p || 0); W.sure(p); });
+  try { for (let again = false; ; again = true) {
+    begun = pick = APP.pick = { ...pick }; const w = W = { first: true, early: !went, again, pick }; let sure, bad = null; w.settled = new Promise(r => { sure = r; }); w.sure = sure; if (went) sure(went); else PH.change(pick, () => { if (W === w) wrong(); });
+    setPace(went ? null : nextFrame, 8); const world = await buildWorld(pick, w).catch(e => { bad = e; return null; }); if (world) { APP.pick = pick; return world; }
+    callOff(false); if (!w.off) { console.warn('built ahead', bad); W.off = true; setPace(null); const p = await PH.settled; location.href = addressOf(p); return new Promise(() => {}); }      // (it went wrong by itself: LET'S GO loads the page again, as a phone always used to)
+    PM('put-away'); piccache.release(); await clearHouse(null); PM('cleared'); pick = went || PH.now();
+  } } finally { PH.over(); }
 }
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)
 function devPanel() { let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) {}
