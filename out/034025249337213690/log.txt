@@ -1,1 +1,9 @@
 kPn3_iphone 0s   (files not kept by the tester)
+kPn3_iphone 14s 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 403; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 43 + 224, whole browser 1548 (main 118, zygote 7+7, gpu-process 735, renderer 597, utility 72+15); pictures 211 shapes 212 shaders 92 (on the chip 313), page bits 2987; still held: none
+kPn3_iphone 14s       clocks 4, ears 52, sounds going 0
+kPn3_iphone 25s 2. tewkes all ready behind the menu: pictures and shapes 272 MB (most 403; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 43 + 193, whole browser 1398 (main 153, zygote 7+7, gpu-process 611, renderer 536, utility 69+15); pictures 181 shapes 263 shaders 96 (on the chip 327), page bits 2987; still held: none
+kPn3_iphone 25s       clocks 4, ears 52, sounds going 0
+kPn3_iphone 34s 3. sandybay all ready behind the menu: pictures and shapes 376 MB (most 422; bmp 0, cv 50, tex 216, rb 52, buf 58), page's own 48 + 229, whole browser 1586 (main 178, zygote 7+7, gpu-process 705, renderer 603, utility 70+15); pictures 212 shapes 210 shaders 98 (on the chip 346), page bits 2987; still held: none
+kPn3_iphone 34s       clocks 4, ears 52, sounds going 0
+kPn3_iphone 41s 4. tewkes all ready behind the menu: pictures and shapes 272 MB (most 422; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 45 + 193, whole browser 1427 (main 199, zygote 7+7, gpu-process 572, renderer 557, utility 71+15); pictures 183 shapes 263 shaders 96 (on the chip 315), page bits 2987; still held: none
+kPn3_iphone 41s       clocks 4, ears 52, sounds going 0
