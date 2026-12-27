@@ -1,0 +1,57 @@
+ds9 6s SAYS sharper: strips could not be checked
+ds9 112s in {"walls":621,"near":48,"from":36,"asked":128,"hid":66,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+ds9 112s headset true
+ds9 158s walls ready to smash true after 0 ms (no suit needed: the wall's punched directly)
+ds9 158s walls he could smash 1
+ds9 158s REAL through the hole, first look from there, picture 4, from -5.96,2.25,3.90: 2 dots (as things were 0): 2 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,197: 0.05 m off, what is round it 1.21 m; was 19,19,20 now 84,90,97
+         SOMETHING REAL at eye 1 dot 299,200: 0.05 m off, what is round it 1.19 m; was 16,18,24 now 83,89,95
+ds9 158s REAL through the hole, after eight pictures, picture 4, from -5.96,2.25,3.90: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,187: 0.05 m off, what is round it 1.25 m; was 5,5,6 now 83,90,96
+         SOMETHING REAL at eye 1 dot 299,197: 0.05 m off, what is round it 1.21 m; was 19,19,20 now 84,90,97
+         SOMETHING REAL at eye 1 dot 299,200: 0.05 m off, what is round it 1.19 m; was 16,18,24 now 83,89,95
+ds9 158s REAL through the hole, first look from there, picture 5, from -4.56,2.25,6.20: 6 dots (as things were 5): 6 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,156: 0.05 m off, what is round it 2.47 m; was 18,21,36 now 87,93,100
+         SOMETHING REAL at eye 0 dot 200,172: 2.32 m off, what is round it 3.04 m; was 47,41,33 now 85,92,97
+         SOMETHING REAL at eye 0 dot 202,172: 2.99 m off, what is round it 3.03 m; was 35,34,30 now 85,92,98
+         SOMETHING REAL at eye 1 dot 200,172: 2.99 m off, what is round it 3.02 m; was 33,31,26 now 86,93,99
+         SOMETHING REAL at eye 1 dot 200,173: 2.81 m off, what is round it 3.01 m; was 28,26,21 now 82,89,92
+         SOMETHING REAL at eye 0 dot 201,174: 2.67 m off, what is round it 3.03 m; was 35,32,26 now 79,87,88
+ds9 158s REAL through the hole, after eight pictures, picture 5, from -4.56,2.25,6.20: 6 dots (as things were 5): 6 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,156: 0.05 m off, what is round it 2.47 m; was 18,21,36 now 87,93,100
+         SOMETHING REAL at eye 0 dot 200,172: 2.32 m off, what is round it 3.04 m; was 47,41,33 now 85,92,97
+         SOMETHING REAL at eye 0 dot 202,172: 2.99 m off, what is round it 3.03 m; was 35,34,30 now 85,92,98
+         SOMETHING REAL at eye 1 dot 200,172: 2.99 m off, what is round it 3.02 m; was 33,31,26 now 86,93,99
+         SOMETHING REAL at eye 1 dot 200,173: 2.81 m off, what is round it 3.01 m; was 28,26,21 now 82,89,92
+         SOMETHING REAL at eye 0 dot 201,174: 2.67 m off, what is round it 3.03 m; was 35,32,26 now 79,87,88
+ds9 158s REAL through the hole, once its pieces are looked at again, picture 1, from -4.56,2.25,6.20: 6 dots (as things were 5): 6 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,156: 0.05 m off, what is round it 2.47 m; was 18,21,36 now 87,93,100
+         SOMETHING REAL at eye 0 dot 200,172: 2.32 m off, what is round it 3.04 m; was 47,41,33 now 85,92,97
+         SOMETHING REAL at eye 0 dot 202,172: 2.99 m off, what is round it 3.03 m; was 35,34,30 now 85,92,98
+         SOMETHING REAL at eye 1 dot 200,172: 2.99 m off, what is round it 3.02 m; was 33,31,26 now 86,93,99
+         SOMETHING REAL at eye 1 dot 200,173: 2.81 m off, what is round it 3.01 m; was 28,26,21 now 82,89,92
+         SOMETHING REAL at eye 0 dot 201,174: 2.67 m off, what is round it 3.03 m; was 35,32,26 now 79,87,88
+ds9 158s REAL the wall mended, that very picture, picture 1, from -4.56,2.25,6.20: 6 dots (as things were 5): 6 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,156: 0.05 m off, what is round it 2.47 m; was 18,21,36 now 87,93,100
+         SOMETHING REAL at eye 0 dot 200,172: 2.32 m off, what is round it 3.04 m; was 47,41,33 now 85,91,97
+         SOMETHING REAL at eye 0 dot 202,172: 2.99 m off, what is round it 3.03 m; was 35,34,30 now 85,92,98
+         SOMETHING REAL at eye 1 dot 200,172: 2.99 m off, what is round it 3.02 m; was 33,31,26 now 86,93,99
+         SOMETHING REAL at eye 1 dot 200,173: 2.81 m off, what is round it 3.01 m; was 28,26,21 now 82,89,92
+         SOMETHING REAL at eye 0 dot 201,174: 2.67 m off, what is round it 3.03 m; was 35,32,26 now 79,87,88
+ds9 158s REAL the wall mended, a second after, picture 1, from -4.56,2.25,6.20: 6 dots (as things were 5): 6 REAL, 0 through a gap
+         SOMETHING REAL at eye 1 dot 299,156: 0.05 m off, what is round it 2.47 m; was 18,21,36 now 87,93,100
+         SOMETHING REAL at eye 0 dot 200,172: 2.32 m off, what is round it 3.04 m; was 47,41,33 now 85,91,97
+         SOMETHING REAL at eye 0 dot 202,172: 2.99 m off, what is round it 3.03 m; was 35,34,30 now 85,92,98
+         SOMETHING REAL at eye 1 dot 200,172: 2.99 m off, what is round it 3.02 m; was 33,31,26 now 86,93,99
+         SOMETHING REAL at eye 1 dot 200,173: 2.81 m off, what is round it 3.01 m; was 28,26,21 now 82,89,92
+         SOMETHING REAL at eye 0 dot 201,174: 2.67 m off, what is round it 3.03 m; was 35,32,26 now 79,87,88
+ds9 158s holes made 1, only a thud 0
+ds9 158s the wall coming down, that very picture: 6 pictures, 0 wrong (most dots 0; as things were most 0)
+ds9 158s the hole just made: 1 pictures, 0 wrong (most dots 0; as things were most 0)
+ds9 158s through the hole, first look from there: 5 pictures, 0 wrong (most dots 6; as things were most 5)
+ds9 158s through the hole, after eight pictures: 5 pictures, 0 wrong (most dots 6; as things were most 5)
+ds9 158s through the hole, once its pieces are looked at again: 1 pictures, 0 wrong (most dots 6; as things were most 5)
+ds9 158s the wall mended, that very picture: 1 pictures, 0 wrong (most dots 6; as things were most 5)
+ds9 158s the wall mended, a second after: 1 pictures, 0 wrong (most dots 6; as things were most 5)
+ds9 158s ALL: 20 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 35 real, 0 through a gap; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":140,"pieces":3291,"waiting":0}
+ds9 158s PROBLEMS 1 warning sharper: strips could not be checked
