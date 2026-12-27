@@ -1,6 +1,0 @@
-sg6 6s SAYS sharper: strips could not be checked
-sg6 116s in ready
-sg6 151s dots different from everything drawn: as this has it 0, as live has it 0; left out 44 and 35
-sg6 151s they're at eye 0: 0, eye 1: 0; across Infinity..-Infinity up Infinity..-Infinity
-sg6 151s picture rd_sg6.png
-sg6 151s PROBLEMS 1 warning sharper: strips could not be checked
