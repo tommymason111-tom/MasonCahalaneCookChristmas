@@ -1,0 +1,5 @@
+soloone1 11s sandybay SAYS sharper: strips could not be checked
+soloone1 131s sandybay in sandybay, headset, shadow 1024, door shed 1, thing a little snowman, neighbours 2, keeping true
+soloone1 244s sandybay STANDING was: usual 13.20, 1 in 20 21.60, over 13.9 41.5% of 1104, 257 draws; shadow 0.50 ms, 3 draws; each go 13.8 14.7 16.2 11.8 13.1 13.9 13.5 13.9 13.7 11.1 12.4 13.0
+soloone1 244s sandybay STANDING now: usual 13.00, 1 in 20 21.00, over 13.9 37.8% of 1120, 256 draws; shadow 0.50 ms, 3 draws; each go 13.4 12.8 12.3 13.2 12.5 11.8 13.7 14.1 12.7 14.8 11.6 12.8
+soloone1 244s sandybay STANDING now less was, go by go: middle -0.50; dearer in 4 of 12 (-3.9 -2.1 -1.9 -1.0 -0.8 -0.6 -0.4 -0.2 0.2 0.2 1.4 3.7)
