@@ -56,3 +56,47 @@ plq3s 230s now2 the shadow (shapes inside alone draws skips, all draws skips) th
 plq3s 230s now2 came in (s): details 0.2 | suits 9.4 | sugar 13.4 | mincepie 39.1 | end 63.4
 plq3s 230s now2 dearest: 23.7 to the neighbours #1 | 20.3 getting there #1 | 20.0 getting there #1 | 17.4 suit on #1 | 16.2 to the neighbours #1 | 13.6 to the neighbours #1 | 12.2 suit on #1 | 12.0 throw #1 | 12.0 to the neighbours #1 | 11.9 slap #1 | 11.4 pick up #1 | 10.8 getting there #1 | 10.2 to the neighbours #1 | 10.2 to the neighbours #1
 plq3s 230s now2 told: neighbour 1: nobody
+plq3s 297s before3 pics 1741  usual 11.9  pic 11.1  p95 19.9  p99 25.5  most 48.9  o5 100  o10 26  o20 4  sum5 396.1  gc 145.9  gcm 26.3 old files 34
+plq3s 297s before3 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     32.0 to the neighbours: 0 0 0 0 0 803 35 > 0 0 0 0 0 804 35 > 0 0 0 0 0 805 35
+     31.6 suit on: 0 0 0 0 0 1417 35 > 0 0 0 0 0 1418 35 > 0 0 0 0 0 1419 35
+     23.3 to the neighbours: 0 0 0 0 0 831 35 > 0 0 0 0 0 832 35 > 0 0 0 0 0 833 35
+     21.7 suit on: 0 0 0 0 0 1418 35 > 0 0 0 0 0 1419 35 > 0 0 0 0 0 1420 35
+     19.3 to the neighbours: 0 0 0 0 0 484 35 > 0 0 0 0 0 485 35 > 0 0 0 0 0 486 35
+     17.0 suit off: 0 0 0 0 0 1608 35 > 0 0 0 0 0 1609 35 > 0 0 0 0 0 1610 35
+     15.9 to the neighbours: 0 0 0 0 0 654 35 > 0 0 0 0 0 655 35 > 0 0 0 0 0 656 35
+     15.3 punch: 0 0 0 0 0 399 35 > 0 0 0 0 0 400 35 > 0 0 0 0 0 401 35
+     14.7 suit on: 0 0 0 0 0 1426 35 > 0 0 0 0 0 1427 35 > 0 0 0 0 0 1428 35
+     13.4 to the telly: 0 0 0 0 0 1736 35 > 0 0 0 0 0 1737 35 > 0 0 0 0 0 1738 35
+     13.1 suit on: 0 0 0 0 0 1421 35 > 0 0 0 0 0 1422 35 > 0 0 0 0 0 1423 35
+     11.7 to the lawn: 0 0 0 0 0 1416 35 > 0 0 0 0 0 1417 35 > 0 0 0 0 0 1418 35
+     11.6 to the neighbours: 0 0 0 0 0 811 35 > 0 0 0 0 0 812 35 > 0 0 0 0 0 813 35
+     11.6 to the neighbours: 0 0 0 0 0 760 35 > 0 0 0 0 0 761 35 > 0 0 0 0 0 762 35
+plq3s 297s before3 came in (s): details 0.2 | suits 9.5 | sugar 11.8 | mincepie 31.4 | end 48.9
+plq3s 297s before3 dearest: 32.0 to the neighbours #1 | 31.6 suit on #1 | 23.3 to the neighbours #1 | 21.7 suit on #1 | 19.3 to the neighbours #1 | 17.0 suit off #1 | 15.9 to the neighbours #1 | 15.3 punch #1 | 14.7 suit on #1 | 13.4 to the telly #1 | 13.1 suit on #1 | 11.7 to the lawn #1 | 11.6 to the neighbours #1 | 11.6 to the neighbours #1
+plq3s 297s before3 told: neighbour 1: nobody
+plq3s 298s getting there        before: 15.5/11.6    now: 19.4/20.3
+plq3s 298s pick up              before: 8.0/11.0    now: 5.5/11.4
+plq3s 298s carry                before: 6.5/11.2    now: 9.0/9.9
+plq3s 298s throw                before: 7.2/10.1    now: 5.6/12.0
+plq3s 298s punch                before: 16.4/15.3    now: 30.5/8.7
+plq3s 298s slap                 before: 7.6/11.3    now: 6.0/11.9
+plq3s 298s to the neighbours    before: 18.1/32.0    now: 25.3/23.7
+plq3s 298s neighbour punch      before: 3.9/11.2    now: 7.8/8.2
+plq3s 298s to the lawn          before: 10.3/11.7    now: 6.0/5.7
+plq3s 298s suit on              before: 28.2/31.6    now: 12.9/17.4
+plq3s 298s punch a bad guy      before: 9.7/8.4    now: 5.7/10.0
+plq3s 298s suit off             before: 10.8/17.0    now: 6.8/8.8
+plq3s 298s to the telly         before: 8.4/13.4    now: 14.2/9.0
+plq3s 298s telly off            before: 3.9/8.4    now: 5.0/5.5
+plq3s 298s telly on             before: 5.8/7.1    now: 4.5/5.6
+plq3s 298s end                  before: 4.1/0.0    now: 0.0/0.0
+plq3s 298s usual                before: 9.6/11.9 = 10.8    now: 9.1/10.6 = 9.9
+plq3s 298s p95                  before: 15.0/19.9 = 17.4    now: 14.9/16.9 = 15.9
+plq3s 298s p99                  before: 20.8/25.5 = 23.2    now: 19.3/22.2 = 20.8
+plq3s 298s o5                   before: 61.0/100.0 = 80.5    now: 87.0/99.0 = 93.0
+plq3s 298s o10                  before: 12.0/26.0 = 19.0    now: 18.0/18.0 = 18.0
+plq3s 298s o20                  before: 1.0/4.0 = 2.5    now: 2.0/3.0 = 2.5
+plq3s 298s sum5                 before: 210.0/396.1 = 303.1    now: 290.3/314.3 = 302.3
+plq3s 298s gc                   before: 118.6/145.9 = 132.3    now: 175.2/161.6 = 168.4
+plq3s 298s PROBLEMS 1 warning sharper: strips could not be checked
