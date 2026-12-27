@@ -6,3 +6,4 @@ G2x 59s new GARDEN 20 s, turning pictures 1090 usual 8.2 one in 20 14.6 one in 1
 G2x 99s new SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 2009 usual 9.1 one in 20 16.6 one in 100 21.7 worst 44 37 34 over 13.9 11.8% over 25 12 | gaps one in 100 49.3 worst 82
 G2x 124s old in 148 shaders, quality medium, headset true, version 2.128.0
 G2x 124s old opened after 24.2 s
+G2x 144s old FIRST 20 s, turning pictures 921 usual 9.8 one in 20 18.3 one in 100 26.0 worst 80 49 45 over 13.9 15.2% over 25 10 | gaps one in 100 56.3 worst 92
