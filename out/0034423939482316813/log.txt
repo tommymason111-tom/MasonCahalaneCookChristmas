@@ -104,3 +104,80 @@ ct12 278s new visit1 off
 ct12 278s new visit1 after the suits worn 312, on the chip 439, never filled 0; files let go of 47, 401 MB: all right
 ct12 287s new change to tewkes 8 s, tewkes
 ct12 287s new hands ok
+ct12 347s new visit2 turn 0 -3.7,-5.1
+ct12 351s new pic visit2_room0 near black 1.5% (first time 1.5%), purple 0.0%, bright 144
+ct12 351s new visit2 turn 1 -3.7,-5.1
+ct12 352s new pic visit2_room1 near black 3.7% (first time 3.7%), purple 0.0%, bright 177
+ct12 352s new visit2 turn 2 -3.7,-5.1
+ct12 353s SAYS extras wardrobe Error: the wood: not wanted now
+    at breath (http://localhost:39001/js/xmas/extras/wood_look.js?v=b3e0830511:18:118)
+    at async Wardrobe.shine (http://localhost:39001/js/xmas/extras/wardrobe.js?v=27a08644a9:77:209)
+    at async Wardrobe.load (http://localhost:39001/js/xmas/extras/wardrobe.js?v=27a08644a9:41:165)
+    at async Extras.load (http://localhost:39001/js/xmas/extras/extras.js?v=1c8ff802b4:36:201)
+ct12 354s new pic visit2_room2 near black 2.4% (first time 2.3%), purple 0.0%, bright 175
+ct12 354s new visit2 turn 3 -3.7,-5.1
+ct12 355s new pic visit2_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 174
+ct12 355s new visit2 garden 
+ct12 356s new pic visit2_garden near black 4.5% (first time 3.1%), purple 0.0%, bright 132
+ct12 356s new visit2 joan 
+ct12 357s new pic visit2_joan near black 0.0% (first time 0.0%), purple 0.0%, bright 199
+ct12 357s new visit2 michael 
+ct12 359s new pic visit2_michael near black 0.5% (first time 0.6%), purple 0.0%, bright 157
+ct12 359s new visit2 charli 
+ct12 360s new pic visit2_charli near black 7.3% (first time 0.4%), purple 0.0%, bright 94
+ct12 360s new visit 2 worn 316, on the chip 417, never filled 0; files let go of 55, 453 MB: all right
+ct12 360s new visit2 suits here
+ct12 360s new visit2 mighty 1 mighty true
+ct12 362s new pic visit2_suit_mighty_1 near black 7.9% (first time 0.5%), purple 0.0%, bright 108
+ct12 362s new visit2 tinsel 1 tinsel true
+ct12 364s new pic visit2_suit_tinsel_1 near black 8.1% (first time 0.5%), purple 0.0%, bright 103
+ct12 364s new visit2 snow 1 snow true
+ct12 365s new pic visit2_suit_snow_1 near black 4.4% (first time 0.5%), purple 0.0%, bright 105
+ct12 365s new visit2 sunny 1 sunny true
+ct12 367s new pic visit2_suit_sunny_1 near black 8.0% (first time 0.5%), purple 0.0%, bright 112
+ct12 368s new visit2 off 
+ct12 368s new visit2 after the suits worn 317, on the chip 428, never filled 0; files let go of 56, 467 MB: all right
+ct12 368s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 368s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 368s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 368s SAYS sharper: strips could not be checked
+ct12 368s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 377s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 378s SAYS things cars TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_5x5_KHR')
+    at sharper (http://localhost:39001/js/sharper.js?v=d72912d560:22:148)
+    at Module.sharpen (http://localhost:39001/js/things.js?v=a643d647a1:172:114)
+ct12 378s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 378s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:39001/__iwer.js:6192:57)
+ct12 378s SAYS graphics Error: not given back
+    at chipLost (http://localhost:39001/js/xmas/main.js?v=53bceb2900:1490:76)
+ct12 378s new lost FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_twice.js:27:64)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_twice.js:59:164)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad
+ct12 378s new hands FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_twice.js:27:64)
+    at hands (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_twice.js:37:162)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_twice.js:59:
+ct12 378s FAILED page.evaluate: ReferenceError: J is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:9)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ct12 378s PROBLEMS 14 warning extras wardrobe Error: the wood: not wanted now
+    at breath (http://localhost:39001/js/xmas/extras/wood_look.js?v=b3e0830511:18:118)
+    at async Wardrobe.shine (http://localhost:39001/js/xmas/extras/wardrobe.js?v=27a0
+   PAGEERR Cannot read properties of null (reading '0')
+   warning sharper: strips could not be checked
+   warning things cars TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_5x5_KHR')
+    at sharper (http://localhost:39001/js/sharper.js?v=d72912d560:22:148)
+    at Module.sharpen (http://localhost:39001/js/th
+   warning graphics Error: not given back
+    at chipLost (http://localhost:39001/js/xmas/main.js?v=53bceb2900:1490:76)
+   lost failed
+   hands failed
