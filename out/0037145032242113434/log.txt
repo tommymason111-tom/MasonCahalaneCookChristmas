@@ -1,0 +1,9 @@
+suitA 5s SAYS sharper: strips could not be checked
+suitA 13s old open 147 shaders, headset true
+suitA 26s new open 147 shaders, headset true
+suitA 124s == START old: usual 7.80 (thinking 2.90, drawing 4.90) one in 20 11.2 late 1.0% draws 335 triangles 1689k | new: usual 8.00 (thinking 3.00, drawing 5.00) one in 20 10.4 late 0.0% draws 267 triangles 1066k | new minus old, each round: -0.2 -0.4 0.9 -0.3 -0.6 0.1
+suitA 178s == GARDEN old: usual 7.80 (thinking 2.90, drawing 4.90) one in 20 11.8 late 1.3% draws 261 triangles 1234k | new: usual 8.50 (thinking 2.90, drawing 5.60) one in 20 11.9 late 1.5% draws 221 triangles 947k | new minus old, each round: 0.1 -0.6 0.4 0.8 1.2 -0.4
+suitA 187s old suit on mighty, bad 7
+suitA 196s new suit on mighty, bad 7
+suitA 250s == SUIT old: usual 8.80 (thinking 3.60, drawing 5.20) one in 20 13.4 late 4.3% draws 280 triangles 1379k | new: usual 8.30 (thinking 3.20, drawing 5.10) one in 20 12.2 late 0.7% draws 242 triangles 1112k | new minus old, each round: -1.0 -1.9 0.3 -0.9 -0.3 0.5
+suitA 251s PROBLEMS 1 warning sharper: strips could not be checked
