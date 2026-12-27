@@ -1,9 +1,11 @@
 // WHERE EVERYTHING IS, THE SAME SUMS WITH LESS GOING BACK AND FORTH. Every picture three.js goes round the three thousand things in the house, and for each of them asks one thing to work out where it is on what it's
 // hung from, another to work out where that puts it in the house, and then each thing hung on it to do the same. This does the lot in the one place, straight from number to number: the very same sums in the very same
-// order, so the very same answers, in about two thirds of the time. (Anything that has its own way of doing it (a person, a camera, a skin) still does it its own way: it's asked just as it was)
+// order, so the very same answers, with fewer steps. (Anything that has its own way of doing it (a person, a camera, a skin) still does it its own way: it's asked just as it was)
 //   ON.on = false     three.js's own again (for the tests)
 import * as THREE from 'three';
-const O = THREE.Object3D.prototype, was = O.updateMatrixWorld, own = O.updateMatrix; export const ON = { on: true };
+const O = THREE.Object3D.prototype, was = O.updateMatrixWorld, own = O.updateMatrix; let quick = true;
+// (off: three.js's own is put right back, not gone through from here, or the old way would come out dearer than it was)
+export const ON = { get on() { return quick; }, set on(v) { quick = !!v; if (O.updateMatrixWorld === was || O.updateMatrixWorld === put) O.updateMatrixWorld = quick ? put : was; } };
 
 // (where it is, how it's turned and how big: Matrix4.compose)
 function made(o) {
@@ -18,7 +20,6 @@ function hung(A, B, T) {
   x = b[12]; y = b[13]; z = b[14]; t[12] = a0 * x + a4 * y + a8 * z + a[12]; t[13] = a1 * x + a5 * y + a9 * z + a[13]; t[14] = a2 * x + a6 * y + a10 * z + a[14]; t[15] = 1;
 }
 function put(force) {
-  if (!ON.on) return was.call(this, force);
   if (this.matrixAutoUpdate) { if (this.updateMatrix === own) { made(this); this.matrixWorldNeedsUpdate = true; } else this.updateMatrix(); }
   if (this.matrixWorldNeedsUpdate || force) {
     if (this.matrixWorldAutoUpdate === true) { const P = this.parent; if (P === null) this.matrixWorld.copy(this.matrix); else hung(P.matrixWorld, this.matrix, this.matrixWorld); }
