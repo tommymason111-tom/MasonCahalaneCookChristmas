@@ -16,7 +16,7 @@ import * as things from '../things.js';
 import { sameFor } from '../perf.js';
 import { part } from '../geo.js';
 import { Lot } from './lot.js';
-import { busyHands } from './atit.js'; import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
 import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
@@ -512,9 +512,9 @@ function reflections(D) {
     // all at once: one glass, then the next, once everything else is in, so what they show is the finished room)
     // (and for a headset they're drawn behind the hallway, before the door opens: main.js, rehearse. Each is the whole house once more)
     // (its shadows are the ones the last picture had, a sixtieth of a second old. Everything that casts one was being drawn all over again for each bit, near enough a third of what it took)
-    // (while you're playing, a sixteenth of one at a time: the same picture but for a dot or two, and only what's in that bit of it is drawn for it. And never while you're picking somebody up or throwing them: atit.js)
+    // (while you're playing, a sixteenth of one at a time: the same picture but for a dot or two, and only what's in that bit of it is drawn for it.)
     const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, q = 0, wait = 30;
-      const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0 || busyHands()) return; go(true); }), go = (bit = false) => { const cam = cc.children[f], N = 16, x = q % 4 * N, y = (q >> 2) * N, last = !bit || q === 15; let left = false; D.mirror = rt; wait = 1; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
+      const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(true); }), go = (bit = false) => { const cam = cc.children[f], N = 16, x = q % 4 * N, y = (q >> 2) * N, last = !bit || q === 15; let left = false; D.mirror = rt; wait = 1; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
         const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
         r.xr.enabled = false; if (f < 5 || !last) rt.texture.generateMipmaps = false; if (bit) { cam.setViewOffset(64, 64, x, y, N, N); rt.viewport.set(x, 64 - N - y, N, N); rt.scissor.copy(rt.viewport); rt.scissorTest = true; } const sm = r.shadowMap, cast = sm.render; if (bit && D.room.sun && D.room.sun.shadow && D.room.sun.shadow.map) sm.render = () => {}; r.setRenderTarget(rt, f, 0); const mw = D.scene.matrixWorldAutoUpdate; D.scene.matrixWorldAutoUpdate = false; try { r.render(D.scene, cam); } finally { sm.render = cast; D.scene.matrixWorldAutoUpdate = mw; }      // (where everything is was worked out for the picture you've just had: not again for this)
         rt.texture.generateMipmaps = gm; if (bit) { cam.clearViewOffset(); rt.viewport.set(0, 0, 64, 64); rt.scissor.set(0, 0, 64, 64); rt.scissorTest = false; }

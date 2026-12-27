@@ -42,7 +42,7 @@ import { sharpenTeddy, forgetTeddy } from './teddybody.js';
 import { snapsAhead } from './gestures.js'; import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Under } from './under.js'; import { Ice } from './ice.js'; import * as roundroom from '../roundroom.js'; import { dressPanes } from '../panes.js'; import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { FoodFight } from './foodfight.js';      // (throw a few too many bits of food and three or four of them throw it back)
-import { sweep } from '../sweep.js'; import { busyHands, watch as watchHands } from './atit.js';      // (nothing's got ready behind you while you're throwing somebody)
+import { sweep } from '../sweep.js';
 import { updateWind } from '../wind.js';
 import { Tipsy } from './tipsy.js';      // (a few beers. Before anything's drawn: it puts one number in the shaders)
 import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft shading in the corners, the glow on the lights, the grade; richer materials)
@@ -218,11 +218,11 @@ let ownMs = 8, gapMs = 14, gapNow = 14, tickAt = 0; const oneMs = () => 1000 / (
 let inSince = 0; const hushed = () => !!inSince && performance.now() - inSince < 5000;
 // (AND NOTHING WHILE YOU'RE TURNING ROUND: that's when a late picture shows, black down the side you're turning to. seventy degrees a second and up, and a sixth of a second after. Not for ever, or somebody who never stops looking about would never have any of it ready: a second and a bit)
 let spin = 0; const lookWas = { x: 0, y: 0, z: 0 }, turning = () => spin > 1.2, looked = (dt) => { const f = window.XM && XM.player && XM.player.fwd; if (!f) return; const d = Math.min(1, f.x * lookWas.x + f.y * lookWas.y + f.z * lookWas.z); lookWas.x = f.x; lookWas.y = f.y; lookWas.z = f.z; spin = Math.max(Math.min(4, Math.acos(Math.max(-1, d)) / Math.max(0.004, dt)), spin * Math.exp(-dt * 7)); };
-const PHONE = quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent), easy = async () => { await nextFrame(); if (hurry()) return; const xr = renderer.xr.isPresenting; if (xr && hushed()) for (let i = 0; i < 3 && !hurry(); i++) await nextFrame(); const t = performance.now(); for (let i = 0; !hurry() && (busyHands() || (late() && i < (xr ? 20 : PHONE ? 4 : 0)) || (xr && turning() && performance.now() - t < 1300)); i++) await nextFrame(); };      // (busyHands: nor while you're picking somebody up, throwing them or hitting them, on a phone as well: atit.js. late: what's got ready on the side waits while the pictures are behind)
-const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && (hushed() || busyHands())) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
-whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs, { on: () => renderer.xr.isPresenting && !hurry(), ok: () => !hushed() && !late() && !turning() && !busyHands(), asked: () => !!(XM.game.hero && XM.game.hero.wanted()) });      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
+const PHONE = quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent), easy = async () => { await nextFrame(); if (renderer.xr.isPresenting && !hurry()) { if (hushed()) for (let i = 0; i < 3 && !hurry(); i++) await nextFrame(); const t = performance.now(); for (let i = 0; !hurry() && ((late() && i < 20) || (turning() && performance.now() - t < 1300)); i++) await nextFrame(); } else if (PHONE && !hurry()) for (let i = 0; i < 4 && late(); i++) await nextFrame(); };      // (a phone too: what's got ready on the side waits while the pictures are behind)
+const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && hushed()) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
+whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs, { on: () => renderer.xr.isPresenting && !hurry(), ok: () => !hushed() && !late() && !turning(), asked: () => !!(XM.game.hero && XM.game.hero.wanted()) });      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 // (a phone: what's kept for next time goes in one at a time as well: a few a second while the menu's up; once you're in, not for five seconds, then one every half a second, never in a picture that's late. Each used to go the moment it was ready, and that was mostly just after you'd come in)
-if (PHONE) { let last = 0; piccache.quietNow(() => { if (document.hidden) return 'all'; const t = performance.now(); if (inSince && (hushed() || late() || busyHands() || t - last < 450)) return false; last = t; return true; }, 120); }
+if (PHONE) { let last = 0; piccache.quietNow(() => { if (document.hidden) return 'all'; const t = performance.now(); if (inSince && (hushed() || late() || t - last < 450)) return false; last = t; return true; }, 120); }
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : renderer.xr.isPresenting && !APP.busy && window.XM && XM.allIn ? itsTurn() : easy());      // (covered: the hallway, the menu or the loading screen's in front of it all)
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -1085,7 +1085,7 @@ function frame(simDt) {
   physics.step(dt, xr && player.hands.some(h => h.heldPart));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
   keepInside();
   if (room.nav) room.nav.spent = 0;
-  updateCast(dt); watchHands(everyone(), player, loose);
+  updateCast(dt);
   if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc(); if (!dreaming && room.park && G.time > dreamT && SEL.mode === 'roam' && !(room.indoors && room.indoors(player.head.x, player.head.z))) wakeDream();      // (straight out of the door, with the family still arriving: it's ready by the time you're over the road)
   if (life) life.update(dt);
   if (loose) loose.update(dt);
