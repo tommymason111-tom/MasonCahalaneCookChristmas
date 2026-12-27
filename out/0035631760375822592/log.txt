@@ -1,0 +1,91 @@
+ts2 4s SAYS sharper: strips could not be checked
+ts2 51s in {"walls":534,"near":48,"from":81,"asked":158,"hid":116,"ready":true} home undefined
+ts2 51s headset true
+ts2 51s walls ready to smash true after 0 ms (no suit needed: the wall's punched directly)
+ts2 51s walls he could smash 18
+ts2 72s WHOSE, through the hole, after eight pictures, from 11.55,1.60,-9.42: THROUGH A SOLID WALL: 1 dots of tewkes hall (8364 corners) [offset none, side 0]: the nearest of it is 8.27 m off, what is round it 1.77 m, the chip says 0.05
+ts2 90s WHOSE, through the hole, after eight pictures, from 2.68,1.60,-16.26: THROUGH A SOLID WALL: 2 dots of stood (2399 corners) [offset none, side 2]: the nearest of it is 16.70 m off, what is round it 1.32 m, the chip says 0.05
+ts2 100s WHOSE, through the hole, first look from there, from 2.88,1.60,-19.66: THROUGH A SOLID WALL: 5 dots of mover-batch (71664 corners) number 5 [offset none, side 0]: the nearest of it is 6.86 m off, what is round it 2.80 m, the chip says 0.05
+ts2 103s WRONG through the hole, first look from there, picture 8: 5 dots (as things were: 0; the next picture of it: 5) from 2.88,1.60,-19.66: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 0 dot 275,151: was 133,124,109
+         ON THE GLASS at eye 0 dot 276,155: was 133,124,109
+         ON THE GLASS at eye 0 dot 277,159: was 133,124,109
+         ON THE GLASS at eye 0 dot 278,163: was 133,124,109
+         ON THE GLASS at eye 0 dot 279,167: was 133,124,109
+         pinprick eye 0 dot 275,151 was 133,124,109 now 80,67,48: no name -0.78,1.26,-17.48 then no name -4.34,0.92,-15.38
+         pinprick eye 0 dot 276,155 was 133,124,109 now 85,71,51: no name -0.77,1.35,-17.48 then no name -4.34,1.11,-15.38
+         pinprick eye 0 dot 277,159 was 133,124,109 now 84,72,51: no name -0.77,1.44,-17.48 then no name -4.33,1.29,-15.38
+         pinprick eye 0 dot 278,163 was 133,124,109 now 90,76,54: no name -0.77,1.54,-17.48 then no name -4.33,1.48,-15.38
+         pinprick eye 0 dot 279,167 was 133,124,109 now 62,51,36: no name -0.77,1.63,-17.48 then no name -4.33,1.65,-15.38
+       5 dots, 70 things with some left out
+         5 dots: mover-batch (Mesh, 71664 corners, MeshLambertMaterial own shader)
+ts2 145s WHOSE, through the hole, after eight pictures, from 2.88,1.60,-19.66: THROUGH A SOLID WALL: 5 dots of mover-batch (71664 corners) number 5 [offset none, side 0]: the nearest of it is 6.86 m off, what is round it 2.80 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of stood (10581 corners) [offset none, side 2]: the nearest of it is 5.66 m off, what is round it 2.85 m, the chip says 0.05
+ts2 145s WRONG through the hole, after eight pictures, picture 8: 6 dots (as things were: 0; the next picture of it: 6) from 2.88,1.60,-19.66: BY HOW FAR OFF: 0 REAL, 0 through a gap, 6 on the glass; 0 REALLY MISSING, 6 pinpricks; by the dots round them 0 MISSING, 6 specks gone, 0 unsure
+         ON THE GLASS at eye 0 dot 275,144: was 2,1,0
+         ON THE GLASS at eye 0 dot 275,151: was 133,124,109
+         ON THE GLASS at eye 0 dot 276,155: was 133,124,109
+         ON THE GLASS at eye 0 dot 277,159: was 133,124,109
+         ON THE GLASS at eye 0 dot 278,163: was 133,124,109
+         ON THE GLASS at eye 0 dot 279,167: was 133,124,109
+         pinprick eye 0 dot 275,144 was 2,1,0 now 112,97,70: no name -0.83,1.08,-17.48 then no name -4.44,0.59,-15.38
+         pinprick eye 0 dot 275,151 was 133,124,109 now 80,67,48: no name -0.78,1.26,-17.48 then no name -4.34,0.92,-15.38
+         pinprick eye 0 dot 276,155 was 133,124,109 now 85,71,51: no name -0.77,1.35,-17.48 then no name -4.34,1.11,-15.38
+         pinprick eye 0 dot 277,159 was 133,124,109 now 84,72,51: no name -0.77,1.44,-17.48 then no name -4.33,1.29,-15.38
+         pinprick eye 0 dot 278,163 was 133,124,109 now 90,76,54: no name -0.77,1.54,-17.48 then no name -4.33,1.48,-15.38
+       right again by the next picture
+ts2 161s WHOSE, through the hole, first look from there, from 2.28,1.60,-18.56: THROUGH A SOLID WALL: 10 dots of tewkes util (9972 corners) [offset none, side 0]: the nearest of it is 6.84 m off, what is round it 0.81 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of tewkes study (11496 corners) [offset none, side 0]: the nearest of it is 9.52 m off, what is round it 0.88 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of stood (10356 corners) [offset none, side 2]: the nearest of it is 11.78 m off, what is round it 0.82 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of stood (2154 corners) [offset none, side 2]: the nearest of it is 15.36 m off, what is round it 1.14 m, the chip says 0.05
+ts2 170s WHOSE, through the hole, first look from there, from 3.68,1.60,-20.86: THROUGH A SOLID WALL: 1 dots of stood (3874 corners) [offset none, side 2]: the nearest of it is 22.60 m off, what is round it 5.67 m, the chip says 0.05
+ts2 186s WHOSE, the wall coming down, that very picture, from 1.68,1.60,-13.28: THROUGH A SOLID WALL: 9 dots of stood (5483 corners) [offset none, side 2]: the nearest of it is 28.22 m off, what is round it 2.62 m, the chip says 0.05
+ts2 186s WRONG the wall coming down, that very picture, picture 7: 9 dots (as things were: 0; the next picture of it: 6799) from 1.68,1.60,-13.28: BY HOW FAR OFF: 0 REAL, 0 through a gap, 9 on the glass; 0 REALLY MISSING, 9 pinpricks; by the dots round them 0 MISSING, 9 specks gone, 0 unsure
+         ON THE GLASS at eye 0 dot 0,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 1,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 2,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 3,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 4,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 5,169: was 12,12,12
+         pinprick eye 0 dot 0,169 was 12,12,12 now 152,142,124: tewkes nan 3.50,1.66,-10.83 then mover-batch batch 4.13,1.67,-9.97
+         pinprick eye 0 dot 1,169 was 12,12,12 now 144,144,139: mover-batch batch 4.13,1.68,-9.95 then mover-batch batch 4.15,1.68,-9.92
+         pinprick eye 0 dot 2,169 was 12,12,12 now 145,146,141: mover-batch batch 4.13,1.68,-9.92 then mover-batch batch 4.15,1.68,-9.89
+         pinprick eye 0 dot 3,169 was 12,12,12 now 146,146,141: mover-batch batch 4.13,1.68,-9.90 then mover-batch batch 4.14,1.68,-9.88
+         pinprick eye 0 dot 4,169 was 12,12,12 now 144,130,109: tewkes nan 3.47,1.66,-10.80 then tewkes nan 4.80,1.70,-8.92
+       right again by the next picture
+ts2 188s WRONG the wall coming down, that very picture, picture 8: 9 dots (as things were: 0; the next picture of it: 9) from 1.68,1.60,-13.28: BY HOW FAR OFF: 0 REAL, 0 through a gap, 9 on the glass; 0 REALLY MISSING, 9 pinpricks; by the dots round them 0 MISSING, 9 specks gone, 0 unsure
+         ON THE GLASS at eye 0 dot 0,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 1,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 2,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 3,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 4,169: was 12,12,12
+         ON THE GLASS at eye 0 dot 5,169: was 12,12,12
+         pinprick eye 0 dot 0,169 was 12,12,12 now 152,142,124: tewkes nan 3.50,1.66,-10.83 then mover-batch batch 4.13,1.67,-9.97
+         pinprick eye 0 dot 1,169 was 12,12,12 now 144,144,139: mover-batch batch 4.13,1.68,-9.95 then mover-batch batch 4.15,1.68,-9.92
+         pinprick eye 0 dot 2,169 was 12,12,12 now 145,146,141: mover-batch batch 4.13,1.68,-9.92 then mover-batch batch 4.15,1.68,-9.89
+         pinprick eye 0 dot 3,169 was 12,12,12 now 146,146,141: mover-batch batch 4.13,1.68,-9.90 then mover-batch batch 4.14,1.68,-9.88
+         pinprick eye 0 dot 4,169 was 12,12,12 now 144,130,109: tewkes nan 3.47,1.66,-10.80 then tewkes nan 4.80,1.70,-8.92
+       right again by the next picture
+ts2 199s WHOSE, through the hole, first look from there, from 1.38,1.60,-12.28: THROUGH A SOLID WALL: 6 dots of tewkes study (11496 corners) [offset none, side 0]: the nearest of it is 6.45 m off, what is round it 1.29 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of stood (10356 corners) [offset none, side 2]: the nearest of it is 12.84 m off, what is round it 1.18 m, the chip says 0.05
+ts2 207s WHOSE, through the hole, after eight pictures, from 1.38,1.60,-12.28: THROUGH A SOLID WALL: 6 dots of tewkes study (11496 corners) [offset none, side 0]: the nearest of it is 6.45 m off, what is round it 1.29 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of stood (10356 corners) [offset none, side 2]: the nearest of it is 12.84 m off, what is round it 1.18 m, the chip says 0.05
+         THROUGH A SOLID WALL: 2 dots of stood (15165 corners) [offset none, side 2]: the nearest of it is 9.24 m off, what is round it 3.10 m, the chip says 0.05
+ts2 222s WHOSE, through the hole, first look from there, from 0.08,1.60,-14.28: THROUGH A SOLID WALL: 1 dots of tewkes study (11496 corners) [offset none, side 0]: the nearest of it is 6.63 m off, what is round it 2.34 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of stood (26237 corners) [offset none, side 2]: the nearest of it is 5.66 m off, what is round it 2.37 m, the chip says 0.05
+         THROUGH A SOLID WALL: 1 dots of mover-batch (15906 corners) number 9 [offset none, side 2]: the nearest of it is 4.68 m off, what is round it 2.34 m, the chip says 0.05
+ts2 236s WHOSE, through the hole, first look from there, from 2.38,1.60,-7.68: THROUGH A SOLID WALL: 1 dots of tewkes dining (15054 corners) [offset none, side 0]: the nearest of it is 4.68 m off, what is round it 1.34 m, the chip says 0.05
+ts2 242s holes made 3, only a thud 0
+ts2 242s the wall coming down, that very picture: 12 pictures, 6 wrong (most dots 9; as things were most 0)
+ts2 242s the hole just made: 3 pictures, 1 wrong (most dots 9; as things were most 0)
+ts2 242s through the hole, first look from there: 15 pictures, 1 wrong (most dots 13; as things were most 11)
+ts2 242s through the hole, after eight pictures: 15 pictures, 1 wrong (most dots 13; as things were most 11)
+ts2 242s through the hole, once its pieces are looked at again: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+ts2 242s the wall mended, that very picture: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+ts2 242s the wall mended, a second after: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+ts2 242s ALL: 54 pictures looked at, 9 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 0 real, 0 through a gap, 135 on the glass (of those asked whose they are: 135 were showing THROUGH A SOLID WALL, 0 PUT TOO NEAR BY THE CHIP, 0 are REALLY THERE; 11 pictures had some); by the dots round them: 0 missing, 29 specks gone, 0 unsure; {"made":161,"pieces":3365,"waiting":0}
+ts2 242s picture rd_ts2_0.png through the hole, after eight pictures 3 
+      1 dots; drawn again with everything 0 different
+      IT IS tewkes hall (Mesh, 8364 corners, MeshLambertMaterial own shader), 1 dots; see-through false, side 0, drawn 0
+         dot 0,173 eye 1: at 1.30,2.10,-1.30, 13.11 m off; the triangle 1.30,2.05,-1.05 | 1.30,2.05,-2.33 | 1.30,2.40,-2.33
+ts2 242s PROBLEMS 1 warning sharper: strips could not be checked
