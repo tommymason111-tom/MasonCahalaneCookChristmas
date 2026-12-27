@@ -1,1 +1,16 @@
 hq2 6s SAYS sharper: strips could not be checked
+hq2 113s in {"walls":621,"near":48,"from":36,"asked":114,"hid":59,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hq2 219s lounge from 6.45,1.62,0.15 facing 0.20: 9 dots wrong (0 by themselves; by the dots round them 0 MISSING, 9 specks gone, 0 unsure), 46 things left out; with all of them put back 9
+hq2 219s corridor from 0.20,1.62,1.40 facing 0.20: 92 dots wrong (0 by themselves; by the dots round them 0 MISSING, 92 specks gone, 0 unsure), 54 things left out; with all of them put back 0
+      26 dots: signs (Mesh, 6 corners, MeshLambertMaterial) not hidden when asked again
+      52 dots: signs (Mesh, 18 corners, MeshLambertMaterial) not hidden when asked again
+      14 dots: signs (Mesh, 6 corners, MeshLambertMaterial) not hidden when asked again
+hq2 219s corridor from 0.20,1.62,1.40 facing 5.70: 111 dots wrong (0 by themselves; by the dots round them 0 MISSING, 111 specks gone, 0 unsure), 74 things left out; with all of them put back 0
+      31 dots: signs (Mesh, 6 corners, MeshLambertMaterial) not hidden when asked again
+      61 dots: signs (Mesh, 18 corners, MeshLambertMaterial) not hidden when asked again
+      19 dots: signs (Mesh, 6 corners, MeshLambertMaterial) 
+hq2 219s dots that differ at all, in 12 ways: 0 missing, 235 specks gone, 0 unsure
+hq2 219s looked 48 of 48 ways, 3 with something wrong, 0 came out blank
+hq2 219s    4 times: signs (Mesh, 6 corners, MeshLambertMaterial)
+hq2 219s    2 times: signs (Mesh, 18 corners, MeshLambertMaterial)
+hq2 219s PROBLEMS 1 warning sharper: strips could not be checked
