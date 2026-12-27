@@ -1,2 +1,49 @@
 dw1sandybay 4s SAYS sharper: strips could not be checked
 dw1sandybay 120s in sandybay, the shadow 1024
+dw1sandybay 215s door shed 1; cupboard the sideboard; thing a little snowman; food undefined
+dw1sandybay 215s a door opened: was biggest 132 draws 560k triangles, 3.0 ms; usual 7 draws; the house again 9 in 235 || now biggest 32 draws 123k triangles, 1.4 ms; usual 5 draws; the house again 0, the loose lot 8 in 231
+dw1sandybay 215s shut again: was biggest 132 draws 560k triangles, 1.7 ms; usual 7 draws; the house again 8 in 222 || now biggest 124 draws 535k triangles, 3.0 ms; usual 5 draws; the house again 1, the loose lot 9 in 227
+dw1sandybay 215s a cupboard: was biggest 131 draws 559k triangles, 1.5 ms; usual 6 draws; the house again 5 in 240 || now biggest 124 draws 535k triangles, 1.9 ms; usual 5 draws; the house again 1, the loose lot 5 in 238
+dw1sandybay 215s a cupboard shut: was biggest 131 draws 559k triangles, 1.8 ms; usual 5 draws; the house again 5 in 219 || now biggest 127 draws 559k triangles, 1.7 ms; usual 5 draws; the house again 2, the loose lot 6 in 243
+dw1sandybay 215s picked up: was biggest 5 draws 9k triangles, 4.4 ms; usual 5 draws; the house again 0 in 245 || now biggest 31 draws 122k triangles, 1.8 ms; usual 5 draws; the house again 0, the loose lot 1 in 253
+dw1sandybay 215s thrown: was biggest 5 draws 9k triangles, 1.2 ms; usual 5 draws; the house again 0 in 253 || now biggest 5 draws 9k triangles, 1.0 ms; usual 5 draws; the house again 0, the loose lot 0 in 243
+dw1sandybay 215s food thrown: was biggest 121 draws 525k triangles, 1.7 ms; usual 5 draws; the house again 1 in 244 || now biggest 35 draws 122k triangles, 1.8 ms; usual 5 draws; the house again 0, the loose lot 4 in 249
+dw1sandybay 215s nothing at all: was biggest 5 draws 9k triangles, 1.5 ms; usual 5 draws; the house again 0 in 247 || now biggest 5 draws 9k triangles, 3.0 ms; usual 5 draws; the house again 0, the loose lot 0 in 256
+dw1sandybay 215s    loose: gone signs 0.0k >moving; new 
+dw1sandybay 215s    loose: gone mover-batch [batch] 1.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new mover-batch [batch] 1.3k
+dw1sandybay 215s    loose: gone ; new no name (things, 1094 corners) 0.7k, signs 0.0k
+dw1sandybay 215s    loose: gone no name (things, 1094 corners) 0.7k >moving, signs 0.0k >moving; new 
+dw1sandybay 215s    loose: gone mover-batch [batch] 1.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new mover-batch [batch] 1.3k
+dw1sandybay 215s    loose: gone ; new signs 0.0k
+dw1sandybay 215s    HOUSE: gone ; new extra Tommy's headset 6.7k
+dw1sandybay 215s    loose: gone door-batch [batch] 2.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new door-batch [batch] 2.3k
+dw1sandybay 215s    HOUSE: gone ; new headset controllers 1.4k, headset controllers 1.4k
+dw1sandybay 215s    loose: gone door-batch [batch] 2.3k >moving; new 
+dw1sandybay 215s    HOUSE: gone ; new scooter 12.7k, scooter 5.8k
+dw1sandybay 215s    loose: gone ; new door-batch [batch] 2.3k
+dw1sandybay 215s    HOUSE: gone ; new scooter [lots] 1.5k
+dw1sandybay 215s    loose: gone no name (MeshPhongMaterial, 4128 corners) 1.4k >moving, no name (MeshPhongMaterial, 2100 corners) 0.7k >moving, no name (MeshPhongMaterial, 266 corners) 0.5k >moving; new 
+dw1sandybay 215s    loose: gone signs 0.0k >moving; new 
+dw1sandybay 215s    loose: gone mover-batch [batch] 1.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new mover-batch [batch] 1.3k
+dw1sandybay 215s    loose: gone ; new no name (things, 1094 corners) 0.7k, signs 0.0k
+dw1sandybay 215s    loose: gone no name (things, 1094 corners) 0.7k >moving, signs 0.0k >moving; new 
+dw1sandybay 215s    loose: gone mover-batch [batch] 1.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new mover-batch [batch] 1.3k
+dw1sandybay 215s    loose: gone ; new signs 0.0k
+dw1sandybay 215s    loose: gone door-batch [batch] 2.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new door-batch [batch] 2.3k
+dw1sandybay 215s    loose: gone door-batch [batch] 2.3k >moving; new 
+dw1sandybay 215s    loose: gone ; new door-batch [batch] 2.3k
+dw1sandybay 215s    loose: gone ; new extra The Tuesday Team comic 0.0k
+dw1sandybay 215s    loose: gone ; new extra Captain Leftovers comic 0.0k
+dw1sandybay 215s    loose: gone ; new extra The Night Bin Man comic 0.0k
+dw1sandybay 215s    loose: gone ; new extra Half Past Nine comic 0.0k
+dw1sandybay 215s IN THE LOOSE LOT: park: streams < park 0.1k | park: sea < park 0.0k | park: trees < park 1.0k | park: trees, far < park 0.0k | park: the far shore < park 0.1k | park: the estuary < park 0.1k | park: street names < park 0.2k | park: numbers < park 0.0k | park: gates, from afar < park: the gates < park 1.9k | park: the park's gates, from afar < park: the park's gates < park 1.7k | no name (MeshLambertMaterial, 4 corners) 0.0k | no name (MeshLambertMaterial, 4 corners) 0.0k | no name (MeshLambertMaterial, 4 corners) 0.0k | door-batch [batch] 3.9k | door-batch [batch] 0.6k | door-batch [batch] 22.4k | door-batch [batch] 2.1k | loose-batch [batch] 3.4k | loose-batch [batch] 0.1k | mover-batch [batch] 1.3k | car ecosport [lots] 2.4k | car juke [lots] 2.5k | extra wrapping paper 0.1k | extra wrapping paper 0.9k | loose-batch [batch] 16.7k | extra Phone 1.7k | extra The Tuesday Team comic 0.0k | extra Captain Leftovers comic 0.0k | extra The Night Bin Man comic 0.0k | extra Half Past Nine comic 0.0k
+dw1sandybay 215s MOVING: signs 0.0k | no name (MeshLambertMaterial, 108 corners) 0.0k | no name (MeshLambertMaterial, 36 corners) 0.0k | windy indoor all 8.1k | door-batch [batch] 2.3k | windy stood 7.7k | teddy < teddy [a person] 25.0k | no name (MeshPhongMaterial, 4128 corners) 1.4k | no name (MeshPhongMaterial, 2100 corners) 0.7k | no name (MeshPhongMaterial, 266 corners) 0.5k
+dw1sandybay 215s DOT BY DOT: 16 looks, 48 dots differ [0 0 0 0 0 0 0 0 48(48 between two of the new)(from all of it drawn afresh: new 0, old 48, in 831,512,839,520) 0 0 0 0 0 0 0], of 128706 with something in them each; in the house 94, loose 30, moving 10
+dw1sandybay 215s lost false shader faults none seen
+dw1sandybay 215s PROBLEMS 1 warning sharper: strips could not be checked
