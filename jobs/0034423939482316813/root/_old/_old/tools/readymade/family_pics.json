@@ -1,0 +1,15 @@
+{
+ "what": "everybody's pictures for the headset",
+ "make": "tools/maketex.mjs",
+ "files": [
+  "assets/family/astc",
+  "assets/folk/astc"
+ ],
+ "from": [
+  "tools/maketex.mjs",
+  "tools/maketex.py",
+  "assets/family/*.glb",
+  "assets/folk/*.glb"
+ ],
+ "since": "b5c8f19d9"
+}
