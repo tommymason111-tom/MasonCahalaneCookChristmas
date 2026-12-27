@@ -8,3 +8,5 @@ G2y 153s new in 149 shaders, quality medium, headset true, version 2.129.0
 G2y 153s new opened after 31.4 s
 G2y 173s new FIRST 20 s, turning pictures 663 usual 14.9 one in 20 28.1 one in 100 39.2 worst 62 59 47 over 13.9 60.8% over 25 52 | gaps one in 100 73.2 worst 93
 G2y 193s new GARDEN 20 s, turning pictures 835 usual 10.3 one in 20 18.4 one in 100 25.7 worst 54 54 36 over 13.9 18.6% over 25 10 | gaps one in 100 54.8 worst 70
+G2y 233s new SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 0 pictures 1835 usual 9.4 one in 20 16.2 one in 100 19.6 worst 26 25 25 over 13.9 12.8% over 25 4 | gaps one in 100 47.8 worst 105
+G2y 234s PROBLEMS 1 warning sharper: strips could not be checked
