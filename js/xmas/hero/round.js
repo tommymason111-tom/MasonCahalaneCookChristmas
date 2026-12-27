@@ -60,11 +60,11 @@ export class Round {
       const s = Math.ceil(this.left); if (s !== this.sec) { this.sec = s; this.v++; if (MARKS[s]) this.tell(MARKS[s]); if (s > 0 && s <= LAST) { snd('tick', s < 4 ? 1.5 : 1); H.buzz(H.hands[0], s < 4 ? 0.35 : 0.18, 25); } } if (this.left <= 0) this.finish(); }
     this.show(); }
   go(again = false) {
-    const H = this.H, R = H.raid, c = H.card, w = H.g.wrist, u = H.o.hud; this.fresh('run'); this.sec = SECS; this.in = null; if (R.spent) R.full(); R.hp = 1; R.wave = 1; R.fighting = true; this.who.go(); if (H.xr) this.ready();
+    const H = this.H, R = H.raid, c = H.card, w = H.g.wrist, u = H.o.hud; this.fresh('run'); this.new = true; this.sec = SECS; this.in = null; if (R.spent) R.full(); R.hp = 1; R.wave = 1; R.fighting = true; this.who.go(); if (H.xr) this.ready();
     if (c.page !== 'moves' && !(w && w.open)) c.go('moves'); snd('go'); for (const h of H.hands) H.buzz(h, 0.7, 120); if (!this.told && u && u.toast) { this.told = true; u.fight('Three and a half minutes! Beat as many as you can', 3); } H.say('raid.come'); this.tell(again ? 'again' : 'start'); }
-  // (raid.js asks: is it round_who.js that's sending them?)
+  // (raid.js asks: is it round_who.js that's sending them? new: the first of them's the picture after the whistle, not on top of it)
   get leads() { return this.st === 'run'; }
-  lead(dt) { this.who.look(dt); if (!this.choosing) this.who.update(dt); }
+  lead(dt) { if (this.new) { this.new = false; return; } this.who.look(dt); if (!this.choosing) this.who.update(dt); }
   post(M) { return this.who.post(M); }
   get way() { return this.who.way; }
   hear(fn) { this.ears.add(fn); return () => this.ears.delete(fn); }
