@@ -1,1 +1,6 @@
 sg5 15s SAYS sharper: strips could not be checked
+sg5 131s in ready
+sg5 180s dots different from everything drawn: as this has it 0, as live has it 0; left out 64 and 55
+sg5 180s they're at eye 0: 0, eye 1: 0; across Infinity..-Infinity up Infinity..-Infinity
+sg5 180s picture rd_sg5.png
+sg5 180s PROBLEMS 1 warning sharper: strips could not be checked
