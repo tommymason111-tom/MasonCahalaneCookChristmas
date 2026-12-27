@@ -1,0 +1,19 @@
+rc1_s 3s the list shaders.eaccadfaaf.bin
+rc1_s 7s VR pressed at 6.3 s: the list has made 113 (113 early), 361 left; three.js asked for 19, there 17
+rc1_s 17s THROUGH THE DOOR at 16.9 s: the list has made 155 (114 early), 319 left; three.js asked for 160, there 150
+rc1_s 17s GAME IS ON buildTier medium, in the headset true
+rc1_s 42s 25 s: walked 34.4 m
+rc1_s 42s 25 s in at 41.9 s: the list has made 238 (114 early), 231 left; three.js asked for 182, there 160
+rc1_s 43s ready to steer: true | 26 s in
+rc1_s 43s suit on: on after 5 ms | 26 s in
+rc1_s 118s every room, while they get ready: 44 looked round (17 there are), all of them ready false, warmed going | 101 s in
+rc1_s 119s for the fight: on mighty, warmed going, waited 1 s, shaders 187, shapes 508, pictures 430, tier undefined, raid true army true | 102 s in
+rc1_s 143s heroes:  tinsel on after 3 ms () [change tinsel: 2 shaders: (241:e,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord rope) ; (268:5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [tinsel powers: 6 shaders: suit: hand(227:0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,129,132131,srgb,suit-hand) ; (243:0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,cord strung) ; (294:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [tinsel flying: 3 shaders: (241:e,0,,1,4,0,0,2,0,1,0,0,0,0,2, | 126 s in
+rc1_s 143s after heroes at 142.9 s: the list has made 276 (114 early), 190 left; three.js asked for 220, there 193
+rc1_s 169s round:  [big smashed: 1 shaders: (264:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [flyer smashed: 2 shaders: (7352:amp(uOrange + uHair + uCoat, 0.0, 1.0));'); }|neighbours) ; (7354:amp(uOrange + uHair + uCoat, 0.0, 1.0));'); }|neighbours)] [all, flying: 2 shaders: (268:1027,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; folk bits(7375:e + uHair + uCoat, 0.0, 1.0));'); }|neighbours|bitsfalse)] [jet shot down: 1 shaders: (7340:b * 0.3, clamp(uOrange + uHair + uCoat, 0.0, 1.0));'); })] [truck blown up: 6 shaders: (267:3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:5123,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (267:1027,srgb,onBefor | 152 s in
+rc1_s 169s after round at 169.2 s: the list has made 276 (114 early), 190 left; three.js asked for 233, there 205
+rc1_s 199s the rest of three minutes: 17 more looks round | 182 s in
+rc1_s 199s THREE MINUTES IN at 198.4 s: the list has made 276 (114 early), 190 left; three.js asked for 236, there 208
+rc1_s 199s SAVED 304 shaders; made on the spot from the door on: 18, in the first 25 s 12
+rc1_s 199s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

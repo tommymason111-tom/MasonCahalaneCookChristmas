@@ -1,0 +1,191 @@
+llp2 6s SAYS sharper: strips could not be checked
+llp2 158s in headset true neighbours 5 family 8 food 37 tier undefined
+llp2 159s lounge:old 2 of them turned off
+llp2 177s lounge:old 6.5962499999999995,-1.0999999999999999 668 pictures: usual 11.40 average 12.22 1 in 20 17.90 over 13.9 19.0% | draws 292 tris 1824k
+llp2 177s lounge:old ms a picture, with what it calls: 13.81 onDeviceFrame __iwer.js:6134 | 11.82 (anon) xmas/main.js:241 | 6.69 R.render early.js:21 | 6.69 render look.js:140 | 6.69 renderer.render stereo.js:88 | 6.69 renderer.render lightvol.js:56 | 6.68 WebGLRenderer.render 3:29998 | 3.35 renderScene 3:30298 | 3.35 renderObjects 3:30446 | 3.29 renderObject 3:30469 | 3.14 renderer.renderBufferDirect stereo.js:70 | 2.97 update character.js:480 | 2.86 WebGLRenderer.renderBufferDirect 3:29609 | 2.44 updateCast xmas/main.js:1032 | 2.38 c.update xmas/ouch.js:99 | 1.90 setProgram 3:30647 | 1.73 getParameter :0 | 1.55 put putquick.js:20 | 1.54 updateMatrixWorld 3:7811 | 1.46 Ragdoll.sync still.js:27 | 1.43 sync bodyquick.js:79 | 1.36 scene.updateMatrixWorld still.js:30 | 1.04 F.update motion.js:282 | 0.98 projectObject 3:30184 | 0.94 update rig.js:916 | 0.74 upload 3:19366 | 0.73 Brawl.N.update xmas/brawl.js:55 | 0.72 update xmas/npc.js:196 | 0.65 update xmas/npc.js:137 | 0.58 sm.render quality.js:503 | 0.57 updateMatrix 3:7803 | 0.53 setValue 3:19350 | 0.51 update gait.js:176 | 0.45 person still.js:25 | 0.41 update 3:18104 | 0.39 setIdlePose character.js:321 | 0.37 multiplyMatrices 3:6301 | 0.36 setValueT1 3:18794 | 0.36 T.setTexture2D quiet.js:40 | 0.35 setup 3:15263 | 0.35 Rig.hemStep hemquick.js:6 | 0.32 update player.js:280 | 0.30 scene.onBeforeRender stereo.js:94 | 0.30 sortCasters quality.js:459 | 0.28 f stereo.js:42 | 0.27 animate bodyquick.js:45 | 0.27 traverseVisible 3:7773 | 0.26 room.update levels/sandybay_garden.js:121 | 0.26 room.update levels/sandybay.js:1419 | 0.25 drawCasters quality.js:471 | 0.24 base quality.js:502 | 0.24 WebGLShadowMap.render 3:22381 | 0.24 setValue 3:19240 | 0.24 begin stereo.js:77 | 0.24 update levels/park.js:202 | 0.24 begin occlude.js:98 | 0.23 update xmas/details.js:156 | 0.23 m4 quiet.js:29 | 0.23 look levels/park.js:228 | 0.22 lay levels/park.js:229 | 0.21 look stereo.js:31 | 0.21 refreshMaterialUniforms 3:27980 | 0.21 renderObject 3:22640 | 0.20 hides occlude.js:196 | 0.20 setTexture2D 3:24770 | 0.19 v3 quiet.js:21 | 0.19 walkPose squad.js:823 | 0.19 update 3:13833 | 0.18 refreshUniformsCommon 3:28060 | 0.18 bindTexture 3:23648 | 0.17 update 3:17640 | 0.17 advance gait.js:255 | 0.16 lay occlude.js:144 | 0.16 solve gait.js:530 | 0.16 render 3:17791 | 0.16 look occlude.js:207 | 0.16 send quiet.js:34 | 0.15 uniformMatrix4fv :0 | 0.15 bindVertexArrayObject 3:15308 | 0.15 bindVertexArray :0 | 0.14 P.walkPose xmas/brawl.js:43 | 0.14 update xmas/traffic.js:145 | 0.14 (anon) xmas/reach.js:202 | 0.13 update xmas/reach.js:198 | 0.13 update 3:33215 | 0.12 gl.<computed> :3 | 0.12 find xmas/reach.js:173 | 0.12 LA.each :1 | 0.12 copy 3:3476 | 0.11 at :6
+      by itself: 1.73 getParameter :0 | 0.59 updateMatrixWorld 3:7811 | 0.57 updateMatrix 3:7803 | 0.37 multiplyMatrices 3:6301 | 0.37 projectObject 3:30184 | 0.28 update rig.js:916 | 0.22 setProgram 3:30647 | 0.21 traverseVisible 3:7773 | 0.18 update character.js:480 | 0.17 WebGLRenderer.renderBufferDirect 3:29609 | 0.17 put putquick.js:20 | 0.16 lay occlude.js:144 | 0.15 uniformMatrix4fv :0 | 0.15 bindVertexArray :0 | 0.15 Rig.hemStep hemquick.js:6 | 0.13 refreshUniformsCommon 3:28060 | 0.11 sync bodyquick.js:79 | 0.11 update 3:13833 | 0.11 upload 3:19366 | 0.10 uniform3fv :0 | 0.10 setValue 3:19240 | 0.10 D rig.js:915 | 0.10 m4 quiet.js:29 | 0.09 bindTexture :0 | 0.09 v3 quiet.js:21 | 0.09 renderObject 3:30469 | 0.09 texSubImage2D :0 | 0.09 advance gait.js:255 | 0.09 setValue 3:19350 | 0.08 intersectsObject 3:13499 | 0.08 copy 3:3476 | 0.08 setFromQuaternion 3:7100 | 0.07 update 3:18104 | 0.07 needsUpdate 3:15387 | 0.07 pick greens.js:182 | 0.07 look occlude.js:207 | 0.07 v1 quiet.js:17 | 0.06 update gait.js:176 | 0.06 test 3:7221 | 0.06 getBindingState 3:15320 | 0.06 hidesBox occlude.js:164 | 0.06 lay levels/park.js:229 | 0.06 renderObjects 3:30446 | 0.05 internalStep cannon:12553 | 0.05 solveLegs gait.js:589
+llp2 177s lounge:old WHERE THINGS ARE, one picture:
+3140 things in the house, 189 never asked; asked 3123 times (hadn't moved 2214, can't be seen 1801); 4509 multiplied; updateWorldMatrix 237
+   297 (of 41; hadn't moved 297, not seen 7) Group(8) > Group(2)
+   256 (of 36; hadn't moved 255, not seen 14) Group(8) > Group(1)
+   169 (of 130; hadn't moved 162, not seen 32) Group(1)
+   136 (of 110; hadn't moved 136, not seen 83) Group(1) > Mesh
+   128 (of 128; hadn't moved 126, not seen 49) Mesh
+   92 (of 92; hadn't moved 0, not seen 92) Group(176) > Bone
+   90 (of 90; hadn't moved 0, not seen 90) Group(115) > Bone
+   77 (of 1; hadn't moved 77, not seen 0) (not in the house) 
+   69 (of 68; hadn't moved 68, not seen 53) Group(3) > Mesh
+   67 (of 66; hadn't moved 53, not seen 57) Sprite
+   65 (of 6; hadn't moved 65, not seen 40) Group(8) > PerspectiveCamera(5)
+   56 (of 34; hadn't moved 56, not seen 12) Group(1) > Mesh(1)
+   50 (of 50; hadn't moved 50, not seen 43) Group(5) > Mesh
+   46 (of 46; hadn't moved 0, not seen 46) Group(175) > Bone
+   45 (of 45; hadn't moved 0, not seen 45) Group(116) > Bone
+   42 (of 42; hadn't moved 42, not seen 29) Group(2) > Mesh
+   38 (of 38; hadn't moved 38, not seen 38) headset cards(11) > Group(14)
+   37 (of 37; hadn't moved 37, not seen 36) Group(4) > Mesh
+   33 (of 33; hadn't moved 28, not seen 0) Group(1) > Group(7)
+   31 (of 1; hadn't moved 29, not seen 0) Group(8)
+   30 (of 28; hadn't moved 28, not seen 3) Group(3)
+   30 (of 30; hadn't moved 30, not seen 24) Group(4) > Group(2)
+   30 (of 30; hadn't moved 30, not seen 0) stood
+   25 (of 25; hadn't moved 25, not seen 25) headset cards(11) > Group(23)
+   25 (of 25; hadn't moved 25, not seen 19) food batch
+   24 (of 24; hadn't moved 24, not seen 7) Group(2)
+   21 (of 21; hadn't moved 21, not seen 18) Group(3) > Group(1)
+   21 (of 21; hadn't moved 21, not seen 16) car ecosport(3) > Group(7)
+   20 (of 20; hadn't moved 20, not seen 16) car juke(3) > Group(6)
+   20 (of 20; hadn't moved 20, not seen 16) car bmw(3) > Group(6)
+   19 (of 11; hadn't moved 19, not seen 0) Group(5)
+   18 (of 18; hadn't moved 18, not seen 18) headset cards(11) > Group(10)
+   15 (of 12; hadn't moved 15, not seen 1) Group(4)
+   15 (of 15; hadn't moved 15, not seen 15) headset cards(11) > Group(3)
+   14 (of 14; hadn't moved 14, not seen 14) headset cards(11) > Group(2)
+   13 (of 13; hadn't moved 13, not seen 8) car captur(3) > Group(5)
+   10 (of 10; hadn't moved 10, not seen 10) Group(2) > Group(1)
+   10 (of 10; hadn't moved 10, not seen 10) soot
+   10 (of 10; hadn't moved 10, not seen 10) hero: the trunk(3) > Group(5)
+   9 (of 9; hadn't moved 9, not seen 0) details things
+   8 (of 4; hadn't moved 8, not seen 4) Group(4) > Group(1)
+   8 (of 8; hadn't moved 8, not seen 8) what they fight with(14) > Sprite
+   8 (of 8; hadn't moved 8, not seen 8) cord: tied up
+   7 (of 1; hadn't moved 0, not seen 0) (not in the house) Object3D
+   7 (of 7; hadn't moved 7, not seen 7) glue: a splat
+   6 (of 6; hadn't moved 6, not seen 5) Group(6) > Mesh
+   6 (of 6; hadn't moved 6, not seen 6) phonePic(2) > Mesh
+   6 (of 6; hadn't moved 6, not seen 6) frizz
+   5 (of 5; hadn't moved 5, not seen 4) Group(10) > Mesh
+   5 (of 5; hadn't moved 5, not seen 0) door-batch
+   5 (of 5; hadn't moved 5, not seen 0) loose-batch
+   5 (of 5; hadn't moved 5, not seen 5) cord
+   5 (of 5; hadn't moved 5, not seen 5) cord: hook
+   5 (of 5; hadn't moved 5, not seen 5) cord: ring
+   5 (of 5; hadn't moved 5, not seen 5) cord: splayed out
+   4 (of 4; hadn't moved 4, not seen 0) PointLight
+   4 (of 4; hadn't moved 4, not seen 0) Group(5) > Group(1)
+   4 (of 4; hadn't moved 4, not seen 0) Group(1) > Group(1)
+   4 (of 4; hadn't moved 4, not seen 4) extras pop-up(5) > extras clock
+   4 (of 4; hadn't moved 4, not seen 2) the tiny mince pie(6) > Group(1)
+  asked where one is, by itself:
+   40 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Mesh.updateWorldMatrix (three.module.js:7857:11)
+   36 ItemManager.syncDraw (foods.js:606:57) < P.syncDraw (foodview.js:13:62) < scene.onBeforeRender (xmas/main.js:305:154)
+   36 Mesh.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < ItemManager.syncDraw (foods.js:606:57)
+   19 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Group.updateWorldMatrix (three.module.js:7857:11)
+   17 PerspectiveCamera.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9)
+   17 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < PerspectiveCamera.updateWorldMatrix (three.module.js:7857:11)
+   12 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < worldPos (xmas/details_find.js:22:58)
+   10 worldPos (xmas/details_find.js:22:58) < Object.fn (xmas/details_25b.js:381:97) < Object.update (xmas/details.js:164:138)
+   5 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldDirection (three.module.js:7749:8) < PerspectiveCamera.getWorldDirection (three.module.js:12602:16)
+   3 Loose.updateMovers (xmas/loose.js:96:55) < Loose.update (xmas/loose.js:232:10) < Object.frame (xmas/main.js:1092:20)
+   3 Mesh.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Loose.updateMovers (xmas/loose.js:96:55)
+   3 Object3D.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Bone.updateWorldMatrix (three.module.js:7857:11)
+   3 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Object3D.updateWorldMatrix (three.module.js:7857:11)
+   2 Group.getWorldPosition (three.module.js:7721:8) < Reach.find (xmas/reach.js:177:56) < (xmas/reach.js:205:24
+   2 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Group.getWorldPosition (three.module.js:7721:8)
+   2 Group.getWorldQuaternion (three.module.js:7729:8) < Reach.find (xmas/reach.js:177:118) < (xmas/reach.js:205:24
+   2 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Group.getWorldQuaternion (three.module.js:7729:8)
+   2 Bone.getWorldPosition (three.module.js:7721:8) < fingerTip (player.js:85:160) < Press.update (xmas/extras/press.js:25:12)
+   2 Bone.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Bone.getWorldPosition (three.module.js:7721:8)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Object.at (eval at evaluate (:311:30), <anonymous>:6:297)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Player.update (player.js:288:17)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldQuaternion (three.module.js:7729:8) < Player.update (player.js:290:50)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Lean.step (xmas/lean.js:43:38)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Look.show (xmas/traffic_look.js:91:100)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < SeeIn.update (levels/seein.js:83:27)
+llp2 178s lounge:new 2 of them turned on
+llp2 196s lounge:new 6.5962499999999995,-1.0999999999999999 746 pictures: usual 9.70 average 10.15 1 in 20 14.70 over 13.9 7.9% | draws 289 tris 1782k
+llp2 196s lounge:new ms a picture, with what it calls: 11.67 onDeviceFrame __iwer.js:6134 | 9.84 (anon) xmas/main.js:241 | 5.78 R.render early.js:21 | 5.78 render look.js:140 | 5.78 renderer.render stereo.js:88 | 5.78 renderer.render lightvol.js:56 | 5.76 WebGLRenderer.render 3:29998 | 3.01 renderScene 3:30298 | 3.00 renderObjects 3:30446 | 2.91 renderObject 3:30469 | 2.75 renderer.renderBufferDirect stereo.js:70 | 2.49 WebGLRenderer.renderBufferDirect 3:29609 | 2.29 updateCast xmas/main.js:1032 | 2.24 c.update xmas/ouch.js:99 | 2.22 update character.js:480 | 1.62 setProgram 3:30647 | 1.61 getParameter :0 | 1.25 put putquick.js:20 | 1.13 Ragdoll.sync still.js:27 | 1.12 sync bodyquick.js:79 | 1.06 scene.updateMatrixWorld still.js:30 | 0.83 F.update motion.js:282 | 0.80 projectObject 3:30184 | 0.78 update rig.js:916 | 0.67 upload 3:19366 | 0.48 sm.render quality.js:503 | 0.47 made putquick.js:9 | 0.46 setValue 3:19350 | 0.35 Rig.hemStep hemquick.js:6 | 0.35 update 3:18104 | 0.34 update gait.js:176 | 0.32 setValueT1 3:18794 | 0.32 update player.js:280 | 0.32 T.setTexture2D quiet.js:40 | 0.32 setup 3:15263 | 0.31 scene.onBeforeRender stereo.js:94 | 0.31 person still.js:25 | 0.29 setIdlePose character.js:321 | 0.27 f stereo.js:42 | 0.26 sortCasters quality.js:459 | 0.25 begin stereo.js:77 | 0.25 m4 quiet.js:29 | 0.24 begin occlude.js:98 | 0.24 traverseVisible 3:7773 | 0.21 room.update levels/sandybay_garden.js:121 | 0.21 room.update levels/sandybay.js:1419 | 0.21 hung putquick.js:14 | 0.20 setValue 3:19240 | 0.20 look stereo.js:31 | 0.19 lay occlude.js:144 | 0.19 drawCasters quality.js:471 | 0.19 base quality.js:502 | 0.19 animate bodyquick.js:45 | 0.19 WebGLShadowMap.render 3:22381 | 0.19 update levels/park.js:202 | 0.18 hides occlude.js:196 | 0.17 look levels/park.js:228 | 0.17 update xmas/details.js:156 | 0.17 v3 quiet.js:21 | 0.17 update 3:13833 | 0.17 lay levels/park.js:229 | 0.16 setTexture2D 3:24770 | 0.16 look occlude.js:207 | 0.16 uniformMatrix4fv :0 | 0.16 refreshMaterialUniforms 3:27980 | 0.15 renderObject 3:22640 | 0.15 update 3:17640 | 0.14 bindTexture 3:23648 | 0.14 update xmas/reach.js:198 | 0.14 bindVertexArrayObject 3:15308 | 0.14 send quiet.js:34 | 0.14 bindVertexArray :0 | 0.14 multiplyMatrices 3:6301 | 0.14 (anon) xmas/reach.js:202 | 0.13 advance gait.js:255 | 0.13 refreshUniformsCommon 3:28060 | 0.13 find xmas/reach.js:173 | 0.12 render 3:17791 | 0.12 update levels/glass_live.js:145 | 0.12 update xmas/teddy.js:374 | 0.12 solve gait.js:530 | 0.11 update xmas/traffic.js:145 | 0.11 turn levels/glass_live.js:146 | 0.11 intersectsObject 3:13499 | 0.11 update 3:33215 | 0.10 gl.<computed> :3 | 0.10 c.personalityPose xmas/habits.js:570 | 0.10 setMaterial 3:23490 | 0.10 c.walkPose xmas/habits.js:572 | 0.09 walkPose squad.js:823
+      by itself: 1.61 getParameter :0 | 0.55 put putquick.js:20 | 0.47 made putquick.js:9 | 0.27 projectObject 3:30184 | 0.21 hung putquick.js:14 | 0.21 update rig.js:916 | 0.19 lay occlude.js:144 | 0.18 traverseVisible 3:7773 | 0.17 WebGLRenderer.renderBufferDirect 3:29609 | 0.17 setProgram 3:30647 | 0.16 uniformMatrix4fv :0 | 0.15 Rig.hemStep hemquick.js:6 | 0.14 bindVertexArray :0 | 0.14 update character.js:480 | 0.14 multiplyMatrices 3:6301 | 0.11 upload 3:19366 | 0.10 v3 quiet.js:21 | 0.09 update 3:13833 | 0.09 refreshUniformsCommon 3:28060 | 0.09 m4 quiet.js:29 | 0.08 advance gait.js:255 | 0.08 renderObjects 3:30446 | 0.08 D rig.js:915 | 0.08 intersectsObject 3:13499 | 0.08 bindTexture :0 | 0.08 texSubImage2D :0 | 0.08 setValue 3:19240 | 0.08 sync bodyquick.js:79 | 0.08 uniform3fv :0 | 0.07 needsUpdate 3:15387 | 0.07 look occlude.js:207 | 0.07 setValue 3:19350 | 0.07 update 3:18104 | 0.06 copy 3:3476 | 0.06 pick greens.js:182 | 0.06 get 3:21275 | 0.06 setFromQuaternion 3:7100 | 0.06 hangs hemquick.js:76 | 0.06 getBindingState 3:15320 | 0.05 v1 quiet.js:17 | 0.05 lay levels/park.js:229 | 0.05 markUniformsLightsNeedsUpdate 3:31054 | 0.05 renderObject 3:30469 | 0.05 setMaterial 3:23490 | 0.04 flatten 3:18309
+llp2 196s lounge:old 2 of them turned off
+llp2 215s lounge:old 6.5962499999999995,-1.0999999999999999 766 pictures: usual 9.30 average 9.75 1 in 20 13.50 over 13.9 3.7% | draws 287 tris 1713k
+llp2 215s lounge:old ms a picture, with what it calls: 11.28 onDeviceFrame __iwer.js:6134 | 9.42 (anon) xmas/main.js:241 | 5.61 render look.js:140 | 5.61 renderer.render stereo.js:88 | 5.61 R.render early.js:21 | 5.61 renderer.render lightvol.js:56 | 5.61 WebGLRenderer.render 3:29998 | 2.90 renderScene 3:30298 | 2.90 renderObjects 3:30446 | 2.80 renderObject 3:30469 | 2.66 renderer.renderBufferDirect stereo.js:70 | 2.40 WebGLRenderer.renderBufferDirect 3:29609 | 2.24 updateCast xmas/main.js:1032 | 2.18 c.update xmas/ouch.js:99 | 2.16 update character.js:480 | 1.64 getParameter :0 | 1.55 setProgram 3:30647 | 1.26 put putquick.js:20 | 1.26 updateMatrixWorld 3:7811 | 1.16 Ragdoll.sync still.js:27 | 1.14 sync bodyquick.js:79 | 1.11 scene.updateMatrixWorld still.js:30 | 0.86 F.update motion.js:282 | 0.81 update rig.js:916 | 0.76 projectObject 3:30184 | 0.62 upload 3:19366 | 0.46 updateMatrix 3:7803 | 0.43 setValue 3:19350 | 0.43 sm.render quality.js:503 | 0.38 Rig.hemStep hemquick.js:6 | 0.36 setIdlePose character.js:321 | 0.33 update 3:18104 | 0.33 person still.js:25 | 0.32 update gait.js:176 | 0.31 scene.onBeforeRender stereo.js:94 | 0.31 setValueT1 3:18794 | 0.31 T.setTexture2D quiet.js:40 | 0.30 setup 3:15263 | 0.29 multiplyMatrices 3:6301 | 0.28 update player.js:280 | 0.26 f stereo.js:42 | 0.25 begin stereo.js:77 | 0.24 begin occlude.js:98 | 0.21 sortCasters quality.js:459 | 0.21 room.update levels/sandybay_garden.js:121 | 0.21 room.update levels/sandybay.js:1419 | 0.20 look stereo.js:31 | 0.20 m4 quiet.js:29 | 0.19 traverseVisible 3:7773 | 0.19 update levels/park.js:202 | 0.19 setValue 3:19240 | 0.18 drawCasters quality.js:471 | 0.18 hides occlude.js:196 | 0.18 look levels/park.js:228 | 0.18 base quality.js:502 | 0.18 lay levels/park.js:229 | 0.18 WebGLShadowMap.render 3:22381 | 0.18 lay occlude.js:144 | 0.16 animate bodyquick.js:45 | 0.16 v3 quiet.js:21 | 0.16 setTexture2D 3:24770 | 0.16 look occlude.js:207 | 0.15 renderObject 3:22640 | 0.15 update 3:13833 | 0.15 update 3:17640 | 0.15 refreshMaterialUniforms 3:27980 | 0.14 update xmas/details.js:156 | 0.14 send quiet.js:34 | 0.14 bindVertexArrayObject 3:15308 | 0.14 bindVertexArray :0 | 0.14 bindTexture 3:23648 | 0.13 render 3:17791 | 0.12 advance gait.js:255 | 0.12 update xmas/reach.js:198 | 0.12 refreshUniformsCommon 3:28060 | 0.12 update xmas/teddy.js:374 | 0.12 (anon) xmas/reach.js:202 | 0.12 update xmas/traffic.js:145 | 0.11 find xmas/reach.js:173 | 0.11 uniformMatrix4fv :0 | 0.10 update levels/glass_live.js:145 | 0.10 turn levels/glass_live.js:146 | 0.10 c.personalityPose xmas/habits.js:570 | 0.10 setMaterial 3:23490 | 0.10 gl.<computed> :3 | 0.09 solve gait.js:530 | 0.09 intersectsObject 3:13499 | 0.09 update 3:33215 | 0.09 gl.<computed> chipload.js:39 | 0.09 LA.each :1
+      by itself: 1.64 getParameter :0 | 0.61 updateMatrixWorld 3:7811 | 0.46 updateMatrix 3:7803 | 0.29 multiplyMatrices 3:6301 | 0.25 projectObject 3:30184 | 0.21 update rig.js:916 | 0.18 lay occlude.js:144 | 0.17 setProgram 3:30647 | 0.16 WebGLRenderer.renderBufferDirect 3:29609 | 0.15 Rig.hemStep hemquick.js:6 | 0.14 bindVertexArray :0 | 0.14 update character.js:480 | 0.12 traverseVisible 3:7773 | 0.11 uniformMatrix4fv :0 | 0.10 renderObjects 3:30446 | 0.09 update 3:13833 | 0.08 uniform3fv :0 | 0.08 m4 quiet.js:29 | 0.08 texSubImage2D :0 | 0.08 refreshUniformsCommon 3:28060 | 0.08 advance gait.js:255 | 0.08 upload 3:19366 | 0.08 v3 quiet.js:21 | 0.08 sync bodyquick.js:79 | 0.08 look occlude.js:207 | 0.07 needsUpdate 3:15387 | 0.07 D rig.js:915 | 0.07 intersectsObject 3:13499 | 0.07 setValue 3:19350 | 0.07 bindTexture :0 | 0.07 hangs hemquick.js:76 | 0.06 setValue 3:19240 | 0.06 update 3:18104 | 0.06 copy 3:3476 | 0.06 setFromQuaternion 3:7100 | 0.06 pick greens.js:182 | 0.06 v1 quiet.js:17 | 0.06 renderObject 3:30469 | 0.05 lay levels/park.js:229 | 0.05 get 3:21275 | 0.05 useProgram :0 | 0.05 setMaterial 3:23490 | 0.05 bindTexture 3:23648 | 0.04 getBindingState 3:15320 | 0.04 updateWorldMatrix 3:7851
+llp2 215s lounge:old WHERE THINGS ARE, one picture:
+3163 things in the house, 193 never asked; asked 3662 times (hadn't moved 2501, can't be seen 2207); 5182 multiplied; updateWorldMatrix 302
+   313 (of 41; hadn't moved 313, not seen 7) Group(8) > Group(2)
+   272 (of 36; hadn't moved 271, not seen 14) Group(8) > Group(1)
+   167 (of 129; hadn't moved 161, not seen 33) Group(1)
+   134 (of 109; hadn't moved 134, not seen 83) Group(1) > Mesh
+   128 (of 128; hadn't moved 126, not seen 49) Mesh
+   116 (of 116; hadn't moved 2, not seen 0) (not in the house) you(1) > Group(115)
+   92 (of 92; hadn't moved 8, not seen 92) Group(177) > Bone
+   92 (of 92; hadn't moved 0, not seen 92) Group(176) > Bone
+   90 (of 90; hadn't moved 7, not seen 90) Group(115) > Bone
+   86 (of 1; hadn't moved 86, not seen 0) (not in the house) 
+   69 (of 68; hadn't moved 68, not seen 53) Group(3) > Mesh
+   66 (of 66; hadn't moved 47, not seen 55) Sprite
+   65 (of 6; hadn't moved 65, not seen 40) Group(8) > PerspectiveCamera(5)
+   56 (of 34; hadn't moved 56, not seen 12) Group(1) > Mesh(1)
+   50 (of 50; hadn't moved 50, not seen 43) Group(5) > Mesh
+   46 (of 46; hadn't moved 8, not seen 46) Group(175) > Bone
+   45 (of 45; hadn't moved 0, not seen 45) Group(116) > Bone
+   42 (of 42; hadn't moved 42, not seen 27) Group(2) > Mesh
+   41 (of 1; hadn't moved 39, not seen 0) Group(8)
+   38 (of 38; hadn't moved 38, not seen 38) headset cards(11) > Group(14)
+   37 (of 37; hadn't moved 37, not seen 36) Group(4) > Mesh
+   33 (of 33; hadn't moved 33, not seen 33) Group(1) > Group(7)
+   30 (of 28; hadn't moved 29, not seen 3) Group(3)
+   30 (of 30; hadn't moved 30, not seen 24) Group(4) > Group(2)
+   30 (of 30; hadn't moved 30, not seen 0) stood
+   25 (of 25; hadn't moved 25, not seen 25) headset cards(11) > Group(23)
+   25 (of 25; hadn't moved 25, not seen 19) food batch
+   24 (of 24; hadn't moved 23, not seen 6) Group(2)
+   21 (of 21; hadn't moved 21, not seen 18) Group(3) > Group(1)
+   21 (of 21; hadn't moved 21, not seen 16) car ecosport(3) > Group(7)
+   20 (of 20; hadn't moved 20, not seen 16) car juke(3) > Group(6)
+   20 (of 20; hadn't moved 20, not seen 16) car bmw(3) > Group(6)
+   19 (of 11; hadn't moved 19, not seen 0) Group(5)
+   18 (of 18; hadn't moved 18, not seen 18) headset cards(11) > Group(10)
+   17 (of 17; hadn't moved 17, not seen 17) dog biscuit(1) > Bone(4)
+   15 (of 12; hadn't moved 15, not seen 1) Group(4)
+   15 (of 15; hadn't moved 15, not seen 15) headset cards(11) > Group(3)
+   14 (of 14; hadn't moved 14, not seen 14) headset cards(11) > Group(2)
+   13 (of 13; hadn't moved 13, not seen 8) car captur(3) > Group(5)
+   10 (of 10; hadn't moved 10, not seen 10) Group(2) > Group(1)
+   10 (of 10; hadn't moved 10, not seen 10) soot
+   10 (of 10; hadn't moved 10, not seen 10) hero: the trunk(3) > Group(5)
+   9 (of 9; hadn't moved 9, not seen 0) details things
+   8 (of 4; hadn't moved 8, not seen 4) Group(4) > Group(1)
+   8 (of 8; hadn't moved 8, not seen 8) what they fight with(14) > Sprite
+   8 (of 8; hadn't moved 8, not seen 8) cord: tied up
+   7 (of 1; hadn't moved 0, not seen 0) (not in the house) Object3D
+   7 (of 7; hadn't moved 7, not seen 7) glue: a splat
+   6 (of 6; hadn't moved 6, not seen 5) Group(6) > Mesh
+   6 (of 6; hadn't moved 6, not seen 6) phonePic(2) > Mesh
+   6 (of 6; hadn't moved 6, not seen 6) frizz
+   5 (of 5; hadn't moved 5, not seen 4) Group(10) > Mesh
+   5 (of 5; hadn't moved 5, not seen 0) door-batch
+   5 (of 5; hadn't moved 5, not seen 0) loose-batch
+   5 (of 5; hadn't moved 5, not seen 5) the tiny mince pie(6) > lost under the sofa(4)
+   5 (of 5; hadn't moved 5, not seen 5) cord
+   5 (of 5; hadn't moved 5, not seen 5) cord: hook
+   5 (of 5; hadn't moved 5, not seen 5) cord: ring
+   5 (of 5; hadn't moved 5, not seen 5) cord: splayed out
+   4 (of 4; hadn't moved 4, not seen 0) PointLight
+  asked where one is, by itself:
+   51 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Group.updateWorldMatrix (three.module.js:7857:11)
+   39 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Mesh.updateWorldMatrix (three.module.js:7857:11)
+   36 ItemManager.syncDraw (foods.js:606:57) < P.syncDraw (foodview.js:13:62) < scene.onBeforeRender (xmas/main.js:305:154)
+   36 Mesh.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < ItemManager.syncDraw (foods.js:606:57)
+   17 PerspectiveCamera.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9)
+   17 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < PerspectiveCamera.updateWorldMatrix (three.module.js:7857:11)
+   12 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < worldPos (xmas/details_find.js:22:58)
+   11 Object3D.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Bone.updateWorldMatrix (three.module.js:7857:11)
+   11 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Object3D.updateWorldMatrix (three.module.js:7857:11)
+   10 worldPos (xmas/details_find.js:22:58) < Object.fn (xmas/details_25b.js:381:97) < Object.update (xmas/details.js:164:138)
+   8 Bone.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < at (xmas/me.js:25:26)
+   5 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldDirection (three.module.js:7749:8) < PerspectiveCamera.getWorldDirection (three.module.js:12602:16)
+   3 Loose.updateMovers (xmas/loose.js:96:55) < Loose.update (xmas/loose.js:232:10) < Object.frame (xmas/main.js:1092:20)
+   3 Mesh.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Loose.updateMovers (xmas/loose.js:96:55)
+   2 Group.getWorldPosition (three.module.js:7721:8) < Reach.find (xmas/reach.js:177:56) < (xmas/reach.js:205:24
+   2 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Group.getWorldPosition (three.module.js:7721:8)
+   2 Group.getWorldQuaternion (three.module.js:7729:8) < Reach.find (xmas/reach.js:177:118) < (xmas/reach.js:205:24
+   2 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Group.getWorldQuaternion (three.module.js:7729:8)
+   2 Bone.getWorldPosition (three.module.js:7721:8) < fingerTip (player.js:85:160) < Press.update (xmas/extras/press.js:25:12)
+   2 Bone.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Bone.getWorldPosition (three.module.js:7721:8)
+   2 Group.updateWorldMatrix (three.module.js:7857:11) < O.updateWorldMatrix (eval at evaluate (:311:30), <anonymous>:5:295) < Me.head (xmas/me.js:62:189)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Object.at (eval at evaluate (:311:30), <anonymous>:6:297)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Player.update (player.js:288:17)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldQuaternion (three.module.js:7729:8) < Player.update (player.js:290:50)
+   1 PerspectiveCamera.updateWorldMatrix (three.module.js:12616:9) < PerspectiveCamera.getWorldPosition (three.module.js:7721:8) < Lean.step (xmas/lean.js:43:38)
+llp2 215s lounge:new 2 of them turned on

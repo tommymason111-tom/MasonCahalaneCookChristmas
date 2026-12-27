@@ -1,9 +1,0 @@
-jT2_quest 4s (4 s) pressed play
-jT2_quest 6s (5 s) pressed jimmy
-jT2_quest 7s (7 s) pressed sandybay
-jT2_quest 8s (8 s) pressed roam
-jT2_quest 15s (15 s) in at sandybay
-jT2_quest 30s (30 s) sandybay:  press to in 7.37 s. PIECES: made in 238 goes, 88 ms altogether (the longest 1.3); before he was in 5 ms in 9 goes; the last 10.90 s after. Listing the house: 1.8 ms at -0.41. {"made":130,"pieces":2813,"waiting":0}; what was left, all in one go: 0 ms
-jT2_quest 30s TRAP sandybay 642 set
-jT2_quest 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
