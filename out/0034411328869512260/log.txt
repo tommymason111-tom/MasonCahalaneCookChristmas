@@ -1,0 +1,12 @@
+sg4 9s SAYS sharper: strips could not be checked
+sg4 120s in ready
+sg4 168s dots different from everything drawn: as this has it 61, as live has it 62; left out 82 and 74
+sg4 168s they're at eye 0: 27, eye 1: 34; across 46..88 up 143..159
+sg4 168s    dot 46,148 eye 0: was 76,69,64 now 20,22,24: 
+sg4 168s    dot 46,152 eye 1: was 158,136,108 now 17,26,44: 
+sg4 168s    dot 83,154 eye 0: was 11,12,13 now 22,31,9: 
+sg4 168s    dot 86,155 eye 0: was 28,30,33 now 33,32,10: 
+sg4 168s    dot 86,157 eye 0: was 20,21,23 now 20,26,7: 
+sg4 168s    dot 85,158 eye 1: was 64,69,54 now 10,16,5: 
+sg4 168s picture rd_sg4.png
+sg4 168s PROBLEMS 1 warning sharper: strips could not be checked

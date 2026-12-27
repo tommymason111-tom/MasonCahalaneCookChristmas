@@ -1,0 +1,39 @@
+plq4t 13s before0 SAYS sharper: strips could not be checked
+plq4t 66s before0 pics 828  usual 12.1  pic 11.4  p95 17.6  p99 26.3  most 38.1  o5 31  o10 9  o20 1  sum5 138.6  gc 73.4  gcm 19.3 old files 34
+plq4t 66s before0 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     28.8 to the neighbours: 0 0 0 0 0 397 27 > 0 0 0 0 0 398 27 > 0 0 0 0 0 399 27
+     18.2 suit on: 0 0 0 0 0 599 27 > 0 0 0 0 0 600 27 > 0 0 0 0 0 601 27
+     18.2 suit off: 0 0 0 0 0 756 27 > 0 0 0 0 0 757 27 > 0 0 0 0 0 758 27
+     15.2 suit on: 0 0 0 0 0 615 27 > 0 0 0 0 0 616 27 > 0 0 0 0 0 617 27
+     15.2 punch a bad guy: 0 0 0 0 0 685 27 > 0 0 0 0 0 686 27 > 0 0 0 0 0 687 27
+     15.0 suit on: 0 0 0 0 0 601 27 > 0 0 0 0 0 602 27 > 0 0 0 0 0 603 27
+     13.6 suit on: 0 0 0 0 0 608 27 > 0 0 0 0 0 609 27 > 0 0 0 0 0 610 27
+     11.1 carry: 0 0 0 0 0 187 27 > 0 0 0 0 0 188 27 > 0 0 0 0 0 189 27
+     11.0 throw: 0 0 0 0 0 209 27 > 0 0 0 0 0 210 27 > 0 0 0 0 0 211 27
+     8.8 to the neighbours: 0 0 0 0 0 547 27 > 0 0 0 0 0 548 27 > 0 0 0 0 0 549 27
+     8.1 to the telly: 0 0 0 0 0 823 27 > 0 0 0 0 0 824 27 > 0 0 0 0 0 825 27
+     8.0 to the neighbours: 0 0 0 0 0 564 27 > 0 0 0 0 0 565 27 > 0 0 0 0 0 566 27
+     7.6 to the lawn: 0 0 0 0 0 598 27 > 0 0 0 0 0 599 27 > 0 0 0 0 0 600 27
+     7.5 to the neighbours: 0 0 0 0 0 497 27 > 0 0 0 0 0 498 27 > 0 0 0 0 0 499 27
+plq4t 66s before0 came in (s): details 0.2 | suits 9.7 | sugar 20 | end 33.3
+plq4t 66s before0 dearest: 28.8 to the neighbours #1 | 18.2 suit on #1 | 18.2 suit off #1 | 15.2 suit on #1 | 15.2 punch a bad guy #1 | 15.0 suit on #1 | 13.6 suit on #1 | 11.1 carry #1 | 11.0 throw #1 | 8.8 to the neighbours #1 | 8.1 to the telly #1 | 8.0 to the neighbours #1 | 7.6 to the lawn #1 | 7.5 to the neighbours #1
+plq4t 66s before0 told: 
+plq4t 127s now1 pics 792  usual 12.2  pic 11.4  p95 18.5  p99 25.6  most 35.9  o5 48  o10 14  o20 2  sum5 183.9  gc 69.6  gcm 16.3 old files 0
+plq4t 127s now1 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     23.7 to the neighbours: 0 0 0 0 0 572 27 > 0 0 0 0 0 573 27 > 0 0 0 0 0 574 27
+     21.9 getting there: 0 0 0 0 0 132 27 > 0 0 0 0 0 133 27 > 0 0 0 0 0 134 27
+     17.4 suit on: 0 0 0 0 0 625 27 > 0 0 0 0 0 626 27 > 0 0 0 0 0 627 27
+     14.9 telly off: 0 0 0 0 0 861 27 > 0 0 0 0 0 862 27 > 0 0 0 0 0 863 27
+     14.7 suit off: 0 0 0 0 0 711 27 > 0 0 0 0 0 712 27 > 0 0 0 0 0 713 27
+     13.1 suit on: 0 0 0 0 0 605 27 > 0 0 0 0 0 606 27 > 0 0 0 0 0 607 27
+     12.4 getting there: 0 0 0 0 0 264 27 > 0 0 0 0 0 265 27 > 0 0 0 0 0 266 27
+     12.1 suit on: 0 0 0 0 0 633 27 > 0 0 0 0 0 634 27 > 0 0 0 0 0 635 27
+     12.1 to the telly: 0 0 0 0 0 756 27 > 0 0 0 0 0 757 27 > 0 0 0 0 0 758 27
+     11.5 punch a bad guy: 0 0 0 0 0 710 27 > 0 0 0 0 0 711 27 > 0 0 0 0 0 712 27
+     11.5 getting there: 0 0 0 0 0 668 27 > 0 0 0 0 0 669 27 > 0 0 0 0 0 670 27
+     11.4 getting there: 0 0 0 0 0 270 27 > 0 0 0 0 0 271 27 > 0 0 0 0 0 272 27
+     11.3 telly on: 0 0 0 0 0 888 27 > 0 0 0 0 0 889 27 > 0 0 0 0 0 890 27
+     10.7 to the neighbours: 0 0 0 0 0 395 27 > 0 0 0 0 0 396 27 > 0 0 0 0 0 397 27
+plq4t 127s now1 came in (s): details 0.2 | sugar 4.4 | suits 9.5 | end 33.1
+plq4t 127s now1 dearest: 23.7 to the neighbours #1 | 21.9 getting there #1 | 17.4 suit on #1 | 14.9 telly off #1 | 14.7 suit off #1 | 13.1 suit on #1 | 12.4 getting there #1 | 12.1 suit on #1 | 12.1 to the telly #1 | 11.5 punch a bad guy #1 | 11.5 getting there #1 | 11.4 getting there #1 | 11.3 telly on #1 | 10.7 to the neighbours #1
+plq4t 127s now1 told: 

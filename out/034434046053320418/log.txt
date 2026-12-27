@@ -1,1 +1,39 @@
 plc7t 10s before0 SAYS sharper: strips could not be checked
+plc7t 63s before0 pics 1353  usual 14.4  pic 13.0  p95 24.1  p99 31.8  most 52.5  o5 99  o10 28  o20 2  sum5 404.1  gc 195.5  gcm 31.7 old files 38
+plc7t 64s before0 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     38.4 suit on: 3 90 67 793 16 0 0 > 3 90 68 794 16 0 0 > 3 90 68 795 16 0 0
+     23.7 suit punch: 3 90 70 899 16 0 0 > 3 90 70 900 16 0 0 > 3 90 70 901 16 0 0
+     19.7 suit on: 3 90 69 805 16 0 0 > 3 90 69 806 16 0 0 > 3 90 69 807 16 0 0
+     19.7 suit punch: 3 90 72 942 16 0 0 > 3 90 72 943 16 0 0 > 3 90 72 944 16 0 0
+     18.4 throw: 3 91 66 181 16 0 0 > 3 91 66 183 16 0 0 > 3 91 66 184 16 0 0
+     16.3 getting there: 0 0 157 93 16 0 0 > 0 0 157 94 16 0 0 > 0 0 157 95 16 0 0
+     16.1 suit punch: 3 90 73 985 16 0 0 > 3 90 73 986 16 0 0 > 3 90 73 987 16 0 0
+     15.2 suit another: 3 90 72 1095 16 0 0 > 3 90 72 1096 16 0 0 > 3 90 72 1097 16 0 0
+     15.2 nudge: 3 91 66 282 16 0 0 > 3 91 66 283 16 0 0 > 3 91 66 284 16 0 0
+     15.1 suit menu another: 3 90 71 1061 16 0 0 > 3 90 71 1062 16 0 0 > 3 90 71 1063 16 0 0
+     14.6 thing up: 3 91 66 310 16 0 0 > 3 91 66 311 16 0 0 > 3 91 66 312 16 0 0
+     14.6 suit punch: 3 90 70 929 16 0 0 > 3 90 70 930 16 0 0 > 3 90 71 931 16 0 0
+     14.3 suit on: 3 90 69 835 16 0 0 > 3 90 69 836 16 0 0 > 3 90 69 837 16 0 0
+     14.1 getting there: 3 91 66 307 16 0 0 > 3 91 66 308 16 0 0 > 3 91 66 309 16 0 0
+plc7t 64s before0 came in (s): details 4.4 | sugar 7.4 | mincepie 9.2 | suits 10.4 | party 17 | globe 17.8 | wardrobe 22.8 | mirrors 23.7 | telly 24.1 | cheats 24.5 | scanner 32.4 | mirrorsAll 34.4 | wrap 35.4 | shiny 36.4 | suitcase 51.2 | phone 52.5 | scooter 52.8 | plug 53.3 | headset 55.2 | end 53.2
+plc7t 64s before0 dearest: 38.4 suit on #1 | 23.7 suit punch #1 | 19.7 suit on #1 | 19.7 suit punch #2 | 18.4 throw #1 | 16.3 getting there #1 | 16.1 suit punch #3 | 15.2 suit another #1 | 15.2 nudge #1 | 15.1 suit menu another #1 | 14.6 thing up #1 | 14.6 suit punch #1 | 14.3 suit on #1 | 14.1 getting there #1
+plc7t 64s before0 told: suit another tinsel: whole true after 8 ms
+plc7t 130s now1 pics 1139  usual 15.6  pic 14.1  p95 23.4  p99 28.9  most 43.4  o5 74  o10 14  o20 1  sum5 235.3  gc 195.2  gcm 26.6 old files 0
+plc7t 130s now1 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     22.6 telly off: 3 92 66 1156 16 0 0 > 3 92 66 1157 16 0 0 > 3 92 66 1158 16 0 0
+     19.1 suit punch: 3 92 69 787 16 0 0 > 3 92 69 788 16 0 0 > 3 92 69 789 16 0 0
+     18.9 suit on: 3 92 66 635 16 0 0 > 3 92 66 636 16 0 0 > 3 92 66 637 16 0 0
+     17.4 suit punch: 3 92 69 785 16 0 0 > 3 92 69 786 16 0 0 > 3 92 69 787 16 0 0
+     17.3 suit another: 3 92 68 1039 16 0 0 > 3 92 68 1040 16 0 0 > 3 92 68 1041 16 0 0
+     14.1 getting there: 3 92 66 427 16 0 0 > 3 92 65 428 16 0 0 > 3 92 65 429 16 0 0
+     13.9 getting there: 2 81 76 184 16 0 0 > 2 81 76 185 16 0 0 > 2 81 76 186 16 0 0
+     13.7 suit menu another: 3 92 68 943 16 0 0 > 3 92 68 944 16 0 0 > 3 92 68 945 16 0 0
+     13.3 getting there: 3 93 64 229 16 0 0 > 3 93 64 230 16 0 0 > 3 93 64 231 16 0 0
+     12.5 suit another: 3 92 68 979 16 0 0 > 3 92 68 980 16 0 0 > 3 92 68 981 16 0 0
+     11.5 suit off: 3 92 68 1040 16 0 0 > 3 92 68 1041 16 0 0 > 3 92 68 1042 16 0 0
+     10.5 neighbour throw: 3 92 65 559 16 0 0 > 3 92 65 560 16 0 0 > 3 92 65 561 16 0 0
+     10.1 suit on: 3 92 67 702 16 0 0 > 3 92 67 703 16 0 0 > 3 92 67 704 16 0 0
+     10.1 slap: 2 81 76 185 16 0 0 > 2 81 76 186 16 0 0 > 2 81 76 187 16 0 0
+plc7t 130s now1 came in (s): details 7.3 | sugar 7.4 | mincepie 11 | suits 11 | mirrors 17.2 | mirrorsAll 18.4 | party 23.8 | globe 25 | wardrobe 35.4 | telly 36.9 | cheats 38.1 | end 53.2
+plc7t 130s now1 dearest: 22.6 telly off #1 | 19.1 suit punch #1 | 18.9 suit on #1 | 17.4 suit punch #1 | 17.3 suit another #1 | 14.1 getting there #1 | 13.9 getting there #1 | 13.7 suit menu another #1 | 13.3 getting there #1 | 12.5 suit another #1 | 11.5 suit off #1 | 10.5 neighbour throw #1 | 10.1 suit on #1 | 10.1 slap #1
+plc7t 130s now1 told: suit another tinsel: whole true after 4 ms
