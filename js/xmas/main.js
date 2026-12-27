@@ -10,7 +10,7 @@ import '../cheapcopy.js';      // (and this: every shape copied after it is copi
 import * as THREE from 'three';
 import { Bar } from './bar.js';
 import { TUNING } from '../config.js';
-import { ItemManager, foodSize } from '../foods.js'; import '../foodview.js';
+import { ItemManager, foodSize, outline } from '../foods.js'; import '../foodview.js'; import { handsAre, landed, handsFull } from '../handsfull.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
 import { readyAside, asideTick } from '../paintaside.js';
@@ -417,6 +417,7 @@ await step();
 hud.setMode(SEL.mode);
 // Teddy, the Cahalanes' poodle: by Lisa, in every house and every game (teddy.js)
 let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('teddy', e); }
+if (teddy) { await still(); try { outline('fvball'); } catch (e) {} await step(); }      // (his ball's shape, for the floor: it was worked out the moment he first fetched it. Nine thousandths of a second)
 // (Lisa's not here yet (bringIn, below): Teddy waits at the far end of the house from you, not at your feet)
 if (teddy && !who('lisa')) try { const far = (inside.length ? inside : spots0).slice().sort((p, q) => Math.hypot(q.x - room.start.x, q.y - room.start.z) - Math.hypot(p.x - room.start.x, p.y - room.start.z))[0]; if (far) teddy.place(far.x, far.y); } catch (e) {}
 game.teddy = teddy;
@@ -437,7 +438,7 @@ if (loose) {
       for (const o of ls) { o.x = s.x; o.z = s.z; o.yaw = s.yaw; if (o.who === 'gone') o.who = null; } } };
 }
 await step(); const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
-game.carrier = carrier;
+game.carrier = carrier; handsAre(() => !!((carrier && carrier.who) || (mode && mode.carrier && mode.carrier.who) || (renderer.xr.isPresenting && player.hands.some(h => h.heldPart))));      // (he's got hold of somebody: handsfull.js)
 player.releaseExtra = (h) => h.extra && h.extra.teddy ? teddy.play.letGo(h) : loose && loose.releaseVR(h);
 let tubs = null; try { tubs = game.tubs = await Tubs.make(game); } catch (e) { console.warn('tubs', e); }
 game.modeNow = () => mode;
@@ -547,7 +548,7 @@ const smackable = () => { const D = dream && dream.cops, L = everyone(); if (!D 
 const wakeOuch = () => import('./ouch.js').then(m => { if (!W.dead) { XM.ouch = m; m.family(game); } }).catch(e => console.warn('ouch', e));
 // VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
 const clout = new Clout(player, { everyone: smackable, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
-  hit(c, part, at, vel, speed, h, what = 'hand') { const cue = what !== 'hand'; if (game.feel && !cue) game.feel(slap && !slap.open(h) ? 'fist' : 'slap', speed, '', part); const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', what); if (cue) sfx(hw.sfx, at, hw.vol); else smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); if (h) h.pulse(1, 80); return true; } });      // (what: something in your hand, the pool cue: cuewhack.js)
+  hit(c, part, at, vel, speed, h, what = 'hand') { const cue = what !== 'hand'; if (game.feel && !cue) game.feel(slap && !slap.open(h) ? 'fist' : 'slap', speed, '', part); const res = c.slap(part, at, vel); if (!res) return false; landed(); const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', what); if (cue) sfx(hw.sfx, at, hw.vol); else smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); if (h) h.pulse(1, 80); return true; } });      // (what: something in your hand, the pool cue: cuewhack.js)
 player.clout = clout; player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
@@ -779,7 +780,7 @@ function startFlat() {
 function hitPerson(c, part, ray) {
   if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
   const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); if (game.feel) game.feel('slap', 0, '', part); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+  if (res) { landed(); const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
 function justMissed(ray, reach) {
   let got = null, bg = 0.16;
@@ -1079,10 +1080,10 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   if (!hero && !heroing && !heroAsked && !waiting() && inSince && performance.now() - inSince > 500) { heroAsked = true; wakeHero(); } if (hero) hero.move(xr ? dt0 : dt); player.update(xr ? dt0 : dt, G.time); if (hero) hero.update(dt); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (traffic) traffic.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!room.floorSeen && XM.allIn && (floor.ready || (!hushed() && !(xr && (late() || !myTurn('floor')))))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
+  if (!room.floorSeen && XM.allIn && !handsFull() && (floor.ready || (!hushed() && !(xr && (late() || !myTurn('floor')))))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
-  hits(); if (xr) clout.update(dt, G.time);
+  hits(); if (xr) clout.update(dt, G.time); handsFull();
   physics.step(dt, xr && player.hands.some(h => h.heldPart));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
   keepInside();
   if (room.nav) room.nav.spent = 0;
