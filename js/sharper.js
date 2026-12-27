@@ -14,7 +14,7 @@
 //     t: the texture (CompressedTexture); hi, lo: its levels, biggest first ({ width, height, data }); block: how many dots across an ASTC block is
 //     pace: the wait for the next picture; fade: seconds (0: nobody's looking); alive(): is it still wanted? Says true if it got there
 import * as THREE from 'three';
-import { piece, roomy } from './chipload.js';
+import { piece, roomy } from './chipload.js'; import { keeping } from './spare.js';
 const STRIP = 524288;      // (half a megabyte a picture: 8 MB is in within a quarter of a second at 72 a second)
 const WHOLE = 'xm_whole', TAKES = 'xm_strips'; let whole = false, takes = false; try { whole = localStorage.getItem(WHOLE) === '1'; takes = localStorage.getItem(TAKES) === '1'; } catch (e) {}      // (this device doesn't take strips, or it does: found out once, remembered)
 export const how = { strips: 0, whole: 0, soft: 0, why: [], most: [0, 0, 0] }; try { window.__sharp = how; } catch (e) {}      // (how each one went, for the test report)
@@ -35,7 +35,7 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
     // (it couldn't be told: strips aren't to be trusted then, but whole levels are how it always went)
     if (good === false || (good === null && strips)) { off(); console.warn('sharper: ' + (strips ? 'strips' : 'whole') + (good === false ? ' came out wrong' : ' could not be checked')); continue; }
     const sharp = (l) => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_LOD, l); }, mine = () => alive() && P.get(t).__webglTexture === tex;
-    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
+    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; allSent(hi); how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
     if (!strips && !whole) { whole = true; try { localStorage.setItem(WHOLE, '1'); } catch (e) {} }
     if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
     return true;
@@ -143,11 +143,16 @@ export async function picInStrips(renderer, t, pace, mb = () => 16, least = 2e6)
 // once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong or gone quiet: done here, as it always was)
 const here = (blob) => new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 const WORK = "onmessage = async (e) => { const [n, b] = e.data; try { const a = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); postMessage([n, a], [a]); } catch (x) { postMessage([n, null]); } }";
-let W = null, count = 0, idle = 0; const asked = new Map();
+let W = null, count = 0, idle = 0; const asked = new Map(), opened = new WeakSet();      // (opened: what's been given back, to be let go of when it's finished with)
 const letGo = () => { if (W) W.terminate(); W = null; for (const [, no] of asked.values()) no(); asked.clear(); };
+// FINISHED WITH: once every picture in it's on the chip, the bytes unzip() gave are let go of there and then. Left for the browser to notice, thirty megabytes here and twenty there add up till it has to stop
+// and clear up (a thirtieth of a second, whatever you're in the middle of). Nothing that was in it can be read afterwards, so only for what nobody'll want again
+//   (sharper() does it itself, when all but the list at the front of what unzip() gave has gone to the chip)
+const sent = new WeakMap(); const allSent = (hi) => { const b = hi[0].data.buffer; if (!b || !b.byteLength || !opened.has(b)) return; let n = sent.get(b) || 0; for (const m of hi) n += m.data.byteLength; sent.set(b, n); if (b.byteLength - n < 65536 && !keeping()) spent(b); };
+export const spent = (b) => { try { const a = b && (b.buffer || b); if (a && a.byteLength && a.transfer) a.transfer(0); } catch (e) {} };
 export async function unzip(blob) {
   try { return await new Promise((done, no) => {
     clearTimeout(idle); if (!W) { const u = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); W.onerror = letGo;
-      W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); if (!asked.size) { clearTimeout(idle); idle = setTimeout(letGo, 3000); } if (q) a ? q[0](a) : q[1](); }; }
+      W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); if (!asked.size) { clearTimeout(idle); idle = setTimeout(letGo, 3000); } if (a) opened.add(a); if (q) a ? q[0](a) : q[1](); }; }
     const n = ++count, late = setTimeout(() => asked.has(n) && letGo(), 8000); asked.set(n, [(a) => { clearTimeout(late); done(a); }, () => { clearTimeout(late); no(); }]); W.postMessage([n, blob]); }); } catch (e) { return here(blob); }
 }

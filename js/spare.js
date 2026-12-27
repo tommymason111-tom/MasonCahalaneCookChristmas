@@ -6,5 +6,6 @@
 //   unzipped(blob, fn)         the same, by the file it came from
 let kept = null, opened = null;
 export const inHand = (on) => { if (on === !!kept) return; kept = on ? new Map() : null; opened = on ? new WeakMap() : null; };
+export const keeping = () => !!kept;      // (is anything opened now likely to be asked for again? sharper.js)
 const hold = (M, k, fn) => { if (!M) return fn(); let p = M.get(k); if (!p) { p = fn(); M.set(k, p); p.catch(() => M.delete(k)); } return p; };
 export const once = (key, fn) => hold(kept, key, fn), unzipped = (blob, fn) => hold(opened, blob, fn);
