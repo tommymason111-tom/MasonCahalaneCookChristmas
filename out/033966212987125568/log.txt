@@ -1,3 +1,11 @@
 kLo2_iphone 0s   (files not kept by the tester)
 kLo2_iphone 11s OLD 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 295; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 50 + 175, whole browser 1367 (main 115, zygote 10+10, gpu-process 565, renderer 571, utility 75+20); pictures 183 shapes 263 shaders 90 (on the chip 308), page bits 2987; still held: none
 kLo2_iphone 11s       clocks 4, ears 52, sounds going 0
+kLo2_iphone 27s OLD in at sandybay after 7.5 s, 6 s of it: pictures and shapes 571 MB (most 587; bmp 0, cv 54, tex 364, rb 52, buf 101), page's own 70 + 340, whole browser 2413 (main 204, zygote 10+10, gpu-process 1261, renderer 833, utility 75+21); pictures 410 shapes 340 shaders 131 (on the chip 214), page bits 2781; still held: none
+kLo2_iphone 27s       clocks 12, ears 55, sounds going 9
+kLo2_iphone 27s    ! warning [.WebGL-0x1dac0430dc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+kLo2_iphone 27s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+kLo2_iphone 27s    ! warning [.WebGL-0x1dac0151c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+kLo2_iphone 27s    ! warning [.WebGL-0x1dac0151c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+kLo2_iphone 27s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
