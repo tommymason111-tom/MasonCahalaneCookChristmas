@@ -1,0 +1,9 @@
+ds4 7s SAYS sharper: strips could not be checked
+ds4 113s in {"walls":534,"near":48,"from":81,"asked":196,"hid":101,"ready":true} home undefined
+ds4 113s headset true
+ds4 417s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading '0')
+    at whose (eval at evaluate (:311:30), <anonymous>:28:244)
+    at see (eval at evaluate (:311:30), <anonymous>:33:1597)
+    at eval (eval at evaluate (:311:30), <anonymous>:45:218)
+    at async <anonymous>:337:30
+ds4 417s PROBLEMS 1 warning sharper: strips could not be checked
