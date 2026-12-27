@@ -1,2 +1,32 @@
 me9 9s SAYS sharper: strips could not be checked
 me9 94s in pieces ready 0 ms after the walls: {"made":130,"pieces":2794,"waiting":0} zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+me9 113s timed, thousandths of a ms a picture 
+   getting all 125 shapes ready: 56 ms in 1886 turns, the longest 1.60 ms
+      nothing 103: 3, shapes 34: 107, copies 35: 10, lots 9: 15, beginning 3
+   garden: 261 asked. OLD 272 (usual 300, dearest 500) hid 85.5. NEW 78 (usual 100, dearest 200) hid 91.1, chart made 3% of pictures, looked up 0.9. AND PIECES 226 (usual 200, dearest 500), chart looked up 5.0, made 7%
+      stood still: old hid 76.0 new 80.4; pieces left out 253411 triangles more, whole things 30.9. what they remember: one wall 65, out of view 10, several 0, in sight 185. pieces: one wall 491, out of view 97, several 0, in sight or in a group 926, of 32 shapes. near 48 of 621 walls, 36 shapes
+      nothing 46: 2, shapes 5: 5, copies 16: 2, lots 0: 0, beginning 2
+   garden the other way: 97 asked. OLD 35 (usual 0, dearest 100) hid 24.5. NEW 22 (usual 0, dearest 100) hid 27.0, chart made 7% of pictures, looked up 0.4. AND PIECES 32 (usual 0, dearest 100), chart looked up 0.3, made 5%
+      stood still: old hid 30.0 new 30.0; pieces left out 17448 triangles more, whole things 12.0. what they remember: one wall 2, out of view 19, several 0, in sight 76. pieces: one wall 3, out of view 54, several 0, in sight or in a group 40, of 5 shapes. near 48 of 621 walls, 36 shapes
+      nothing 101: 3, shapes 31: 79, copies 37: 16, lots 10: 10, beginning 3
+   lounge: 254 asked. OLD 203 (usual 200, dearest 300) hid 86.1. NEW 67 (usual 100, dearest 200) hid 86.8, chart made 7% of pictures, looked up 1.6. AND PIECES 147 (usual 100, dearest 300), chart looked up 3.8, made 7%
+      stood still: old hid 81.0 new 78.1; pieces left out 174495 triangles more, whole things 23.9. what they remember: one wall 61, out of view 10, several 0, in sight 182. pieces: one wall 269, out of view 228, several 0, in sight or in a group 676, of 28 shapes. near 48 of 621 walls, 36 shapes
+      nothing 74: 1, shapes 16: 42, copies 20: 5, lots 3: 5, beginning 2
+   lounge the other way: 133 asked. OLD 168 (usual 200, dearest 300) hid 20.2. NEW 43 (usual 0, dearest 200) hid 24.2, chart made 7% of pictures, looked up 0.9. AND PIECES 77 (usual 100, dearest 300), chart looked up 0.8, made 3%
+      stood still: old hid 20.0 new 21.0; pieces left out 145906 triangles more, whole things 15.0. what they remember: one wall 2, out of view 10, several 0, in sight 120. pieces: one wall 176, out of view 339, several 0, in sight or in a group 211, of 14 shapes. near 48 of 621 walls, 36 shapes
+      nothing 99: 3, shapes 33: 69, copies 21: 7, lots 9: 17, beginning 3
+   kitchen: 186 asked. OLD 143 (usual 100, dearest 200) hid 28.4. NEW 51 (usual 0, dearest 200) hid 31.2, chart made 7% of pictures, looked up 1.6. AND PIECES 135 (usual 100, dearest 300), chart looked up 4.0, made 7%
+      stood still: old hid 26.0 new 24.0; pieces left out 225848 triangles more, whole things 14.9. what they remember: one wall 9, out of view 10, several 0, in sight 164. pieces: one wall 211, out of view 395, several 0, in sight or in a group 550, of 31 shapes. near 48 of 621 walls, 36 shapes
+      nothing 129: 3, shapes 45: 134, copies 41: 14, lots 11: 21, beginning 3
+   road: 298 asked. OLD 165 (usual 200, dearest 400) hid 74.3. NEW 80 (usual 100, dearest 200) hid 83.0, chart made 7% of pictures, looked up 2.5. AND PIECES 227 (usual 200, dearest 500), chart looked up 5.6, made 5%
+      stood still: old hid 58.0 new 74.1; pieces left out 240158 triangles more, whole things 21.0. what they remember: one wall 61, out of view 11, several 0, in sight 225. pieces: one wall 734, out of view 41, several 0, in sight or in a group 1043, of 43 shapes. near 48 of 621 walls, 36 shapes
+      nothing 110: 2, shapes 36: 91, copies 36: 12, lots 11: 19, beginning 3
+   front: 250 asked. OLD 202 (usual 200, dearest 300) hid 72.5. NEW 68 (usual 100, dearest 200) hid 73.8, chart made 7% of pictures, looked up 2.1. AND PIECES 165 (usual 200, dearest 300), chart looked up 2.7, made 4%
+      stood still: old hid 60.0 new 62.4; pieces left out 284189 triangles more, whole things 32.0. what they remember: one wall 44, out of view 10, several 7, in sight 189. pieces: one wall 808, out of view 137, several 8, in sight or in a group 545, of 34 shapes. near 48 of 621 walls, 36 shapes
+      nothing 63: 1, shapes 17: 52, copies 32: 8, lots 10: 0, beginning 2
+   hall: 257 asked. OLD 535 (usual 500, dearest 900) hid 141.9. NEW 120 (usual 100, dearest 500) hid 136.6, chart made 16% of pictures, looked up 7.4. AND PIECES 124 (usual 100, dearest 500), chart looked up 1.7, made 7%
+      stood still: old hid 151.0 new 141.2; pieces left out 219563 triangles more, whole things 36.9. what they remember: one wall 102, out of view 9, several 24, in sight 120. pieces: one wall 462, out of view 165, several 21, in sight or in a group 165, of 16 shapes. near 48 of 621 walls, 36 shapes
+      nothing 104: 2, shapes 35: 91, copies 30: 13, lots 10: 20, beginning 7
+   deck: 210 asked. OLD 131 (usual 100, dearest 300) hid 35.4. NEW 62 (usual 100, dearest 200) hid 38.6, chart made 3% of pictures, looked up 0.8. AND PIECES 147 (usual 100, dearest 300), chart looked up 4.4, made 7%
+      stood still: old hid 31.0 new 31.0; pieces left out 218720 triangles more, whole things 21.9. what they remember: one wall 19, out of view 10, several 0, in sight 181. pieces: one wall 354, out of view 381, several 1, in sight or in a group 580, of 32 shapes. near 48 of 621 walls, 36 shapes
+me9 113s PROBLEMS 1 warning sharper: strips could not be checked
