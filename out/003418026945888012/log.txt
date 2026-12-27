@@ -1,0 +1,38 @@
+sh4 13s SAYS sharper: strips could not be checked
+sh4 64s in {"made":126,"pieces":2916,"waiting":0} headset false
+sh4 147s the shadow's 2048 across, its count to begin with {"skips":0,"draws":0,"house":0,"loose":0,"added":0,"inHouse":0,"inLoose":0,"moving":0,"one":{"shapes":5,"inside":92,"alone":52,"draws":2252,"skips":19},"lists":0}
+sh4 147s garden
+      left out: 184 pictures, phone 184
+      all of it: 201 pictures, phone 201
+      left out: 205 pictures, phone 205
+      all of it: 206 pictures, phone 206
+sh4 147s    garden 0: the shadow with what's behind a wall left out of the picture, against with everything drawn: 0 at all, 0 by more than half a centimetre, most 0.0000 m. Against every single thing drawn into it by itself: 22810 at all, 0 by more than half a centimetre, most 0.0042 m
+sh4 147s    garden 0: 3 shapes drawn in 9 runs (most 4), 23 left out whole
+sh4 147s    garden 0: 22810 dots of the shadow different from one drawn from nothing (most 255), 514690 dots have something in them; drawn from nothing: {"phone":1}
+sh4 147s    garden 1: the shadow with what's behind a wall left out of the picture, against with everything drawn: 0 at all, 0 by more than half a centimetre, most 0.0000 m. Against every single thing drawn into it by itself: 26878 at all, 0 by more than half a centimetre, most 0.0042 m
+sh4 147s    garden 1: 19 shapes drawn in 81 runs (most 11), 33 left out whole
+sh4 147s    garden 1: 26878 dots of the shadow different from one drawn from nothing (most 255), 514885 dots have something in them; drawn from nothing: {"phone":1}
+sh4 147s lounge
+      left out: 174 pictures, phone 174
+      all of it: 167 pictures, phone 167
+      left out: 198 pictures, phone 198
+      all of it: 216 pictures, phone 216
+sh4 147s    lounge 0: the shadow with what's behind a wall left out of the picture, against with everything drawn: 0 at all, 0 by more than half a centimetre, most 0.0000 m. Against every single thing drawn into it by itself: 28933 at all, 0 by more than half a centimetre, most 0.0042 m
+sh4 147s    lounge 0: 24 shapes drawn in 80 runs (most 8), 32 left out whole
+sh4 147s    lounge 0: 28933 dots of the shadow different from one drawn from nothing (most 255), 514479 dots have something in them; drawn from nothing: {"phone":1}
+sh4 147s    lounge 1: the shadow with what's behind a wall left out of the picture, against with everything drawn: 0 at all, 0 by more than half a centimetre, most 0.0000 m. Against every single thing drawn into it by itself: 28933 at all, 0 by more than half a centimetre, most 0.0042 m
+sh4 147s    lounge 1: 19 shapes drawn in 99 runs (most 13), 24 left out whole
+sh4 147s    lounge 1: 28933 dots of the shadow different from one drawn from nothing (most 255), 514453 dots have something in them; drawn from nothing: {"phone":1}
+sh4 147s front
+      left out: 216 pictures, phone 216
+      all of it: 207 pictures, phone 207
+      left out: 202 pictures, phone 202
+      all of it: 200 pictures, phone 200
+sh4 147s    front 0: the shadow with what's behind a wall left out of the picture, against with everything drawn: 0 at all, 0 by more than half a centimetre, most 0.0000 m. Against every single thing drawn into it by itself: 29007 at all, 0 by more than half a centimetre, most 0.0042 m
+sh4 147s    front 0: 7 shapes drawn in 23 runs (most 8), 29 left out whole
+sh4 147s    front 0: 29007 dots of the shadow different from one drawn from nothing (most 255), 515648 dots have something in them; drawn from nothing: {"phone":1}
+sh4 147s    front 1: the shadow with what's behind a wall left out of the picture, against with everything drawn: 0 at all, 0 by more than half a centimetre, most 0.0000 m. Against every single thing drawn into it by itself: 29007 at all, 0 by more than half a centimetre, most 0.0042 m
+sh4 147s    front 1: 4 shapes drawn in 15 runs (most 9), 33 left out whole
+sh4 147s    front 1: 29007 dots of the shadow different from one drawn from nothing (most 255), 515641 dots have something in them; drawn from nothing: {"phone":1}
+sh4 147s at the end {"skips":0,"draws":0,"house":0,"loose":0,"added":0,"inHouse":0,"inLoose":0,"moving":0,"one":{"shapes":0,"inside":0,"alone":150,"draws":5318,"skips":32},"lists":0}
+sh4 147s PROBLEMS 1 warning sharper: strips could not be checked
