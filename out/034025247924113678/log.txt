@@ -1,0 +1,3 @@
+kPn4_iphone 0s   (files not kept by the tester)
+kPn4_iphone 13s 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 295; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 38 + 175, whole browser 1280 (main 104, zygote 9+10, gpu-process 545, renderer 521, utility 73+18); pictures 183 shapes 261 shaders 90 (on the chip 299), page bits 2987; still held: none
+kPn4_iphone 13s       clocks 4, ears 52, sounds going 0
