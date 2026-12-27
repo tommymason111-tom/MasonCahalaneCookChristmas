@@ -1,15 +1,16 @@
 import re,sys
-f,leg=sys.argv[1:3]; D=[]
+f,leg=sys.argv[1:3]; X,Y=(sys.argv[3:5]+['new','old'])[:2]; D=[]
 L=open(f).read().split('\n')
 for i,l in enumerate(L):
-    m=re.search(r's (new|old) '+re.escape(leg)+r' A PICTURE \((\d+), busy ([\d.]+)\): itself (.*)',l)
+    m=re.search(r's (new|old|mid) '+re.escape(leg)+r' A PICTURE \((\d+), busy ([\d.]+)\): itself (.*)',l)
     if not m: continue
     def p(s):
         o={}
         for x in s.split(' | '):
-            a,b=x.strip().split(' ',1); b=re.sub(r':\d+$','',b.replace('_old/js/','')); o[b]=o.get(b,0)+float(a)
+            a,b=x.strip().split(' ',1); b=re.sub(r':\d+$','',b.replace('_old/js/','').replace('_mid/js/','')); o[b]=o.get(b,0)+float(a)
         return o
     D.append((m[1],int(m[2]),float(m[3]),p(m[4]),p(L[i+1].split('CALLS',1)[1])))
+D=[(('new' if d[0]==X else 'old'),)+d[1:] for d in D if d[0] in (X,Y)]
 for v,n,b,_,_ in D: print(v,n,b,end=' | ')
 print()
 for k in (3,4):
