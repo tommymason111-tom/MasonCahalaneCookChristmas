@@ -1,3 +1,0 @@
-kLo1_iphone 0s   (files not kept by the tester)
-kLo1_iphone 15s OLD 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 403; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 54 + 224, whole browser 1558 (main 119, zygote 7+7, gpu-process 738, renderer 607, utility 67+15); pictures 211 shapes 212 shaders 92 (on the chip 311), page bits 2987; still held: none
-kLo1_iphone 15s       clocks 4, ears 52, sounds going 0
