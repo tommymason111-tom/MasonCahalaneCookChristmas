@@ -1,0 +1,227 @@
+phClimb1 368s new MB (as it is)
+            at         js    numbers       chip       pics     shapes    screens     canvas opened pic      bytes       file      sound   ~browser    ~zygote ~gpu-proce  ~renderer   ~utility        ALL
+          menu         54        247      327.6      217.6       58.3       51.7       53.2          0       53.9       17.5          0        126         19        788        736         92        699
+          door         75        279      395.9      257.8       86.4       51.7       54.2          0       68.5      114.5          0        175         19        955        823         91        919
+           5 s         59        330      473.7      328.3       93.7       51.7       61.3          0       73.2       74.3        4.1        196         19       1268        914         93       1002
+          10 s         80        373      520.3      370.4       98.2       51.7         68          0       89.5      102.8        4.2        215         19       1484        950         90       1148
+          15 s         94        416      573.1      415.6      105.9       51.7       70.3          0      124.1      155.2        4.2        245         19       1838       1010         90       1313
+          20 s         83        433      635.6      475.7      108.3       51.7       72.3          0      135.4      159.7        5.1        286         19       2216       1064         85       1389
+          25 s         85        422        715      548.8      114.5       51.7       78.4          0        116       97.5        6.9        322         19       2636       1066         92       1405
+          30 s         91        442      746.9      574.7      120.5       51.7       83.7          0      128.2      115.2        8.8        343         19       2746       1032         84       1488
+          35 s        117        459      809.4      633.5      124.2       51.7       83.7          0      133.6        190       10.4        360         10       3211       1014         76       1670
+          40 s         94        467      816.6      637.9      127.1       51.7       85.9          0      136.9      190.6       10.4        351          9       3205        977         67       1665
+          45 s        108        467        820      640.5      127.8       51.7       85.9          0      136.9      190.6       10.4        352          9       3209        979         67       1682
+          50 s        115        469        820      640.5      127.8       51.7       85.9          0      136.9      190.6       10.4        352          9       3207        976         67       1691
+          55 s        119        471        820      640.5      127.8       51.7       85.9          0      136.9      190.6       10.4        351          9       3206        976         67       1697
+          60 s        120        471      820.1      640.5      127.9       51.7       85.9          0      136.9      190.6       10.4        352          9       3207        984         67       1698
+          70 s         93        405      822.4      640.5      130.2       51.7       83.4          0         80       92.5       10.4        355          9       3205        918         72       1507
+          80 s        101        409      822.5      640.5      130.3       51.7       83.4          0         80       92.5       10.4        353          9       3206        906         69       1519
+          90 s        103        409      822.5      640.5      130.3       51.7       83.4          0         80       92.5       10.4        352          9       3204        902         69       1521
+         100 s        106        409      822.5      640.5      130.3       51.7       83.4          0         80       92.5       10.4        353          9       3204        905         69       1524
+         110 s         83        409      823.3      641.3      130.4       51.7       83.4          0         80       92.5       10.4        358          9       3217        864         71       1502
+         120 s         85        409      823.3      641.3      130.4       51.7       83.4          0         80       92.5       10.4        358          9       3217        864         71       1504
+phClimb1 368s new THE TOP 1698 at 60 s
+phClimb1 368s new PICTURES ON THE CHIP at the end, by what wears them:
+   75.4 MB, 11, 1 to 25 s: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   59.3 MB, 3, -10 to -10 s: signs map | inStrips sharper.js:80 < sendPic xmas/main.js:863
+   37.3 MB, 3, 17 to 24 s: Mesh/things map | sharper sharper.js:29 < Module.sharpen things.js:172
+   32.0 MB, 6, 1 to 2 s: ? | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208
+   26.7 MB, 1, 22 to 22 s: park: parked cars/things map | sharper sharper.js:29 < Module.sharpen things.js:172
+   23.9 MB, 3, 18 to 25 s: Mesh/things normalMap | sharper sharper.js:29 < Module.sharpen things.js:172
+   21.3 MB, 1, -5 to -5 s: Mesh map | inStrips sharper.js:80 < D.sheet xmas/details.js:132
+   18.9 MB, 8, 1 to 17 s: ? | packedInStrips sharper.js:100 < Hero.ready xmas/hero/hero.js:208
+   17.1 MB, 1, 23 to 23 s: park: parked cars/things normalMap | sharper sharper.js:29 < Module.sharpen things.js:172
+   16.0 MB, 1, -9 to -9 s: park: trees, near/park: trees directionalShadowMap ".shadowM | WebGLShadowMap.base quality.js:502 < sm.render quality.js:508
+   16.0 MB, 1, 32 to 32 s: park: gates, from afar/park tC | Module.sharpen levels/park_mat.js:229 < Park.sharpen levels/park.js:325
+   15.1 MB, 27, -10 to -9 s: Mesh map | sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   13.0 MB, 1, 33 to 33 s: park: gates, from afar/park tN | Module.sharpen levels/park_mat.js:229 < Park.sharpen levels/park.js:325
+   11.8 MB, 8, 2 to 15 s: SkinnedMesh normalMap | sharper sharper.js:29 < sharpen famtex.js:84
+   10.7 MB, 1, -10 to -10 s: park: street names map | inStrips sharper.js:80 < sendPic xmas/main.js:863
+   10.6 MB, 103, -9 to 66 s: ? | WebGLShadowMap.base quality.js:502 < sm.render quality.js:508
+   10.6 MB, 1, -11 to -11 s: park: trees, near/park: trees osField | numbersInStrips sharper.js:110 < sendPic xmas/main.js:863
+   10.5 MB, 28, 7 to 36 s: ? | asideTick paintaside.js:99 < Object.frame xmas/main.js:1116
+   10.4 MB, 24, 29 to 31 s: Mesh map | Module.sharpen surfaces.js:106
+   7.9 MB, 7, 8 to 28 s: Sprite map | asideTick paintaside.js:99 < Object.frame xmas/main.js:1116
+   7.4 MB, 2, -9 to -9 s: ? | warmDraw xmas/main.js:978 < drawAside xmas/main.js:889
+   7.0 MB, 1, -11 to -11 s: ? | layersIn sharper.js:119
+   6.8 MB, 1, 8 to 8 s: in the mirror/in the mirror: MeshLambertMaterial map | sharper sharper.js:29 < sharpen famtex.js:84
+   6.7 MB, 14, -9 to -9 s: ? | warmUp xmas/main.js:1007
+   6.3 MB, 1, -11 to -11 s: ? | 
+   6.1 MB, 22, 29 to 31 s: Mesh normalMap | Module.sharpen surfaces.js:106
+   6.0 MB, 1, -11 to -11 s: Mesh envMap "PMREM.cubeUv" | warmUp xmas/main.js:979
+   5.9 MB, 2, 25 to 31 s: crowd jasmine #/crowd jasmine tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124
+   5.6 MB, 2, 23 to 27 s: crowd hazel #/crowd hazel tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124
+   5.4 MB, 2, 24 to 28 s: crowd basil #/crowd basil tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124
+   5.3 MB, 1, -10 to -10 s: park: the park's gates, signs/park: the park's gates, signs  | inStrips sharper.js:80 < sendPic xmas/main.js:863
+   5.3 MB, 1, -9 to -9 s: Mesh map | inStrips sharper.js:80 < sendPic xmas/main.js:863
+   5.3 MB, 1, -1 to -1 s: r_handMeshNode map | Object.handAhead xmas/main.js:763
+   5.3 MB, 1, -1 to -1 s: r_handMeshNode normalMap | Object.handAhead xmas/main.js:763
+   5.3 MB, 1, -1 to -1 s: r_handMeshNode roughnessMap | Object.handAhead xmas/main.js:763
+   5.1 MB, 2, 19 to 29 s: crowd myrtle #/crowd myrtle tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124
+   5.0 MB, 2, 21 to 38 s: crowd alder #/crowd alder tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124
+   4.7 MB, 1, 30 to 30 s: teddy/teddy map | sharper sharper.js:29 < sharpenTeddy xmas/teddybody.js:51
+   4.4 MB, 2, 27 to 38 s: crowd rowan #/crowd rowan tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124
+   3.7 MB, 2, -11 to -11 s: Mesh envMap | Object.traverse xmas/main.js:270 < warmUp xmas/main.js:988
+   3.3 MB, 1, 31 to 31 s: the sky/the sky tS | Module.sharpen skypic.js:21
+   3.3 MB, 1, 35 to 35 s: stickers map | Object.frame xmas/main.js:1129 < tick xmas/main.js:237
+   3.0 MB, 30, 0 to 66 s: ? | Object.frame xmas/main.js:1129 < tick xmas/main.js:237
+   2.7 MB, 2, 9 to 10 s: ? | Driving.ahead xmas/drive.js:195
+   2.7 MB, 1, -10 to -10 s: park: gate signs/park: gate signs map | sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   2.4 MB, 1, -11 to -11 s: park: trees, near/park: trees tLeaf | packedInStrips sharper.js:100 < sendPic xmas/main.js:863
+   2.4 MB, 1, 13 to 13 s: army normalMap | packedInStrips sharper.js:100
+   2.4 MB, 1, 19 to 19 s: crowd myrtle #/crowd myrtle map | sharper sharper.js:29 < sharpen famtex.js:84
+   2.4 MB, 1, 22 to 22 s: crowd hazel #/crowd hazel map | sharper sharper.js:29 < sharpen famtex.js:84
+   2.4 MB, 1, 24 to 24 s: crowd basil #/crowd basil map | sharper sharper.js:29 < sharpen famtex.js:84
+   2.1 MB, 1, -11 to -11 s: ? |  lightout.js:49 < raw lightout.js:46
+   2.0 MB, 2, 40 to 44 s: extra wrapping paper map | Extras.ready xmas/extras/extras.js:74 < Wrap.load xmas/extras/wrap.js:41
+   1.9 MB, 1, -11 to -11 s: the sky/the sky tC | sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   1.8 MB, 1, -10 to -10 s: park: gates, from afar/park tGlow | sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   1.8 MB, 2, 12 to 13 s: army map | 
+   1.8 MB, 2, 12 to 13 s: army roughnessMap | 
+   1.8 MB, 3, 31 to 32 s: SkinnedMesh normalMap | Crowd.ready xmas/crowd.js:128 < Out.open xmas/folk/out.js:37
+   1.5 MB, 1, 29 to 29 s: park: thing/the park plants map | sharper sharper.js:29 < Module.sharpen greens.js:39
+   1.5 MB, 5, 0 to 6 s: Sprite map | Object.frame xmas/main.js:1129 < tick xmas/main.js:237
+   1.4 MB, 1, -11 to -11 s: park: trees, near/park: trees tFar | sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+phClimb1 368s new THE BIGGEST:
+   26.7 MB 4096x5120 93d0 at 22: park: parked cars/things map | sharper sharper.js:29 < Module.sharpen things.js:172
+   21.3 MB 2048x2048 8c43 at -5: Mesh map | inStrips sharper.js:80 < D.sheet xmas/details.js:132 <  xmas/details.js:130 < work2 xmas/details.js:143
+   19.8 MB 2048x1904 8c43 at -10: signs map | inStrips sharper.js:80 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   19.8 MB 2048x1900 8c43 at -10: signs map | inStrips sharper.js:80 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   19.7 MB 2048x1888 8c43 at -10: signs map | inStrips sharper.js:80 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   18.7 MB 4096x3584 93d0 at 17: Mesh/things map | sharper sharper.js:29 < Module.sharpen things.js:172
+   17.1 MB 4096x5120 93b2 at 23: park: parked cars/things normalMap | sharper sharper.js:29 < Module.sharpen things.js:172
+   16.0 MB 2048x2048 8058 at -9: park: trees, near/park: trees directionalShadowMap ".shadowMap" | WebGLShadowMap.base quality.js:502 < sm.render quality.js:508 <  xmas/main.js:889 < warmDraw xmas/main.js:978
+   16.0 MB 1024x1024x27 93d4 at 32: park: gates, from afar/park tC | Module.sharpen levels/park_mat.js:229 < Park.sharpen levels/park.js:325
+   13.3 MB 4096x2560 93d0 at 19: Mesh/things map | sharper sharper.js:29 < Module.sharpen things.js:172
+   13.0 MB 1024x1024x22 93b4 at 33: park: gates, from afar/park tN | Module.sharpen levels/park_mat.js:229 < Park.sharpen levels/park.js:325
+   11.9 MB 4096x3584 93b2 at 18: Mesh/things normalMap | sharper sharper.js:29 < Module.sharpen things.js:172
+   10.7 MB 2048x1024 8c43 at -10: park: street names map | inStrips sharper.js:80 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   10.6 MB 2080x2000 822b at -11: park: trees, near/park: trees osField | numbersInStrips sharper.js:110 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   10.2 MB 4096x3072 93d2 at 1: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   10.2 MB 4096x3072 93d2 at 3: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   10.2 MB 4096x3072 93d2 at 7: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   10.2 MB 4096x3072 93d2 at 10: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   8.5 MB 4096x2560 93b2 at 20: Mesh/things normalMap | sharper sharper.js:29 < Module.sharpen things.js:172
+   7.0 MB 155x66x180 8c43 at -11:  | layersIn sharper.js:119
+   6.8 MB 4096x2048 93d2 at 4: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   6.8 MB 4096x2048 93d2 at 8: in the mirror/in the mirror: MeshLambertMaterial map | sharper sharper.js:29 < sharpen famtex.js:84 < Module.settle famtex.js:88 < Me.load xmas/me.js:54
+   6.8 MB 4096x2048 93d2 at 8: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   6.8 MB 4096x2048 93d2 at 12: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84
+   6.8 MB 4096x2048 93d2 at 14: SkinnedMesh map | sharper sharper.js:29 < sharpen famtex.js:84 <  famtex.js:95 < Module.sharpen things.js:171
+   6.3 MB 2048x800 8c43 at -11:  | 
+   6.0 MB 768x1024 881a at -11: Mesh envMap "PMREM.cubeUv" | warmUp xmas/main.js:979
+   5.3 MB 1024x1024 8c43 at -10: park: the park's gates, signs/park: the park's gates, signs map | inStrips sharper.js:80 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   5.3 MB 1024x1024 8c43 at -9: Mesh map | inStrips sharper.js:80 < sendPic xmas/main.js:863 < warmUp xmas/main.js:997
+   5.3 MB 1024x1024 8c43 at -1: r_handMeshNode map | Object.handAhead xmas/main.js:763
+   5.3 MB 1024x1024 8058 at -1: r_handMeshNode normalMap | Object.handAhead xmas/main.js:763
+   5.3 MB 1024x1024 8058 at -1: r_handMeshNode roughnessMap | Object.handAhead xmas/main.js:763
+   5.3 MB 1024x1024 8c43 at 1:  | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208 < Suit.fit xmas/hero/suit.js:148 < Suit.load xmas/hero/suit.js:139
+   5.3 MB 1024x1024 8058 at 2:  | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208 < Suit.fit xmas/hero/suit.js:148 < Suit.load xmas/hero/suit.js:139
+   5.3 MB 1024x1024 8058 at 2:  | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208 < Suit.fit xmas/hero/suit.js:148 < Suit.load xmas/hero/suit.js:139
+   5.3 MB 1024x1024 8c43 at 2:  | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208 < Suit.fit xmas/hero/suit.js:148 < Suit.load xmas/hero/suit.js:139
+   5.3 MB 1024x1024 8058 at 2:  | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208 < Suit.fit xmas/hero/suit.js:148 < Suit.load xmas/hero/suit.js:139
+   5.3 MB 1024x1024 8058 at 2:  | picInStrips sharper.js:132 < Hero.ready xmas/hero/hero.js:208 < Suit.fit xmas/hero/suit.js:148 < Suit.load xmas/hero/suit.js:139
+   5.3 MB 2048x2048 93d0 at 24: Mesh/things map | sharper sharper.js:29 < Module.sharpen things.js:172
+   4.7 MB 4096x2048 93d4 at 30: teddy/teddy map | sharper sharper.js:29 < sharpenTeddy xmas/teddybody.js:51
+   3.7 MB 752x1293 8058 at -9:  | warmDraw xmas/main.js:978 < drawAside xmas/main.js:889 < shapesGo xmas/main.js:992 < warmUp xmas/main.js:1006
+   3.7 MB 752x1293 8cac at -9:  | warmDraw xmas/main.js:978 < drawAside xmas/main.js:889 < shapesGo xmas/main.js:992 < warmUp xmas/main.js:1006
+   3.5 MB 228x2004 881a at 27: crowd rowan 0/crowd rowan tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124 < Out.open xmas/folk/out.js:37
+   3.4 MB 228x1980 881a at 19: crowd myrtle 0/crowd myrtle tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124 < Out.open xmas/folk/out.js:37
+   3.4 MB 2048x2048 93b2 at 25: Mesh/things normalMap | sharper sharper.js:29 < Module.sharpen things.js:172
+   3.4 MB 228x1957 881a at 25: crowd jasmine 0/crowd jasmine tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124 < Out.open xmas/folk/out.js:37
+   3.3 MB 2048x426 8c43 at 31: the sky/the sky tS | Module.sharpen skypic.js:21
+   3.3 MB 1020x636 8c43 at 35: stickers map | Object.frame xmas/main.js:1129 < tick xmas/main.js:237 <  xmas/main.js:241
+   3.3 MB 228x1886 881a at 23: crowd hazel 0/crowd hazel tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124 < Out.open xmas/folk/out.js:37
+   3.3 MB 228x1874 881a at 21: crowd alder 0/crowd alder tMoves | Crowd.send xmas/crowd.js:131 < Crowd.ready xmas/crowd.js:124 < Out.open xmas/folk/out.js:37
+phClimb1 368s new SHAPES, by who sent them:
+   55.5 MB, 873, -9 to -9 s:  xmas/main.js:889 < warmDraw xmas/main.js:978
+   40.6 MB, 835, 0 to 347 s: Object.frame xmas/main.js:1129 < tick xmas/main.js:237
+   20.7 MB, 102, -2 to -2 s:  xmas/main.js:889 < asSeen xmas/main.js:974
+   8.8 MB, 101, -9 to 117 s: WebGLShadowMap.base quality.js:502 < sm.render quality.js:508
+   4.7 MB, 146, -2 to -0 s: Object.frame xmas/main.js:1077 < tick xmas/main.js:237
+   0.0 MB, 4, -0 to -0 s: rightly sharper.js:66 < sharper sharper.js:34
+   0.0 MB, 1, -9 to -9 s: warmUp xmas/main.js:1007
+phClimb1 368s new HELD BY THE PAGE at 40 s:
+   22.8 MB file since 32: park/park.hi.tex now line.js:52 < get levels/park_mat.js:201 < Module.sharpen levels/park_mat.js:225 < Park.sharpen levels/park.js:325
+   22.8 MB file since 32:  get levels/park_mat.js:201 < Module.sharpen levels/park_mat.js:225 < Park.sharpen levels/park.js:325
+   10.8 MB file since 30: surfaces/sandybay.hi.tex now line.js:52 <  surfaces.js:82 < Module.sharpen surfaces.js:105
+   10.8 MB file since 30:   surfaces.js:82 < Module.sharpen surfaces.js:105
+   8.0 MB canvas since -17: lettering levels/park.js:140 < Park.names levels/park.js:166 < Park.theGates levels/park.js:161 < openPark levels/park.js:333
+   7.5 MB file since -1:  get famtex.js:39
+   7.0 MB bytes since -17: from a worker blob:http://localhost:45051/c79be90d-ef4d-40f9-9420-7c345f32
+   7.0 MB file since -1:  get famtex.js:39
+   6.9 MB bytes since -17:  load levels/park_trees.js:38
+   6.5 MB file since -1:  get famtex.js:39
+   6.5 MB bytes since 34: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   6.1 MB file since -0:  get famtex.js:39
+   5.8 MB file since -1:  get famtex.js:39
+   5.7 MB file since -1:  get famtex.js:39
+   5.3 MB file since 7:  get famtex.js:39
+   5.2 MB file since -1:  get famtex.js:39
+   5.2 MB file since 24: things/seatssb.hi.tex now line.js:52 <  things.js:122 < Module.sharpen things.js:171
+   5.2 MB file since 24:   things.js:122 < Module.sharpen things.js:171
+   5.0 MB bytes since 13: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   4.9 MB file since -16:  get levels/park.js:50 <  levels/park.js:52
+   4.9 MB bytes since 6: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   4.7 MB file since -1:  get famtex.js:39
+   4.3 MB bytes since -19:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   4.0 MB canvas since -18: tubLabel xmas/herotub.js:77 < tubMesh xmas/herotub.js:117 < dressFood xmas/remade.js:32 < makeWorld xmas/main.js:258
+   4.0 MB canvas since -17: sheet levels/park_gate2.js:149 < ParkGates levels/park_gate2.js:184 < Park.theGates levels/park.js:161 < openPark levels/park.js:333
+   3.5 MB bytes since 26: from a worker blob:http://localhost:45051/4ab9f9e2-269d-4faa-acbf-a9253215
+   3.4 MB bytes since 25: from a worker blob:http://localhost:45051/4ab9f9e2-269d-4faa-acbf-a9253215
+   3.3 MB bytes since 21: from a worker blob:http://localhost:45051/4ab9f9e2-269d-4faa-acbf-a9253215
+   3.2 MB file since 29: teddy/teddy.hi.tex now line.js:52 < get xmas/teddybody.js:34 < sharpenTeddy xmas/teddybody.js:51
+   3.2 MB file since 29:  get xmas/teddybody.js:34 < sharpenTeddy xmas/teddybody.js:51
+   3.2 MB bytes since 24: from a worker blob:http://localhost:45051/4ab9f9e2-269d-4faa-acbf-a9253215
+   3.1 MB bytes since -19:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   2.9 MB canvas since -14:  levels/sandybay.js:887 < lift levels/sandybay.js:239 < buildSandyBay levels/sandybay.js:648 < makeWorld xmas/main.js:261
+   2.7 MB bytes since -18:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   2.7 MB bytes since -19:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   2.5 MB bytes since 30: from a worker blob:http://localhost:45051/4ab9f9e2-269d-4faa-acbf-a9253215
+   2.5 MB bytes since 10: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   2.5 MB canvas since 30: drawSheet xmas/extras/scanner_prices.js:30 < Scanner.load xmas/extras/scanner.js:27 < Extras.load xmas/extras/extras.js:36
+   2.4 MB bytes since 27: from a worker blob:http://localhost:45051/4ab9f9e2-269d-4faa-acbf-a9253215
+   2.3 MB bytes since -16:  Park.distance levels/park.js:173 < openPark levels/park.js:333 < buildSandyBay levels/sandybay.js:269 < makeWorld xmas/main.js:261
+phClimb1 368s new HELD BY THE PAGE at the end:
+   8.0 MB canvas since -17: lettering levels/park.js:140 < Park.names levels/park.js:166 < Park.theGates levels/park.js:161 < openPark levels/park.js:333
+   7.5 MB file since -1:  get famtex.js:39
+   7.0 MB bytes since -17: from a worker blob:http://localhost:45051/c79be90d-ef4d-40f9-9420-7c345f32
+   7.0 MB file since -1:  get famtex.js:39
+   6.9 MB bytes since -17:  load levels/park_trees.js:38
+   6.5 MB file since -1:  get famtex.js:39
+   6.1 MB file since -0:  get famtex.js:39
+   5.8 MB file since -1:  get famtex.js:39
+   5.7 MB file since -1:  get famtex.js:39
+   5.3 MB file since 7:  get famtex.js:39
+   5.2 MB file since -1:  get famtex.js:39
+   5.0 MB bytes since 13: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   4.9 MB file since -16:  get levels/park.js:50 <  levels/park.js:52
+   4.9 MB bytes since 6: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   4.7 MB file since -1:  get famtex.js:39
+   4.3 MB bytes since -19:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   4.0 MB canvas since -18: tubLabel xmas/herotub.js:77 < tubMesh xmas/herotub.js:117 < dressFood xmas/remade.js:32 < makeWorld xmas/main.js:258
+   4.0 MB canvas since -17: sheet levels/park_gate2.js:149 < ParkGates levels/park_gate2.js:184 < Park.theGates levels/park.js:161 < openPark levels/park.js:333
+   3.2 MB file since 29:  get xmas/teddybody.js:34 < sharpenTeddy xmas/teddybody.js:51
+   3.1 MB bytes since -19:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   2.9 MB canvas since -14:  levels/sandybay.js:887 < lift levels/sandybay.js:239 < buildSandyBay levels/sandybay.js:648 < makeWorld xmas/main.js:261
+   2.8 MB bytes since 70: from a worker blob:http://localhost:45051/d9cc5f61-ed02-4e35-a358-8b505460
+   2.7 MB bytes since -19:  unpackOne things.js:124 <  things.js:123 < hold spare.js:10 < unzipped spare.js:11
+   2.5 MB bytes since 10: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   2.5 MB canvas since 30: drawSheet xmas/extras/scanner_prices.js:30 < Scanner.load xmas/extras/scanner.js:27 < Extras.load xmas/extras/extras.js:36
+   2.3 MB bytes since -16:  Park.distance levels/park.js:173 < openPark levels/park.js:333 < buildSandyBay levels/sandybay.js:269 < makeWorld xmas/main.js:261
+   2.0 MB bytes since 12: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   2.0 MB canvas since -17: sheet levels/park_gate.js:152 < Gate levels/park_gate.js:197 < Park.theGates levels/park.js:161 < openPark levels/park.js:333
+   2.0 MB canvas since -13: canvasTex textures.js:10 < Module.roomEnvTex levels/sandybay_tex.js:430 < roomEnv levels/sandybay.js:1511 < Object.chrome levels/sandybay.js:1534
+   2.0 MB canvas since -12: paint xmas/gestures.js:209 < slowly pace.js:59 < snapsAhead xmas/gestures.js:211 < makeWorld xmas/main.js:423
+   1.9 MB bytes since 8: from a worker blob:http://localhost:45051/40d1033c-e6f4-4296-96bf-0180846a
+   1.9 MB canvas since 8: Module.paint xmas/vrcards.js:14 < Turbo.making xmas/turbo.js:107 < Driving.ahead xmas/drive.js:195
+   1.4 MB file since 2:  get famtex.js:39
+   1.3 MB file since 4:  get famtex.js:39
+   1.3 MB file since 18:  get famtex.js:39
+   1.3 MB file since 70: made/suitcase.bin now line.js:52 < open xmas/made.js:16 < made xmas/made.js:22 < Suitcase.load xmas/extras/suitcase.js:25
+   1.3 MB file since 70:  open xmas/made.js:16 < made xmas/made.js:22 < Suitcase.load xmas/extras/suitcase.js:25 < Extras.load xmas/extras/extras.js:36
+   1.3 MB file since 5:  get famtex.js:39
+   1.3 MB file since -19:  get levels/park.js:50 <  levels/park.js:52
+   1.3 MB canvas since 39: tagTex xmas/extras/wrap_shapes.js:24 < Wrap.load xmas/extras/wrap.js:31 < Extras.load xmas/extras/extras.js:36
+phClimb1 370s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

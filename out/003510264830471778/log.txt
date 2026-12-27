@@ -1,1 +1,9 @@
 dr4b 10s SAYS sharper: strips could not be checked
+dr4b 123s in {"walls":621,"near":48,"from":36,"asked":124,"hid":67,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+dr4b 123s headset true
+dr4b 140s how the doors stand: shed 1 0.04, shed 2 0.04, drinks fridge 0.03, the sideboard 0.00, the sideboard 0.00, a kitchen cupboard 0.00, a drawer 0.00, a drawer 0.00, a drawer 0.00, a wall cupboard 0.00, the dishwasher 0.00, a kitchen cupboard 0.00, a wall cupboard 0.00, a wall cupboard 0.00, a kitchen cupboard 0.00, a drawer 0.00, a drawer 0.00, a drawer 0.00, the oven 0.00, the oven 0.00, the freezer's door 0.00, the fridge's door 0.00, the living room door 0.00, the living room door 0.00, the airing cupboard 0.00, the back door 0.00, the front door 0.00, the vanity cupboard 0.00, the vanity cupboard 0.00, the wardrobe 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, the red bedroom door 0.00, the yellow bedroom door 0.00, the en-suite door 0.00, the bathroom door 0.00, the French doors 0.00, the French doors 0.00
+dr4b 462s FAILED page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-bac
+dr4b 462s PROBLEMS 1 warning sharper: strips could not be checked
