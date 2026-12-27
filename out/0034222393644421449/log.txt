@@ -1,1 +1,29 @@
 dr1 10s SAYS sharper: strips could not be checked
+dr1 138s in {"walls":621,"near":48,"from":36,"asked":113,"hid":56,"ready":true} headset true
+dr1 186s SETTLED, 146 of 146 views, draws/triangles: old middle 258/1203k most 598/2668k; c3 middle 256/1214k most 586/2667k; pieces middle 208/673k most 584/2445k; c3 drew more than old in 52 views, less in 88; pieces more in 0, less in 146
+dr1 186s    air (10): old middle 588/2595k most 598/2668k; c3 middle 558/2579k most 586/2667k; pieces middle 552/2283k most 584/2445k
+dr1 186s    lounge (8): old middle 312/1608k most 444/2132k; c3 middle 310/1561k most 432/2125k; pieces middle 272/1084k most 390/1636k
+dr1 186s    kitchen (8): old middle 340/1921k most 400/2103k; c3 middle 316/1735k most 386/2015k; pieces middle 286/1184k most 352/1491k
+dr1 186s    hall (8): old middle 268/1579k most 404/2452k; c3 middle 270/1620k most 382/2330k; pieces middle 220/724k most 324/1317k
+dr1 186s    corridor (8): old middle 270/1401k most 404/2068k; c3 middle 276/1420k most 376/2070k; pieces middle 216/909k most 304/1503k
+dr1 186s    bathroom (8): old middle 262/1275k most 300/1556k; c3 middle 260/1325k most 322/2026k; pieces middle 214/641k most 242/983k
+dr1 186s    redBedroom (8): old middle 278/1133k most 356/1685k; c3 middle 264/1111k most 338/1741k; pieces middle 210/570k most 268/792k
+dr1 186s    ensuite (8): old middle 246/997k most 284/1183k; c3 middle 226/946k most 276/1215k; pieces middle 170/456k most 182/533k
+dr1 186s    yellowBedroom (8): old middle 246/1165k most 330/1502k; c3 middle 252/1149k most 312/1675k; pieces middle 190/629k most 224/734k
+dr1 186s    bedrooms (8): old middle 252/1060k most 306/1296k; c3 middle 254/1093k most 296/1328k; pieces middle 176/544k most 212/582k
+dr1 186s    deck (8): old middle 286/1213k most 346/1575k; c3 middle 268/1206k most 354/1573k; pieces middle 230/728k most 270/902k
+dr1 186s    garden (8): old middle 264/1119k most 434/2002k; c3 middle 266/1096k most 426/2043k; pieces middle 224/676k most 374/1348k
+dr1 186s    lawn (8): old middle 268/1034k most 454/2171k; c3 middle 270/954k most 430/2043k; pieces middle 226/613k most 382/1371k
+dr1 186s    sheds (8): old middle 250/904k most 394/1756k; c3 middle 246/946k most 378/1873k; pieces middle 208/634k most 306/1095k
+dr1 186s    drive (8): old middle 240/997k most 264/1065k; c3 middle 194/694k most 224/859k; pieces middle 156/561k most 180/581k
+dr1 186s    green (8): old middle 260/990k most 478/2466k; c3 middle 248/989k most 436/2330k; pieces middle 194/598k most 370/1343k
+dr1 186s    front (8): old middle 278/1444k most 418/1844k; c3 middle 272/1434k most 406/1872k; pieces middle 242/871k most 336/1079k
+dr1 186s    road (8): old middle 220/889k most 504/2357k; c3 middle 214/873k most 480/2312k; pieces middle 200/633k most 430/1523k
+dr1 186s    c3 MOST MORE bathroom -2.5,1.6,1.5 facing 4.91: old 278/1324k c3 322/2026k pieces 240/983k; drawn by c3 and not by old: 24 [stood (Mesh, 72764 triangles); no name (somebody, 70887 triangles); no name (somebody, 62092 triangles); no name (somebody, 41699 triangles); stood (Mesh, 27720 triangles)]; the other way round: 2 [details things (Mesh, 11616 triangles); no name (Mesh, 1440 triangles)]
+dr1 186s    c3 MOST MORE bathroom -2.5,1.6,1.5 facing 5.70: old 300/1286k c3 314/1691k pieces 238/943k; drawn by c3 and not by old: 15 [no name (somebody, 70887 triangles); no name (somebody, 62092 triangles); no name (somebody, 41699 triangles); details things (Mesh, 21114 triangles); stood (Mesh, 18817 triangles)]; the other way round: 8 [left wrist: the watch < wrist (Mesh, 26 triangles); signs (Mesh, 4 triangles); stood (Mesh, 17696 triangles)]
+dr1 186s    c3 MOST MORE yellowBedroom -6.6,1.6,2.1 facing 4.91: old 294/1361k c3 312/1675k pieces 208/629k; drawn by c3 and not by old: 12 [stood (Mesh, 72764 triangles); stood (Mesh, 55270 triangles); stood (Mesh, 11751 triangles); park ground < park (Mesh, 6510 triangles); park ground (Mesh, 6425 triangles)]; the other way round: 3 [park ground < park (Mesh, 4052 triangles); no name (Mesh, 2 triangles); no name (Mesh, 8 triangles)]
+dr1 186s    c3 MOST MORE bedrooms -5.0,1.6,0.8 facing 4.91: old 258/1137k c3 282/1328k pieces 196/524k; drawn by c3 and not by old: 12 [stood (Mesh, 55270 triangles); details things (Mesh, 21114 triangles); stood (Mesh, 7772 triangles); park ground (Mesh, 6425 triangles); park ground (Mesh, 5549 triangles)]; the other way round: 0 []
+dr1 186s    c3 MOST MORE sheds -6.8,1.6,-10.5 facing 3.34: old 366/1717k c3 370/1873k pieces 294/1077k; drawn by c3 and not by old: 13 [stood (Mesh, 25075 triangles); no name (somebody, 22682 triangles); no name (somebody, 20849 triangles); stood (Mesh, 9052 triangles); stood (Mesh, 7925 triangles)]; the other way round: 11 [no name (Mesh, 2 triangles); park ground < park (Mesh, 5435 triangles); stood (Mesh, 24 triangles)]
+dr1 186s pieces: 15.3 of a picture's drawings are only part drawn, in 52 runs altogether
+dr1 186s what c3 drew that old did not, how many times: 18 x park ground < park (Mesh, 3352 triangles); 14 x park ground < park (Mesh, 856 triangles); 13 x park ground < park (Mesh, 5375 triangles); 12 x signs (Mesh, 4 triangles); 11 x park ground (Mesh, 5198 triangles); 11 x park ground < park (Mesh, 6510 triangles); 10 x park ground < park (Mesh, 4698 triangles); 10 x park ground < park (Mesh, 3997 triangles)
+dr1 186s PROBLEMS 1 warning sharper: strips could not be checked
