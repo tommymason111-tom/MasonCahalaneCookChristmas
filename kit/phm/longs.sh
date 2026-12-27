@@ -1,0 +1,3 @@
+# longs.sh LABEL VERSION [n]: the longest pictures of that version's goes, told short
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad
+grep " ms (\|s $2 THE LONG\|THE LONGEST" $S/live109/$1.txt | awk -v v="$2" '/THE LONGEST/{on=index($0," " v " ")>0; if(on)print "--"; next} on' | sed 's/ (anon) xmas\/main.js:2[34][0-9] ;//; s/renderer.renderBufferDirect stereo.js:70 ;//;s/WebGLRenderer.renderBufferDirect 3:29609 ;//g;s/work2 xmas.details.js:140 ;//;s/work xmas.details.js:139 ;//;s/update xmas.details.js:15[67] ;//;s/J xmas.details.js:12[34] ;//;s/xmas.//g;s/sm.render quality.js:503/SHADOW/;s/base quality.js:502 ;//;s/WebGLShadowMap.render 3:22381 ;//' | sed -E 's/[0-9.]+ +([0-9.]+)/\1/g' | cut -c1-${4:-230}
