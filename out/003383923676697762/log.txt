@@ -1,1 +1,2 @@
 hd11 12s SAYS sharper: strips could not be checked
+hd11 128s in {"walls":534,"near":48,"from":81,"asked":149,"hid":101,"ready":true} home undefined
