@@ -56,7 +56,10 @@ export function textCard(D, text, { w = 256, h = 128, bg = '#fffbe8', fg = '#222
     let size = parseInt(font.match(/(\d+)px/)[1]); const fam = hand ? '"Comic Sans MS", "Segoe Print", cursive' : font.replace(/^.*?\d+px\s*/, '');
     const wt = font.startsWith('bold') ? 'bold ' : '';
     const words = String(text).split(' '); let L = lines;
-    for (; size > 10; size -= 2) { g.font = wt + size + 'px ' + fam; L = []; let cur = ''; for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - pad * 2 && cur) { L.push(cur); cur = wd; } else cur = t; } L.push(cur); if (L.length * size * 1.15 <= h - pad * 2) break; }
+    // (every size used to be tried from the biggest down with every word measured, and each size is a fresh set of letters for the page to get ready: a few of these were most of a picture each. Now the words are measured once, and a size they're
+    // nowhere near fitting at is passed over)
+    const s0 = size; g.font = wt + s0 + 'px ' + fam; const W = words.map(wd => g.measureText(wd).width), gap = g.measureText(' ').width, no = (s) => { const k = s / s0 * 0.96, most = w - pad * 2; let n = 1, x = W[0] * k; for (let i = 1; i < W.length; i++) { const q = x + (gap + W[i]) * k; if (q > most && x) { n++; x = W[i] * k; } else x = q; } return n * s * 1.15 > h - pad * 2; };
+    for (; size > 10; size -= 2) { if (size > 12 && no(size)) continue; g.font = wt + size + 'px ' + fam; L = []; let cur = ''; for (const wd of words) { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - pad * 2 && cur) { L.push(cur); cur = wd; } else cur = t; } L.push(cur); if (L.length * size * 1.15 <= h - pad * 2) break; }
     L.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (L.length - 1) / 2) * size * 1.15));
   });
 }
