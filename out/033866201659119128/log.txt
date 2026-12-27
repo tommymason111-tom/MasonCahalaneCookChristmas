@@ -1,0 +1,18 @@
+hM_iphone 16s 1. sandybay all ready behind the menu: pictures and shapes 374 MB (most 376; bmp 0, cv 47, tex 216, rb 52, buf 58), page's own 56 + 224, whole browser 1604; pictures 211 shapes 212 shaders 92, page bits 2987; still held: none
+hM_iphone 16s       clocks 4, ears 59, sounds going 0
+hM_iphone 27s 2. tewkes all ready behind the menu: pictures and shapes 272 MB (most 376; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 72 + 193, whole browser 1556; pictures 181 shapes 261 shaders 151, page bits 2987; still held: none
+hM_iphone 27s       clocks 4, ears 59, sounds going 0
+hM_iphone 36s 3. sandybay all ready behind the menu: pictures and shapes 376 MB (most 422; bmp 0, cv 50, tex 216, rb 52, buf 58), page's own 76 + 229, whole browser 1732; pictures 212 shapes 212 shaders 153, page bits 2987; still held: none
+hM_iphone 36s       clocks 4, ears 59, sounds going 0
+hM_iphone 46s 4. tewkes all ready behind the menu: pictures and shapes 272 MB (most 422; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 74 + 193, whole browser 1561; pictures 183 shapes 263 shaders 151, page bits 2987; still held: none
+hM_iphone 46s       clocks 4, ears 59, sounds going 0
+hM_iphone 55s in at tewkes after 0.8 s, 6 s of it: pictures and shapes 414 MB (most 422; bmp 0, cv 52, tex 246, rb 46, buf 71), page's own 85 + 264, whole browser 2097; pictures 316 shapes 326 shaders 175, page bits 3137; still held: 4 XM, 4 room, 4 scene, 4 physics, 4 player, 4 items
+hM_iphone 55s       clocks 11, ears 55, sounds going 5
+hM_iphone 55s       every since: +7 js/xmas/main.js:145:82 < new Promise (<anonymous>)
+hM_iphone 55s       ears since: +1 hookWake (js/audio.js:36:12) < initAudio (js/audio.js:42:3) ; +3 hookWake (js/audio.js:37:67) < initAudio (js/audio.js:42:3) ; +1 Screen.make (js/xmas/hero/screen.js:39:133) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:177) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:219) < Screen.update (js/xmas/hero/screen.js:59:28) ; -1 ahead (js/xmas/ahead.js:26:117) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:26:162) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:29:248) < async js/xmas/main.js:104:12 ; -1 js/xmas/main.js:107:56 ; -7 readyAhead (js/xmas/main.js:1553:246) < js/xmas/main.js:1500:68
+hM_iphone 55s       loops since: +4 Carols.sound (js/xmas/carols.js:68:162) < Carols.bell (js/xmas/carols.js:74:42) ; +1 tone (js/audio.js:150:36) < events (js/audio.js:978:33)
+hM_iphone 55s    ! warning [.WebGL-0x23402565400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+hM_iphone 55s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+hM_iphone 55s    ! warning [.WebGL-0x23402565400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+hM_iphone 73s 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 274; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 51 + 175, whole browser 1224; pictures 185 shapes 261 shaders 90, page bits 2987; still held: none
+hM_iphone 73s       clocks 4, ears 59, sounds going 0

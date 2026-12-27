@@ -1,0 +1,2 @@
+cj1 15s old SAYS sharper: strips could not be checked
+cj1 40s old in after 39 s; tier undefined, touch 0, 1024x640
