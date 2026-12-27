@@ -1,0 +1,6 @@
+heliT2 7s SAYS sharper: strips could not be checked
+heliT2 20s told:
+   sunny: on true
+   no machines here
+   mighty: on true
+heliT2 20s PROBLEMS 1 warning sharper: strips could not be checked
