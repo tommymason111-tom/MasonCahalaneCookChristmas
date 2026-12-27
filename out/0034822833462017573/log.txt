@@ -1,0 +1,7 @@
+phMem1 66s old:first THE MOST 4680 MB over the 168 it held with nothing open | opening 143, menu 1556, the door 1856, first 10 s 2769, 40 s in 4680 | on the chip: menu 269 top, 269 now; door 348 top, 348 now; 10 s in 576 top, 575 now; 40 s in 1008 top, 1008 now | made 101 details, solid true
+phMem1 132s new:first THE MOST 4306 MB over the 341 it held with nothing open | opening 105, menu 1471, the door 1743, first 10 s 2551, 40 s in 4306 | on the chip: menu 295 top, 295 now; door 373 top, 373 now; 10 s in 567 top, 566 now; 40 s in 990 top, 990 now | made 103 details, solid true
+phMem1 198s new:first THE MOST 4372 MB over the 339 it held with nothing open | opening 164, menu 1373, the door 1727, first 10 s 2587, 40 s in 4372 | on the chip: menu 296 top, 296 now; door 373 top, 373 now; 10 s in 575 top, 575 now; 40 s in 989 top, 989 now | made 104 details, solid true
+phMem1 268s old:first THE MOST 4222 MB over the 338 it held with nothing open | opening 151, menu 1251, the door 1486, first 10 s 2232, 40 s in 4222 | on the chip: menu 269 top, 269 now; door 344 top, 344 now; 10 s in 528 top, 528 now; 40 s in 979 top, 979 now | made 103 details, solid true
+phMem1 271s THE MOST, MB: old:first 4680 4222 | new:first 4306 4372
+phMem1 271s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
