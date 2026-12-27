@@ -121,6 +121,13 @@ export class FolkBits {
     // as much of them as they'd have been drawn with, from here. (A lot of pieces is a lot of goes at the same shape: a headset has the next one down for those)
     s.fine = c.lod || 0; this.level(s); s.geo.instanceCount = s.n; for (const k of ['map', 'normalMap', 'emissiveMap']) s.mat[k] = c.solid[k];
     this.throw(s, A, E, d, how, f, at); this.place(s); s.mesh.visible = true; this.red(s, d, how); return true; }
+  // another bit off somebody who's in bits already, while they're still limp: an arm, a leg or the head, if it's still on. (All of it worked out where they were at the first cut: that's what the stand-in's drawn from)
+  of(c) { return this.all.find(s => s.busy && s.c === c); }
+  joined(c, a, b) { const s = c.inBits && this.of(c); return !s || s.comp[s.K.at[a]] === s.comp[s.K.at[b]]; }
+  more(c, what, dir, o = {}) {
+    const s = this.of(c); if (!s || this.dead || !this.gore || s.sink || HALF.has(what)) return false; const K = s.K, r = c.rag, D = r.defs, i = K.at[what]; if (i == null || s.cuts.length >= 7 || s.cuts.some(q => q.i === i)) return false;
+    const back = (p, j) => p.sub(s.PT[j]).applyQuaternion(_r.copy(s.QT[j]).invert()), A = D.map((e, j) => back(this.spot(r, j, e.a, V()), j)), E = D.map((e, j) => back(this.spot(r, j, e.b, V()), j)), d = _u.copy(dir || UP).applyQuaternion(_r.copy(s.QT[i]).invert()).normalize().clone(), C = this.where(K, A, E, what, d, 'rip', o.at ? back(o.at.clone(), i) : null); if (!C || !C.length) return false;
+    const was = s.was, cutJ = s.cutJ; s.cuts = [...s.cuts, C[0]]; this.part(s, s.cuts); s.was = was; s.cutJ = [...cutJ, ...s.cutJ]; s.geo.instanceCount = s.n; s.t = 0; s.calm = 0; s.dt = 0; this.place(s); const at = this.now(s, i, C[0].c, V()); _n.copy(dir || UP).normalize(); this.spray(at, _n.clone(), 16); sound('rip', at, 1); return true; }
   level(s) { const L = s.K.S.L, d = s.P0[0].distanceTo(this.H.eye), l = Math.min(L.length - 1, Math.max(s.fine, d > 14 ? 3 : d > (this.lite && s.n > 3 ? 3.5 : 7) ? 2 : s.n > 3 && this.lite ? 1 : 0)); if (s.geo.index !== L[l]) s.geo.setIndex(L[l]); }
   get lite() { const q = this.g.renderer; return !!(q && q.xr && q.xr.isPresenting) || !!(this.g.npc && this.g.npc.lite); }
   // a spot on part i of them, as the model's made, where it is now
@@ -187,7 +194,7 @@ export class FolkBits {
 
   // off they go
   throw(s, A, E, d, how, f, at) {
-    const K = s.K, r = s.c.rag, N = K.at, comp = s.comp, big = how === 'bang' || how === 'stomp', mid = _a.copy(A[N.chest]).lerp(A[N.head], 0.4).clone(), flat = _b.set(d.x, 0, d.z).clone(); if (flat.lengthSq() < 0.01) flat.set(rnd(-1, 1), 0, rnd(-1, 1)); flat.normalize(); const held = this.held(s.c), v = V(), w = V();
+    const K = s.K, r = s.c.rag, N = K.at, comp = s.comp, big = how === 'bang' || how === 'stomp', mid = _a.copy(A[N.chest]).lerp(A[N.head], 0.4).clone(), flat = _b.set(d.x, 0, d.z).clone(); if (flat.lengthSq() < 0.01) flat.set(rnd(-1, 1), 0, rnd(-1, 1)); flat.normalize(); const held = this.held(s.c), v = V(), w = V(); if (how === 'rip' && held) { for (const q of r.list) q.body.wakeUp(); return; }      // (each hand's still got its bit: they go where the hands go)
     for (let k = 0; k < s.n; k++) { let i = 0; while (comp[i] !== k) i++; const name = r.defs[i].name, low = i === N.pelvis, top = i === N.chest; const o = _c.addVectors(A[i], E[i]).multiplyScalar(0.5).sub(mid); o.y *= 0.5; if (o.lengthSq() < 1e-4) o.set(rnd(-1, 1), 0.4, rnd(-1, 1)); o.normalize();
       if (big) { const p = how === 'stomp' ? 0.75 : 1; v.copy(flat).multiplyScalar((low ? 1.2 : 2.4) * f * p).addScaledVector(o, rnd(2.2, 3.8) * p); v.y = Math.abs(v.y) * 0.5 + rnd(2, 4.2) * p; w.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).multiplyScalar(low ? 3 : 10); }
       else if (low && s.cuts[0].half) { v.copy(flat).multiplyScalar(0.35 * f); w.set(flat.z, 0, -flat.x).multiplyScalar(rnd(-0.6, 1.2)); }

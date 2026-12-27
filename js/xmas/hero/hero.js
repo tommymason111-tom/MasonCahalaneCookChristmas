@@ -182,6 +182,7 @@ export class Hero {
          h.dir.copy(this.look); h.aim.copy(this.look); h.face.copy(this.look); h.full = !!(h.i && p.flatHolder && p.flatHolder.held); h.out = h.fist ? 1 : 0.5; }
       // (how fast, as you see it: against your own room, not the world)
       _b.copy(h.palm); p.rig.worldToLocal(_b); if (h.seen && dt > 1e-4) { _c.subVectors(_b, h.was).divideScalar(dt).applyQuaternion(p.rig.quaternion); h.vel.lerp(_c, Math.min(1, dt * 30)); } else h.vel.set(0, 0, 0); h.was.copy(_b); h.seen = true; if (this.raid.spent) { this.letGo(h); h.trigger = h.grip = h.fist = false; }      // (his suit's run down: raid.js)
+      h.shutT = h.grip || h.fist ? (h.shutT || 0) + dt : 0;      // (how long it's been shut: a fist that was shut before it got there is a punch, and one that's closing on somebody isn't)
       if (xr) for (const [k] of KEYS) if (h.mine[k] && !h[k]) { h.mine[k] = false; this.up(h, k); } } }
   letGo(h) { for (const [k] of KEYS) if (h.mine[k]) { h.mine[k] = false; this.up(h, k); } }
   up(h, k) { const Q = this.raid.P; if (Q && (k === 'grip' || (h.raw && h.raw.isHand)) && Q.release(h)) return; this.guard(this.who, 'release', h, k); }
@@ -190,7 +191,7 @@ export class Hero {
     if (!this.xr) return false; if (r.handedness === 'right' && this.g.wrist && this.g.wrist.finger) return true; if (this.guard(this.round, 'pressed', r, k)) return true; if (!this.on || this.calm || this.raid.spent || this.g.player.menuLock) return false; const h = this.hands[r.handedness === 'right' ? 1 : 0], key = k === 'sel' ? 'trigger' : 'grip'; if (r.held || r.heldPart || r.extra || r.door || r.teddy || r.remoteGrab) return false; if (!(this.who && this.who.F && this.who.F.air) && this.touching(r)) return false;      // (flying past somebody's not picking them up)
     h[key] = true; h.fist = r.isHand ? h.trigger : h.trigger && h.grip; const Q = this.raid.now, y = !!(Q && (key === 'grip' || r.isHand) && this.guard(Q, 'grab', h)) || !!this.guard(this.who, 'press', h, key); if (y) h.mine[key] = true; return y; }
   // (its own hand's right on something you'd pick up, or on somebody: that comes first)
-  touching(r) { const p = this.g.player, R = 0.13; for (const it of this.g.items.items) if (!it.dead && !it.heldBy && it.pos.distanceToSquared(r.pos) < R * R) return true; for (const c of p.cast || []) if (c.partAt(r.pos, 0.05)) return true; return false; }
+  touching(r) { const p = this.g.player, R = 0.13; for (const it of this.g.items.items) if (!it.dead && !it.heldBy && it.pos.distanceToSquared(r.pos) < R * R) return true; if (this.who && this.who.X) return false; for (const c of p.cast || []) if (c.partAt(r.pos, 0.05)) return true; return false; }      // (the strong ones have their own way of taking hold of people: folkhit.js take)
   buzz(h, a = 0.4, ms = 40) { if (h && h.raw && h.raw.pulse) h.raw.pulse(a, ms); }
 
   // ---------------------------------------------------------------- the jump button: the big leap (player.jump is this while there's a suit on)
