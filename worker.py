@@ -23,6 +23,11 @@ def send():
         time.sleep(3 * (k + 1))
     say('could not send')
 if git('fetch', '-q', '--depth', '1', 'origin', f'far-out-{N}', ok=True) == 0: outtip = git('rev-parse', 'FETCH_HEAD'); done = set(x.split('/')[1] for x in git('ls-tree', '-r', '--name-only', outtip, 'out/').split('\n') if x.endswith('/code'))      # (only the finished ones)
+# (a runner that was cut off half-way leaves its own lock behind, and every test after it was refused. There's only ever one runner: at its start any lock on its own lists is an old one)
+for f in [f'{W}/{x}' for x in os.listdir(W) if re.fullmatch(r'ix\.[a-z0-9]+\.lock', x)] + [git('rev-parse', '--absolute-git-dir') + '/shallow.lock']:
+    try:
+        if time.time() - os.path.getmtime(f) > 90: os.remove(f); say('an old lock cleared', os.path.basename(f))
+    except OSError: pass
 say('ready', 'cores', os.cpu_count(), 'memory', mem())
 while True:
     try:
