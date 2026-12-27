@@ -12,3 +12,11 @@ solo_lm2 316s   why: 5s approaching global allocation limit holding 774 of 781 M
        16s approaching global allocation limit holding 703 of 736 MB; the game's own things 93 of 150
        36s approaching global allocation limit holding 819 of 842 MB; the game's own things 98 of 155
        71s approaching global allocation limit holding 830 of 859 MB; the game's own things 110 of 158
+solo_lm2 423s new (/index.html) 3303 pictures: BIG 2, 31 ms: 14 at 25s, 16 at 32s | small 32, 107 ms, longest 6.4
+solo_lm2 423s   why: 25s approaching global allocation limit holding 758 of 790 MB; the game's own things 107 of 170
+       32s approaching global allocation limit holding 726 of 728 MB; the game's own things 93 of 143
+solo_lm2 423s old (/_old/index.html) 3373 pictures: BIG 3, 41 ms: 13 at 10s, 14 at 34s, 14 at 78s | small 27, 76 ms, longest 7.1
+new (/index.html) 3284 pictures: BIG 3, 45 ms: 13 at 23s, 15 at 34s, 17 at 74s | small 31, 86 ms, longest 6.9
+old (/_old/index.html) 3010 pictures: BIG 4, 72 ms: 17 at 5s, 23 at 16s, 15 at 36s, 17 at 71s | small 29, 103 ms, longest 7.1
+new (/index.html) 3303 pictures: BIG 2, 31 ms: 14 at 25s, 16 at 32s | small 32, 107 ms, longest 6.4
+solo_lm2 423s PROBLEMS 1 warning sharper: strips could not be checked
