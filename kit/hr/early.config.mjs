@@ -1,0 +1,1 @@
+export default [{ files: ['**/*.js'], linterOptions: { reportUnusedDisableDirectives: false, noInlineConfig: true }, languageOptions: { ecmaVersion: 'latest', sourceType: 'module' }, rules: { 'no-use-before-define': ['error', { functions: false, classes: false, variables: false }], 'no-const-assign': 'error' } }];
