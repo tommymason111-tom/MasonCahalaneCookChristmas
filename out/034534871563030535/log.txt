@@ -10,3 +10,21 @@ F1c_quest 36s    warned: Failed to load resource: the server responded with a st
 F1c_quest 40s    (2 s: pressed play)
 F1c_quest 42s    (3 s: pressed jimmy)
 F1c_quest 43s    (5 s: pressed tewkes)
+F1c_quest 45s    (6 s: pressed roam)
+F1c_quest 56s    (17 s: in: the full-size sky asked for now (it comes a minute or more in, by itself))
+F1c_quest 56s    (18 s: the sky was opened: house changed)
+F1c_quest 64s    (26 s: in)
+F1c_quest 72s NEW sky, 0 ms: tewkes to sandybay  in 8.03 s, 8 there. Full-size skies on the chip: none. Pictures on the chip 359
+F1c_quest 72s    warned: Failed to load resource: the server responded with a status of 404 (Not Found) | sharper: strips could not be checked | things Error: called off
+F1c_quest 73s PROBLEMS 7 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning stars Error: called off
+    at CALLED_OFF (http://localhost:46035/_old/js/pace.js?v=2a95373092:48:43)
+    at turn (http://localhost:46035/_old/js/pace.js?v=2a95373092:49:208)
+    at async step (http://localhost:46035/_ol
+   warning the sky, full size TypeError: Cannot read properties of null (reading 'dispose')
+    at Module.sharpen (http://localhost:46035/_old/js/skypic.js?v=4029126423:21:254)
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:46035/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:46035/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:46035/js/pace.js?v
