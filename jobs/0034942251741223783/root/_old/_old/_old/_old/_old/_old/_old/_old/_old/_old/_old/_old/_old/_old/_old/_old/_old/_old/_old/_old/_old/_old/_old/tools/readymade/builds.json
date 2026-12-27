@@ -1,0 +1,16 @@
+{
+ "what": "the park's own buildings",
+ "make": "tools/park/builds.py",
+ "files": [
+  "assets/park/builds.tex"
+ ],
+ "from": [
+  "tools/park/builds.py",
+  "tools/park/builds_bits.py",
+  "tools/park/builds_club.py",
+  "tools/park/builds_kit.py",
+  "tools/park/builds_weather.py",
+  "tools/park/clubspec.py"
+ ],
+ "since": "e458a8970"
+}
