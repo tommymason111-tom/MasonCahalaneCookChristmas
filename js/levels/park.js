@@ -24,7 +24,7 @@ import { HOMES, COLOURS, homeById, startHomes, loadHomes, putHome, glassMesh } f
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, slowly, onLeave, orOff, picture, favour } from '../pace.js'; import { early } from '../early.js'; import { whenFree } from '../handsfull.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
+import { step, slowly, onLeave, orOff, picture, favour } from '../pace.js'; import { early as sendAhead } from '../early.js'; import { whenFree } from '../handsfull.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
 import { waterMaterial } from './outdoor.js';
 import { shade, SUN } from './outsun.js'; import { ownFor } from '../perf.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
@@ -259,7 +259,7 @@ export class Park {
   // (the pool, the terrace and the clubhouse close to: four megabytes between them, and it all went in the picture you got near enough in. So they're sent when you're eighty metres off, one after another, a bit to a picture (early.js),
   //  and it's the far ones that are drawn till every bit of the close one's there. Already close to one? It goes in front)
   async closer() { this.closing = true; try { for (;;) { let b = null; for (const q of this.built || []) if (!q.here && q.d < 80 && (!b || q.d < b.d)) b = q; if (!b || this.dead) return; const now = () => b.d < 38; now.turn = () => (now() ? favour() : whenFree(picture));
-      try { await early(b.m[0], [], () => !this.dead, now); } catch (e) { if (this.dead) return; console.warn('park: close to', e); } b.here = this.dirty = true; } } finally { this.closing = false; } }
+      try { await sendAhead(b.m[0], [], () => !this.dead, now); } catch (e) { if (this.dead) return; console.warn('park: close to', e); } b.here = this.dirty = true; } } finally { this.closing = false; } }
   async makeBuildings() { await loadBuilds(); const L = []; for (const b of BUILDS) { await step(); if (this.dead) return; const m = ['near', 'far'].map(l => { const m = buildMesh(b, l); m.visible = false; m.traverse(o => { o.userData.live = true; o.userData.park = true; o.raycast = () => {}; }); this.root.add(m); return m; }); L.push({ x: b.x, z: b.z, r: b.r, lv: 1, m }); } this.built = L; this.dirty = true; }
   // its Christmas lights: a metre of them at a time along the gutter
   lights(h, d) { const E = eaves(h.d); if (!E) return; if (!h.lit) { const L = [], c = Math.cos(h.ry), s = Math.sin(h.ry), n = Math.round(E[1] - E[0]), k = (E[1] - E[0]) / n; for (let i = 0; i < n; i++) { const lx = E[0] + (i + 0.5) * k; L.push({ x: h.x + lx * c + E[3] * s, z: h.z - lx * s + E[3] * c, y: E[2], c, s, k: 1 }); } h.lit = L; }
