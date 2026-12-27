@@ -1,0 +1,8 @@
+hF_iphone 25s sandybay/roam: in after 13.1 s; at sandybay, roam, 8 there, everybody in true; begun 1, put away 0; most 483 MB, now 480, pictures 368 shapes 284 things 480
+hF_iphone 25s    ! warning [.WebGL-0x1974003ba600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+hF_iphone 25s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+hF_iphone 25s    ! warning [.WebGL-0x1974003ba600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+hF_iphone 52s tewkes,sandybay,tewkes,sandybay/roam/sandybay: in after 11.0 s; at sandybay, roam, 8 there, everybody in true; begun 4, put away 3; most 526 MB, now 526, pictures 374 shapes 305 things 532
+hF_iphone 52s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+hF_iphone 76s fling,roam,fling/fling/sandybay: in after 8.7 s; at sandybay, Fling, 8 there, everybody in true; begun 4, put away 3; most 497 MB, now 469, pictures 369 shapes 298 things 521
+hF_iphone 76s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
