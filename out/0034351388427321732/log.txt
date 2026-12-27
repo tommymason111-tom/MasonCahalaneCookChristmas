@@ -5,3 +5,123 @@ ct10 91s new first turn 0 8.6,-3.2
 ct10 107s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
 ct10 108s new pic first_room0 near black 100.0% (first time 100.0%), purple 0.0%, bright 0   <<< DARK OR PURPLE
 ct10 108s new first turn 1 8.6,-3.2
+ct10 115s new pic first_room1 near black 0.7% (first time 0.7%), purple 0.0%, bright 164
+ct10 115s new first turn 2 8.6,-3.2
+ct10 120s new pic first_room2 near black 0.3% (first time 0.3%), purple 0.0%, bright 165
+ct10 120s new first turn 3 8.6,-3.2
+ct10 121s new pic first_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 174
+ct10 121s new first garden 
+ct10 123s new pic first_garden near black 0.0% (first time 0.0%), purple 0.0%, bright 169
+ct10 123s new first joan 
+ct10 124s new pic first_joan near black 0.0% (first time 0.0%), purple 0.0%, bright 167
+ct10 125s new first michael 
+ct10 126s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 126s new pic first_michael near black 100.0% (first time 100.0%), purple 0.0%, bright 0   <<< DARK OR PURPLE
+ct10 126s new first charli 
+ct10 127s new pic first_charli near black 0.0% (first time 0.0%), purple 0.0%, bright 172
+ct10 127s new first worn 325, on the chip 474, never filled 0; files let go of 0, 0 MB: all right
+ct10 127s new first light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[1282],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":5,"told":5,"errs2":0}
+ct10 138s new e1night dark 1.00, t 0.55
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 138s new e1night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0,"dayMean":0,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":5,"told":0,"errs2":1282}
+ct10 138s new e1night turn 0 8.6,-3.2
+ct10 140s new pic e1night_room0 near black 1.2% (first time 100.0%), purple 0.0%, bright 149
+ct10 140s new e1night turn 1 8.6,-3.2
+ct10 144s new pic e1night_room1 near black 21.2% (first time 0.7%), purple 0.0%, bright 116   <<< DARK OR PURPLE
+ct10 144s new e1night turn 2 8.6,-3.2
+ct10 146s new pic e1night_room2 near black 11.3% (first time 0.3%), purple 0.0%, bright 117
+ct10 146s new e1night garden 
+ct10 148s new pic e1night_out near black 13.9% (first time 13.9%), purple 0.0%, bright 58
+ct10 148s new e1night worn 382, on the chip 538, never filled 0; files let go of 0, 0 MB: all right
+ct10 156s new e1day dark 0.00, t 0.00
+ct10 157s new e1day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":5,"told":0,"errs2":0}
+ct10 157s new e1day turn 0 8.6,-3.2
+ct10 159s new pic e1day_room0 near black 0.0% (first time 100.0%), purple 0.0%, bright 152
+ct10 159s new e1day turn 1 8.6,-3.2
+ct10 161s new pic e1day_room1 near black 0.6% (first time 0.7%), purple 0.0%, bright 166
+ct10 161s new e1day turn 2 8.6,-3.2
+ct10 162s new pic e1day_room2 near black 0.6% (first time 0.3%), purple 0.0%, bright 163
+ct10 162s new e1day garden 
+ct10 163s new pic e1day_out near black 0.0% (first time 13.9%), purple 0.0%, bright 161
+ct10 163s new e1day worn 390, on the chip 542, never filled 0; files let go of 0, 0 MB: all right
+ct10 177s new lost back in 9.7 s
+ct10 177s new hands ok
+ct10 237s new back turn 0 8.6,-3.2
+ct10 250s new pic back_room0 near black 0.0% (first time 100.0%), purple 0.0%, bright 152
+ct10 250s new back turn 1 8.6,-3.2
+ct10 256s new pic back_room1 near black 0.2% (first time 0.7%), purple 0.0%, bright 165
+ct10 256s new back turn 2 8.6,-3.2
+ct10 260s new pic back_room2 near black 100.0% (first time 0.3%), purple 0.0%, bright 0   <<< DARK OR PURPLE
+ct10 260s new back turn 3 8.6,-3.2
+ct10 261s new pic back_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 175
+ct10 261s new back garden 
+ct10 263s new pic back_garden near black 0.0% (first time 0.0%), purple 0.0%, bright 169
+ct10 263s new back joan 
+ct10 265s new pic back_joan near black 1.8% (first time 0.0%), purple 0.0%, bright 141
+ct10 265s new back michael 
+ct10 267s new pic back_michael near black 0.0% (first time 100.0%), purple 0.0%, bright 189
+ct10 267s new back charli 
+ct10 268s new pic back_charli near black 0.4% (first time 0.0%), purple 0.0%, bright 154
+ct10 268s new given back worn 315, on the chip 437, never filled 0; files let go of 0, 0 MB: all right
+ct10 273s new given back light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[1282],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0,"dayMean":0,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":47,"told":46,"errs2":1282}
+ct10 273s new back suits here
+ct10 273s new back mighty 1 mighty true
+ct10 279s new pic back_suit_mighty_1 near black 2.9% (first time 2.9%), purple 0.0%, bright 148
+ct10 279s new back tinsel 1 tinsel true
+ct10 281s new pic back_suit_tinsel_1 near black 1.7% (first time 1.7%), purple 0.0%, bright 146
+ct10 281s new back snow 1 snow true
+ct10 283s new pic back_suit_snow_1 near black 2.5% (first time 2.5%), purple 0.0%, bright 148
+ct10 283s new back sunny 1 sunny true
+ct10 285s new pic back_suit_sunny_1 near black 2.6% (first time 2.6%), purple 0.0%, bright 155
+ct10 285s new back mighty 2 mighty true
+ct10 285s new back tinsel 2 tinsel true
+ct10 285s new back snow 2 snow true
+ct10 285s new back sunny 2 sunny true
+ct10 286s new back off 
+ct10 286s new back after the suits worn 321, on the chip 446, never filled 0; files let go of 0, 0 MB: all right
+ct10 296s new e2night dark 1.00, t 0.55
+ct10 296s new e2night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0,"dayMean":0,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":48,"told":0,"errs2":1282}
+ct10 296s new e2night turn 0 8.6,-3.2
+ct10 298s new pic e2night_room0 near black 100.0% (first time 100.0%), purple 0.0%, bright 0   <<< DARK OR PURPLE
+ct10 298s new e2night turn 1 8.6,-3.2
+ct10 301s new pic e2night_room1 near black 25.8% (first time 0.7%), purple 0.0%, bright 111   <<< DARK OR PURPLE
+ct10 301s new e2night turn 2 8.6,-3.2
+ct10 303s new pic e2night_room2 near black 11.5% (first time 0.3%), purple 0.0%, bright 117
+ct10 303s new e2night garden 
+ct10 305s new pic e2night_out near black 13.8% (first time 13.9%), purple 0.0%, bright 58
+ct10 305s new e2night worn 358, on the chip 488, never filled 0; files let go of 0, 0 MB: all right
+ct10 312s new e2day dark 0.00, t 0.00
+ct10 313s new e2day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[1282],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":55,"told":0,"errs2":0}
+ct10 313s new e2day turn 0 8.6,-3.2
+ct10 316s new pic e2day_room0 near black 0.0% (first time 100.0%), purple 0.0%, bright 152
+ct10 316s new e2day turn 1 8.6,-3.2
+ct10 318s new pic e2day_room1 near black 0.3% (first time 0.7%), purple 0.0%, bright 164
+ct10 318s new e2day turn 2 8.6,-3.2
+ct10 319s new pic e2day_room2 near black 0.2% (first time 0.3%), purple 0.0%, bright 166
+ct10 319s new e2day garden 
+ct10 321s new pic e2day_out near black 0.0% (first time 13.9%), purple 0.0%, bright 160
+ct10 321s new e2day worn 382, on the chip 515, never filled 0; files let go of 0, 0 MB: all right
+ct10 321s PROBLEMS 562 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   new first_room0: near black 100%
+   new first_michael: near black 100%
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
+   new e1night_room1: near black 21%
+   PAGEERR Cannot read properties of null (reading '0')
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context

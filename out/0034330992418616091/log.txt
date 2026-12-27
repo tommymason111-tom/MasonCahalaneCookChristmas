@@ -44,3 +44,66 @@ ct7 136s old lost back in 12.3 s
 ct7 136s old hands ok
 ct7 206s old back turn 0 8.6,-3.2
 ct7 224s old back turn 1 8.6,-3.2
+ct7 230s old back turn 2 8.6,-3.2
+ct7 232s old back turn 3 8.6,-3.2
+ct7 233s old back garden 
+ct7 235s old back joan 
+ct7 236s old back michael 
+ct7 237s old back charli 
+ct7 239s old given back worn 313, on the chip 452, never filled 0; files let go of 0, 0 MB: all right
+ct7 239s old back suits here
+ct7 239s old back mighty 1 mighty true
+ct7 241s old back tinsel 1 tinsel true
+ct7 243s old back snow 1 snow true
+ct7 245s old back sunny 1 sunny true
+ct7 246s old back mighty 2 mighty true
+ct7 247s old back tinsel 2 tinsel true
+ct7 247s old back snow 2 snow true
+ct7 247s old back sunny 2 sunny true
+ct7 247s old back off 
+ct7 247s old back after the suits worn 313, on the chip 456, never filled 0; files let go of 0, 0 MB: all right
+ct7 266s new hands ok
+ct7 336s new sharp {"strips":0,"whole":21,"soft":0,"why":0,"most":[0,0,0]}
+ct7 336s new first turn 0 8.6,-3.2
+ct7 352s new first turn 1 8.6,-3.2
+ct7 359s new first turn 2 8.6,-3.2
+ct7 361s new first turn 3 8.6,-3.2
+ct7 363s new first garden 
+ct7 364s new first joan 
+ct7 366s new first michael 
+ct7 367s new first charli 
+ct7 369s new first worn 315, on the chip 472, never filled 0; files let go of 18, 161 MB: all right
+ct7 369s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 369s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 369s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 369s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s SAYS sharpen paul TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_6x6_KHR')
+    at sharper (http://localhost:38657/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:38657/js/famtex.js?v=2ed2c3658a:84:111)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 370s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 384s new lost back in 10.3 s
+ct7 384s new hands ok
