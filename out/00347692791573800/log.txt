@@ -1,3 +1,288 @@
 ds6 6s SAYS sharper: strips could not be checked
 ds6 113s in {"walls":621,"near":48,"from":36,"asked":160,"hid":66,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
 ds6 113s headset true
+ds6 283s walls ready to smash true after 0 ms (no suit needed: the wall's punched directly)
+ds6 283s walls he could smash 16
+ds6 283s WRONG the wall coming down, that very picture, picture 6: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       8 dots, 57 things with some left out
+         8 dots: door-batch (Mesh, 6432 corners, MeshLambertMaterial own shader)
+ds6 283s WRONG the wall coming down, that very picture, picture 7: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       8 dots, 57 things with some left out
+         8 dots: door-batch (Mesh, 6432 corners, MeshLambertMaterial own shader)
+ds6 283s WRONG the wall coming down, that very picture, picture 8: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s WRONG the wall coming down, that very picture, picture 9: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s WRONG the wall coming down, that very picture, picture 10: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s WRONG the wall coming down, that very picture, picture 11: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s WRONG the wall coming down, that very picture, picture 12: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s WRONG the wall coming down, that very picture, picture 13: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s WRONG the hole just made, picture 2: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 3,3,4: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 3,3,4: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 3,3,4: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 4,4,4: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 53,54,49: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds6 283s holes made 2, only a thud 0
+ds6 283s the wall coming down, that very picture: 13 pictures, 8 wrong (most dots 8; as things were most 0)
+ds6 283s the hole just made: 2 pictures, 1 wrong (most dots 8; as things were most 0)
+ds6 283s through the hole, first look from there: 10 pictures, 0 wrong (most dots 10; as things were most 10)
+ds6 283s through the hole, after eight pictures: 10 pictures, 0 wrong (most dots 10; as things were most 10)
+ds6 283s through the hole, once its pieces are looked at again: 2 pictures, 0 wrong (most dots 6; as things were most 5)
+ds6 283s the wall mended, that very picture: 2 pictures, 0 wrong (most dots 6; as things were most 5)
+ds6 283s the wall mended, a second after: 2 pictures, 0 wrong (most dots 6; as things were most 5)
+ds6 283s ALL: 41 pictures looked at, 9 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 72 specks gone, 0 unsure; {"made":144,"pieces":3415,"waiting":0}
+ds6 283s picture rd_ds6_0.png the wall coming down, that very picture 6 
+      dot 7,150 eye 1: door-batch number 21, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 29, box -3.37,0.81,0.20,-3.18,2.51,1.33, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 6, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: loose-batch number 21, box -0.73,1.16,1.78,-0.22,2.33,1.92, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.61,2.89
+      dot 6,154 eye 1: door-batch number 24, box -5.74,0.71,-0.96,-5.29,0.95,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.42,1.74
+      dot 5,158 eye 1: door-batch number 25, box -5.74,0.95,-0.96,-5.29,1.19,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.56,1.74
+      dot 5,158 eye 1: loose-batch number 22, box -0.73,1.53,1.91,-0.22,2.33,2.04, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.81,2.89
+      8 dots; drawn again as it was 8
+      park: parked cars put away: 8 dots change; 0 in it, side 2 depth true true colour ffffff order 0 see-through false sort false per-one false
+      park: things about put away: 8 dots change; 0 in it, side 2 depth true true colour ffffff order 0 see-through false sort false per-one false
+      park: yellow1 near put away: 8 dots change; 0 in it, side 0 depth true true colour ffffff order 0 see-through false sort undefined per-one undefined
+      park: blue1 near put away: 8 dots change; 0 in it, side 0 depth true true colour ffffff order 0 see-through false sort undefined per-one undefined
+      park: blue2 near put away: 8 dots change; 0 in it, side 0 depth true true colour ffffff order 0 see-through false sort undefined per-one undefined
+      park: homes across the road, and lights put away: 8 dots change; 0 in it, side 0 depth true true colour ffffff order 0 see-through false sort undefined per-one undefined
+      park: homes and cars further off put away: 8 dots change; 0 in it, side 0 depth true true colour ffffff order 0 see-through false sort undefined per-one undefined
+      door-batch put away: 8 dots change; 11 in it, side 2 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box 5.60,0.68,-4.48,6.15,1.40,-4.43; own box -0.27,0.00,-0.01,0.27,0.72,0.04
+         number 1 (shape 1): 8 dots are its; box 6.15,0.68,-4.48,6.70,1.40,-4.43; own box -0.27,0.00,-0.01,0.27,0.72,0.04
+         number 2 (shape 2): 8 dots are its; box -8.03,0.72,-1.63,-7.60,0.94,-1.58; own box -0.21,-0.00,-0.03,0.21,0.22,0.02
+         number 3 (shape 3): 8 dots are its; box -8.03,0.96,-1.63,-7.60,1.17,-1.58; own box -0.21,-0.00,-0.03,0.21,0.22,0.02
+         number 4 (shape 4): 8 dots are its; box -5.63,0.72,-1.63,-5.20,0.94,-1.58; own box -0.21,-0.00,-0.03,0.21,0.22,0.02
+         number 5 (shape 5): 8 dots are its; box -5.63,0.96,-1.63,-5.20,1.17,-1.58; own box -0.21,-0.00,-0.03,0.21,0.22,0.02
+         number 6 (shape 6): 8 dots are its; box -8.70,1.21,-4.51,-7.95,1.43,-4.46; own box -0.38,-0.11,-0.00,0.38,0.11,0.05
+         number 7 (shape 7): 8 dots are its; box -8.03,0.72,-0.62,-7.60,0.94,-0.57; own box -0.21,-0.00,-0.02,0.21,0.22,0.03
+         number 8 (shape 8): 8 dots are its; box -8.03,0.96,-0.62,-7.60,1.17,-0.57; own box -0.21,-0.00,-0.02,0.21,0.22,0.03
+         number 9 (shape 9): 8 dots are its; box -5.73,0.72,-0.62,-5.30,0.94,-0.57; own box -0.21,-0.00,-0.02,0.21,0.22,0.03
+         number 10 (shape 10): 8 dots are its; box -5.73,0.96,-0.62,-5.30,1.17,-0.57; own box -0.21,-0.00,-0.02,0.21,0.22,0.03
+      door-batch put away: 8 dots change; 24 in it, side 0 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box -0.19,1.51,-3.75,-0.16,1.54,-3.20; own box -0.03,0.86,0.00,-0.00,0.89,0.55
+         number 1 (shape 1): 8 dots are its; box -0.72,0.76,-3.19,-0.16,1.02,-2.64; own box -0.56,0.01,-0.28,-0.00,0.27,0.28
+         number 2 (shape 2): 8 dots are its; box -0.72,1.02,-3.19,-0.16,1.28,-2.64; own box -0.56,0.01,-0.28,-0.00,0.27,0.28
+         number 3 (shape 3): 8 dots are its; box -0.72,1.28,-3.19,-0.16,1.54,-2.64; own box -0.56,0.01,-0.28,-0.00,0.27,0.28
+         number 4 (shape 4): 8 dots are its; box -0.44,2.10,-3.75,-0.42,2.13,-3.20; own box -0.03,1.45,0.00,-0.01,1.48,0.55
+         number 5 (shape 5): 8 dots are its; box 1.18,1.44,-4.35,1.74,1.54,-4.32; own box -0.28,0.69,-0.03,0.28,0.79,0.00
+         number 6 (shape 6): 8 dots are its; box 2.88,1.51,-4.35,3.44,1.54,-4.32; own box 0.00,0.86,-0.03,0.56,0.89,0.00
+         number 7 (shape 7): 8 dots are its; box 2.95,2.10,-4.60,3.48,2.13,-4.59; own box 0.00,1.45,-0.03,0.53,1.48,-0.01
+         number 8 (shape 8): 8 dots are its; box 3.48,2.10,-4.60,4.01,2.13,-4.59; own box 0.00,1.45,-0.03,0.53,1.48,-0.01
+         number 9 (shape 9): 8 dots are its; box 3.41,1.51,-4.32,3.44,1.54,-3.73; own box 0.00,0.86,0.00,0.03,0.89,0.60
+         number 10 (shape 10): 8 dots are its; box 3.41,0.76,-3.12,3.97,1.02,-2.53; own box 0.00,0.01,-0.30,0.56,0.27,0.30
+         number 11 (shape 11): 8 dots are its; box 3.41,1.02,-3.12,3.97,1.28,-2.53; own box 0.00,0.01,-0.30,0.56,0.27,0.30
+         number 12 (shape 12): 8 dots are its; box 3.41,1.28,-3.12,3.97,1.54,-2.53; own box 0.00,0.01,-0.30,0.56,0.27,0.30
+         number 13 (shape 13): 8 dots are its; box -0.03,1.01,-1.47,-0.02,1.12,-1.31; own box 0.01,0.37,-0.29,0.02,0.47,-0.13
+         number 14 (shape 14): 8 dots are its; box -2.65,0.65,-2.28,-2.61,2.68,-1.57; own box -0.02,0.00,-0.71,0.02,2.03,-0.00
+         number 15 (shape 15): 8 dots are its; box -1.16,0.65,-5.14,-0.10,2.67,-5.07; own box -1.06,-0.00,-0.03,-0.00,2.02,0.03
+         number 16 (shape 16): 8 dots are its; box 0.59,0.65,2.87,0.67,2.67,4.02; own box -0.04,0.00,0.00,0.04,2.02,1.15
+         number 17 (shape 17): 8 dots are its; box -8.85,0.67,-4.94,-8.83,2.85,-3.66; own box -0.01,0.02,-0.64,0.01,2.20,0.64
+         number 18 (shape 18): 8 dots are its; box -4.53,0.65,-3.42,-4.43,2.68,-2.43; own box -0.08,0.00,-0.99,0.02,2.03,-0.00
+         number 19 (shape 19): 8 dots are its; box -4.47,0.65,0.03,-4.43,2.68,0.87; own box -0.02,0.00,0.00,0.02,2.03,0.84
+         number 20 (shape 20): 8 dots are its; box -4.24,0.65,-4.77,-3.11,2.68,-4.74; own box 0.00,0.00,-0.02,1.14,2.03,0.02
+         number 21 (shape 21): 8 dots are its; box -3.29,0.65,0.22,-3.26,2.68,1.36; own box -0.02,0.00,0.00,0.02,2.03,1.14
+         number 22 (shape 22): 8 dots are its; box 9.16,0.65,-0.42,9.20,2.73,0.40; own box -0.02,-0.00,-0.81,0.02,2.08,0.00
+         number 23 (shape 23): 8 dots are its; box 9.16,0.65,2.02,9.20,2.73,2.83; own box -0.02,-0.00,-0.00,0.02,2.08,0.81
+      door-batch put away: 8 dots change; 13 in it, side 0 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box -0.18,0.75,-3.75,-0.16,1.51,-3.20; own box -0.02,0.10,0.00,-0.00,0.86,0.55
+         number 1 (shape 1): 8 dots are its; box -0.18,0.75,-3.19,-0.16,0.99,-2.64; own box -0.02,0.00,-0.28,-0.00,0.24,0.28
+         number 2 (shape 2): 8 dots are its; box -0.18,1.01,-3.19,-0.16,1.25,-2.64; own box -0.02,0.00,-0.28,-0.00,0.24,0.28
+         number 3 (shape 3): 8 dots are its; box -0.18,1.27,-3.19,-0.16,1.51,-2.64; own box -0.02,0.00,-0.28,-0.00,0.24,0.28
+         number 4 (shape 4): 8 dots are its; box -0.43,2.13,-3.75,-0.41,2.82,-3.20; own box -0.02,1.48,0.00,-0.00,2.17,0.55
+         number 5 (shape 5): 8 dots are its; box 1.18,0.75,-4.34,1.74,1.51,-4.32; own box -0.28,0.00,-0.02,0.28,0.76,0.00
+         number 6 (shape 6): 8 dots are its; box 2.88,0.75,-4.34,3.44,1.51,-4.32; own box 0.00,0.10,-0.02,0.56,0.86,0.00
+         number 7 (shape 7): 8 dots are its; box 2.95,2.13,-4.59,3.48,2.82,-4.57; own box 0.00,1.48,-0.02,0.53,2.17,0.00
+         number 8 (shape 8): 8 dots are its; box 3.48,2.13,-4.59,4.01,2.82,-4.57; own box 0.00,1.48,-0.02,0.53,2.17,0.00
+         number 9 (shape 9): 8 dots are its; box 3.41,0.75,-4.32,3.43,1.51,-3.73; own box 0.00,0.10,0.00,0.02,0.86,0.60
+         number 10 (shape 10): 8 dots are its; box 3.41,0.75,-3.12,3.43,0.99,-2.53; own box 0.00,0.00,-0.30,0.02,0.24,0.30
+         number 11 (shape 11): 8 dots are its; box 3.41,1.01,-3.12,3.43,1.25,-2.53; own box 0.00,0.00,-0.30,0.02,0.24,0.30
+         number 12 (shape 12): 8 dots are its; box 3.41,1.27,-3.12,3.43,1.51,-2.53; own box 0.00,0.00,-0.30,0.02,0.24,0.30
+      door-batch put away: 8 dots change; 32 in it, side 2 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box -0.66,0.78,-3.14,-0.27,0.97,-2.68; own box -0.50,0.03,-0.23,-0.12,0.22,0.23
+         number 1 (shape 1): 8 dots are its; box -0.60,1.04,-3.12,-0.30,1.12,-2.71; own box -0.44,0.03,-0.21,-0.14,0.11,0.21
+         number 2 (shape 2): 8 dots are its; box -0.69,1.30,-3.15,-0.20,1.35,-2.68; own box -0.53,0.03,-0.23,-0.05,0.08,0.23
+         number 3 (shape 3): 8 dots are its; box 3.53,0.78,-3.06,3.85,0.98,-2.54; own box 0.12,0.03,-0.23,0.44,0.23,0.29
+         number 4 (shape 4): 8 dots are its; box 3.55,1.04,-3.04,3.85,1.12,-2.62; own box 0.14,0.03,-0.21,0.44,0.11,0.21
+         number 5 (shape 5): 8 dots are its; box 3.46,1.30,-3.08,3.94,1.35,-2.58; own box 0.05,0.03,-0.25,0.53,0.08,0.25
+         number 6 (shape 6): 8 dots are its; box 3.35,1.27,-1.90,3.46,1.81,-1.36; own box -0.05,-0.04,-0.27,0.05,0.50,0.27
+         number 7 (shape 7): 8 dots are its; box 3.35,1.80,-1.90,3.46,2.17,-1.36; own box -0.05,-0.04,-0.27,0.05,0.33,0.27
+         number 8 (shape 8): 8 dots are its; box -0.18,0.67,-2.08,0.04,2.42,-1.63; own box -0.14,0.02,0.00,0.08,1.77,0.45
+         number 9 (shape 9): 8 dots are its; box -0.18,0.67,-1.64,0.04,2.42,-1.18; own box -0.14,0.02,-0.46,0.08,1.77,-0.00
+         number 10 (shape 10): 8 dots are its; box 4.71,1.53,-0.44,4.87,1.70,-0.27; own box 0.57,0.88,-0.09,0.74,1.05,0.09
+         number 11 (shape 11): 8 dots are its; box 4.18,1.53,1.84,4.36,1.70,2.01; own box -0.04,0.88,0.57,0.14,1.05,0.74
+         number 12 (shape 12): 8 dots are its; box -2.71,0.82,-2.24,-2.55,2.50,-1.56; own box -0.08,0.17,-0.67,0.08,1.85,0.01
+         number 13 (shape 13): 8 dots are its; box -1.12,0.89,-5.20,-0.09,2.51,-5.01; own box -1.02,0.24,-0.09,0.01,1.86,0.09
+         number 14 (shape 14): 8 dots are its; box 0.53,0.88,2.86,0.73,2.51,3.96; own box -0.10,0.23,-0.01,0.10,1.86,1.09
+         number 15 (shape 15): 8 dots are its; box -3.83,0.72,1.80,-3.77,1.46,2.10; own box -0.03,0.07,0.00,0.03,0.81,0.30
+         number 16 (shape 16): 8 dots are its; box -3.83,0.72,2.11,-3.77,1.46,2.40; own box -0.03,0.07,-0.30,0.03,0.81,0.00
+         number 17 (shape 17): 8 dots are its; box -8.03,0.73,-1.63,-7.60,0.94,-1.26; own box -0.21,0.00,-0.03,0.21,0.21,0.34
+         number 18 (shape 18): 8 dots are its; box -8.03,0.96,-1.63,-7.60,1.17,-1.26; own box -0.21,0.00,-0.03,0.21,0.21,0.34
+         number 19 (shape 19): 8 dots are its; box -5.63,0.73,-1.63,-5.20,0.94,-1.26; own box -0.21,0.00,-0.03,0.21,0.21,0.34
+         number 20 (shape 20): 8 dots are its; box -5.63,0.96,-1.63,-5.20,1.17,-1.26; own box -0.21,0.00,-0.03,0.21,0.21,0.34
+         number 21 (shape 21): 8 dots are its; box -8.70,1.21,-4.87,-7.95,1.43,-4.46; own box -0.38,-0.11,-0.36,0.38,0.11,0.05
+         number 22 (shape 22): 8 dots are its; box -8.03,0.73,-0.95,-7.60,0.94,-0.57; own box -0.21,0.00,-0.34,0.21,0.21,0.03
+         number 23 (shape 23): 8 dots are its; box -8.03,0.96,-0.95,-7.60,1.17,-0.57; own box -0.21,0.00,-0.34,0.21,0.21,0.03
+         number 24 (shape 24): 8 dots are its; box -5.73,0.73,-0.95,-5.30,0.94,-0.57; own box -0.21,0.00,-0.34,0.21,0.21,0.03
+         number 25 (shape 25): 8 dots are its; box -5.73,0.96,-0.95,-5.30,1.17,-0.57; own box -0.21,0.00,-0.34,0.21,0.21,0.03
+         number 26 (shape 26): 8 dots are its; box -4.53,0.82,-3.38,-4.36,2.50,-2.42; own box -0.08,0.17,-0.95,0.08,1.85,0.01
+         number 27 (shape 27): 8 dots are its; box -4.53,0.82,0.02,-4.36,2.50,0.83; own box -0.08,0.17,-0.01,0.08,1.85,0.80
+         number 28 (shape 28): 8 dots are its; box -4.25,0.82,-4.84,-3.15,2.50,-4.67; own box -0.01,0.17,-0.08,1.10,1.85,0.08
+         number 29 (shape 29): 8 dots are its; box -3.36,0.82,0.21,-3.19,2.50,1.32; own box -0.08,0.17,-0.01,0.08,1.85,1.10
+         number 30 (shape 30): 8 dots are its; box 9.10,0.81,-0.38,9.27,2.53,0.40; own box -0.09,0.16,-0.78,0.09,1.88,0.01
+         number 31 (shape 31): 8 dots are its; box 9.10,0.81,2.01,9.27,2.53,2.80; own box -0.09,0.16,-0.01,0.09,1.88,0.78
+      door-batch put away: 8 dots change; 7 in it, side 0 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box 4.14,0.65,-0.38,4.92,2.71,-0.33; own box 0.00,0.00,-0.02,0.78,2.06,0.02
+         number 1 (shape 1): 8 dots are its; box 4.20,0.65,1.27,4.30,2.71,2.05; own box -0.02,0.00,-0.00,0.08,2.06,0.78
+         number 2 (shape 2): 8 dots are its; box -2.65,0.65,-2.28,-2.61,2.68,-1.57; own box -0.02,0.00,-0.71,0.02,2.03,-0.00
+         number 3 (shape 3): 8 dots are its; box -4.47,0.65,-3.42,-4.43,2.68,-2.43; own box -0.02,0.00,-0.99,0.02,2.03,-0.00
+         number 4 (shape 4): 8 dots are its; box -4.47,0.65,0.03,-4.43,2.68,0.87; own box -0.02,0.00,-0.00,0.02,2.03,0.84
+         number 5 (shape 5): 8 dots are its; box -4.24,0.65,-4.78,-3.10,2.68,-4.74; own box -0.00,0.00,-0.02,1.14,2.03,0.02
+         number 6 (shape 6): 8 dots are its; box -3.30,0.65,0.22,-3.26,2.68,1.36; own box -0.02,0.00,-0.00,0.02,2.03,1.14
+      loose-batch put away: 8 dots change; 3 in it, side 2 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box 10.53,1.13,4.77,10.91,1.49,4.95; own box -0.19,-0.18,-0.09,0.19,0.18,0.09
+         number 1 (shape 1): 8 dots are its; box 11.12,1.13,3.88,11.30,1.49,4.27; own box -0.09,-0.18,-0.19,0.09,0.18,0.19
+         number 2 (shape 2): 8 dots are its; box -6.85,1.36,-1.83,-6.37,1.78,-1.59; own box -0.24,-0.21,-0.12,0.24,0.21,0.12
+      loose-batch put away: 8 dots change; 31 in it, side 2 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box -9.03,0.09,-12.97,-8.86,1.09,-12.84; own box -0.09,0.00,-0.02,0.09,1.00,0.02
+         number 1 (shape 1): 8 dots are its; box -8.86,0.09,-12.99,-8.45,1.33,-12.83; own box -0.21,-0.00,-0.03,0.21,1.24,0.03
+         number 2 (shape 2): 8 dots are its; box -8.35,0.09,-12.97,-8.17,1.09,-12.85; own box -0.09,0.00,-0.01,0.09,1.00,0.01
+         number 3 (shape 3): 8 dots are its; box 8.89,1.88,-1.41,8.94,2.03,-1.31; own box -0.05,0.00,-0.03,0.05,0.15,0.03
+         number 4 (shape 4): 8 dots are its; box 8.87,1.88,-1.10,8.96,2.01,-0.95; own box -0.07,0.00,-0.04,0.07,0.13,0.04
+         number 5 (shape 5): 8 dots are its; box 8.88,1.88,-1.66,8.96,2.01,-1.55; own box -0.05,-0.00,-0.03,0.05,0.13,0.04
+         number 6 (shape 6): 8 dots are its; box 5.69,1.14,-4.74,5.77,1.29,-4.66; own box -0.04,0.00,-0.04,0.04,0.15,0.04
+         number 7 (shape 7): 8 dots are its; box 6.40,1.49,-4.86,6.76,1.85,-4.62; own box -0.18,0.04,-0.12,0.18,0.40,0.12
+         number 9 (shape 9): 8 dots are its; box 6.71,1.10,-1.16,6.79,1.40,-1.08; own box -0.04,0.00,-0.04,0.04,0.30,0.04
+         number 10 (shape 10): 8 dots are its; box 6.84,1.11,-1.08,6.84,1.11,-1.08; own box -0.00,0.01,-0.00,0.00,0.01,0.00
+         number 11 (shape 11): 8 dots are its; box 6.07,0.68,-1.30,6.16,0.83,-1.21; own box -0.05,0.00,-0.05,0.05,0.15,0.05
+         number 12 (shape 12): 8 dots are its; box -0.54,1.58,-2.64,-0.36,1.84,-2.42; own box -0.11,0.00,-0.08,0.11,0.26,0.08
+         number 13 (shape 13): 8 dots are its; box -0.65,1.58,-3.07,-0.57,1.81,-2.99; own box -0.03,0.00,-0.03,0.03,0.23,0.03
+         number 14 (shape 14): 8 dots are its; box -0.61,1.90,-1.29,-0.51,2.15,-1.19; own box -0.05,0.00,-0.05,0.05,0.25,0.05
+         number 15 (shape 15): 8 dots are its; box -0.62,1.90,-1.67,-0.54,2.14,-1.59; own box -0.04,0.00,-0.04,0.04,0.24,0.04
+         number 16 (shape 16): 8 dots are its; box -0.66,1.11,-1.70,-0.42,1.19,-1.46; own box -0.12,0.00,-0.12,0.12,0.09,0.12
+         number 17 (shape 17): 8 dots are its; box 1.46,1.58,-3.11,1.84,1.60,-2.85; own box -0.19,0.00,-0.13,0.19,0.02,0.13
+         number 18 (shape 18): 8 dots are its; box 0.91,1.58,-2.82,1.10,1.68,-2.63; own box -0.09,0.00,-0.09,0.09,0.10,0.09
+         number 19 (shape 19): 8 dots are its; box -0.72,1.60,1.54,-0.23,2.32,1.66; own box -0.25,0.00,-0.06,0.25,0.72,0.06
+         number 20 (shape 20): 8 dots are its; box -0.72,1.37,1.67,-0.23,2.32,1.77; own box -0.25,0.00,-0.05,0.25,0.95,0.05
+         number 21 (shape 21): 8 dots are its; box -0.72,1.17,1.80,-0.23,2.32,1.91; own box -0.24,0.00,-0.05,0.24,1.15,0.07
+         number 22 (shape 22): 8 dots are its; box -0.72,1.54,1.93,-0.23,2.32,2.03; own box -0.24,0.00,-0.05,0.24,0.78,0.05
+         number 23 (shape 23): 8 dots are its; box -0.71,1.40,2.05,-0.23,2.32,2.15; own box -0.24,0.00,-0.05,0.24,0.92,0.06
+         number 24 (shape 24): 8 dots are its; box 0.45,0.66,1.74,0.73,0.83,1.98; own box -0.11,0.00,-0.13,0.11,0.17,0.13
+         number 25 (shape 25): 8 dots are its; box 0.41,0.66,1.40,0.69,0.76,1.63; own box -0.11,0.00,-0.13,0.11,0.10,0.13
+         number 26 (shape 26): 8 dots are its; box 0.46,0.68,2.06,0.79,0.78,2.43; own box -0.17,0.00,-0.15,0.17,0.09,0.15
+         number 27 (shape 27): 8 dots are its; box -0.79,1.25,0.32,-0.74,1.45,0.39; own box -0.03,0.00,-0.02,0.03,0.20,0.02
+         number 28 (shape 28): 8 dots are its; box -0.84,1.25,0.36,-0.79,1.46,0.46; own box -0.04,0.00,-0.03,0.04,0.21,0.03
+         number 29 (shape 29): 8 dots are its; box -0.87,0.84,2.62,-0.80,0.92,2.69; own box -0.04,0.00,-0.04,0.04,0.09,0.04
+         number 30 (shape 30): 8 dots are its; box -5.22,1.50,2.46,-5.00,1.72,2.54; own box -0.11,0.00,-0.04,0.11,0.22,0.04
+      loose-batch put away: 8 dots change; 4 in it, side 2 depth true false colour ffffff order 0 see-through true sort true per-one true
+         number 0 (shape 0): 8 dots are its; box 6.53,1.45,-4.79,6.63,1.65,-4.69; own box -0.05,0.00,-0.05,0.05,0.20,0.05
+         number 1 (shape 1): 8 dots are its; box 6.79,1.10,-1.13,6.88,1.24,-1.03; own box -0.04,0.00,-0.04,0.04,0.14,0.04
+         number 2 (shape 2): 8 dots are its; box -0.64,1.75,-3.06,-0.58,1.79,-3.00; own box -0.03,0.17,-0.03,0.03,0.21,0.03
+         number 3 (shape 3): 8 dots are its; box -0.88,0.83,2.62,-0.79,0.93,2.69; own box -0.04,0.00,-0.04,0.04,0.09,0.04
+      loose-batch put away: 8 dots change; 3 in it, side 0 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box 5.79,1.45,-4.89,6.03,1.76,-4.74; own box -0.12,-0.15,-0.08,0.12,0.15,0.08
+         number 1 (shape 1): 8 dots are its; box 6.05,1.45,-4.89,6.29,1.76,-4.76; own box -0.12,-0.15,-0.07,0.12,0.15,0.07
+         number 2 (shape 2): 8 dots are its; box 6.31,1.45,-4.89,6.55,1.76,-4.74; own box -0.12,-0.15,-0.08,0.12,0.15,0.08
+      loose-batch put away: 8 dots change; 20 in it, side 2 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box 6.84,1.10,-1.31,6.93,1.20,-1.19; own box -0.06,0.00,-0.05,0.06,0.10,0.05
+         number 1 (shape 1): 8 dots are its; box 6.42,1.10,-1.01,6.47,1.12,-0.82; own box -0.02,0.00,-0.09,0.02,0.02,0.09
+         number 2 (shape 1): 8 dots are its; box 6.94,1.10,-1.02,6.99,1.12,-0.83; own box -0.02,0.00,-0.09,0.02,0.02,0.09
+         number 3 (shape 2): 8 dots are its; box 6.90,1.10,-1.16,7.06,1.11,-1.08; own box -0.04,-0.01,-0.16,0.04,0.00,0.00
+         number 4 (shape 3): 8 dots are its; box 8.44,0.66,-4.34,8.79,1.05,-3.99; own box -0.17,0.00,-0.17,0.17,0.39,0.17
+         number 5 (shape 4): 8 dots are its; box 8.13,0.66,-4.07,8.37,0.89,-3.77; own box -0.15,0.00,-0.12,0.15,0.23,0.12
+         number 6 (shape 5): 8 dots are its; box 7.71,0.66,-4.26,8.08,0.80,-3.98; own box -0.18,0.00,-0.14,0.18,0.14,0.14
+         number 7 (shape 6): 8 dots are its; box 7.49,0.66,-4.83,7.99,0.84,-4.44; own box -0.24,0.00,-0.17,0.24,0.18,0.17
+         number 8 (shape 7): 8 dots are its; box 8.01,0.66,-4.78,8.45,0.86,-4.53; own box -0.21,0.00,-0.09,0.21,0.20,0.09
+         number 9 (shape 8): 8 dots are its; box 8.50,0.66,-3.79,8.74,0.95,-3.54; own box -0.11,0.00,-0.11,0.11,0.29,0.11
+         number 10 (shape 9): 8 dots are its; box 8.53,0.66,-4.79,8.76,1.02,-4.56; own box -0.11,0.00,-0.11,0.11,0.36,0.11
+         number 11 (shape 10): 8 dots are its; box 8.04,0.66,-3.69,8.34,0.94,-3.32; own box -0.18,0.00,-0.15,0.18,0.28,0.15
+         number 12 (shape 11): 8 dots are its; box 2.88,1.58,-4.73,2.96,1.80,-4.68; own box -0.04,0.00,-0.03,0.04,0.22,0.03
+         number 13 (shape 12): 8 dots are its; box -1.47,0.66,-1.00,-1.22,0.78,-0.68; own box -0.13,0.00,-0.16,0.13,0.12,0.16
+         number 14 (shape 13): 8 dots are its; box -0.85,1.25,0.22,-0.78,1.47,0.31; own box -0.05,0.00,-0.03,0.05,0.22,0.03
+         number 15 (shape 14): 8 dots are its; box -0.90,1.25,0.32,-0.84,1.48,0.42; own box -0.05,0.00,-0.03,0.05,0.23,0.03
+         number 16 (shape 15): 8 dots are its; box -8.04,1.20,-1.58,-7.89,1.23,-1.37; own box -0.07,0.00,-0.10,0.08,0.03,0.10
+         number 17 (shape 15): 8 dots are its; box -5.64,1.20,-1.58,-5.49,1.23,-1.37; own box -0.07,0.00,-0.10,0.08,0.03,0.10
+         number 18 (shape 15): 8 dots are its; box -7.74,1.20,-0.84,-7.59,1.23,-0.63; own box -0.07,0.00,-0.10,0.08,0.03,0.10
+         number 19 (shape 15): 8 dots are its; box -5.44,1.20,-0.84,-5.29,1.23,-0.63; own box -0.07,0.00,-0.10,0.08,0.03,0.10
+      mover-batch put away: 8 dots change; 3 in it, side 2 depth true true colour ffffff order 0 see-through false sort true per-one true
+         number 0 (shape 0): 8 dots are its; box -7.47,0.08,-12.79,-7.36,1.86,-11.99; own box -0.80,0.00,-0.05,0.01,1.78,0.06
+         number 1 (shape 0): 8 dots are its; box -7.47,0.08,-10.89,-7.36,1.86,-10.09; own box -0.80,0.00,-0.05,0.01,1.78,0.06
+         number 2 (shape 1): 8 dots are its; box -9.10,0.12,-12.65,-9.02,0.92,-12.13; own box -0.26,0.00,-0.03,0.26,0.80,0.05
+      birds put away: 8 dots change; 39 in it, side 2 depth true true colour ffffff order 0 see-through false sort false per-one true
+         number 3 (shape 0): 8 dots are its; box 13.63,1.84,-5.20,13.79,1.92,-5.08; own box -0.03,-0.03,-0.09,0.03,0.04,0.05
+         number 6 (shape 0): 8 dots are its; box 11.68,1.68,-1.39,11.77,1.76,-1.23; own box -0.03,-0.03,-0.09,0.03,0.04,0.05
+         number 12 (shape 0): 8 dots are its; box 13.63,1.84,-8.74,13.79,1.92,-8.63; own box -0.03,-0.03,-0.09,0.03,0.04,0.05
+         number 15 (shape 2): 8 dots are its; box -0.69,-0.01,-14.84,-0.54,0.07,-14.70; own box -0.03,-0.03,-0.09,0.03,0.05,0.05
+         number 18 (shape 2): 8 dots are its; box 4.77,-0.01,-5.62,4.92,0.07,-5.51; own box -0.03,-0.03,-0.09,0.03,0.05,0.05
+         number 21 (shape 2): 8 dots are its; box 13.63,1.85,-10.14,13.78,1.93,-10.06; own box -0.03,-0.03,-0.09,0.03,0.05,0.05
+         number 24 (shape 4): 8 dots are its; box 5.75,12.50,-19.78,6.38,12.73,-19.24; own box -0.11,-0.10,-0.34,0.11,0.14,0.27
+         number 25 (shape 5): 8 dots are its; box 6.05,12.63,-20.11,6.56,12.72,-19.50; own box 0.00,0.00,-0.10,0.64,0.00,0.08
+         number 26 (shape 5): 8 dots are its; box 5.61,12.63,-19.49,6.12,12.72,-18.88; own box 0.00,0.00,-0.10,0.64,0.00,0.08
+         number 27 (shape 4): 8 dots are its; box -6.23,14.69,-23.51,-5.58,14.93,-23.11; own box -0.11,-0.10,-0.34,0.11,0.14,0.27
+         number 28 (shape 5): 8 dots are its; box -6.18,14.82,-24.00,-5.81,14.92,-23.35; own box 0.00,0.00,-0.10,0.64,0.00,0.08
+         number 29 (shape 5): 8 dots are its; box -5.94,14.82,-23.28,-5.58,14.92,-22.63; own box 0.00,0.00,-0.10,0.64,0.00,0.08
+         number 30 (shape 4): 8 dots are its; box -17.40,17.99,-14.13,-17.09,18.23,-13.50; own box -0.11,-0.10,-0.34,0.11,0.14,0.27
+         number 31 (shape 5): 8 dots are its; box -17.94,18.12,-13.92,-17.30,18.22,-13.65; own box 0.00,0.00,-0.10,0.64,0.00,0.08
+         number 32 (shape 5): 8 dots are its; box -17.19,18.12,-14.03,-16.55,18.22,-13.76; own box 0.00,0.00,-0.10,0.64,0.00,0.08
+         number 33 (shape 6): 8 dots are its; box -0.33,4.67,-1.23,-0.12,4.83,-0.89; own box -0.06,-0.06,-0.20,0.06,0.10,0.12
+         number 36 (shape 6): 8 dots are its; box 0.76,4.67,-1.30,0.90,4.83,-0.98; own box -0.06,-0.06,-0.20,0.06,0.10,0.12
+      somebody l_handMeshNode at -0.07,1.78,3.30 put away: 8 dots change
+      somebody r_handMeshNode at 0.33,1.77,3.39 put away: 8 dots change
+      somebody no name at 6.63,1.53,0.86 put away: 8 dots change
+      somebody no name at 5.86,1.53,1.36 put away: 8 dots change
+      fog true
+ds6 283s picture rd_ds6_1.png the wall coming down, that very picture 7 
+      dot 7,150 eye 1: door-batch number 21, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 29, box -3.37,0.81,0.20,-3.18,2.51,1.33, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 6, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: loose-batch number 21, box -0.73,1.16,1.78,-0.22,2.33,1.92, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.61,2.89
+      dot 6,154 eye 1: door-batch number 24, box -5.74,0.71,-0.96,-5.29,0.95,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.42,1.74
+      dot 5,158 eye 1: door-batch number 25, box -5.74,0.95,-0.96,-5.29,1.19,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.56,1.74
+      dot 5,158 eye 1: loose-batch number 22, box -0.73,1.53,1.91,-0.22,2.33,2.04, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.81,2.89
+ds6 283s PROBLEMS 1 warning sharper: strips could not be checked
