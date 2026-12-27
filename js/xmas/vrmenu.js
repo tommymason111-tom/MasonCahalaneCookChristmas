@@ -96,7 +96,7 @@ export class Menus {
   // A: { comfort, music(on?), put(): the person's stood in the hallway again (their height, where they are) }
   constructor(wait, A) {
     this.wait = wait; this.A = A; this.on = false; this.poses = {}; const root = this.root = new THREE.Group(); wait.group.add(root); this.pt = new Pointer(); wait.scene.add(this.pt.root);
-    this.scr = {}; this.cur = null; this.o = {}; this.pick = {}; this.made = false; this.want = null;
+    this.scr = {}; this.cur = null; this.o = {}; this.pick = {}; this.made = false; this.want = null; this.stillT = 0; this.hotWas = -1;
     art().then(() => { this.made = true; for (const id of ['start', 'who', 'house', 'what']) this.scr[id] = new Screen(id, root); this.gold = glow(0, false); root.add(this.gold); this.how = null; if (this.want) { const w = this.want; this.want = null; this.go(w); } });
   }
   open(id, o = {}) { this.o = o; this.pick = { ...o.pick }; this.on = true; this.trail = []; this.testing = false; this.wait.ready = false; this.go(id); }
@@ -130,10 +130,14 @@ export class Menus {
   }
   // the next screens, painted while there's nothing else to do: a card's worth each picture
   ahead() { if (!this.made) return; for (const id of ['start', 'who', 'house', 'what']) { const s = this.scr[id]; if (!s.done) { const t = performance.now(); while (!s.work() && performance.now() - t < 2); return; } } }
+  // (nobody's doing anything with them: this lot of cards has been up a moment, and the light's been on the same one, or none, for half a second. For a job that can wait: main.js also())
+  get settled() { return this.t > 0.6 && this.stillT > 0.5; }
   update(dt) {
     if (!this.on || !this.cur) { this.ahead(); this.renew(dt, -1); this.pt.hide(); this.poses = {}; return; } this.t += dt;
-    const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : this.cur === 'book' ? this.book : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses; if (r.hot >= 0) V.shine(this.pt.at.x, this.pt.at.y);
+    const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : this.cur === 'book' ? this.book : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses; if (r.hot !== this.hotWas || r.pressed) { this.hotWas = r.hot; this.stillT = 0; } else this.stillT += dt; if (r.hot >= 0) V.shine(this.pt.at.x, this.pt.at.y);
     if (S) { S.update(dt, r.hot); const t = things[r.hot]; this.gold.visible = !!t; if (t) { const K = t.card; if (this.gold.parent !== K.c) K.c.add(this.gold); fitGlow(this.gold, K.w, K.h, -0.012, 0.045); } if (this.t > 1.2) this.ahead(); } this.renew(dt, S ? r.hot : -1);
+    // (a card that's been pointed at for a moment, not just swept over: whoever wants to know is told, once. That's a second or so before it's pressed)
+    if (S && this.o.lean) { const k = things[r.hot] && things[r.hot].it ? this.cur + ' ' + things[r.hot].it.id : ''; if (k !== this.leanOn) { this.leanOn = k; this.leanT = 0; } else if (k && this.leanT >= 0 && (this.leanT += dt) > 0.12) { this.leanT = -1; this.o.lean(...k.split(' ')); } }
     if (P) P.point(r.hot, dt); if (H && H.update(dt, r.hot)) { this.back(); return; }
     const t = r.pressed; if (!t || this.t < 0.25) return; if (S) { if (t.back) this.back(); else this.took(t.it); } else if (P) t.fn(); else if (H) { if (t.skip) this.back(); else H.next(); }
   }

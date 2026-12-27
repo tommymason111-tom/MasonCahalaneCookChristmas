@@ -131,5 +131,8 @@ export function createPhysics(room, slow = false) {      // (slow: what's solid 
       return n;
     },
     STEP,
+    // somebody's arm held the way a hand in the headset holds it, by a hand that isn't there: for practising (main.js, rehearse). Gives back what lets go
+    grip(part) { const q = part.body.position, b = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, collisionFilterGroup: GROUP.HAND, collisionFilterMask: 0 }); b.addShape(new CANNON.Sphere(0.03)); b.position.set(q.x, q.y, q.z); const j = new CANNON.PointToPointConstraint(b, new CANNON.Vec3(), part.body, new CANNON.Vec3(), 4000);
+      world.addBody(b); world.addConstraint(j); return () => { world.removeConstraint(j); world.removeBody(b); }; },
   };
 }
