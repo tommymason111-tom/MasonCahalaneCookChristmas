@@ -112,7 +112,8 @@ function sendUp(f, d, step) { return f.up || (f.up = (async () => { const pic = 
 export async function ahead(step) { const f = F; if (OFF || !f || !S.r) return; let d; try { d = await f.in; } catch (e) { return; } if (F !== f || f.used || f.up) return; try { await sendUp(f, d, step); } catch (e) {} }
 // put on the chip (step: a breath between the big bits), then faded up
 export async function use(scene, room, { step = null, fade = 0 } = {}) { const f = F; if (OFF || !f || !S.r) return false; let d; try { d = await f.in; } catch (e) { return false; } if (F !== f || f.used) return false; f.used = true; const { j } = d, T0 = performance.now(); if (step) await step();
-  let up; try { up = await sendUp(f, d, step); } catch (e) { f.up = null; throw e; } const { pic, vol } = up; f.up = null; if (F !== f) { pic.dispose(); vol.dispose(); return false; }
+  let up; try { up = await sendUp(f, d, step); } catch (e) { f.up = null; throw e; } const { pic, vol } = up; f.up = d.vol = null;      // (seven megabytes, and only ever wanted for that)
+  if (F !== f) { pic.dispose(); vol.dispose(); return false; }
   drop(); S.pic = pic; S.vol = vol; bind(pic, vol); const b = j.box; S.A.set([b[0], b[2], b[4]]); S.B.set([1 / (b[1] - b[0]), 1 / (b[3] - b[2]), 1 / (b[5] - b[4]), j.n[1]]); S.C.set([j.vol.k, j.pic.k, j.push ?? 0.05, j.relief ?? 1]); S.info = j; S.scene = scene; S.want = 1; S.fade = fade; S.amount = fade ? 0 : 1; S.on = false; changed(); feet.ready(scene); S.times.use = Math.round(performance.now() - T0); return true; }
 // out of doors: now if its file's here already, or faded up when it comes
 export async function outside(scene, { step = null, fade = 0 } = {}) { if (OFF || !S.r) return; const go = (o) => out.use(S, scene, o).then(ok => { if (ok && !S.scene) { S.scene = scene; S.on = false; } return ok; }).catch(e => console.warn('light out of doors', e)); if (out.here()) await go({ step, fade }); else go({ step, fade: 0.8 }); }
