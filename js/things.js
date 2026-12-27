@@ -164,6 +164,8 @@ export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id,
 // (another house: the last one's own pictures and shapes are let go of)
 export async function load(place) { const want = names(place); for (const n of [...SETS.keys()]) if (!want.includes(n)) drop(n);
   street(place); await Promise.all([...want.map(n => open(n, true).up), firs.load(place), spruce.load(place), greens.load(place)]); }
+// (each lot's big pictures, as they come: main.js sends them to the graphics chip while the house is being put together)
+export const sheets = () => [...SETS.values()].map(S => S.in.then(() => [S.c, S.n].filter(Boolean), () => []));
 export const pictures = () => Promise.all([firs.pictures(), spruce.pictures(), greens.pictures(), ...[...SETS.values()].map(S => S.in.catch(() => {}))]);
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); spruce.forget(); greens.forget(); }
