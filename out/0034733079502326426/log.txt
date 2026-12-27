@@ -1,0 +1,3 @@
+ds4 7s SAYS sharper: strips could not be checked
+ds4 113s in {"walls":534,"near":48,"from":81,"asked":205,"hid":107,"ready":true} home undefined
+ds4 113s headset true
