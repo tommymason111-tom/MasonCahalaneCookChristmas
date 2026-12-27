@@ -104,14 +104,18 @@ export const floorY = (room, x, z) => (room.floorAt ? room.floorAt(x, z) || 0 : 
 const indoorsAt = (room, x, z) => !!(room.indoors && room.indoors(x, z));
 
 // ---------------------------------------------------------------- food spots: reachable, never under or inside anything
-// which nav cells you can walk to from the start (worked out once per house)
-function reachMap(room) {
+// which nav cells you can walk to from the start (worked out once per house: a few hundred of them to a picture (rescueFood), or what's left of it there and then if somebody's asking)
+const REACHING = new WeakMap();
+function reachMap(room, few = false) {
   if (room.__nhReach !== undefined) return room.__nhReach;
+  let j = REACHING.get(room); if (!j) REACHING.set(room, j = reaching(room)); do if (j.next().done) return room.__nhReach; while (!few);
+}
+function* reaching(room) {
   const nav = room.nav; if (!nav || !nav.free) return (room.__nhReach = null);
   const R = new Uint8Array(nav.free.length), st = room.start || { x: 0, z: 0 }, s = nav.nearestFree(st.x, st.z);
   if (s < 0) return (room.__nhReach = null);
   const q = [s]; R[s] = 1;
-  for (let h = 0; h < q.length; h++) { const k = q[h], ki = k % nav.nx, kj = Math.floor(k / nav.nx);
+  for (let h = 0; h < q.length; h++) { if (h % 400 === 399) yield; const k = q[h], ki = k % nav.nx, kj = Math.floor(k / nav.nx);
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const i = ki + di, j = kj + dj; if (i < 0 || j < 0 || i >= nav.nx || j >= nav.nz) continue;
       const m = j * nav.nx + i; if (R[m] || !nav.free[m]) continue; if (di && dj && (!nav.free[kj * nav.nx + i] || !nav.free[j * nav.nx + ki])) continue; R[m] = 1; q.push(m); } }
   return (room.__nhReach = R);
@@ -355,18 +359,19 @@ export function rescueFood(game, dt) {
     const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && !o.heldBy && Math.hypot(o.pos.x - f.pos.x, o.pos.z - f.pos.z) < 0.07 && Math.abs(o.pos.y - f.pos.y) < 0.16));
     if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
     fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
-  const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) { boxNext(game); return 0; } s.t = 2;
-  const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
-  let n = 0;
-  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
+  const s = game.__nhRescue || (game.__nhRescue = { t: 2, i: -1 }); if (game.room.__nhReach === undefined && game.room.nav) { s.t -= dt; reachMap(game.room, true); return 0; }
+  // (all of it's looked over every two seconds, a few bits to a picture)
+  if (s.i < 0) { if ((s.t -= dt) > 0) { boxNext(game); return 0; } s.t = 2; s.i = game.items.items.length - 1; }
+  const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) { s.i = -1; return 0; }
+  for (let i = Math.min(s.i, items.items.length - 1), to = Math.max(0, i - 5); (s.i = i) >= to; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
     if (room.park && room.park.club && room.park.club.near && room.park.club.inside(it.pos.x, it.pos.z)) continue;      // (in the clubhouse, with you there: it stays where it landed till you've gone)
     if (room.park && room.park.pool && room.park.pool.keeps(it.pos.x, it.pos.z)) continue;      // (on the bottom of the pool with the plug out)
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
-      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; return 1; }      // (one to a picture: finding it a place is a good look round)
+      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; s.i = -1; return 1; }      // (one to a picture: finding it a place is a good look round)
     if (itemReachable(room, it) && !(inKeepClear(room, it.pos, 0) && !nearFixedSpot(room, it.pos) && !it.thrownByPlayer)) continue;
-    const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; return 1; }
-  return n;
+    const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; s.i = -1; return 1; }
+  return 0;
 }
 
 // ---------------------------------------------------------------- the ragdoll pose helpers (as habits.js)
