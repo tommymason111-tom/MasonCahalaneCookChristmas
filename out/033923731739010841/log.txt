@@ -18,3 +18,20 @@ jD_iphone_tewkes 149s NEW IPHONE jimmy:tewkes:roam SECOND VISIT, 2.5 s a card: L
 jD_iphone_tewkes 149s    from opening: 
 jD_iphone_tewkes 149s    after it: (pressed) 868 | menu-done 1 | models-in 84 | begun 768 | files 62 | level 1509 | atlas 342 | spawns 157 | photos 211 | light 0 | warmup 378 | compiled 42 | linked 65 | warm-tex 230 | warm-refl 0 | warm-geo 411 | shapes-gone 0 | warm-frame 54 | family 1 | in-lisa 125 | in-joan 99 | in-tommy 49 | in-charli 49 | in-karen 57 | in-paul 59 | in-michael 65 | in-sophie 73 | family-sent 150 | details 10 | all-in 5 | ready 123
 jD_iphone_tewkes 149s    the first 10 s in: pictures 397, over 16.7 ms of the page's own 67 (35 at 0.15, 42 at 0.21, 38 at 0.29, 37 at 0.35, 52 at 0.42, 24 at 0.50, 21 at 0.55, 21 at 0.62, 42 at 0.66, 21 at 0.74, 20 at 0.77, 19 at 0.81); jobs over 50 ms 9 (105 at -0.00, 53 at 0.21, 52 at 0.35, 71 at 0.42, 55 at 0.66, 52 at 0.91, 72 at 2.20, 61 at 2.64, 52 at 8.17). While choosing: jobs over 50 ms 0, worst 0
+jD_iphone_tewkes 180s NEW IPHONE jimmy:tewkes:hangry SECOND VISIT, 2.5 s a card: LAST BUTTON TO IN 6.77 s (the page was loaded again) (LET'S GO to the ready screen 6.66, PLAY to in 0.11). The first button could be pressed 0.00 s after opening; the last was -0.50 s after. 8 there. Fetched: 0.0 MB before the last button, 41.9 after it, 61.7 once in
+jD_iphone_tewkes 180s    from opening: 
+jD_iphone_tewkes 180s    after it: (pressed) 1179 | menu-done 1 | models-in 94 | begun 614 | files 52 | level 1520 | atlas 355 | spawns 175 | photos 444 | light 0 | warmup 361 | compiled 246 | linked 203 | warm-tex 246 | warm-refl 0 | warm-geo 325 | shapes-gone 0 | warm-frame 45 | family 1 | in-joan 93 | in-lisa 108 | in-tommy 55 | in-charli 56 | in-karen 73 | in-paul 59 | in-michael 56 | in-sophie 60 | family-sent 126 | details 4 | all-in 1 | ready 220
+jD_iphone_tewkes 180s    the first 10 s in: pictures 303, over 16.7 ms of the page's own 138 (38 at 0.18, 43 at 0.23, 37 at 0.31, 26 at 0.37, 69 at 0.43, 59 at 0.55, 20 at 0.67, 34 at 0.70, 22 at 0.75, 22 at 0.79, 18 at 0.83, 24 at 0.87); jobs over 50 ms 14 (140 at -0.00, 57 at 0.23, 52 at 0.31, 84 at 0.43, 93 at 0.54, 55 at 1.31, 52 at 2.23, 58 at 2.40, 66 at 2.91, 72 at 4.01, 63 at 6.60, 50 at 7.00, 74 at 7.38, 51 at 7.96). While choosing: jobs over 50 ms 0, worst 0
+jD_iphone_tewkes 180s PROBLEMS 13 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:38877/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:38877/js/pace.js?v=6aca8a6b6f:56:32)
+    at yieldF (http://localhost:38877/js/xmas/m
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:38877/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:38877/js/pace.js?v=6aca8a6b6f:56:32)
+    at yieldF (http://localhost:38877/js/xmas/ma
+   warning built ahead ReferenceError: Cannot access 'decided' before initialization
+    at makeSure (http://localhost:38877/js/xmas/main.js?v=5ffe005d3a:1267:75)
+    at makeWorld (http://localhost:38877/js/xmas/main.js?v=5ffe005d3
+   warning sharper: strips could not be checked
