@@ -31,6 +31,25 @@ for f in [f'{W}/{x}' for x in os.listdir(W) if re.fullmatch(r'ix\.[a-z0-9]+\.loc
     try:
         if time.time() - os.path.getmtime(f) > 1: os.remove(f); say('an old lock cleared', os.path.basename(f))
     except OSError: pass
+# (nothing used to be cleared up, and after two and a half days a computer's disk was full. When it's down to its last 5 GB: no new test starts, the ones going finish, then what's left over from old ones goes: browsers' own folders, pictures more than an hour old, and results that have long been sent)
+LOW = 5e9; lasttidy = 0
+def space(): return shutil.disk_usage(W).free
+def tidy():
+    global lasttidy; lasttidy = time.time(); was = space(); hour = time.time() - 3600
+    for x in os.listdir('/tmp'):
+        if re.match(r'(playwright_chromiumdev_profile-|playwright-artifacts-|\.org\.chromium\.)', x): shutil.rmtree('/tmp/' + x, ignore_errors=True)
+    kit = set(git('ls-files', e={'GIT_INDEX_FILE': W + '/ix.kit'}).split('\n')) if os.path.exists(W + '/ix.kit') else None
+    for a, ds, fs in os.walk(S) if kit else []:
+        for f in fs:
+            p = f'{a}/{f}'
+            try:
+                if f.endswith(('.jpg', '.png')) and os.path.relpath(p, S) not in kit and os.path.getmtime(p) < hour: os.remove(p)
+            except OSError: pass
+    if tip: git('update-ref', 'refs/far/in', tip)
+    if outtip: git('update-ref', 'refs/far/out', outtip); git('fetch', '-q', '--depth', '1', 'origin', f'far-out-{N}', ok=True)
+    git('reflog', 'expire', '--expire=now', f'refs/remotes/origin/far-out-{N}', ok=True); git('prune', '--expire=10.minutes.ago', ok=True)
+    if space() < LOW: git('gc', '-q', '--prune=10.minutes.ago', ok=True)
+    say('tidied up:', round(was / 1e9, 1), 'GB free before,', round(space() / 1e9, 1), 'now')
 say('ready', 'cores', os.cpu_count(), 'memory', mem())
 while True:
     try:
@@ -40,6 +59,9 @@ while True:
                 git('fetch', '-q', '--depth', '1', 'origin', f'far-in-{N}'); tip = git('rev-parse', 'FETCH_HEAD'); r = tip; git('read-tree', f'{tip}:kit', e={'GIT_INDEX_FILE': W + '/ix.kit'}); subprocess.check_call(['git', '--git-dir=' + git('rev-parse', '--absolute-git-dir'), '--work-tree=' + S, 'checkout-index', '-a', '-f', '-q'], cwd=S, env=dict(os.environ, GIT_INDEX_FILE=W + '/ix.kit'))
         jobs = [j for j in (git('ls-tree', '--name-only', tip, 'jobs/').split('\n') if tip else []) if j]; jobs = sorted(j.split('/')[-1] for j in jobs); jobs = [j for j in jobs if j not in done and j not in [q['id'] for q in run.values()]]
         free = [k for k in range(SLOTS) if k not in run]
+        if space() < LOW and time.time() - lasttidy > 1800:
+            if run: jobs = []
+            else: tidy()
         go = None
         if jobs and free and time.time() - laststart > 22 and mem() > 6200 and not any(q['heavy'] for q in run.values()):
             i = jobs[0]; j = json.loads(git('show', f'{tip}:jobs/{i}/job.json')); heavy = i in solo or bool(HEAVY.search(j['script']))
