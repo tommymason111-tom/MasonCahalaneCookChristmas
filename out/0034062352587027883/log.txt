@@ -1,1 +1,4 @@
 hp1 7s SAYS sharper: strips could not be checked
+hp1 118s in {"walls":621,"near":48,"from":36,"asked":120,"hid":60,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hp1 443s FAILED page.evaluate: Target page, context or browser has been closed
+hp1 443s PROBLEMS 1 warning sharper: strips could not be checked
