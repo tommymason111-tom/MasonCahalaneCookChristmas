@@ -5,3 +5,6 @@ plh1t 56s now0 told: suit another tinsel: whole true after 9 ms
 plh1t 107s before1 pics 1631  usual 11.9  pic 11.0  p95 19.6  p99 23.6  most 37.3  o5 52  o10 6  o20 1  sum5 125.2  gc 194.7  gcm 19.7 old files 1
 plh1t 107s before1 dearest: 20.4 suit punch #1 | 16.0 suit on #1 | 14.0 nudge #1 | 12.9 suit another #1 | 10.8 food thrown #1 | 10.6 suit on #1 | 9.8 neighbour slap #1 | 9.7 getting there #1 | 9.4 suit punch #2 | 8.5 suit on #1 | 8.2 suit on #1 | 8.1 suit on #1 | 8.0 suit on #1 | 7.8 thing up #1
 plh1t 107s before1 told: suit another tinsel: whole true after 4 ms
+plh1t 160s before2 pics 1187  usual 13.9  pic 12.9  p95 20.6  p99 26.0  most 34.9  o5 43  o10 6  o20 0  sum5 100.0  gc 144.0  gcm 21.2 old files 1
+plh1t 160s before2 dearest: 18.8 thing up #1 | 15.8 suit punch #1 | 11.3 suit punch #1 | 11.0 throw #1 | 10.5 getting there #1 | 10.3 getting there #1 | 9.9 suit on #1 | 9.8 suit another #1 | 8.9 suit on #1 | 8.7 neighbour slap #1 | 8.3 end #1 | 8.3 suit punch #3 | 7.8 throw #1 | 7.6 suit menu another #1
+plh1t 160s before2 told: suit another tinsel: whole true after 3 ms
