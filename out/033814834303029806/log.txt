@@ -13,3 +13,10 @@ gRW_iphone 65s    the first 1.5 s in: pictures 25, over 16.7 ms of the page's ow
 gRW_iphone 65s    memory, pictures and shapes: most 520 MB (at ready: bmp 53 cv 66 tex 262 rb 52 buf 88), at the end 520, the page's own things 328
 gRW_iphone 65s    the whole browser, from outside: most 1935 MB, at the end 1850
 gRW_iphone 65s    the browser before it opens: 262 MB
+gRW_iphone 95s NEW IPHONE jimmy:sandybay:roam SECOND VISIT (last time jimmy:tewkes:roam), 2.5 s a card: LAST BUTTON TO IN 3.35 s (LET'S GO to the ready screen 3.32, PLAY to in 0.03). The first button could be pressed 1.02 s after opening; the last was 24.65 s after. 8 there. Fetched: 79.9 MB before the last button, 2.0 after it, 21.9 once in
+gRW_iphone 95s    from opening: menu-done 1.00, models-in 1.00, begun 1.11, files 1.51, level 1.62, atlas 4.60, spawns 5.02, photos 5.10, light 5.53, warmup 5.53, compiled 6.18, linked 6.21, warm-tex 6.21, warm-refl 6.93, warm-geo 6.93, shapes-gone 8.01, warm-frame 8.01, family-ahead 8.11, waiting 8.98, put-away 21.43, cleared 21.49, begun 21.49, files 21.84, level 21.85
+gRW_iphone 95s    after it: (pressed) 379 | atlas 406 | spawns 73 | photos 217 | light 3 | warmup 605 | compiled 31 | linked 51 | warm-tex 318 | warm-refl 0 | warm-geo 472 | shapes-gone 0 | warm-frame 21 | family-ahead 463 | waiting 0 | chosen 1 | family 1 | in-lisa 7 | in-joan 1 | in-tommy 6 | in-charli 4 | in-karen 1 | in-paul 1 | in-michael 1 | in-sophie 22 | family-sent 220 | details 9 | all-in 2 | ready 39
+gRW_iphone 95s    the first 1.5 s in: pictures 34, over 16.7 ms of the page's own 14 (50 at 0.20, 52 at 0.27, 45 at 0.34, 32 at 0.41, 29 at 0.46, 48 at 0.52, 55 at 0.65, 32 at 0.75, 25 at 0.84, 29 at 0.90, 24 at 0.96, 17 at 1.04); jobs over 50 ms 7 (167 at -0.00, 57 at 0.20, 62 at 0.27, 55 at 0.34, 61 at 0.52, 72 at 0.65, 59 at 0.74). While choosing: jobs over 50 ms 16, worst 355
+gRW_iphone 95s    memory, pictures and shapes: most 564 MB (at ready: bmp 53 cv 114 tex 259 rb 52 buf 88), at the end 564, the page's own things 340
+gRW_iphone 95s    the whole browser, from outside: most 2070 MB, at the end 1855
+gRW_iphone 96s    the browser before it opens: 267 MB
