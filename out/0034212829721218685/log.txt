@@ -1,0 +1,6 @@
+ct6 0s page loaded http://localhost:44167/version.json
+ct6 0s page loaded http://localhost:44167/index.html
+ct6 12s there 1: begun 1, all there 1, put away 0
+ct6 23s there 2: begun 2, all there 2, put away 1
+ct6 31s there 3: begun 3, all there 3, put away 2
+ct6 35s SAYS sharper: strips could not be checked
