@@ -1,0 +1,144 @@
+phHeap1 19s new the menu: objects 45.0 MB, lists of numbers 272.7 MB; in the snapshot 333.3, lists 264.9, 1844792 things. By kind: native 290.1, code 16.8, object 8.8, number 5.8, array 5.6, string 4.0, object shape 1.5, closure 0.6, concatenated string 0.0
+   35.3 MB, 5520, biggest 0.0: (little ones)
+   14.1 MB, 54, biggest 1.0: [].XM.scene.children.[].geometry.attributes.position.array
+   14.1 MB, 1, biggest 14.1: [].XM.player.solid.V
+   12.8 MB, 46, biggest 1.0: [].XM.scene.children.[].geometry.attributes.normal.array
+   11.2 MB, 4, biggest 4.3: Context / scope @#.things.Module.[].Context / scope @#.T.Map.F.buf
+   9.0 MB, 8, biggest 1.4: [].Context / scope @#.SETS.Map.lo.at.fn at.Context / scope @#.buf
+   8.2 MB, 4, biggest 2.7: Context / scope @#.things.Module.[].Context / scope @#.SETS.Map.lo.buf
+   7.9 MB, 1, biggest 7.9: room.park.plants.mat.uniforms.osField.source.data.data
+   7.0 MB, 1, biggest 7.0: lit.Module.[].Context / scope @#.F.in.Promise.reactions_or_result.vol
+   6.9 MB, 1, biggest 6.9: fn ParkTrees.Context / scope @#.SET.Promise.reactions_or_result.leaf.mipmaps.[].data
+   5.8 MB, 30, biggest 0.7: [].XM.scene.children.[].geometry.attributes.uv.array
+   5.4 MB, 1, biggest 5.4: [].XM.details.D.vTri
+   4.7 MB, 22, biggest 0.8: [].XM.scene.children.[].geometry.index.array
+   4.7 MB, 15, biggest 0.7: [].XM.scene.children.[].geometry.attributes.color.array
+   4.5 MB, 8, biggest 0.7: world.bodies.[].ragdoll.qlod.base.attributes.skinWeight.array
+   4.5 MB, 8, biggest 0.7: bodies.[].ragdoll.mesh.material.onBeforeCompile.fn .Context / scope @#.skinWeight
+   4.3 MB, 16, biggest 0.4: [].Context / scope @#.piccache.Module.[].Context / scope @#.mem.Map
+   4.1 MB, 65, biggest 0.1: [].XM.player.solid.tri.[]
+   4.1 MB, 65, biggest 0.1: [].XM.player.solid.next.[]
+   3.4 MB, 8, biggest 0.5: world.bodies.[].ragdoll.qlod.base.attributes.position.array
+   3.4 MB, 8, biggest 0.5: world.bodies.[].ragdoll.qlod.base.attributes.normal.array
+   3.4 MB, 8, biggest 0.5: bodies.[].ragdoll.qlod.base.morphAttributes.position.[].array
+   3.1 MB, 1, biggest 3.1: [].XM.player.solid.seen
+   2.6 MB, 8, biggest 0.4: physics.world.bodies.[].ragdoll.qlod.base.index.array
+   2.6 MB, 16, biggest 0.3: [].XM.scene.children.[].geometry.attributes.xmLm.array
+   2.6 MB, 8, biggest 0.4: [].Promise.reactions_or_result.scene.children.[].geometry.index.array
+   2.5 MB, 4, biggest 1.8: Context / scope @#.surfaces.Module.[].Context / scope @#.SETS.Map.lo.buf
+   2.4 MB, 1, biggest 2.4: [].XM.player.solid.head
+   2.3 MB, 1, biggest 2.3: [].XM.room.park.farM.raycast.fn .Context / scope @#.buf
+   2.3 MB, 8, biggest 0.3: world.bodies.[].ragdoll.qlod.base.attributes.uv.array
+   2.3 MB, 8, biggest 0.3: world.bodies.[].ragdoll.qlod.base.attributes.skinIndex.array
+   2.3 MB, 8, biggest 0.3: bodies.[].ragdoll.mesh.material.onBeforeCompile.fn .Context / scope @#.skinIndex
+   2.2 MB, 8, biggest 0.3: Promise.reactions_or_result.scene.children.[].geometry.attributes.uv.array
+   2.2 MB, 8, biggest 0.3: reactions_or_result.scene.children.[].geometry.attributes.position.data.array
+   2.0 MB, 7, biggest 0.8: [].XM.scene.children.[].geometry.1 / part of key (BufferGeometry @#) -> value (Object @#) pair in WeakMap (table @#).was
+   1.9 MB, 1, biggest 1.9: [].Context / scope @#.extension.[].Context / scope @#.lo.buf
+   1.8 MB, 1, biggest 1.8: [].XM.details.D.vList
+   1.8 MB, 1, biggest 1.8: [].XM.room.evening.lamps.source.data.data
+   1.5 MB, 1, biggest 1.5: [].Context / scope @#.extension.[].Context / scope @#.fetched.[].Promise.reactions_or_result
+   1.3 MB, 1, biggest 1.3: [].XM.room.park.farM.geometry.attributes.position.array
+   1.3 MB, 1, biggest 1.3: [].Context / scope @#.lines.n
+   1.2 MB, 10, biggest 0.2: room.park.homes.[].d.near.attributes.position.array
+   1.1 MB, 8, biggest 0.2: world.bodies.[].ragdoll.qlod.base.attributes.aUnder.array
+   1.1 MB, 8, biggest 0.2: Promise.reactions_or_result.scene.children.[].geometry.attributes._headw.array
+   1.1 MB, 8, biggest 0.2: reactions_or_result.scene.children.[].geometry.attributes.normal.data.array
+   1.1 MB, 1, biggest 1.1: [].XM.details.D.vStart
+   1.1 MB, 1, biggest 1.1: [].XM.details.D.col
+   1.1 MB, 1, biggest 1.1: [].XM.details.D.above
+   1.1 MB, 1, biggest 1.1: [].XM.details.D.top
+   1.1 MB, 1, biggest 1.1: [].XM.details.D.floor
+   1.0 MB, 5, biggest 0.2: [].XM.scene.children.[].raycast.fn .Context / scope @#.buf
+   0.9 MB, 4, biggest 0.2: Context / scope @#.driving.cars.[].skin.geometry.attributes.position.array
+   0.9 MB, 4, biggest 0.2: Context / scope @#.driving.cars.[].skin.geometry.attributes.normal.array
+   0.9 MB, 1, biggest 0.9: [].XM.room.park.farM.geometry.attributes.uv.array
+   0.9 MB, 1, biggest 0.9: fn ParkTrees.Context / scope @#.SET.Promise.reactions_or_result.P.source.data.data
+   0.9 MB, 1, biggest 0.9: fn ParkTrees.Context / scope @#.SET.Promise.reactions_or_result.Q.source.data.data
+   0.8 MB, 1, biggest 0.8: [].XM.room.park.farM.geometry.index.array
+   0.8 MB, 1, biggest 0.8: [].XM.room.park.farI
+   0.8 MB, 1, biggest 0.8: [].XM.player.solid.side
+   0.8 MB, 11, biggest 0.1: fn .Context / scope @#.W.lists.Map.[].attributes.position.array
+   0.8 MB, 11, biggest 0.1: fn .Context / scope @#.W.lists.Map.[].attributes.normal.array
+   0.8 MB, 10, biggest 0.1: room.park.homes.[].d.near.attributes.uv.array
+   0.7 MB, 6, biggest 0.3: onChip.fn onChip.Context / scope @#.live.Set.held.attributes.position.array
+   0.7 MB, 6, biggest 0.3: onChip.fn onChip.Context / scope @#.live.Set.held.attributes.normal.array
+   0.6 MB, 1, biggest 0.6: extension.[].useWorkers.fn useWorkers.Context / scope @#.instance.exports.memory.[]
+   0.6 MB, 1, biggest 0.6: [].XM.teddy.body.kit.lo.buf
+   0.6 MB, 4, biggest 0.2: Context / scope @#.driving.cars.[].skin.geometry.attributes.uv.array
+   0.6 MB, 7, biggest 0.1: [].Context / scope @#.T.Map.raw.[].attributes.position.array
+   0.6 MB, 7, biggest 0.1: [].Context / scope @#.T.Map.raw.[].attributes.normal.array
+   0.6 MB, 1, biggest 0.6: XM.room.evening.stars.mesh.geometry.attributes.position.array
+phHeap1 75s new 45 s in: objects 80.6 MB, lists of numbers 434.3 MB; in the snapshot 535.1, lists 423.1, 2803728 things. By kind: native 458.2, code 34.8, object 14.3, array 9.5, number 8.8, string 6.1, object shape 2.4, closure 1.0, concatenated string 0.1
+   57.6 MB, 10027, biggest 0.0: (little ones)
+   20.9 MB, 74, biggest 1.0: prototype.XM.scene.children.[].geometry.attributes.position.array
+   15.9 MB, 60, biggest 1.0: prototype.XM.scene.children.[].geometry.attributes.normal.array
+   14.1 MB, 1, biggest 14.1: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.player.solid.V
+   11.7 MB, 6, biggest 4.3: Context / scope @#.things.Module.[].Context / scope @#.T.Map.F.buf
+   9.6 MB, 3, biggest 5.0: prototype.XM.scene.children.[].material.mipmaps.[].data
+   8.6 MB, 54, biggest 0.3: prototype.XM.game.feel.fn struck.Context / scope @#.got.Map.[]
+   8.6 MB, 39, biggest 0.7: prototype.XM.scene.children.[].geometry.attributes.uv.array
+   8.1 MB, 32, biggest 0.8: [].prototype.XM.scene.children.[].geometry.index.array
+   7.9 MB, 1, biggest 7.9: traffic.P.plants.mat.uniforms.osField.source.data.data
+   7.0 MB, 1, biggest 7.0: lit.Module.[].Context / scope @#.F.in.Promise.reactions_or_result.vol
+   7.0 MB, 24, biggest 0.7: prototype.XM.scene.children.[].geometry.attributes.color.array
+   6.9 MB, 1, biggest 6.9: forest.m.[].# / part of key (MeshLambertMaterial @#) -> value (Object @#) pair in WeakMap (table @#).uniforms.tFace.mipmaps.[].data
+   6.2 MB, 27, biggest 0.8: traffic.P.root.children.[].geometry.attributes.position.array
+   5.4 MB, 1, biggest 5.4: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.details.D.vTri
+   5.2 MB, 9, biggest 0.7: prototype.XM.glass.mats.Map.onBeforeCompile.fn .Context / scope @#.skinWeight
+   5.1 MB, 5, biggest 4.9: __app.onChip.fn onChip.Context / scope @#.live.Set.held.index.array
+   4.5 MB, 8, biggest 0.7: XM.glass.root.children.[].geometry.attributes.skinWeight.array
+   4.1 MB, 65, biggest 0.1: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.player.solid.next.[]
+   4.1 MB, 65, biggest 0.1: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.player.solid.tri.[]
+   4.0 MB, 6, biggest 0.8: root.children.[].geometry.2 / part of key (BufferGeometry @#) -> value (Object @#) pair in WeakMap (table @#).texture.source.data.data
+   3.4 MB, 3, biggest 1.3: [].Context / scope @#.SETS.Map.lo.at.fn at.Context / scope @#.buf
+   3.4 MB, 8, biggest 0.5: XM.glass.root.children.[].geometry.attributes.position.array
+   3.4 MB, 8, biggest 0.5: XM.glass.root.children.[].geometry.attributes.normal.array
+   3.4 MB, 8, biggest 0.5: glass.root.children.[].geometry.morphAttributes.position.[].array
+   3.2 MB, 23, biggest 0.4: traffic.P.root.children.[].geometry.attributes.uv.array
+   3.1 MB, 10, biggest 0.4: __xmLoadTimes.fn .Context / scope @#.piccache.Module.[].Context / scope @#.mem.Map
+   3.1 MB, 1, biggest 3.1: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.player.solid.seen
+   3.1 MB, 5, biggest 0.8: glass.light.[].shadow.# / part of key (BufferGeometry @#) -> value (Object @#) pair in WeakMap (table @#).texture.source.data.data
+   3.0 MB, 8, biggest 0.5: [].prototype.XM.game.hero.cars.grids.Map.T
+   2.9 MB, 9, biggest 0.4: mats.Map.onBeforeCompile.fn .Context / scope @#.src.geometry.index.array
+   2.8 MB, 1, biggest 2.8: XM.room.doorTap.fn .Context / scope @#.S.box.index.array
+   2.6 MB, 3, biggest 0.9: [].prototype.XM.npc.porch.singers.[].T.pose
+   2.6 MB, 9, biggest 0.4: prototype.XM.glass.mats.Map.onBeforeCompile.fn .Context / scope @#.skinIndex
+   2.6 MB, 9, biggest 0.4: onBeforeCompile.fn .Context / scope @#.src.geometry.attributes.position.data.array
+   2.6 MB, 9, biggest 0.4: Map.onBeforeCompile.fn .Context / scope @#.src.geometry.attributes.uv.array
+   2.6 MB, 8, biggest 0.4: prototype.XM.glass.root.children.[].geometry.index.array
+   2.6 MB, 16, biggest 0.3: prototype.XM.scene.children.[].geometry.attributes.xmLm.array
+   2.6 MB, 16, biggest 0.2: XM.game.hero.cars.grids.Map.src.[].P
+   2.5 MB, 11, biggest 0.9: XM.traffic.P.root.children.[].geometry.index.array
+   2.4 MB, 1, biggest 2.4: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.player.solid.head
+   2.3 MB, 1, biggest 2.3: prototype.XM.traffic.P.farM.raycast.fn .Context / scope @#.buf
+   2.3 MB, 8, biggest 0.3: XM.glass.root.children.[].geometry.attributes.uv.array
+   2.3 MB, 8, biggest 0.3: XM.glass.root.children.[].geometry.attributes.skinIndex.array
+   2.0 MB, 3, biggest 0.8: glass.light.[].shadow.2 / part of key (BufferGeometry @#) -> value (Object @#) pair in WeakMap (table @#).texture.source.data.data
+   2.0 MB, 12, biggest 0.2: traffic.P.root.children.[].raycast.fn .Context / scope @#.buf
+   1.9 MB, 1, biggest 1.9: [].material.onUpdate.fn .Context / scope @#.previous.Context / scope @#.F.b
+   1.8 MB, 1, biggest 1.8: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.details.D.vList
+   1.8 MB, 1, biggest 1.8: [].prototype.XM.room.evening.lamps.source.data.data
+   1.8 MB, 9, biggest 0.2: prototype.XM.scene.children.[].raycast.fn .Context / scope @#.buf
+   1.8 MB, 6, biggest 0.3: [].children.[].onBeforeRender.fn .Context / scope @#.previous.Context / scope @#.skinWeight
+   1.8 MB, 2, biggest 0.9: prototype.XM.npc.porch.C.all.[].T.pose
+   1.7 MB, 8, biggest 0.3: blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.__quality.setChoice.fn setChoice.Context / scope @#.SHADES.Map
+   1.6 MB, 3, biggest 0.6: [].prototype.XM.traffic.others.[].p.T.pose
+   1.6 MB, 3, biggest 0.8: [].prototype.XM.scene.children.[].geometry.userData.asBuilt
+   1.4 MB, 4, biggest 0.9: XM.game.extras.all.[].P.places.[].src
+   1.3 MB, 3, biggest 0.7: prototype.XM.npc.round.C.all.[].T.pose
+   1.3 MB, 6, biggest 0.2: XM.npc.shapes.Map.g0.morphAttributes.position.[].array
+   1.3 MB, 9, biggest 0.2: onBeforeCompile.fn .Context / scope @#.src.geometry.attributes.normal.data.array
+   1.3 MB, 1, biggest 1.3: prototype.XM.traffic.P.farM.geometry.attributes.position.array
+   1.3 MB, 1, biggest 1.3: [].blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].attachShader.fn .Context / scope @#.lines.n
+   1.2 MB, 1, biggest 1.2: [].material.onUpdate.fn .Context / scope @#.previous.Context / scope @#.L.buf
+   1.2 MB, 3, biggest 0.5: [].prototype.XM.player.cast.[].vo.K.buf
+   1.2 MB, 6, biggest 0.2: onBeforeRender.fn .Context / scope @#.previous.Context / scope @#.src.geometry.index.array
+   1.2 MB, 9, biggest 0.2: prototype.XM.player.cast.[].far.[].index.array
+   1.2 MB, 10, biggest 0.2: traffic.P.homes.[].d.near.attributes.position.array
+   1.1 MB, 7, biggest 0.3: traffic.P.root.children.[].geometry.attributes.normal.array
+   1.1 MB, 11, biggest 0.2: blink::ThreadedMessagingProxyBase::ThreadedMessagingProxyBase(ExecutionContext *, scoped_refptr<base::SingleThreadTaskRunner>)@../../third_party/blink/renderer/core/workers/threaded_messaging_proxy_base.cc:#.[].prototype.XM.glass.light.[].index.array
+   1.1 MB, 8, biggest 0.2: XM.glass.root.children.[].geometry.attributes.aUnder.array
+   1.1 MB, 2, biggest 0.6: root.children.[].geometry.# / part of key (BufferGeometry @#) -> value (Object @#) pair in WeakMap (table @#).texture.source.data.data
+phHeap1 77s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
