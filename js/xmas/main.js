@@ -1174,13 +1174,13 @@ let detKnown = null, detHeld = [], detBusy = false;
 function stageDetails() {
   for (const o of scene.children) if (!detKnown.has(o)) { detKnown.add(o); settleMaterials(o); if (!o.isLight && !o.isCamera && !(o.userData && o.userData.live)) detHeld.push(o); }
   if (decided && game.sure) makeSure(true);      // (LET'S GO came half way through them, and which game it is is known by now)
-  // (while they're still choosing: off to the side till this house's shaders are all there. Theirs are on that list too, and asked for before it's got to them they're made twice over, and everything stands still while they are)
-  const early = PHONE && W.early && !!W.hands; if (early) { for (const o of detHeld) if (o.parent === scene) { scene.remove(o); stage.add(o); } if (AHEADS && !AHEADS.caught()) return; }
-  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() || early ? detHeld.length : 1).filter(o => o.parent === scene || o.parent === stage);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
+  // (while they're still choosing, or at the PLAY button: off to the side till this house's shaders are all there. Theirs are on that list too, and asked for before it's got to them they're made twice over, and everything stands still while they are)
+  const early = PHONE && !player.flatMode && !renderer.xr.isPresenting && (W.early ? !!W.hands : !covered()); if (early) { for (const o of detHeld) if (o.parent === scene) { scene.remove(o); stage.add(o); } if (AHEADS && !AHEADS.caught()) return; }
+  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() || early || (PHONE && detHeld.length > 8) ? detHeld.length : 1).filter(o => o.parent === scene || o.parent === stage);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
     for (const o of batch) { scene.remove(o); stage.add(o); }
     const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
-    const these = { traverse(f) { for (const o of batch) o.traverse(f); }, traverseVisible(f) { for (const o of batch) o.traverseVisible(f); } }, p = PHONE && !covered() ? oneByOne(these, () => !W.dead) : early ? oneByOne(these, () => !W.dead, Object.assign(() => false, { turn: atRest })) : shadersFor(stage); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build. On a phone that's playing, one to a picture, and what each calls its things is asked for before it's seen)
-    Promise.race([p, sleep(8000)]).catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
+    const these = { traverse(f) { for (const o of batch) o.traverse(f); }, traverseVisible(f) { for (const o of batch) o.traverseVisible(f); } }, p = early ? oneByOne(these, () => !W.dead, Object.assign(() => false, { turn: atRest })) : PHONE && !covered() ? oneByOne(these, () => !W.dead) : shadersFor(stage); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build. On a phone that's playing, one to a picture, and what each calls its things is asked for before it's seen)
+    Promise.race([p, sleep(8000)]).catch(() => {}).then(async () => { let n = 0; for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } if (PHONE && !early && !W.dead && batch.length > 8 && (n += 1e5 + sizeOf(o)) > 5e5) { n = 0; await nextFrame(); } } detBusy = false; }); }      // (a lot of them made before you were in: a few a picture, or their shapes would all be sent in the one)
   if (details && details.ready && !detHeld.length && !detBusy) detKnown = null;
 }
 // WHAT'S LEFT (the little details, and everyone's grip on the things they might hold): got on with while you're still choosing, on the
@@ -1255,7 +1255,7 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
   // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
   const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };
   if (SIDE) { game.afterWarm = null; await nextFrame(); startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())).then(handles).then(hiders); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
-  PM('waiting'); APP.built = true; if (PHONE && W.early && W.hands) whileChoosing().catch(e => { if (!W.dead) console.warn('while choosing', e); });
+  PM('waiting'); APP.built = true; if (PHONE && W.early && W.hands) atRest().then(() => W.early && !W.dead && whileUnseen(() => W.early && !W.dead, () => (W.hands() ? 0 : 6))).then(() => { if (W.early && !W.dead) PM('spare-time'); }, e => { if (!W.dead) console.warn('while choosing', e); });
   const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').then(m => m.ahead()).catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); line.order(comeIn(p)); piccache.fetchReady(ORDER.filter(id => !made.has(id)), null, quality.PHONE).catch(() => {}); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
   if (W.alone) ORDER.sort((a, b) => made.has(b) - made.has(a));      // (whoever's here comes in first, not after somebody who may never come)
   if (AHEAD) await settle(p); else if (p.mode !== SEL.mode) { if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode; if (p.mode === 'hangry') { await shapesAhead(step); mode = new Hangry(game); } else hud.objective(''); window.XM.mode = mode; hud.setMode(p.mode); await warmUp(true); }
@@ -1273,13 +1273,12 @@ async function settle(p, last = false) {
 function startDetails() { PM('details'); game.ownMs = () => (late() ? 99 : ownMs); detKnown = new Set(scene.children); if (W.settled && (AHEAD || W.early)) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
 // (A PHONE, THE HOUSE IS UP, AND THEY'RE STILL CHOOSING. There was nothing more for it to do, and then everything there was left came in your first ten seconds in there: the little details being made were three quarters of what made those pictures
 //  later than the ones after. So they're made now, and drawn once where nobody sees; then what's solid in the house, and how thick the floor is. A small bite of each picture, and none at all from the moment the menu's touched till it's been let be for a bit.
-//  LET'S GO stops it where it is, and what's left goes on once they're in, as it always did)
+//  LET'S GO stops it where it is. What's left is got on with again at the PLAY button (there's a picture in front of the house there too), and then once they're in, as it always did)
 async function atRest() { do await nextFrame(); while (W.early && !W.dead && W.hands()); }
-async function whileChoosing() {
-  const on = () => W.early && !W.dead, BITE = 6; await atRest(); if (!on()) return; startDetails(); await getOn(on, () => (W.hands() ? 0 : BITE)); if (!on()) return; PM('details-ahead');
-  items.keepUp(); await atRest(); if (on()) await drawAside(asSeen, () => BITE, atRest, () => !on());
-  while (on() && !solid.done) { solid.tick(BITE); await atRest(); } while (on() && !floor.lay(BITE, game, true)) await atRest();      // (true: only the working out. Nobody hears about it till everybody's in and theirs is done too)
-  if (on()) PM('spare-time');
+async function whileUnseen(on, bite) {
+  if (!details) startDetails(); await getOn(on, bite); if (!on()) return;
+  items.keepUp(); await atRest(); if (on()) await drawAside(asSeen, bite, atRest, () => !on());
+  while (on() && !solid.done) { solid.tick(bite()); await atRest(); } while (on() && !floor.lay(bite(), game, W.early)) await atRest();      // (still choosing: only the working out. Nobody hears about it till everybody's in and theirs is done too)
 }
 const bringing = (async () => {
   await pause();
@@ -1303,6 +1302,7 @@ const bringing = (async () => {
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
+  if (PHONE && !APP.xr) await whileUnseen(() => !W.dead && !player.flatMode && !waiting() && !renderer.xr.isPresenting, () => 8);      // (and a phone's: whatever they were too quick for)
 })().finally(allHere);
 
 // ---------------- in and out of the headset ----------------
