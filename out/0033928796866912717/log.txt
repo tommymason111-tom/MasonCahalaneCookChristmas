@@ -1,9 +1,0 @@
-ph3 20s SAYS sharper: strips could not be checked
-ph3 59s in walls found at 55941 ms (looked from 55940), pieces ready at 55941; {"walls":621,"near":48,"from":36,"asked":109,"hid":55,"ready":true}{"made":128,"pieces":2907,"waiting":0} many true presenting false zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
-ph3 86s garden garden: draws 243 > 150, triangles 1240k > 652k
-   pictures 460 as it was, 480 new: usual ms 13.80 > 13.20, average 14.15 > 13.68, one in twenty over 18.60 > 18.30
-ph3 112s lounge lounge: draws 263 > 171, triangles 1161k > 705k
-   pictures 450 as it was, 469 new: usual ms 14.60 > 13.90, average 15.32 > 14.37, one in twenty over 20.10 > 17.60
-ph3 139s road road: draws 303 > 216, triangles 1416k > 1010k
-   pictures 446 as it was, 447 new: usual ms 15.40 > 15.40, average 15.54 > 15.58, one in twenty over 19.00 > 19.20
-ph3 139s PROBLEMS 1 warning sharper: strips could not be checked

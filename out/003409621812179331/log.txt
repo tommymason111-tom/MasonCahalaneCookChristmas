@@ -1,1 +1,6 @@
 cq1 23s SAYS sharper: strips could not be checked
+cq1 134s new (/index.html) 1026 pictures: BIG 4, 167 ms: 28 at 16s, 20 at 27s, 28 at 41s, 91 at 79s | small 19, 88 ms, longest 11.7
+cq1 134s   why: 16s approaching global allocation limit holding 758 of 784 MB; the game's own things 104 of 165
+       27s approaching global allocation limit holding 769 of 802 MB; the game's own things 98 of 149
+       41s approaching global allocation limit holding 875 of 901 MB; the game's own things 102 of 146
+       79s missing reason holding 794 of 990 MB; the game's own things 99 of 164
