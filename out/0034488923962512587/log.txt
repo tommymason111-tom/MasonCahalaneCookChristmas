@@ -1,0 +1,9 @@
+soloA1s 12s SAYS sharper: strips could not be checked
+soloA1s 29s new in 150 shaders, quality medium, headset true, version 2.131.0
+soloA1s 29s new opened after 29.2 s
+soloA1s 49s new FIRST 20 s, turning pictures 662 usual 14.3 one in 20 20.8 one in 100 29.2 worst 45 37 36 over 13.9 58.0% over 25 12 | gaps one in 100 70.2 worst 81
+soloA1s 69s new GARDEN 20 s, turning pictures 591 usual 12.6 one in 20 23.3 one in 100 38.1 worst 56 46 44 over 13.9 40.1% over 25 24 | gaps one in 100 93.3 worst 128
+soloA1s 109s new SUIT AND FIGHT 40 s, turning suit on 15 ms, bad 6 pictures 1308 usual 12.7 one in 20 23.5 one in 100 30.7 worst 50 49 46 over 13.9 41.0% over 25 47 | gaps one in 100 75.5 worst 129
+soloA1s 139s old in 149 shaders, quality medium, headset true, version 2.130.0
+soloA1s 139s old opened after 29.5 s
+soloA1s 159s old FIRST 20 s, turning pictures 689 usual 13.7 one in 20 22.0 one in 100 28.8 worst 60 43 35 over 13.9 48.2% over 25 19 | gaps one in 100 68.8 worst 94
