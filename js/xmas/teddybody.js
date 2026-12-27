@@ -41,14 +41,14 @@ export function loadTeddy() {
   return IN || (IN = (async () => { try { startTeddy(); const [a, ...pics] = fetched, F = await open(await a); let map, nrm, lo = null;
     if (pics.length === 1) { lo = await open(await pics[0]); const tex = (k) => { const lv = levels(lo, k); return setUp(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[lo.list.maps[k].block]), k === 'map'); }; map = tex('map'); nrm = tex('nrm'); }
     else { const [p, q] = await Promise.all(pics.map(async (f) => createImageBitmap(await f, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); map = new THREE.Texture(p); nrm = new THREE.Texture(q); map.flipY = nrm.flipY = false; setUp(map, true); setUp(nrm, false); }
-    KIT = { ...shape(F), mat: coat(map, nrm), map, nrm, lo }; return KIT; } catch (e) { IN = fetched = null; throw e; } })());
+    KIT = { ...shape(F), mat: coat(map, nrm), map, nrm, lo }; if (fetched) fetched = []; return KIT; } catch (e) { IN = fetched = null; throw e; } })());
 }
 export const teddyHere = () => !!KIT;
-// (the graphics chip was taken away and given back: he's fetched again by the next house)
+// (the graphics chip was taken away and given back: he's fetched again by the next house. That's the only time his files are wanted twice, so they're let go of as soon as they're opened: fetched, and hiP, only say it's been done)
 export function forgetTeddy() { if (KIT) { KIT.map.dispose(); KIT.nrm.dispose(); KIT.geo.dispose(); KIT.mat.dispose(); } KIT = IN = fetched = hiP = null; }
 export async function sharpenTeddy(renderer, pace = null) {
   const K = KIT; if (!K || !K.lo || careful() || hiP) return; hiP = get('teddy.hi.tex');
-  try { const F = await open(await hiP, true); if (K !== KIT) return; for (const k of ['map', 'nrm']) { const t = K[k], hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(K.lo, k), { block: F.list.maps[k].block, pace, alive: () => K === KIT })) return; } K.lo = null; } catch (e) { hiP = null; console.warn('teddy: his big picture', e); }
+  try { const F = await open(await hiP, true); if (K !== KIT) return; hiP = true; for (const k of ['map', 'nrm']) { const t = K[k], hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(K.lo, k), { block: F.list.maps[k].block, pace, alive: () => K === KIT })) return; } K.lo = null; } catch (e) { hiP = null; console.warn('teddy: his big picture', e); }
 }
 // his shape. One list of points, and three lists of triangles one after another: near to (computers), near to (headsets and phones: a
 // third fewer points, the same fur), and further off. Which of them's drawn is only which stretch of the list, so there's nothing to swap
