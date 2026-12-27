@@ -1,0 +1,111 @@
+plc6s 10s now0 SAYS sharper: strips could not be checked
+plc6s 61s now0 pics 1108  usual 20.6  pic 18.5  p95 32.7  p99 42.2  most 65.7  o5 135  o10 36  o20 10  sum5 614.2  gc 198.3  gcm 32.0 old files 0
+plc6s 61s now0 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     36.2 suit punch: 3 74 59 867 17 0 0 > 3 74 59 868 17 0 0 > 3 74 59 869 17 0 0
+     29.2 suit punch: 3 74 59 819 17 0 0 > 3 74 59 820 17 0 0 > 3 74 59 821 17 0 0
+     28.5 getting there: 3 74 60 852 17 0 0 > 3 74 59 853 17 0 0 > 3 74 59 854 17 0 0
+     26.3 getting there: 0 0 130 124 17 0 0 > 0 0 130 125 17 0 0 > 0 0 130 126 17 0 0
+     25.6 suit on: 3 74 56 701 17 0 0 > 3 74 56 702 17 0 0 > 3 74 56 703 17 0 0
+     24.5 getting there: 2 73 57 327 17 0 0 > 2 73 57 328 17 0 0 > 2 73 57 329 17 0 0
+     23.1 neighbour throw: 3 74 56 661 17 0 0 > 3 74 56 662 17 0 0 > 3 74 56 663 17 0 0
+     23.1 suit on: 3 74 56 700 17 0 0 > 3 74 56 701 17 0 0 > 3 74 56 702 17 0 0
+     21.9 getting there: 2 73 57 456 17 0 0 > 2 73 59 457 17 0 0 > 2 73 59 458 17 0 0
+     20.5 suit punch: 3 74 59 820 17 0 0 > 3 74 59 821 17 0 0 > 3 74 59 822 17 0 0
+     19.9 getting there: 2 73 57 389 17 0 0 > 2 73 57 390 17 0 0 > 2 73 57 391 17 0 0
+     17.8 suit menu another: 3 74 59 996 17 0 0 > 3 74 59 997 17 0 0 > 3 74 59 998 17 0 0
+     17.6 suit punch: 3 74 59 958 17 0 0 > 3 74 59 959 17 0 0 > 3 74 59 960 17 0 0
+     16.7 suit menu on: 3 74 56 686 17 0 0 > 3 74 56 687 17 0 0 > 3 74 56 688 17 0 0
+plc6s 61s now0 came in (s): sugar 7.5 | details 8.8 | suits 10.4 | mincepie 12.2 | party 40 | globe 43.4 | end 50.6
+plc6s 61s now0 dearest: 36.2 suit punch #2 | 29.2 suit punch #1 | 28.5 getting there #1 | 26.3 getting there #1 | 25.6 suit on #1 | 24.5 getting there #1 | 23.1 neighbour throw #1 | 23.1 suit on #1 | 21.9 getting there #1 | 20.5 suit punch #1 | 19.9 getting there #1 | 17.8 suit menu another #1 | 17.6 suit punch #4 | 16.7 suit menu on #1
+plc6s 61s now0 told: slap 1: sophie not down, walk / suit another tinsel: whole true after 7 ms
+plc6s 124s before1 pics 1061  usual 21.6  pic 19.5  p95 34.2  p99 43.1  most 59.4  o5 178  o10 55  o20 10  sum5 797.0  gc 215.1  gcm 31.2 old files 36
+plc6s 124s before1 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     32.8 getting there: 2 71 59 206 17 0 0 > 2 71 59 208 17 0 0 > 2 71 59 209 17 0 0
+     30.4 nudge: 3 77 53 242 17 0 0 > 3 77 53 243 17 0 0 > 3 77 53 244 17 0 0
+     28.1 getting there: 0 0 130 101 17 0 0 > 0 0 130 102 17 0 0 > 0 0 130 103 17 0 0
+     26.8 suit punch: 3 72 61 724 17 0 0 > 3 72 61 725 17 0 0 > 3 72 61 726 17 0 0
+     24.7 suit punch: 3 72 61 714 17 0 0 > 3 72 61 715 17 0 0 > 3 72 61 716 17 0 0
+     24.1 suit menu on: 3 72 59 550 17 0 0 > 3 72 58 551 17 0 0 > 3 72 58 552 17 0 0
+     23.0 getting there: 3 73 59 421 17 0 0 > 3 73 59 422 17 0 0 > 3 73 59 423 17 0 0
+     21.5 slap: 2 71 59 211 17 0 0 > 2 71 59 213 17 0 0 > 2 71 59 214 17 0 0
+     21.4 getting there: 3 73 59 445 17 0 0 > 3 72 59 446 17 0 0 > 3 72 59 447 17 0 0
+     20.6 getting there: 3 75 55 358 17 0 0 > 3 73 59 359 17 0 0 > 3 73 59 360 17 0 0
+     16.9 suit another: 4 76 57 900 17 0 0 > 4 76 57 901 17 0 0 > 4 76 57 902 17 0 0
+     16.6 thing thrown: 3 75 55 275 17 0 0 > 3 75 55 276 17 0 0 > 3 75 55 277 17 0 0
+     16.3 suit punch: 3 72 61 718 17 0 0 > 3 72 61 719 17 0 0 > 3 72 61 720 17 0 0
+     15.8 suit on: 3 72 58 564 17 0 0 > 3 72 59 565 17 0 0 > 3 72 59 566 17 0 0
+plc6s 124s before1 came in (s): details 5.4 | sugar 7.5 | mincepie 10.6 | suits 11.2 | mirrors 19.2 | party 32.2 | mirrorsAll 32.8 | globe 33.8 | wardrobe 40.2 | telly 41 | cheats 41.3 | scanner 46.8 | wrap 50 | shiny 51.8 | end 51.1
+plc6s 124s before1 dearest: 32.8 getting there #1 | 30.4 nudge #1 | 28.1 getting there #1 | 26.8 suit punch #1 | 24.7 suit punch #1 | 24.1 suit menu on #1 | 23.0 getting there #1 | 21.5 slap #1 | 21.4 getting there #1 | 20.6 getting there #1 | 16.9 suit another #1 | 16.6 thing thrown #1 | 16.3 suit punch #1 | 15.8 suit on #1
+plc6s 124s before1 told: slap 1: sophie not down, idle / suit another tinsel: whole true after 5 ms
+plc6s 183s before2 pics 1098  usual 21.2  pic 19.0  p95 33.2  p99 42.5  most 54.1  o5 144  o10 49  o20 7  sum5 730.3  gc 203.0  gcm 29.3 old files 36
+plc6s 183s before2 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     29.6 suit punch: 4 75 58 769 17 0 0 > 4 75 58 770 17 0 0 > 4 75 58 771 17 0 0
+     27.8 slap: 2 71 59 213 17 0 0 > 2 71 59 215 17 0 0 > 2 71 59 216 17 0 0
+     27.0 getting there: 3 75 55 374 17 0 0 > 3 73 58 375 17 0 0 > 3 73 58 376 17 0 0
+     26.9 suit punch: 4 75 58 813 17 0 0 > 4 75 58 814 17 0 0 > 4 75 58 815 17 0 0
+     25.5 suit punch: 4 76 57 729 17 0 0 > 4 76 57 730 17 0 0 > 4 76 57 731 17 0 0
+     23.1 suit punch: 4 75 58 809 17 0 0 > 4 75 58 810 17 0 0 > 4 75 58 811 17 0 0
+     21.4 neighbour throw: 3 72 60 540 17 0 0 > 3 72 60 541 17 0 0 > 3 72 60 542 17 0 0
+     19.9 suit another: 4 75 58 924 17 0 0 > 4 75 58 925 17 0 0 > 4 75 58 926 17 0 0
+     19.4 getting there: 3 77 54 261 17 0 0 > 3 77 54 262 17 0 0 > 3 77 54 263 17 0 0
+     19.1 getting there: 3 73 58 428 17 0 0 > 3 72 59 429 17 0 0 > 3 72 59 430 17 0 0
+     19.0 suit punch: 4 76 57 726 17 0 0 > 4 76 57 727 17 0 0 > 4 76 57 728 17 0 0
+     18.8 nudge: 2 71 59 256 17 0 0 > 2 71 59 257 17 0 0 > 2 71 59 258 17 0 0
+     18.1 suit on: 3 72 58 571 17 0 0 > 3 72 59 572 17 0 0 > 3 72 59 573 17 0 0
+     18.0 suit punch: 4 75 58 811 17 0 0 > 4 75 58 812 17 0 0 > 4 75 58 813 17 0 0
+plc6s 183s before2 came in (s): details 5.6 | sugar 7.6 | mincepie 10.5 | suits 10.8 | mirrors 23.3 | party 34.3 | mirrorsAll 35.5 | globe 35.6 | wardrobe 41.8 | telly 42.4 | cheats 42.6 | scanner 46.4 | wrap 49.9 | end 48.5
+plc6s 183s before2 dearest: 29.6 suit punch #2 | 27.8 slap #1 | 27.0 getting there #1 | 26.9 suit punch #3 | 25.5 suit punch #1 | 23.1 suit punch #3 | 21.4 neighbour throw #1 | 19.9 suit another #1 | 19.4 getting there #1 | 19.1 getting there #1 | 19.0 suit punch #1 | 18.8 nudge #1 | 18.1 suit on #1 | 18.0 suit punch #3
+plc6s 183s before2 told: slap 1: paul not down, idle / suit another tinsel: whole true after 7 ms
+plc6s 247s now3 pics 854  usual 19.8  pic 18.0  p95 29.5  p99 37.0  most 42.0  o5 97  o10 22  o20 1  sum5 333.2  gc 214.9  gcm 27.2 old files 0
+plc6s 247s now3 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     21.5 to the telly: 3 71 61 849 17 0 0 > 3 71 61 850 17 0 0 > 3 71 61 851 17 0 0
+     19.1 getting there: 1 56 74 295 17 0 0 > 1 54 76 296 17 0 0 > 1 54 76 297 17 0 0
+     18.3 suit another: 3 71 62 745 17 0 0 > 3 71 62 746 17 0 0 > 3 71 62 747 17 0 0
+     16.2 suit menu another: 3 71 62 717 17 0 0 > 3 71 62 718 17 0 0 > 3 71 62 719 17 0 0
+     15.6 suit on: 2 67 63 444 17 0 0 > 2 67 63 445 17 0 0 > 2 67 63 446 17 0 0
+     14.9 suit on: 2 67 64 450 17 0 0 > 2 67 64 451 17 0 0 > 2 67 64 452 17 0 0
+     14.8 suit menu another: 3 71 62 734 17 0 0 > 3 71 62 735 17 0 0 > 3 71 62 736 17 0 0
+     14.1 suit menu on: 2 67 65 433 17 0 0 > 2 67 63 434 17 0 0 > 2 67 63 435 17 0 0
+     14.0 suit punch: 3 74 60 586 17 0 0 > 3 74 60 587 17 0 0 > 3 74 60 588 17 0 0
+     13.3 getting there: 2 68 62 341 17 0 0 > 2 67 65 342 17 0 0 > 2 67 65 343 17 0 0
+     12.2 pick up: 0 0 130 119 17 0 0 > 0 0 130 120 17 0 0 > 0 0 130 121 17 0 0
+     12.1 thing thrown: 1 56 74 237 17 0 0 > 1 56 74 238 17 0 0 > 1 56 74 239 17 0 0
+     11.9 throw: 0 0 131 189 17 0 0 > 0 0 131 190 17 0 0 > 0 0 130 191 17 0 0
+     11.9 thing thrown: 1 56 74 245 17 0 0 > 1 56 74 246 17 0 0 > 1 56 74 247 17 0 0
+plc6s 247s now3 came in (s): sugar 7.9 | details 10.3 | suits 12.4 | mincepie 24.1 | mirrors 40.4 | mirrorsAll 51.3 | party 51.8 | end 53.9
+plc6s 247s now3 dearest: 21.5 to the telly #1 | 19.1 getting there #1 | 18.3 suit another #1 | 16.2 suit menu another #1 | 15.6 suit on #1 | 14.9 suit on #1 | 14.8 suit menu another #1 | 14.1 suit menu on #1 | 14.0 suit punch #1 | 13.3 getting there #1 | 12.2 pick up #1 | 12.1 thing thrown #1 | 11.9 throw #1 | 11.9 thing thrown #1
+plc6s 247s now3 told: suit another tinsel: whole true after 9 ms
+plc6s 247s getting there        now: 28.5/19.1    before: 32.8/27.0
+plc6s 247s pick up              now: 7.1/12.2    before: 15.2/8.4
+plc6s 247s carry                now: 6.8/8.1    before: 7.1/6.2
+plc6s 247s throw                now: 7.1/11.9    before: 9.9/13.8
+plc6s 247s slap                 now: 6.5/8.8    before: 21.5/27.8
+plc6s 247s nudge                now: 7.7/8.9    before: 30.4/18.8
+plc6s 247s thing up             now: 8.1/10.7    before: 12.6/6.6
+plc6s 247s thing thrown         now: 9.8/12.1    before: 16.6/9.2
+plc6s 247s food up              now: 9.9/7.3    before: 6.1/7.6
+plc6s 247s food thrown          now: 8.4/11.2    before: 6.6/11.5
+plc6s 247s neighbour slap       now: 8.1/4.8    before: 10.5/10.7
+plc6s 247s neighbour nudge      now: 4.7/7.2    before: 7.0/7.2
+plc6s 247s neighbour pick up    now: 6.9/8.5    before: 14.8/9.1
+plc6s 247s neighbour carry      now: 5.6/8.6    before: 10.7/6.3
+plc6s 247s neighbour throw      now: 23.1/4.2    before: 10.5/21.4
+plc6s 247s suit menu on         now: 16.7/14.1    before: 24.1/15.3
+plc6s 247s suit on              now: 25.6/15.6    before: 15.8/18.1
+plc6s 247s suit punch           now: 29.2/14.0    before: 26.8/25.5
+plc6s 247s suit menu another    now: 17.8/16.2    before: 14.5/12.9
+plc6s 247s suit another         now: 15.4/18.3    before: 16.9/19.9
+plc6s 247s suit off             now: 10.5/7.3    before: 8.5/8.4
+plc6s 247s to the telly         now: 7.0/21.5    before: 15.6/9.5
+plc6s 247s telly off            now: 11.5/10.2    before: 10.3/8.8
+plc6s 247s telly on             now: 14.0/7.0    before: 15.3/12.0
+plc6s 247s end                  now: 3.4    before: 4.9/0.0
+plc6s 247s usual                now: 20.6/19.8 = 20.2    before: 21.6/21.2 = 21.4
+plc6s 247s p95                  now: 32.7/29.5 = 31.1    before: 34.2/33.2 = 33.7
+plc6s 247s p99                  now: 42.2/37.0 = 39.6    before: 43.1/42.5 = 42.8
+plc6s 247s o5                   now: 135.0/97.0 = 116.0    before: 178.0/144.0 = 161.0
+plc6s 247s o10                  now: 36.0/22.0 = 29.0    before: 55.0/49.0 = 52.0
+plc6s 247s o20                  now: 10.0/1.0 = 5.5    before: 10.0/7.0 = 8.5
+plc6s 247s sum5                 now: 614.2/333.2 = 473.7    before: 797.0/730.3 = 763.6
+plc6s 247s gc                   now: 198.3/214.9 = 206.6    before: 215.1/203.0 = 209.0
+plc6s 247s PROBLEMS 1 warning sharper: strips could not be checked
