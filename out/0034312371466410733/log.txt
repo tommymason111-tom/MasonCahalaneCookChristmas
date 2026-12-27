@@ -1,0 +1,2 @@
+pe1 8s SAYS sharper: strips could not be checked
+pe1 131s in {"walls":621,"near":48,"from":36,"asked":152,"hid":68,"ready":true} doors 45 people 8 headset true

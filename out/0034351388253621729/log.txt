@@ -1,0 +1,4 @@
+ct9 9s SAYS sharper: strips could not be checked
+ct9 26s old hands ok
+ct9 86s old sharp {"strips":0,"whole":17,"soft":0,"why":0,"most":[0,0,0]}
+ct9 87s old first turn 0 8.6,-3.2
