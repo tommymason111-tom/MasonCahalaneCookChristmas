@@ -1,0 +1,21 @@
+soloW3 7s SAYS sharper: strips could not be checked
+soloW3 149s in {"walls":534,"near":48,"from":81,"asked":209,"hid":125,"ready":true} headset true
+soloW3 192s garden, walking about new 192 draws 326k triangles; old 227 draws 605k triangles
+   2.130.0's rule               672 pictures: usual 11.30 average 11.77 one in 20 16.20 over 13.9 14.7%
+   this                         669 pictures: usual 11.00 average 11.56 one in 20 15.80 over 13.9 15.8%
+      of those, the chart made  217 pictures: usual 11.60 average 12.25 one in 20 17.70 over 13.9 24.0%
+      and not made              452 pictures: usual 10.90 average 11.23 one in 20 15.00 over 13.9 11.9%
+   making the chart: usual 0.10 ms, one in 20 0.30, longest 0.50
+soloW3 234s lounge, walking about new 217 draws 425k triangles; old 262 draws 919k triangles
+   2.130.0's rule               693 pictures: usual 11.60 average 11.94 one in 20 15.90 over 13.9 14.7%
+   this                         678 pictures: usual 11.70 average 11.92 one in 20 15.60 over 13.9 17.6%
+      of those, the chart made  198 pictures: usual 11.90 average 12.17 one in 20 15.90 over 13.9 18.2%
+      and not made              480 pictures: usual 11.60 average 11.82 one in 20 15.60 over 13.9 17.3%
+   making the chart: usual 0.30 ms, one in 20 0.50, longest 0.60
+soloW3 277s garden, walking about new 197 draws 415k triangles; old 231 draws 677k triangles
+   2.130.0's rule               760 pictures: usual 10.30 average 10.60 one in 20 14.30 over 13.9 7.6%
+   this                         762 pictures: usual 10.00 average 10.37 one in 20 14.20 over 13.9 5.8%
+      of those, the chart made  244 pictures: usual 10.50 average 10.84 one in 20 14.60 over 13.9 9.8%
+      and not made              518 pictures: usual 9.90 average 10.15 one in 20 13.60 over 13.9 3.9%
+   making the chart: usual 0.10 ms, one in 20 0.30, longest 0.40
+soloW3 277s PROBLEMS 1 warning sharper: strips could not be checked
