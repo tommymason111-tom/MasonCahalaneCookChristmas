@@ -28,7 +28,7 @@ import { Far } from '../farcopy.js';
 import { Walls } from '../occlude.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
-import { startPark } from '../levels/park.js';
+import { startPark, parkAhead } from '../levels/park.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
@@ -243,7 +243,7 @@ const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if 
 // ================================================================ A HOUSE, and everything in it
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
 // built behind the headset's hallway). Gives back what the page needs to run it, and to clear it away (dispose)
-async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away)
+async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.park) await Promise.race([W.park.catch(() => {}), sleep(8000)]); if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away. The park's stopped first, if it's still being made)
 async function makeWorld(SEL, W) { PM('begun'); APP.gotReady = APP.built = false; W.coming = new Map(); const without = new Promise(r => { W.leave = () => { W.without = true; r(); }; });      // (without: somebody whose files won't come isn't waited for any longer. coming: who's being waited for, and since when)
  
 let ME = SEL.me; const first = W.first; W.tidy = dispose; askAhead(SEL);
@@ -255,7 +255,8 @@ const scene = new THREE.Scene(); passBy(scene);
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS, hall: !quality.PHONE || SEL.place === 'sandybay' }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
+const madeOf = Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS, hall: !quality.PHONE || SEL.place === 'sandybay' }), things.load(SEL.place), surfaces.load(SEL.place)]); if (SEL.place === 'sandybay') W.park = parkAhead(scene);      // (what's outside is made while the files for the house itself are coming)
+await by('what the house is made of', W, madeOf); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
 lit.start(SEL.place); if (AHEAD && (hid() || W.early)) lit.ahead(step); PM('level');      // (its light's sent to the chip while the rooms are being worked out)
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
