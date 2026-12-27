@@ -136,3 +136,4 @@ cj1 122s old shaders made: carry #2: ? make (_old/js/shaderahead.js:39:320) < ru
      slap #6: ? make (_old/js/shaderahead.js:39:320) < run (_old/js/shaderahead.js:55:103)
      slap #6: ? make (_old/js/shaderahead.js:39:320) < run (_old/js/shaderahead.js:55:103)
      slap #6: ? make (_old/js/shaderahead.js:39:320) < run (_old/js/shaderahead.js:55:103)
+cj1 153s new in after 31 s; tier undefined, touch 0, 1024x640

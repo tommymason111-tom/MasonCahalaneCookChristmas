@@ -1,0 +1,2 @@
+iMnB_iphone 27s 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 295; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 50 + 175, whole browser 1270; pictures 183 shapes 261 shaders 90, page bits 2987; still held: none
+iMnB_iphone 27s       clocks 4, ears 52, sounds going 0
