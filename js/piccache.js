@@ -113,9 +113,12 @@ export function keep(key, group, canvas) {
 // (handing the device something to keep holds everything up while it's copied: everybody's skins at once were a quarter of a second, in the headset's hallway. There, they wait till you've been in and
 // playing a while, then one every half a second. quietNow(fn): fn() says whether now's a good time (false: no. true: one of them. 'all': the lot, there's nobody looking); nobody's said: straight away, as ever)
 let good = null, late = 0; const toKeep = []; export const quietNow = (fn) => { good = fn; };
-const putSome = () => { late = 0; const g = good ? good() : 'all'; if (g === 'all') for (const q of toKeep.splice(0)) putNow(...q); else if (g) { const q = toKeep.shift(); if (q) putNow(...q); } if (toKeep.length) late = setTimeout(putSome, 500); };
-function put(...q) { if (!good) { putNow(...q); return; } toKeep.push(q); if (!late) late = setTimeout(putSome, 500); }
+const putSome = () => { late = 0; const g = good ? good() : 'all'; if (g === 'all') for (const q of toKeep.splice(0)) putNow(...q); else if (g) { const q = toKeep.shift(); if (q) putAway(...q); } if (toKeep.length) late = setTimeout(putSome, 500); };
+function put(...q) { if (!good) { putAway(...q); return; } toKeep.push(q); if (!late) late = setTimeout(putSome, 500); }
 addEventListener('visibilitychange', () => { if (document.hidden && late) { clearTimeout(late); putSome(); } });
+// (a little at a time, and one after another: keeper.js. If you've left the page with one still being copied, it's put away there and then)
+const going = new Map(); let line = Promise.resolve(), nth = 0; addEventListener('visibilitychange', () => { if (document.hidden) for (const [i, q] of [...going]) { going.delete(i); putNow(...q); } });
+function putAway(key, group, rec) { const i = ++nth; going.set(i, [key, group, rec]); line = line.then(async () => { if (!going.has(i)) return; const old = group && groups.get(group), ok = await open() && await (await import('./keeper.js')).keepAway({ db: DB, v: DBV, store: STORE, key, old: old && old !== key ? old : null, rec }); if (!going.delete(i)) return; if (ok) { if (group) groups.set(group, key); stats.kept++; } else putNow(key, group, rec); }).catch(() => { going.delete(i); }); }
 function putNow(key, group, rec) { open().then((db) => { if (!db) return; try {
   const st = db.transaction(STORE, 'readwrite').objectStore(STORE); const old = group && groups.get(group);
   if (old && old !== key) st.delete(old); if (group) groups.set(group, key); st.put(rec, key); stats.kept++;
