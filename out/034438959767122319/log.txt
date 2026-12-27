@@ -56,3 +56,46 @@ plq4t 184s now2 the shadow (shapes inside alone draws skips, all draws skips) th
 plq4t 184s now2 came in (s): details 0.2 | suits 9.7 | sugar 13.4 | end 33.0
 plq4t 184s now2 dearest: 27.3 throw #1 | 23.1 telly off #1 | 21.3 slap #1 | 18.8 suit on #1 | 14.8 getting there #1 | 12.1 slap #1 | 11.1 punch a bad guy #1 | 10.9 telly on #1 | 10.7 to the telly #1 | 10.4 suit on #1 | 8.4 slap #1 | 7.5 suit on #1 | 6.9 getting there #1 | 6.6 telly off #1
 plq4t 184s now2 told: 
+plq4t 235s before3 pics 712  usual 12.2  pic 11.5  p95 17.9  p99 26.8  most 46.8  o5 31  o10 8  o20 3  sum5 155.0  gc 54.6  gcm 20.1 old files 34
+plq4t 235s before3 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     35.5 punch: 0 0 0 0 0 311 27 > 0 0 0 0 0 312 27 > 0 0 0 0 0 313 27
+     26.5 suit on: 0 0 0 0 0 419 27 > 0 0 0 0 0 420 27 > 0 0 0 0 0 421 27
+     22.3 telly off: 0 0 0 0 0 718 27 > 0 0 0 0 0 719 27 > 0 0 0 0 0 720 27
+     17.0 suit on: 0 0 0 0 0 406 27 > 0 0 0 0 0 407 27 > 0 0 0 0 0 408 27
+     13.5 carry: 0 0 0 0 0 175 27 > 0 0 0 0 0 176 27 > 0 0 0 0 0 177 27
+     12.9 suit on: 0 0 0 0 0 424 27 > 0 0 0 0 0 425 27 > 0 0 0 0 0 426 27
+     12.9 suit on: 0 0 0 0 0 482 27 > 0 0 0 0 0 483 27 > 0 0 0 0 0 484 27
+     11.5 suit on: 0 0 0 0 0 408 27 > 0 0 0 0 0 409 27 > 0 0 0 0 0 410 27
+     9.8 getting there: 0 0 0 0 0 117 27 > 0 0 0 0 0 118 27 > 0 0 0 0 0 119 27
+     9.7 slap: 0 0 0 0 0 377 27 > 0 0 0 0 0 378 27 > 0 0 0 0 0 379 27
+     9.4 carry: 0 0 0 0 0 166 27 > 0 0 0 0 0 167 27 > 0 0 0 0 0 168 27
+     8.2 slap: 0 0 0 0 0 352 27 > 0 0 0 0 0 353 27 > 0 0 0 0 0 354 27
+     7.8 throw: 0 0 0 0 0 219 27 > 0 0 0 0 0 220 27 > 0 0 0 0 0 221 27
+     7.8 slap: 0 0 0 0 0 378 27 > 0 0 0 0 0 379 27 > 0 0 0 0 0 380 27
+plq4t 235s before3 came in (s): details 0.3 | suits 9.8 | sugar 21 | end 24.6
+plq4t 235s before3 dearest: 35.5 punch #1 | 26.5 suit on #1 | 22.3 telly off #1 | 17.0 suit on #1 | 13.5 carry #1 | 12.9 suit on #1 | 12.9 suit on #1 | 11.5 suit on #1 | 9.8 getting there #1 | 9.7 slap #1 | 9.4 carry #1 | 8.2 slap #1 | 7.8 throw #1 | 7.8 slap #1
+plq4t 235s before3 told: 
+plq4t 236s getting there        before: 5.1/9.8    now: 21.9/14.8
+plq4t 236s pick up              before: 6.8/6.2    now: 6.1/5.0
+plq4t 236s carry                before: 11.1/13.5    now: 7.1/6.5
+plq4t 236s throw                before: 11.0/7.8    now: 7.8/27.3
+plq4t 236s punch                before: 7.1/35.5    now: 4.4/5.3
+plq4t 236s slap                 before: 6.4/9.7    now: 9.5/21.3
+plq4t 236s to the neighbours    before: 28.8    now: 23.7/6.0
+plq4t 236s to the lawn          before: 7.6/7.5    now: 7.1/5.4
+plq4t 236s suit on              before: 18.2/26.5    now: 17.4/18.8
+plq4t 236s punch a bad guy      before: 15.2/5.9    now: 11.5/11.1
+plq4t 236s suit off             before: 18.2/4.1    now: 14.7/6.4
+plq4t 236s to the telly         before: 8.1/6.8    now: 12.1/10.7
+plq4t 236s telly off            before: 5.8/22.3    now: 14.9/23.1
+plq4t 236s telly on             before: 1.3/3.5    now: 11.3/10.9
+plq4t 236s end                  before: 0.0/1.0    now: 0.0/4.4
+plq4t 236s usual                before: 12.1/12.2 = 12.1    now: 12.2/12.6 = 12.4
+plq4t 236s p95                  before: 17.6/17.9 = 17.7    now: 18.5/18.5 = 18.5
+plq4t 236s p99                  before: 26.3/26.8 = 26.5    now: 25.6/25.5 = 25.6
+plq4t 236s o5                   before: 31.0/31.0 = 31.0    now: 48.0/44.0 = 46.0
+plq4t 236s o10                  before: 9.0/8.0 = 8.5    now: 14.0/10.0 = 12.0
+plq4t 236s o20                  before: 1.0/3.0 = 2.0    now: 2.0/3.0 = 2.5
+plq4t 236s sum5                 before: 138.6/155.0 = 146.8    now: 183.9/142.5 = 163.2
+plq4t 236s gc                   before: 73.4/54.6 = 64.0    now: 69.6/95.5 = 82.6
+plq4t 236s PROBLEMS 1 warning sharper: strips could not be checked
