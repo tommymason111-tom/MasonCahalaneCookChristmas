@@ -10,6 +10,7 @@
 //   hurry(on)         somebody's pressed LET'S GO, or changed house: nothing that can wait is started till they're in
 //   guess(urls)       (a phone, never played here: ahead.js) the likeliest house is begun before anybody's said which, and these are its own files: the few it's begun with (its shapes, its floors and walls, the park round it) after those of either house, and the rest once everything either house needs is here. null: it's known now
 //   instead(yes, no)  it's this house, not that one: nothing more of that one's own comes down, not even what's half here, unless it's wanted again (whoever asked for it is left waiting)
+//   holdOff(fn)       nothing that can wait is started while fn() says so: what's come already is still waiting to go to the chip, and a phone hasn't the room to hold a pile of it (never for longer than fifteen seconds after the last)
 //   keepAll()         what this page fetched before sw.js was there to keep it: kept now, so the next visit doesn't fetch it again
 //   keepSoon(urls)    files that'll most likely be wanted in a moment (a phone, still on the menu): onto the device, none of it held in the page
 //   keepAhead(urls)   files that'll be wanted another time (the other house): put straight away on the device, when there's nothing else to do
@@ -42,14 +43,16 @@ const next = () => {
   while (wait.length && can(wait[0])) { const w = wait.shift(); near++; on.add(w); w.go().finally(() => { near--; on.delete(w); since = performance.now(); next(); }); }
   if (!wait.length || near || far || tm || wait[0].rank < LATE) return; const k = inside ? 0 : wait.findIndex(w => w.here); if (k < 0) return;
   const t = performance.now(), left = Math.max(since + HUSH, held) - t; if (left > 0) { tm = setTimeout(() => { tm = 0; next(); }, left); return; }
-  const w = wait.splice(k, 1)[0]; far++; w.go().finally(() => { far--; next(); }); };
+  if (tooMany && t - lastFar < 15000 && tooMany()) { tm = setTimeout(() => { tm = 0; next(); }, 80); return; }
+  const w = wait.splice(k, 1)[0]; far++; lastFar = t; w.go().finally(() => { far--; lastFar = performance.now(); next(); }); };
+let tooMany = null, lastFar = 0; export const holdOff = (fn) => { tooMany = fn; };
 export function job(fn, rank = 5, u = '', stop = null) { return new Promise((done, no) => { const w = { rank, u, n: n++, stop, go: () => Promise.resolve().then(fn).then(done, (e) => { if (!w.put) return no(e); w.put = false; (AWAY.has(file(u)) ? BY : wait).push(w); sorted(); }) }; let i = wait.length; while (i && (wait[i - 1].rank > rank)) i--; wait.splice(i, 0, w); if (rank >= LATE && u && !inside) kept(u).then(ok => { if (ok) { w.here = true; next(); } }); if (!soon) { soon = true; queueMicrotask(() => { soon = false; next(); }); } }); }      // (once everything asked for in the same breath has been: the first of them isn't always the one that matters)
 const web = globalThis.fetch.bind(globalThis);
 // (a headset: one that's gone quiet for seven seconds, before it answers or half way through, is given up on, and whoever wanted it asks again. It used to be waited for for ever, with you stood in
 // the hallway. The seconds are counted one by one, so a moment when the page itself was busy isn't held against it. came(): how much has come down so far, in pieces: is anything still moving?)
 const WATCH = /OculusBrowser|Quest/i.test((globalThis.navigator || {}).userAgent || '') && typeof TransformStream !== 'undefined'; let pieces = 0; export const came = () => pieces;
 export const now = async (url, how) => {
-  if (!WATCH) { const r = await web(url, how); if (!r.ok) return r; return new Response(await r.blob(), { status: r.status, headers: r.headers }); }
+  if (!WATCH) { const r = await web(url, how); if (!r.ok) return r; const b = await r.blob(), q = new Response(b, { status: r.status, headers: r.headers }); q.blob = async () => b; return q; }      // (asked for its file, it's this one: some browsers read it all through again and make another)
   const c = new AbortController(); if (how && how.signal) how.signal.addEventListener('abort', () => c.abort(), { once: true }); let quiet = 0, end; const more = () => { quiet = 0; pieces++; }, stop = new Promise((_, no) => { end = setInterval(() => { if (document.hidden || ++quiet < 7) return; console.warn('gave up on ' + String(url).split('/').pop()); no(new Error('gone quiet: ' + url)); c.abort(); }, 1000); });
   const all = (async () => { const r = await web(url, { ...how, signal: c.signal }); more(); if (!r.ok || !r.body) return r;
     const b = await new Response(r.body.pipeThrough(new TransformStream({ transform(x, o) { more(); o.enqueue(x); } })), { headers: r.headers }).blob(); return new Response(b, { status: r.status, headers: r.headers }); })();

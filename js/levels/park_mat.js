@@ -17,7 +17,7 @@ import { NIGHT } from '../nightly.js'; import * as THREE from 'three';
 import { LIGHTS as SUNLIT, shade, TURN } from './outsun.js'; import { PIC, IN } from '../skypic.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
-import { unzip, spent } from '../sharper.js';
+import { unzip, spent, bits } from '../sharper.js';
 import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
 
@@ -202,7 +202,7 @@ const get = async (f) => { const u = BASE + f + '?v=' + (f === WORNF ? WORNV : F
 async function open(buf, zipped, big = false) { if (zipped) buf = await (big ? unzip(buf) : new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
 const small = () => canAstc();
-const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
+const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => (F.get ? { width, height, o, l } : { width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
 const picture = (F, r) => createImageBitmap(new Blob([new Uint8Array(F.buf, F.at + r[0], r[1])], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 
 export function start() { if (fetched) return; const a = small(); fetched = a ? [get('park.lo.tex')] : [get('park.lo.web')]; if (!careful() && !PHONE) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); for (const p of fetched) p.catch(() => {}); }
@@ -221,21 +221,23 @@ async function worn() { const g = gen; try { const b = await createImageBitmap(n
 const rest = () => new Promise(r => setTimeout(r));
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = rest } = {}) {
-  const g = gen; await load(); if (g !== gen || state !== 'lo' || careful()) return; state = 'sharpening'; const a = small(), made = [];
-  try { if (PHONE && after) await after; if (g !== gen || !fetched) return; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); const F = await open(await fetched[1], a, true); if (g !== gen) return; fetched = [null, null];      // (in that order: you may have left, and `fetched` be the next house's)
+  const g = gen; await load(); if (g !== gen || state !== 'lo' || careful()) return; state = 'sharpening'; const a = small(), made = []; let F = null;
+  try { if (PHONE && after) await after; if (g !== gen || !fetched) return; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); { const b = await fetched[1]; F = a && PHONE && b.size > 4e6 ? await bits(b) : await open(b, a, true); } if (g !== gen) return; fetched = [null, null];      // (in that order: you may have left, and `fetched` be the next house's)
     const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, T = {};
     for (const [k, srgb] of [['c', true], ['n', false]]) { const L = F.list[k], d = L.depth; let t, lv = null;
       if (a) { lv = levels(F, k).concat(levels(lo, k)); t = new THREE.CompressedArrayTexture(lv, lv[0].width, lv[0].height, d, FORMAT[L.block]); } else { t = new THREE.DataArrayTexture(null, L.size, L.size, d); t.generateMipmaps = true; }
       await pace(); if (g !== gen) return; made.push(t); dress(t, srgb, true); t.source.dataReady = false; renderer.initTexture(t); T[k] = t;      // (its place on the chip first, empty; then a layer at a time)
       const on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D_ARRAY, P.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); };
       const ext = a ? gl.getExtension('WEBGL_compressed_texture_astc') : null, fmt = a ? ext[`COMPRESSED_${srgb ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${L.block}x${L.block}_KHR`] : 0;
-      for (let i = 0; i < d; i++) { const b = a ? null : await picture(F, L.pics[i]); await pace(); if (g !== gen) { if (b) b.close(); return; } on();
+      // (a phone: 27 MB opened, so it's a bit at a time, in the order it's in the file. All of one level's layers, a few at a time, then the next's; nobody sees it till it's all there)
+      if (F.get) { for (const [j, m] of lv.entries()) { const one = (m.data ? m.data.length : m.l) / d, many = Math.max(1, Math.min(d, Math.floor(655360 / one))); for (let i = 0; i < d; i += many) { const c = Math.min(many, d - i), b = m.data ? m.data.subarray(i * one, (i + c) * one) : await F.get(m.o + i * one, c * one); await pace(); if (g !== gen) return; on(); gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, j, 0, 0, i, m.width, m.height, c, fmt, b); } } }
+      else for (let i = 0; i < d; i++) { const b = a ? null : await picture(F, L.pics[i]); await pace(); if (g !== gen) { if (b) b.close(); return; } on();
         if (a) lv.forEach((m, j) => { const n = m.data.length / d; gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, j, 0, 0, i, m.width, m.height, 1, fmt, m.data.subarray(i * n, (i + 1) * n)); });
         else { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, L.size, L.size, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); } }
       if (!a) { await pace(); if (g !== gen) return; on(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } if (a) t.mipmaps = [lv[0]].map(({ width, height }) => ({ width, height, data: null })); st.unbindTexture(); }
-    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; made.length = 0; for (const t of old) t.dispose(); if (a) spent(F.buf); }
+    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; made.length = 0; for (const t of old) t.dispose(); if (a && F.buf) spent(F.buf); }
   catch (e) { console.warn('park pictures, full size', e); if (g === gen && state === 'sharpening') state = 'lo'; }
-  finally { for (const t of made) t.dispose(); }      // (left half way through: what there was of them goes too)
+  finally { for (const t of made) t.dispose(); if (F && F.end) F.end(); }      // (left half way through: what there was of them goes too)
 }
 export function forget() { gen++; for (const t of [U.tC.value, U.tN.value, U.tW.value]) if (t) t.dispose(); U.tW.value = null; lo = hi = null; LOADING = fetched = null; state = 'none'; plainOnes(); }
 export const how = () => state;      // (for the tests: 'plain', 'lo' or 'hi')
