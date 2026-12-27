@@ -9,6 +9,7 @@ import { write, line, wide } from './chalk.js';
 import { quiet } from './vrparts.js';
 import { KEYS } from './hud.js';
 import { aName, zoneAt } from './feednan.js';
+import { myTurn } from '../pace.js';
 
 const INK = '#22304e', RED = '#b3202a', SOFT = '#4c5566';
 // a sheet of paper: put up with a magnet (at the top), or two bits of tape. Its bottom corners lift a touch
@@ -62,6 +63,7 @@ export class HomeNotes {
     const l = m && m.lane; if (!l) { if (this.F) { this.F.dispose(); this.F = null; } return; } if (!this.F) { const p = m.at(-0.9, -(l.laneW / 2 + 0.75)), y = this.g.room.floorAt ? this.g.room.floorAt(p.x, p.z) || 0 : 0; this.F = new Chalkboard({ into: this.scene, at: [p.x, y + 0.86, p.z], ry: Math.atan2(m.at(-2.8, 0).x - p.x, m.at(-2.8, 0).z - p.z), w: 0.86, h: 1.02, tilt: -0.16, legs: 0.86, name: 'how to fling', px: 760, ledge: false }); this.ready(this.F.root); }
     const R = m.results || [], best = R.length ? R.reduce((a, b) => b.d > a.d ? b : a) : null, c = m.cur, nm = (q) => q.id === 'joan' ? 'Nan' : q.cfg && q.cfg.name || q.name, xr = this.xr, S = { name: c ? `${nm(c)}'s up` : 'Fling!', big: 100, z: 64, rows: [[xr ? 'Side button: grab them' : KEYS ? 'Click to grab them' : 'GRAB them'], ['Run at the white line'], [xr ? 'Swing, and let go' : 'THROW at the line!', 'not over it']], foot: best && best.d > 0 ? `Furthest: ${best.name}, ${best.d.toFixed(1)} m` : `${m.queue ? m.queue.length : ''} to fling` }; this.F.howto(JSON.stringify(S), S); }
   update(dt) {
-    if ((this.wait -= dt) > 0) return; this.wait = 0.25; if (this.todo.length) { this.make(this.todo.shift()); return; } const m = this.mode && this.mode(); if (m && m.lane || this.F) this.fling(m); for (const id in this.N) { const S = this.words(id); this.N[id].put(JSON.stringify(S), S); } }
+    if ((this.wait -= dt) > 0) return; if (this.todo.length) { if (!myTurn('notes')) return; this.wait = 0.25; this.make(this.todo.shift()); return; } this.wait = 0.25;      // (making one waits for a picture with room for it: pace.js)
+    const m = this.mode && this.mode(); if (m && m.lane || this.F) this.fling(m); for (const id in this.N) { const S = this.words(id); this.N[id].put(JSON.stringify(S), S); } }
   dispose() { for (const id in this.N) this.N[id].dispose(); this.N = {}; this.todo = []; if (this.F) this.F.dispose(); this.F = null; }
 }

@@ -71,7 +71,7 @@
     "./js/levels/nissan.js": "./js/levels/nissan.js?v=f8efde0f75",
     "./js/levels/outdoor.js": "./js/levels/outdoor.js?v=41c0b5328c",
     "./js/levels/outsun.js": "./js/levels/outsun.js?v=083a2e47b0",
-    "./js/levels/park.js": "./js/levels/park.js?v=d2890dc9b7",
+    "./js/levels/park.js": "./js/levels/park.js?v=63e85583ee",
     "./js/levels/park_bits.js": "./js/levels/park_bits.js?v=7c2a5258b6",
     "./js/levels/park_builds.js": "./js/levels/park_builds.js?v=d618ee6cbf",
     "./js/levels/park_gate.js": "./js/levels/park_gate.js?v=35badd1a25",
@@ -548,7 +548,7 @@
     "./js/xmas/hero/who_cut.js": "./js/xmas/hero/who_cut.js?v=d0bfac4b3d",
     "./js/xmas/herotub.js": "./js/xmas/herotub.js?v=634d5405e6",
     "./js/xmas/hitwords.js": "./js/xmas/hitwords.js?v=bb44572c6b",
-    "./js/xmas/home_notes.js": "./js/xmas/home_notes.js?v=13fa6ed39f",
+    "./js/xmas/home_notes.js": "./js/xmas/home_notes.js?v=060c314535",
     "./js/xmas/hud.js": "./js/xmas/hud.js?v=35d7c60cdc",
     "./js/xmas/hung.js": "./js/xmas/hung.js?v=378c999df0",
     "./js/xmas/ice.js": "./js/xmas/ice.js?v=ad2a79ef85",
@@ -574,7 +574,7 @@
     "./js/xmas/made.js": "./js/xmas/made.js?v=5752afbc56",
     "./js/xmas/main.js": "./js/xmas/main.js?v=8a96f3a3f5",
     "./js/xmas/me.js": "./js/xmas/me.js?v=5ecebc3895",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=f2bd4b29e3",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=f67a53e153",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=171f58f11d",
     "./js/xmas/moving.js": "./js/xmas/moving.js?v=35bf8749c8",
     "./js/xmas/moving_bits.js": "./js/xmas/moving_bits.js?v=92e7ab4e90",
@@ -677,7 +677,7 @@
   <link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(max-aspect-ratio: 999/1000) and (max-resolution: 2.1dppx)" href="./assets/title/tall_s.avif"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(max-aspect-ratio: 999/1000) and (min-resolution: 2.11dppx)" href="./assets/title/tall.avif"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(min-aspect-ratio: 1/1) and (max-width: 1650px) and (max-resolution: 1.1dppx), (min-aspect-ratio: 1/1) and (max-width: 800px) and (max-resolution: 2.1dppx)" href="./assets/title/wide_s.avif"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(min-aspect-ratio: 1/1) and (min-width: 1650.1px), (min-aspect-ratio: 1/1) and (min-width: 800.1px) and (min-resolution: 1.11dppx), (min-aspect-ratio: 1/1) and (min-resolution: 2.11dppx)" href="./assets/title/wide.avif">
   <link rel="preload" as="image" href="./assets/title/sign_red.webp"><link rel="preload" as="image" href="./assets/title/leaf.webp"><link rel="preload" as="image" href="./assets/title/ribbon.webp">
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=f2bd4b29e3">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=f67a53e153">
   <link rel="modulepreload" href="./js/quiet.js?v=c24a7e452b">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/hero/fan.js?v=a8ebe34eee">
@@ -716,7 +716,7 @@
   <link rel="modulepreload" href="./js/occlude.js?v=9dcf0f87de">
   <link rel="modulepreload" href="./js/quality.js?v=db070b7749">
   <link rel="modulepreload" href="./js/levels/sandybay.js?v=8ad883da80">
-  <link rel="modulepreload" href="./js/levels/park.js?v=d2890dc9b7">
+  <link rel="modulepreload" href="./js/levels/park.js?v=63e85583ee">
   <link rel="modulepreload" href="./js/levels/tewkes.js?v=93673dbc9c">
   <link rel="modulepreload" href="./js/xmas/xfood.js?v=366453521c">
   <link rel="modulepreload" href="./js/xmas/games.js?v=6dc4edf6aa">
@@ -1003,7 +1003,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.135.1';
+    window.GAME_BUILD = '2.136.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1617,8 +1617,8 @@
     #ready-screen .nav:has(#enter-vr[hidden]) #play-flat { overflow: visible; border: 1px solid transparent; border-radius: 16px; margin-top: 12px; background: linear-gradient(180deg, #0a5c30, #053a1c) padding-box; color: #fff3d6; font-size: 22px; box-shadow: 0 10px 22px rgba(4,6,20,0.55); text-shadow: 0 1px 0 #c79a52, 0 2px 1px rgba(0,20,8,0.85), 0 4px 7px rgba(0,20,8,0.6); border-image: url(./assets/title/sign_green.webp) 129 132 99 132 fill / 32px 33px 25px 33px / 13px 7.5px 5px 7.5px; }      /* (a phone or a computer: a headset's page keeps its own two) */
     #ready-screen .nav:has(#enter-vr[hidden]) #play-flat::after { content: none; }
     /* (and Nan's is behind it still, the very picture that's already down: what was there was the game's first dark corner, too close up to make anything of) */
-    body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/tall.avif) 56% 55% / cover, #0b1430; } @media (max-aspect-ratio: 999/1000) and (max-resolution: 2.1dppx) { body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/tall_s.avif) 56% 55% / cover, #0b1430; } }
-    @media (min-aspect-ratio: 1/1) { body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/wide.avif) 80% 62% / cover, #0b1430; } } @media (min-aspect-ratio: 1/1) and (max-width: 1650px) and (max-resolution: 1.1dppx), (min-aspect-ratio: 1/1) and (max-width: 800px) and (max-resolution: 2.1dppx) { body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/wide_s.avif) 80% 62% / cover, #0b1430; } }
+    body:not(.playing) #loadscreen { background: linear-gradient(180deg, rgba(6,11,28,0.5), rgba(6,11,28,0.34)), url(./assets/title/tall.avif) 56% 55% / cover, #0b1430; } body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/tall.avif) 56% 55% / cover, #0b1430; } @media (max-aspect-ratio: 999/1000) and (max-resolution: 2.1dppx) { body:not(.playing) #loadscreen { background: linear-gradient(180deg, rgba(6,11,28,0.5), rgba(6,11,28,0.34)), url(./assets/title/tall_s.avif) 56% 55% / cover, #0b1430; } body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/tall_s.avif) 56% 55% / cover, #0b1430; } }
+    @media (min-aspect-ratio: 1/1) { body:not(.playing) #loadscreen { background: linear-gradient(180deg, rgba(6,11,28,0.5), rgba(6,11,28,0.34)), url(./assets/title/wide.avif) 80% 62% / cover, #0b1430; } body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/wide.avif) 80% 62% / cover, #0b1430; } } @media (min-aspect-ratio: 1/1) and (max-width: 1650px) and (max-resolution: 1.1dppx), (min-aspect-ratio: 1/1) and (max-width: 800px) and (max-resolution: 2.1dppx) { body:not(.playing) #loadscreen { background: linear-gradient(180deg, rgba(6,11,28,0.5), rgba(6,11,28,0.34)), url(./assets/title/wide_s.avif) 80% 62% / cover, #0b1430; } body:not(.playing) #ready-screen:has(#enter-vr[hidden]) { background: linear-gradient(180deg, rgba(6,11,28,0.62), rgba(6,11,28,0.78)), url(./assets/title/wide_s.avif) 80% 62% / cover, #0b1430; } }
     .nav.sticky .big.back { border-radius: 16px; background: rgba(13,24,58,0.86); -webkit-backdrop-filter: none; backdrop-filter: none; } .nav.sticky { gap: 20px; } .sub { color: #cfdcf6; } .bc i { color: rgba(236,242,255,0.88); } .pc, .bc, #who-hero { background-color: rgba(10,19,48,0.62); }
     #where-list .bc i, #what-list .bc i { display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; }
     @media (max-aspect-ratio: 1/1) and (max-width: 480px) { .nav.sticky .big { max-width: none; } .grp:last-child .pc { gap: 7px; padding: 6px 6px 6px 8px; } .grp:last-child .pc .em { width: 40px; height: 40px; } .grp:last-child .pc i { font-size: 10px !important; } #who-next { flex: 1 1 100%; margin: 0 22px; } .who-body { gap: 10px; } }
@@ -1630,6 +1630,13 @@
     @media (orientation: landscape) and (max-height: 540px) and (max-width: 720px) { #who-hero { display: none; } .who-body { display: block; } #what-list .bc u { white-space: normal; } }      /* (a small phone on its side: just the nine cards, the picked one's ringed) */
     @media (orientation: landscape) and (max-height: 380px) { #where-list .bc i { display: -webkit-box; } #what-list .bc .art { height: 17vh; } }
     @media (min-width: 900px) and (min-height: 541px) { .nav.sticky { background: none; padding-bottom: calc(env(safe-area-inset-bottom) + 3.5vh); } .scr.top { padding-top: calc(env(safe-area-inset-top) + 48px + 4vh); } .pc.sel { padding-right: 12px; } #sc-who .pc.sel::after { top: 7px; margin-top: 0; left: 48px; right: auto; width: 18px; height: 18px; font-size: 11px; line-height: 18px; } .bcards { gap: 18px; } #where-list { max-width: 940px; } #where-list .bc .art { height: clamp(112px, 24vh, 250px); } #what-list .bc .art { height: clamp(112px, 20vh, 210px); } }
+    /* THE GAMES HAVE REAL PICTURES, and the cards use the room there is: on a phone held upright nothing's cut short while there's space going spare under it */
+    #snowfx { z-index: 1; } #ready-screen .scr { z-index: 53; } #ready-screen .card::before, #loadscreen .ls-card::before { content: none; } #loadscreen .ls-scene { display: none; } #loadscreen::before, #loadscreen::after { content: none !important; } @media (orientation: portrait) { #loadscreen .scr { padding-top: calc(env(safe-area-inset-top) + 72px) !important; } }      /* (getting it ready: Nan's at dusk is behind that as well, already down, the same as before it and after it. It was a little drawing of the house) */
+    .bc[data-id=hangry] .art .pic { object-position: 57% 40%; } .bc[data-id=fling] .art .pic { object-position: 47% 22%; } .bc[data-id=roam] .art .pic { object-position: 47% 60%; }
+    @media (max-aspect-ratio: 1/1) and (max-width: 480px) and (min-height: 700px) { #what-list .bc { grid-template-columns: 132px 1fr; } #what-list .bc .art { min-height: 148px; } #where-list .bc i { -webkit-line-clamp: 4; } #what-list .bc i { -webkit-line-clamp: 7; } }
+    @media (max-aspect-ratio: 1/1) and (min-width: 380px) and (max-width: 480px) and (min-height: 725px) { .pc i { display: flex; } }
+    @media (max-aspect-ratio: 1/1) and (max-width: 480px) and (min-height: 830px) { #what-list .bc .art { min-height: 164px; } #where-list .bc .art { height: 118px; } #where-list .bc i { -webkit-line-clamp: 8; } }
+    @media (max-aspect-ratio: 1/1) and (min-width: 410px) and (max-width: 480px) and (min-height: 735px) and (max-height: 829px) { #where-list .bc .art { height: 98px; } #where-list .bc i { -webkit-line-clamp: 6; } }
     @media (min-width: 1100px) and (min-aspect-ratio: 5/4) and (min-height: 700px) { .pc { padding: 14px 12px !important; } .pc b { font-size: 18px !important; } .pc i { font-size: 12px !important; } .grp { margin-bottom: 18px !important; } .grp:last-child .pc { flex: 0 1 calc(25% - 8px); } }
     /* paused, and the end, on a phone on its side: two columns, so MENU and PLAY AGAIN are there without scrolling */
     @media (orientation: landscape) and (max-height: 540px) { .pm, .rs { width: min(640px, 100%); padding: 14px 18px 12px; } .pm-ico, .rs .pm-ico { display: none; } .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: center; } .pm h2 { margin: 0; text-align: left; } .pm .pm-sub { justify-self: end; margin: 0; } .pm button, .pm .two { margin: 0; }
@@ -1716,6 +1723,7 @@
     </section>
   </div>
   <div id="loadscreen" hidden>
+    <div class="lights"><i></i></div>
     <div class="ls-scene">
       <div class="ls-stars"></div><div class="ls-stars b"></div>
       <div class="ls-moon"></div>
@@ -1813,11 +1821,12 @@
       <div class="tag" id="ls-tip">Tip: hold a sweet and tap Nan to give it to her. She WILL get hangry.</div></div></section>
   </div>
   <div id="ready-screen" hidden>
+    <div class="lights"><i></i></div>
     <section class="scr"><div class="panel card"><div id="ready-av"></div><div id="ready-who"></div><div id="ready-what"></div>
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=f2bd4b29e3"></script>
+  <script type="module" src="./js/xmas/menu.js?v=f67a53e153"></script>
   <script type="module" src="./js/xmas/main.js?v=8a96f3a3f5"></script>
 </body>
 </html>
