@@ -1,0 +1,5 @@
+soloB1s 9s SAYS sharper: strips could not be checked
+soloB1s 22s new in 148 shaders, quality medium, headset true, version 2.131.0
+soloB1s 22s new opened after 22.0 s
+soloB1s 42s new FIRST 20 s, turning pictures 933 usual 9.6 one in 20 15.8 one in 100 19.1 worst 37 24 23 over 13.9 9.6% over 25 1 | gaps one in 100 46.2 worst 56
+soloB1s 62s new GARDEN 20 s, turning pictures 1055 usual 7.5 one in 20 12.7 one in 100 16.2 worst 28 24 22 over 13.9 2.7% over 25 1 | gaps one in 100 42.5 worst 68
