@@ -1,7 +1,0 @@
-G1y 20s SAYS sharper: strips could not be checked
-G1y 46s old in 143 shaders, quality medium, headset true, version 2.128.0
-G1y 46s old opened after 45.5 s
-G1y 66s old FIRST 20 s, turning pictures 639 usual 15.1 one in 20 29.6 one in 100 36.7 worst 71 48 43 over 13.9 58.7% over 25 63 | gaps one in 100 70.4 worst 77
-G1y 86s old GARDEN 20 s, turning pictures 791 usual 10.5 one in 20 22.9 one in 100 42.1 worst 80 55 54 over 13.9 23.1% over 25 33 | gaps one in 100 94.6 worst 192
-G1y 126s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 1655 usual 10.9 one in 20 22.2 one in 100 31.0 worst 48 44 41 over 13.9 24.0% over 25 42 | gaps one in 100 66.3 worst 99
-G1y 126s PROBLEMS 1 warning sharper: strips could not be checked
