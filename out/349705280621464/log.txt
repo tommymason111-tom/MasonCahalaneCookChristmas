@@ -1,0 +1,40 @@
+sololl5 6s SAYS sharper: strips could not be checked
+sololl5 75s in headset true; 4280 things put in place both ways: 0 numbers different, (0 that three.js's own way did not give the same twice)
+sololl5 284s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 284s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 284s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 284s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 284s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 285s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 285s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 285s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 285s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 285s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 285s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46815/__iwer.js:6192:57)
+sololl5 310s lounge 
+   old   2105 pictures: usual 8.70 average 9.78 one in 20 16.40 over 13.9 10.3% over 11.1 23.0% | 315 draws 1750k | moved 7.12 of the family a picture; within 5 m 5.81, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 11.1 7.2 8.7 7.8 8.6 9.1 7.5 7.5 7.6 8.2 7.7 9.1 7.8 8.4 8.5 10.0 11.0 9.3 16.1 14.0 12.9 15.0 13.1 12.9 0.0
+   eye   2168 pictures: usual 8.10 average 9.17 one in 20 15.70 over 13.9 8.2% over 11.1 18.1% | 316 draws 1745k | moved 5.44 of the family a picture; within 5 m 5.77, left till later 1.38, IN VIEW AND NOT MOVED 0 {} | go by go 8.2 7.0 8.5 7.2 7.6 7.9 7.5 7.6 6.4 7.9 7.6 9.2 7.5 7.7 6.9 8.7 9.7 9.2 13.3 14.9 12.6 12.4 12.7 13.1
+   put   2129 pictures: usual 8.50 average 9.59 one in 20 16.30 over 13.9 10.5% over 11.1 20.9% | 316 draws 1747k | moved 7.12 of the family a picture; within 5 m 5.83, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 8.2 7.0 8.3 8.2 7.5 8.0 8.2 8.0 6.9 7.9 7.5 9.0 7.4 8.3 8.4 11.5 10.3 11.3 14.8 13.4 13.7 14.4 13.6 13.2
+   both  2161 pictures: usual 8.20 average 9.22 one in 20 16.40 over 13.9 8.9% over 11.1 17.4% | 316 draws 1753k | moved 5.48 of the family a picture; within 5 m 5.89, left till later 1.41, IN VIEW AND NOT MOVED 0 {} | go by go 8.3 6.8 8.2 7.2 7.6 7.4 7.1 7.8 7.8 7.6 6.5 8.9 7.6 8.0 8.5 8.4 9.1 9.4 14.7 12.3 13.8 15.1 12.6 13.2
+   eye less old, go by go: average -0.66 (give or take 0.38), middle -0.47, of 24
+   put less old, go by go: average -0.18 (give or take 0.43), middle -0.25, of 24
+   both less old, go by go: average -0.55 (give or take 0.40), middle -0.41, of 24
+sololl5 310s PROBLEMS 318 warning sharper: strips could not be checked
+   PAGEERR Cannot read properties of null (reading '0')
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: bindTexture: object does not belong to this context
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
