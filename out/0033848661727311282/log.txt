@@ -1,1 +1,2 @@
 me9 9s SAYS sharper: strips could not be checked
+me9 94s in pieces ready 0 ms after the walls: {"made":130,"pieces":2794,"waiting":0} zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
