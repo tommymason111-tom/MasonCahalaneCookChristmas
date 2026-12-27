@@ -10,3 +10,7 @@ soloone1 406s sandybay door opened now less was, worst picture, go by go: middle
 soloone1 406s sandybay door shut was: worst picture 20.50 (40.4 22.2 19.0 17.5 15.3 28.1 17.5 20.5), usual 13.50, late 95 of 309; shadow: most draws 132, average 7; most 2.30 ms, average 0.66
 soloone1 406s sandybay door shut now: worst picture 23.70 (30.7 23.7 25.4 23.8 23.6 17.5 20.4 18.4), usual 14.80, late 164 of 278; shadow: most draws 7, average 7; most 4.10 ms, average 0.90
 soloone1 406s sandybay door shut now less was, worst picture, go by go: middle 2.20 (-10.6 -9.7 -2.1 1.5 2.9 6.3 6.4 8.3)
+soloone1 532s tewkes in tewkes, headset, shadow 1024, door the garden room door (left), thing a satsuma, neighbours 1, keeping true
+soloone1 644s tewkes STANDING was: usual 9.80, 1 in 20 13.70, over 13.9 4.5% of 1323, 238 draws; shadow 0.90 ms, 21 draws; each go 10.5 9.0 9.5 9.0 9.6 9.9 9.7 9.7 10.6 10.1 10.3 9.3
+soloone1 644s tewkes STANDING now: usual 9.70, 1 in 20 13.30, over 13.9 3.3% of 1357, 239 draws; shadow 0.90 ms, 21 draws; each go 9.6 9.3 8.6 8.2 9.9 10.2 9.8 9.3 10.0 10.4 10.3 10.4
+soloone1 644s tewkes STANDING now less was, go by go: middle 0.05; dearer in 6 of 12 (-0.9 -0.9 -0.8 -0.6 -0.4 0.0 0.1 0.3 0.3 0.3 0.3 1.1)

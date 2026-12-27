@@ -1,0 +1,12 @@
+soloR1s 10s SAYS sharper: strips could not be checked
+soloR1s 23s old in 148 shaders, quality medium, headset true, version 2.130.0
+soloR1s 23s old opened after 23.1 s
+soloR1s 43s old FIRST 20 s, turning pictures 1073 usual 8.5 one in 20 12.3 one in 100 15.5 worst 24 21 20 over 13.9 2.2% over 25 0 | gaps one in 100 39.5 worst 60
+soloR1s 63s old GARDEN 20 s, turning pictures 1224 usual 6.4 one in 20 10.5 one in 100 12.9 worst 28 26 19 over 13.9 0.6% over 25 2 | gaps one in 100 34.0 worst 69
+soloR1s 103s old SUIT AND FIGHT 40 s, turning suit on 9 ms, bad 3 pictures 2339 usual 7.0 one in 20 11.6 one in 100 14.0 worst 22 21 21 over 13.9 1.1% over 25 0 | gaps one in 100 35.7 worst 92
+soloR1s 120s new in 150 shaders, quality medium, headset true, version 2.131.0
+soloR1s 120s new opened after 16.5 s
+soloR1s 140s new FIRST 20 s, turning pictures 1119 usual 8.0 one in 20 11.7 one in 100 14.2 worst 21 19 18 over 13.9 1.2% over 25 0 | gaps one in 100 37.0 worst 49
+soloR1s 160s new GARDEN 20 s, turning pictures 1262 usual 6.0 one in 20 10.3 one in 100 12.3 worst 28 23 21 over 13.9 0.5% over 25 1 | gaps one in 100 34.3 worst 45
+soloR1s 200s new SUIT AND FIGHT 40 s, turning suit on 5 ms, bad 3 pictures 2361 usual 6.9 one in 20 11.2 one in 100 13.8 worst 23 23 19 over 13.9 0.8% over 25 0 | gaps one in 100 37.0 worst 96
+soloR1s 201s PROBLEMS 1 warning sharper: strips could not be checked
