@@ -15,7 +15,7 @@ export class Together {
   // could it go in with the rest: one plain material with no holes in it, nothing that changes its shape, and nothing it does itself just for the shadow
   plain(o) { const g = o.geometry, m = o.material; return !!o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && !Array.isArray(m) && !o.customDepthMaterial && o.onBeforeShadow === NONE && !this.holed(m) && !m.wireframe && !g.morphAttributes.position && !g.isInstancedBufferGeometry && g.attributes.position && !g.attributes.position.isInterleavedBufferAttribute && vertsOf(g) <= VERTS; }
   one(o) {
-    if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return; const g = o.geometry, r = g.drawRange, h = this.whereIs(o) + (o.material.id || 0) * 0.71 + (o.material.visible === false ? 0.9 : 0) + r.start * 0.013 + (r.count === Infinity ? 0 : r.count * 0.017) + (g.index ? g.index.version * 3.1 : 0); this.sum += h * (1 + ++this.k * 1e-3);
+    if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return; const h = this.whereIs(o); this.sum += h * (1 + ++this.k * 1e-3);
     let w = this.was.get(o); if (!w) { this.was.set(o, w = { o, h, t: 0, rest: STILL, seen: 0, in: null, start: 0, count: 0, fits: this.plain(o) }); this.fresh++; } else if (w.h !== h) { w.h = h; w.t = 0; if (w.in) { this.out(w); if (w.rest < 2000) w.rest *= 2; } w.fits = this.plain(o); } else if (w.t < w.rest) w.t++;
     w.seen = this.turn; if (w.in) return; this.list.push(o); if (w.fits && w.t >= w.rest && o.material.visible) this.waiting++;
   }
@@ -24,6 +24,7 @@ export class Together {
   // (not many left in it: they go back to being by themselves, till there's enough for another)
   drop(q) { for (const w of q.of) { w.in = null; if (w.seen === this.turn) this.list.push(w.o); } q.of.clear(); q.left = 0; this.shapes.splice(this.shapes.indexOf(q), 1); q.mesh.geometry.dispose(); q.mesh.material.dispose(); }
   empty() { while (this.shapes.length) this.drop(this.shapes[0]); }
+  leave() { this.empty(); this.list.length = 0; this.scene = this.was = this.light = null; this.sig = NaN; this.calm = 0; }
   sort(scene) {
     if (this.scene !== scene) { this.empty(); this.scene = scene; this.was = new WeakMap(); this.calm = 0; this.sig = NaN; }
     this.turn++; this.list.length = this.k = this.sum = this.fresh = this.waiting = 0; scene.traverseVisible(this.each);
