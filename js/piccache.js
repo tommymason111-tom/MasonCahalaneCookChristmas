@@ -120,9 +120,11 @@ export function keep(key, group, canvas) {
 // (handing the device something to keep holds everything up while it's copied: everybody's skins at once were a quarter of a second, in the headset's hallway. There, they wait till you've been in and
 // playing a while, then one every half a second. quietNow(fn): fn() says whether now's a good time (false: no. true: one of them. 'all': the lot, there's nobody looking); nobody's said: straight away, as ever)
 // (every: how long between them. A phone's go in quicker while it's only the menu that's up)
+// (first: a few small ones go before all the rest: what lasttime.js keeps, which half a second at the next visit's door hangs on. Behind everybody's skins they weren't down after two and a half minutes. And when it isn't a good moment
+//  for one of those, it's asked again in a tenth of a second, not a half)
 let good = null, late = 0, gap = 500; const toKeep = []; export const quietNow = (fn, every = 500) => { good = fn; gap = every; };
-const putSome = () => { late = 0; const g = good ? good() : 'all'; if (g === 'all') for (const q of toKeep.splice(0)) putNow(...q); else if (g) { const q = toKeep.shift(); if (q) putAway(...q); } if (toKeep.length) late = setTimeout(putSome, gap); };
-function put(...q) { if (!good) { putAway(...q); return; } toKeep.push(q); if (!late) late = setTimeout(putSome, gap); }
+const putSome = () => { late = 0; const g = good ? good() : 'all'; if (g === 'all') for (const q of toKeep.splice(0)) putNow(...q); else if (g) { const q = toKeep.shift(); if (q) putAway(...q); } if (toKeep.length) late = setTimeout(putSome, !g && toKeep[0][3] ? 100 : gap); };
+function put(key, group, rec, first = false) { if (!good) { putAway(key, group, rec); return; } const i = first ? toKeep.findIndex(q => !q[3]) : -1; toKeep.splice(i < 0 ? toKeep.length : i, 0, [key, group, rec, first]); if (!late) late = setTimeout(putSome, gap); }
 addEventListener('visibilitychange', () => { if (document.hidden && late) { clearTimeout(late); putSome(); } });
 // (a little at a time, and one after another: keeper.js. If you've left the page with one still being copied, it's put away there and then)
 const going = new Map(); let line = Promise.resolve(), nth = 0; addEventListener('visibilitychange', () => { if (document.hidden) for (const [i, q] of [...going]) { going.delete(i); putNow(...q); } });
@@ -131,7 +133,7 @@ function putNow(key, group, rec) { open().then((db) => { if (!db) return; try {
   const st = db.transaction(STORE, 'readwrite').objectStore(STORE); const old = group && groups.get(group);
   if (old && old !== key) st.delete(old); if (group) groups.set(group, key); st.put(rec, key); stats.kept++;
 } catch (e) {} }); }
-export function keepData(key, group, data) { if (!OFF) put(key, group, { data, group, t: Date.now() }); }
+export function keepData(key, group, data, first = false) { if (!OFF) put(key, group, { data, group, t: Date.now() }, first); }
 // one big record read when it's wanted (not unpacked by preload: keys starting 'fin|', a person's finished skin, ragdoll.js)
 export async function getData(key) { try { const db = await open();
   const away = db ? await (await import('./keeper.js')).fetchAway({ db: DB, v: DBV, store: STORE, key }).catch(() => null) : null;      // (read and unpacked by the worker: keeper.js)
