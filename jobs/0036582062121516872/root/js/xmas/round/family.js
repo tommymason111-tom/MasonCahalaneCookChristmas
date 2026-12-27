@@ -1,0 +1,38 @@
+// THE FAMILY OUT WALKING OFF THEIR DINNER (people.js: FAMILY; every one of them grown up): five of them all over the road, somebody dribbling a football, passing it, losing it. Kick it yourself and you'll get it back.
+// Every so often it's everybody together for a photo: four of them squeezed up, and one telling them back a bit.
+//   f = new Outing(R, name, who, G)     a Stroll (stroll.js), with a ball and a camera
+import * as THREE from 'three';
+import { sfx } from '../../audio.js';
+import { Stroll } from './stroll.js';
+const { sin, cos, hypot, atan2, abs } = Math, rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => atan2(sin(a), cos(a)), RAD = 0.11, _q = new THREE.Quaternion(), _a = new THREE.Vector3();
+function leather() { const g = new THREE.IcosahedronGeometry(RAD, 4), P = g.attributes.position, C = new Float32Array(P.count * 3), ph = (1 + Math.sqrt(5)) / 2, D = []; for (const a of [-1, 1]) for (const b of [-ph, ph]) D.push(new THREE.Vector3(0, a, b).normalize(), new THREE.Vector3(a, b, 0).normalize(), new THREE.Vector3(b, 0, a).normalize()); for (let i = 0; i < P.count; i++) { _a.fromBufferAttribute(P, i).normalize(); let m = 0; for (const d of D) m = Math.max(m, d.dot(_a)); const c = m > 0.955 ? 0.06 : m > 0.94 ? 0.45 : 0.92; C.set([c, c, c], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); return g; }
+export class Outing extends Stroll {
+  constructor(R, name, who, G) { super(R, name, who, G); this.wide = 0.9; this.ball = new THREE.Mesh(leather(), new THREE.MeshLambertMaterial({ vertexColors: true })); this.ball.visible = false; this.ball.raycast = () => {}; this.ball.name = 'their football'; R.g.scene.add(this.ball); this.b = { x: 0, z: 0, vx: 0, vz: 0, y: 0, vy: 0, still: 0 }; this.with = 0; this.photoT = rnd(16, 26); this.kickT = 0; this.photo = null; this.you = 0; }
+  put(e, s, dir) { super.put(e, s, dir); this.stop(); const p = this.L[0].p, b = this.b; b.x = p.x + sin(p.yaw) * 0.5; b.z = p.z + cos(p.yaw) * 0.5; b.vx = b.vz = b.vy = b.y = 0; this.with = 0; }
+  away() { super.away(); this.stop(); this.ball.visible = false; }
+  dispose() { this.ball.removeFromParent(); this.ball.geometry.dispose(); this.ball.material.dispose(); }
+  stop() { this.photo = null; for (const m of this.L) m.to = m.pose = null; }
+  hurt(p, h) { this.stop(); super.hurt(p, h); }
+  step(dt, h) {
+    if (!this.out) { this.ball.visible = false; return; } if (this.photo) this.hold = Math.max(this.hold, 0.5); super.step(dt, h); this.play(dt, h); if (this.L.some(m => m.p.c)) { if (this.photo) this.stop(); return; }
+    if (this.photo) this.snap(dt, h); else if ((this.photoT -= dt) < 0) { this.photoT = rnd(45, 80); if (this.d < 22 && !this.block) this.line(); } }
+  // ---- everybody in for a photo: across the road in front, all facing back, and one of them stays behind with the phone
+  line() { const s = sin(this.yaw), c = cos(this.yaw), L = this.L, W = this.photo = { t: 0, n: 0 }, k = L.length - 1; L[k].to = { x: this.x - s * 1.5, z: this.z - c * 1.5, yaw: this.yaw }; L[k].pose = 'photoTake'; for (let i = 0; i < k; i++) { const a = (i - (k - 1) / 2) * 0.5; L[i].to = { x: this.x + s * 1.35 + c * a, z: this.z + c * 1.35 - s * a, yaw: wrap(this.yaw + Math.PI) }; L[i].pose = i === 1 ? 'photoThumb' : 'photoPose'; } L[k].p.speak('snap', 3); W.k = k; }
+  snap(dt, h) { const W = this.photo, L = this.L, t0 = W.t; W.t += dt; const at = (s) => t0 < s && W.t >= s, T = L[W.k].p; if (at(5.5)) T.speak('back', 3); if (at(9)) { T.speak('cheese', 4); } if (at(10.4)) { sfx('shutter', { x: T.x, y: 1.4, z: T.z }, 0.5); for (const m of L) if (!m.p.c && m !== L[W.k]) { m.p.do('cheer', 0.25); } } if (at(11.6)) L[Math.floor(Math.random() * W.k)].p.speak('after', 3); if (W.t > 13.4) this.stop(); }
+  // ---- the ball
+  play(dt, h) {
+    const b = this.b, L = this.L, d = hypot(b.x - h.x, b.z - h.z); this.ball.visible = d < 45 && this.R.C.on; if (d > 60) { const p = L[0].p; b.x = p.x + sin(p.yaw) * 0.5; b.z = p.z + cos(p.yaw) * 0.5; b.vx = b.vz = 0; return; } const v = hypot(b.vx, b.vz), q = Math.max(0, 1 - (b.y > 0.01 ? 0.1 : 1.15) * dt - (v > 0.01 && b.y <= 0.01 ? 0.25 * dt / v : 0)); b.vx *= q; b.vz *= q; const g = this.R.park; _a.set(b.x + b.vx * dt, 0, b.z + b.vz * dt); if (v > 0.05 && g.road(_a.x, _a.z) < 0.12) { const e = 0.15, nx = g.road(b.x + e, b.z) - g.road(b.x - e, b.z), nz = g.road(b.x, b.z + e) - g.road(b.x, b.z - e), l = hypot(nx, nz) || 1, k = (b.vx * nx + b.vz * nz) / l; if (k < 0) { b.vx -= 1.5 * k * nx / l; b.vz -= 1.5 * k * nz / l; } } else { b.x = _a.x; b.z = _a.z; } if (b.vy || b.y > 0) { b.vy -= 9.8 * dt; b.y += b.vy * dt; if (b.y < 0) { b.y = 0; b.vy = b.vy < -0.8 ? b.vy * -0.5 : 0; if (b.vy) sfx('thud', b, 0.25); } }
+    if (this.ball.visible) { const o = this.ball; o.position.set(b.x, this.R.high(b.x, b.z) + RAD + b.y, b.z); if (v > 0.03) { _a.set(b.vz / v, 0, -b.vx / v); o.quaternion.premultiply(_q.setFromAxisAngle(_a, v * dt / RAD)); } }
+    this.kickT -= dt; b.still = v < 0.15 ? b.still + dt : 0;
+    // your foot (or a car): off it goes, and they've something to say about it
+    if (!this.R.driving && d < 0.42 && this.kickT < 0.1) { const s = Math.max(1.5, Math.min(5.5, (this.R.N.speed || 1) * 2.4)), a = atan2(b.x - h.x, b.z - h.z); this.hit(sin(a) * s, cos(a) * s, 1.1); this.you = 6; this.kickT = 0.5; const m = this.near(b); this.R.later(0.5, () => m && m.p.speak('ball', 3)); }
+    if (this.photo) return; const m = L[this.with], p = m.p; if (p.c || p.hidden) { this.with = (this.with + 1) % L.length; return; } const dx = b.x - p.x, dz = b.z - p.z, e = hypot(dx, dz), f = dx * sin(p.yaw) + dz * cos(p.yaw);
+    // whoever's got it: a tap every couple of steps, and now and then a proper one across to somebody
+    if (this.kickT < 0 && e < 0.62 && f > -0.1 && m.on && b.y < 0.2) { if (Math.random() < 0.16 && this.v > 0.4) this.pass(m); else { const s = 1.0 + this.v * 1.15, a = p.yaw - Math.max(-0.5, Math.min(0.5, (dx * cos(p.yaw) - dz * sin(p.yaw)) * 1.4)); this.hit(sin(a) * s, cos(a) * s, 0); this.kickT = 0.7; } }
+    // (it's got away from them: whoever's nearest goes and gets it, and knocks it back)
+    else if (e > 1.9 && b.still > 0.3 && !m.to) { const n = this.near(b); this.with = L.indexOf(n); n.to = { x: b.x - sin(n.p.yaw) * 0.42, z: b.z - cos(n.p.yaw) * 0.42, yaw: n.p.yaw }; n.fetch = 9; this.hold = Math.max(this.hold, 1); }
+    if (m.fetch > 0) { m.fetch -= dt; this.hold = Math.max(this.hold, 0.6); const a = atan2(this.x + sin(this.yaw) * 1.2 - b.x, this.z + cos(this.yaw) * 1.2 - b.z); m.to = { x: b.x - sin(a) * 0.42, z: b.z - cos(a) * 0.42, yaw: a }; if (hypot(m.to.x - p.x, m.to.z - p.z) < 0.16 && abs(wrap(a - p.yaw)) < 0.35 || m.fetch <= 0) { m.to = null; m.fetch = 0; if (e < 1) this.pass(m); } } }
+  near(b) { let o = this.L[0], d = 1e9; for (const m of this.L) { if (m.p.c || m.p.hidden) continue; const e = hypot(m.p.x - b.x, m.p.z - b.z); if (e < d) { d = e; o = m; } } return o; }
+  hit(vx, vz, vy) { const b = this.b; b.vx = vx; b.vz = vz; b.vy = vy; if (this.d < 20) sfx('thud', b, vy ? 0.5 : 0.22); }
+  pass(m) { const L = this.L.filter(q => q !== m && !q.p.c && !q.p.hidden); if (!L.length) return; const o = L[Math.floor(Math.random() * L.length)], p = m.p, b = this.b; this.kickT = 1.4; p.do('kick', 0.12); this.R.later(0.42, () => { if (!this.out) return; const tx = o.p.x + sin(o.p.yaw) * (0.55 + o.v * 0.9), tz = o.p.z + cos(o.p.yaw) * (0.55 + o.v * 0.9), dx = tx - b.x, dz = tz - b.z, d = hypot(dx, dz) || 1, s = Math.min(6, 0.7 + d * 1.15); this.hit(dx / d * s, dz / d * s, d > 2 ? 0.9 : 0); this.with = this.L.indexOf(o); if (Math.random() < 0.4) p.speak('pass', 2); }); }
+}
