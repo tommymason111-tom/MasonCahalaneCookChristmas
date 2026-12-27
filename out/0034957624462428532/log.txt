@@ -1,1 +1,7 @@
 grg5 12s SAYS sharper: strips could not be checked
+grg5 136s SAYS the clubhouse crowd null
+grg5 137s sandybay: 21 squares; 21 in one drawing
+up to now 175947k in 29849 goes; most in one picture 19065 15242 12623 9150 7812k; single ones over 700k: 2880k at 15.0s, 960k at 15.0s, 1920k at 15.0s, 960k at 15.0s, 960k at 15.0s, 1322k at 15.0s, 882k at 15.0s, 869k at 15.1s, 1920k at 15.1s, 795k at 15.8s, 795k at 15.8s, 724k at 16.0s, 724k at 16.0s, 724k at 16.0s, 806k at 16.1s, 806k at 16.1s, 1019k at 16.1s, 1019k at 16.1s, 853k at 16.1s, 709k at 22.1s, 707k at 22.1s, 1018k at 35.2s, 722k at 38.9s, 1010k at 45.2s, 695k at 47.6s, 777k at 57.4s
+across the park and back twice at 30 m a second, 2164 pictures, 47 squares came in: sent in all 149863k; the biggest pictures 3533 2924 1516 1318 804 769 680 585 478 473 466 462k; biggest single lists 738 703 532 350 350 333 292 288k; pictures over 200k: 124
+grg5 137s PROBLEMS 2 warning sharper: strips could not be checked
+   warning the clubhouse crowd null
