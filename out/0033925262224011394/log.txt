@@ -1,3 +1,0 @@
-cl1 10s SAYS sharper: strips could not be checked
-cl1 223s FAILED page.waitForFunction: Timeout 200000ms exceeded.
-cl1 223s PROBLEMS 1 warning sharper: strips could not be checked
