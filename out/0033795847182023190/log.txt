@@ -3,3 +3,10 @@ ch3 64s stood indoors, looking about: 206 pictures, 0.1 looked up again a pictur
    0.03 SpriteMaterial "" on  "" rt xr: lights
    0.02 MeshDepthMaterial "" on  "park: trees < park" rt 1024: version
    0.02 MeshDepthMaterial "" on  "park: the estuary < park" rt 1024: version
+ch3 73s out the front: 261 pictures, 0.0 looked up again a picture
+   0.01 MeshDepthMaterial "" on  "park: trees < park" rt 1024: version
+   0.01 MeshDepthMaterial "" on  "park: the estuary < park" rt 1024: version
+   0.01 RawShaderMaterial "" on  "" rt 64: colour space srgb > srgb-linear
+   0.00 MeshLambertMaterial "" on  "the note < the tiny mince pie" rt xr: lights
+   0.00 SpriteMaterial "" on  "" rt xr: lights
+ch3 74s PROBLEMS 1 warning sharper: strips could not be checked
