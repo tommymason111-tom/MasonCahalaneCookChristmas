@@ -1,0 +1,18 @@
+diagS 6s SAYS sharper: strips could not be checked
+diagS 19s in it tinsel air true moves swing,zip,climb,flip,parcel,stick,haul,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+diagS 19s --- shot suit tinsel
+diagS 20s pull right before: by  grip false,false SH false -1 ride false false,false flying  at 14.0,3.2,12.0 aim -0.8,0.5,-0.3 locked nothing   trigger false full false
+diagS 20s pull right after: by right SH false false rope true cur -,on q -,- pull false triggers false here true,true here true ride false indoors false
+diagS 20s pull left before: by right grip false,false SH false -1 ride false false,false flying true at 14.0,3.7,12.0 aim -0.8,0.5,0.3 locked nothing   trigger false full false
+diagS 20s pull left after: by left SH true true rope true cur on,on caught q -,- pull false triggers true here true,true here true ride false indoors false
+diagS 20s pull two lines true rope true
+diagS 20s pull was -0.2,1.1,0.1 fastest 29.7 now -27.7,3.9,9.0 forwards 27.7 lines left 0 over true biggest step 0.41 m, most push 212.6
+diagS 22s uncross right before: by  grip false,false SH false -1 ride false false,false flying false at -0.2,3.2,15.7 aim -0.8,0.5,0.3 locked nothing   trigger false full false
+diagS 22s uncross right after: by right SH false false rope true cur -,on q -,- pull false triggers false here true,true here true ride false indoors false
+diagS 22s uncross left before: by right grip false,false SH false -1 ride false false,false flying true at -0.2,3.7,15.7 aim -0.8,0.5,-0.3 locked nothing   trigger false full false
+diagS 22s uncross left after: by left SH true true rope true cur on,on caught q -,- pull false triggers true here true,true here true ride false indoors false
+diagS 22s uncross two lines true rope true
+diagS 23s uncross was -1.5,-1.1,-0.5 fastest 29.1 now -28.5,3.3,-2.8 forwards 28.5 lines left 0 over true biggest step 0.40 m, most push 202.2
+diagS 24s worst picture 19.9 ms, over 12: 2
+diagS 24s off, left in the scene 0
+diagS 24s PROBLEMS 1 warning sharper: strips could not be checked
