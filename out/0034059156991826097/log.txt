@@ -1,1 +1,48 @@
 st4t 6s SAYS sharper: strips could not be checked
+st4t 89s in tewkes, 1024, after 8.1 s: 75 things in the kept ones; to start: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 19]
+st4t 115s shoved: 8 to choose from
+st4t 115s shoved: no name 2.4,2.0,3.3 shoved a metre: itself changed 1528 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 76, loose 40, moving 21]
+st4t 115s shoved:    stood there a while: itself changed 276 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 76, loose 40, moving 21]
+st4t 115s shoved:    taken away: itself changed 1209 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 76, loose 40, moving 20]
+st4t 115s shoved:    back where it was: itself changed 950 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 76, loose 40, moving 21]
+st4t 115s shoved:    a while after: itself changed 388 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 76, loose 40, moving 22]
+st4t 115s shoved: no name 2.7,1.8,2.9 shoved a metre: itself changed 1713 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 75, loose 40, moving 23]
+st4t 115s shoved:    stood there a while: itself changed 394 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 21]
+st4t 115s shoved:    taken away: itself changed 1471 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 20]
+st4t 115s shoved:    back where it was: itself changed 1003 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 21]
+st4t 115s shoved:    a while after: itself changed 276 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 21]
+st4t 115s shoved: stood 2.1,1.6,4.0 shoved a metre: itself changed 3052 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 22]
+st4t 115s shoved:    stood there a while: itself changed 281 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 21]
+st4t 115s shoved:    taken away: itself changed 185 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 41, moving 20]
+st4t 115s shoved:    back where it was: itself changed 3046 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 80, loose 39, moving 21]
+st4t 115s shoved:    a while after: itself changed 289 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 80, loose 39, moving 21]
+st4t 147s suit: strong suit on mighty: itself changed 1143 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 81, loose 39, moving 26]
+st4t 161s wall: walls 20
+st4t 161s wall: wall 20, 10.8 m, first (a hole): itself changed 1612 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 80, loose 38, moving 29]
+st4t 161s wall:    a while after: itself changed 1209 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 80, loose 38, moving 28]
+st4t 161s wall: wall 20, 10.8 m, second: no room for one
+st4t 161s wall: wall 32, 7.1 m, first: no room for one
+st4t 161s wall: wall 32, 7.1 m, second: no room for one
+st4t 161s wall: wall 1, 5.8 m, first (a hole): itself changed 4696 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 38, moving 31]
+st4t 161s wall:    a while after: itself changed 8588 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 38, moving 31]
+st4t 161s wall: wall 1, 5.8 m, second (a hole): itself changed 10058 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 38, moving 31]
+st4t 161s wall:    a while after: itself changed 9467 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 80, loose 38, moving 30]
+st4t 161s wall: all 3 mended: itself changed 8666 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 38, moving 31]
+st4t 161s wall:    a while after: itself changed 9140 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 38, moving 31]
+st4t 166s car: 4 cars: C,D,id,x,z,ry,home,v,st,roll,blocks,group,body,out,low,in,rim,steerG,wheels,tyres,skin,todo,spin,sign,xr,dial,parts,y,tip,lean
+st4t 166s car: car captur, of it in the kept ones 1
+st4t 166s car: driven six metres: itself changed 9410 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 33]
+st4t 166s car:    parked there: itself changed 8607 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 38, moving 32]
+st4t 166s car:    back: itself changed 6476 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 38, moving 32]
+st4t 173s size: gone tiny: small 0.032: itself changed 5070 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 40, moving 26]
+st4t 173s size: grown again: null: itself changed 245 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 25]
+st4t 173s size: four times the size: itself changed 272 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 24]
+st4t 173s size: himself again: itself changed 313 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 81, loose 40, moving 25]
+st4t 185s night: gold: casts one true, light 2.40: itself changed 213 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 80, loose 41, moving 24]
+st4t 185s night: sunset: casts one true, light 2.40: itself changed 229 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 41, moving 24]
+st4t 185s night: dusk: casts one true, light 2.40: itself changed 254 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 24]
+st4t 185s night: night: casts one true, light 2.40: itself changed 301 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 24]
+st4t 185s night: dawn: casts one true, light 2.40: itself changed 264 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 24]
+st4t 185s night: day: casts one true, light 2.40: itself changed 254 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 40, moving 24]
+st4t 185s ALL {"looks":38,"any":0,"f5":0,"f50":0} lost false
+st4t 185s PROBLEMS 1 warning sharper: strips could not be checked
