@@ -1,6 +1,0 @@
-hd11 12s SAYS sharper: strips could not be checked
-hd11 128s in {"walls":534,"near":48,"from":81,"asked":149,"hid":101,"ready":true} home undefined
-hd11 255s bed from 2.05,1.62,-9.55: 1 dots: 0 missing, 0 specks gone, 1 unsure: unsure eye 0 dot 299,180 was 53,46,35 (126 from its neighbours) now 69,60,39 (110)
-hd11 255s dots that differ at all, in 16 ways: 0 missing, 39 specks gone, 1 unsure
-hd11 255s looked 73 of 138 ways, 0 with something wrong, 0 came out blank
-hd11 255s PROBLEMS 1 warning sharper: strips could not be checked
