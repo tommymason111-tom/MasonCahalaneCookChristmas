@@ -1,0 +1,7 @@
+// what a function's time goes on, under it (every picture together).   node pl_in.js FILE regex [n] [min depth shown as a tree, share]
+const A = require('./pl_an.js'); const [f, re, share = '0.03'] = process.argv.slice(2), R = new RegExp(re), r = A.load(f), p = r.profile, id = new Map(p.nodes.map(x => [x.id, x]));
+const nm = (x) => { const c = x.callFrame, u = c.url.split('?')[0].replace(/^.*?:\d+\//, '').replace(/^js\//, '').replace(/^https:.*three.module.js/, '3'); return (c.functionName || '(anon)') + ' ' + u + ':' + (c.lineNumber + 1); };
+const self = new Map(); for (let i = 0; i < p.samples.length; i++) self.set(p.samples[i], (self.get(p.samples[i]) || 0) + Math.min(1.2, (p.timeDeltas[i + 1] || 0) / 1000));
+const root = { n: '*', t: 0, s: 0, K: new Map() }; const add = (into, x) => { const n = nm(x); let k = into.K.get(n); if (!k) into.K.set(n, k = { n, t: 0, s: 0, K: new Map() }); const s = self.get(x.id) || 0; k.s += s; let t = s; for (const c of x.children || []) t += add(k, id.get(c)); k.t += t; return t; };
+const walk = (x) => { if (R.test(nm(x))) { root.t += add(root, x); return; } for (const c of x.children || []) walk(id.get(c)); }; walk(p.nodes[0]);
+const show = (k, d) => { if (k.t < root.t * +share) return; console.log(' '.repeat(d) + k.t.toFixed(1) + (k.s > root.t * 0.01 ? ' (' + k.s.toFixed(1) + ' own)' : '') + ' ' + k.n); for (const c of [...k.K.values()].sort((a, b) => b.t - a.t)) show(c, d + 1); }; show(root, 0);
