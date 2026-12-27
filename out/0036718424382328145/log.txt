@@ -1,0 +1,31 @@
+diagO 6s SAYS sharper: strips could not be checked
+diagO 71s told:
+   on true
+   moves swing zip climb flip parcel stick haul yank dress hitch cord hang shot reel launch rip
+   walls ready true
+   locked  
+      IN THE WAY: house at 2.51 of 3.96, 2.39,1.24,-11.07 n 0.00,0.00,-1.00; the house's own: true 2.51 done true; tops false tree 
+      WHY two tommy: at thing t 0.12 fresh  can true [slip undefined stay false hid undefined vis true faded undefined wrapped undefined state idle] hand here true full false grip false out 0.71 by false zip false climb false fly undefined ride false bar false,false cord false,false q false false raw ; palm 3.0,1.3,-13.5 aim -0.25,-0.04,0.97 chest 2.0,1.2,-9.7; miss -0.17 shut true n 8 in it true live true on tinsel
+      IN THE WAY: house at 2.38 of 3.54, 4.26,1.24,-11.21 n 0.00,0.00,-1.00; the house's own: true 2.38 done true; tops false tree 
+      WHY two paul: at nothing t 9.00 fresh  can true [slip undefined stay false hid undefined vis true faded undefined wrapped undefined state idle] hand here true full false grip false out 0.71 by false zip false climb false fly undefined ride false bar false,false cord false,false q false false raw ; palm 3.6,1.3,-13.5 aim 0.27,-0.04,0.96 chest 4.6,1.2,-10.1; miss -0.16 shut true n 8 in it true live true on tinsel
+   both up: false,false, apart 2.57 m
+   smacked 0 times, nearest 2.55 m
+   up again true true
+      (two, smacked together: 313 pictures, usual 9.9 ms, one in 20 13.1, worst 27)
+      (he was at 3.9,1.6,-12.1, stood)
+      IN THE WAY: house at 2.42 of 3.39, 3.28,1.23,-11.07 n 0.00,0.00,-1.00; the house's own: true 2.42 done true; tops false tree 
+      WHY stick tommy: at thing t 0.08 fresh  can true [slip undefined stay false hid undefined vis true faded undefined wrapped undefined state idle] hand here true full false grip false out 0.71 by false zip false climb false fly false ride false bar false,false cord false,false q false false raw ; palm 3.2,1.3,-13.5 aim 0.05,-0.05,1.00 chest 3.3,1.2,-10.1; miss -0.17 shut true n 9 in it true live true on tinsel
+   stuck false to undefined, chest 3.3,1.2,-10.1 wanted undefined, head 1.56 foot 0.27; pause menu up false
+   nobody there: 0 stuck
+      (stick: 158 pictures, usual 10.1 ms, one in 20 12.9, worst 19)
+      IN THE WAY: house at 2.42 of 3.39, 3.28,1.23,-11.07 n 0.00,0.00,-1.00; the house's own: true 2.42 done true; tops false tree 
+      WHY line tommy: at thing t 0.09 fresh  can true [slip undefined stay false hid undefined vis true faded undefined wrapped undefined state idle] hand here true full false grip false out 0.71 by false zip false climb false fly false ride false bar false,false cord false,false q false false raw ; palm 3.2,1.3,-13.5 aim 0.05,-0.05,1.00 chest 3.3,1.2,-10.1; miss -0.17 shut true n 9 in it true live true on tinsel
+   from the line: stuck false, or waiting to stick false
+      then idle
+      (stick from the line: 291 pictures, usual 9.3 ms, one in 20 13.2, worst 21)
+      IN THE WAY: house at 2.42 of 3.41, 3.27,1.18,-11.07 n 0.00,0.00,-1.00; the house's own: true 2.42 done true; tops false tree 
+      WHY nan joan: at nothing t 9.00 fresh  can true [slip undefined stay false hid undefined vis true faded undefined wrapped undefined state idle] hand here true full false grip false out 0.71 by false zip false climb false fly false ride false bar false,false cord false,false q false false raw ; palm 3.2,1.3,-13.5 aim 0.05,-0.06,1.00 chest 3.3,1.1,-10.1; miss -0.17 shut true n 9 in it true live true on tinsel
+   Nan: ; pulled: idle down false; B: idle down false stuck false tied false
+      (Nan: 129 pictures, usual 9.7 ms, one in 20 12.9, worst 15)
+   off: left showing nothing
+diagO 72s PROBLEMS 1 warning sharper: strips could not be checked
