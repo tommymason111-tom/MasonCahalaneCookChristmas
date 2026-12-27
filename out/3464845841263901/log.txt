@@ -1,0 +1,31 @@
+llc1 9s SAYS sharper: strips could not be checked
+llc1 162s in headset true
+llc1 170s lounge 292 pictures. listed to draw 175.6, of them behind a wall 40.9 (with a word of their own to say before they're drawn 5.5, people 1.2), drawn 135.6; view across 77 degrees
+   lisa: moved 0.92 of pictures, 3.4 m off, in view by a 3 m ball 0.73, by 1.5 m 0.45; anim walk 
+   joan: moved 1.00 of pictures, 4.5 m off, in view by a 3 m ball 0.48, by 1.5 m 0.35; anim idle 
+   tommy: moved 0.68 of pictures, 10.2 m off, in view by a 3 m ball 0.38, by 1.5 m 0.33; anim idle 
+   charli: moved 1.00 of pictures, 2.6 m off, in view by a 3 m ball 1.00, by 1.5 m 0.38; anim idle 
+   karen: moved 1.00 of pictures, 1.8 m off, in view by a 3 m ball 1.00, by 1.5 m 0.58; anim idle sat
+   paul: moved 1.00 of pictures, 2.2 m off, in view by a 3 m ball 1.00, by 1.5 m 0.41; anim idle 
+   michael: moved 1.00 of pictures, 1.9 m off, in view by a 3 m ball 1.00, by 1.5 m 0.54; anim idle sat
+   sophie: moved 0.59 of pictures, 5.5 m off, in view by a 3 m ball 0.43, by 1.5 m 0.33; anim idle sat
+   neighbour hettie: moved 0.58 of pictures, 15.3 m off, in view by a 3 m ball 0.25, by 1.5 m 0.23; anim walk 
+   neighbour pam: moved 0.34 of pictures, 34.2 m off, in view by a 3 m ball 0.22, by 1.5 m 0.20; anim walk 
+   neighbour barry: moved 0.34 of pictures, 31.4 m off, in view by a 3 m ball 0.23, by 1.5 m 0.21; anim walk 
+   hidden 1040, tops 621, with nothing on them 525: 218 Mesh/Group | 66 Sprite/Scene | 61 Mesh/Scene | 48 Group/Scene | 27 Group/Group | 10 a tap's handle/Scene | 10 soot/Scene | 8 food batch/Scene | 8 cord: tied up/Scene | 8 Sprite/what they fight with | 7 glue: a splat/Scene | 6 Group/headset cards | 6 frizz/Scene | 5 something moved/Scene | 5 cord/Scene | 5 cord: hook/Scene | 5 cord: ring/Scene | 5 cord: splayed out/Scene | 3 trick shadow/Scene | 3 glue: a ball/Scene | 2 Line/Scene | 2 army/Scene | 2 army: cut/Scene | 2 cord: it sticks there/Scene | 2 cord: the sky/Scene
+   behind walls: 24.9 Mesh | 3.4 stood | 2.3 signs | 1.9 door-batch | 1.5 loose-batch | 1.4 park ground | 1.2 SkinnedMesh | 0.7 details things | 0.7 mover-batch | 0.6 Sprite | 0.6 food batch | 0.3 a note: taps | 0.3 the wind chimes | 0.2 a note: fridge | 0.2 a note: teddy | 0.2 park: the park's gates, signs | 0.2 birds | 0.2 park: the park's gates, from afar | 0.0 something moved | 0.0 park: gates, from afar
+llc1 178s garden 337 pictures. listed to draw 148.7, of them behind a wall 35.2 (with a word of their own to say before they're drawn 6.4, people 1.0), drawn 113.9; view across 77 degrees
+   lisa: moved 0.53 of pictures, 9.6 m off, in view by a 3 m ball 0.26, by 1.5 m 0.21; anim idle 
+   joan: moved 0.62 of pictures, 8.1 m off, in view by a 3 m ball 0.28, by 1.5 m 0.23; anim idle 
+   tommy: moved 0.79 of pictures, 5.8 m off, in view by a 3 m ball 0.36, by 1.5 m 0.25; anim walk 
+   charli: moved 0.50 of pictures, 12.4 m off, in view by a 3 m ball 0.24, by 1.5 m 0.21; anim idle 
+   karen: moved 0.53 of pictures, 9.4 m off, in view by a 3 m ball 0.26, by 1.5 m 0.22; anim idle sat
+   paul: moved 0.58 of pictures, 11.6 m off, in view by a 3 m ball 0.25, by 1.5 m 0.21; anim idle 
+   michael: moved 0.53 of pictures, 8.9 m off, in view by a 3 m ball 0.27, by 1.5 m 0.23; anim idle sat
+   sophie: moved 0.64 of pictures, 7.2 m off, in view by a 3 m ball 0.30, by 1.5 m 0.24; anim idle sat
+   neighbour hettie: moved 0.34 of pictures, 23.0 m off, in view by a 3 m ball 0.21, by 1.5 m 0.20; anim idle 
+   neighbour pam: moved 0.34 of pictures, 33.1 m off, in view by a 3 m ball 0.31, by 1.5 m 0.30; anim walk 
+   neighbour barry: moved 0.34 of pictures, 41.7 m off, in view by a 3 m ball 0.21, by 1.5 m 0.20; anim walk 
+   hidden 1083, tops 641, with nothing on them 538: 220 Mesh/Group | 68 Sprite/Scene | 61 Mesh/Scene | 57 Group/Scene | 25 Group/Group | 23 food batch/Scene | 10 a tap's handle/Scene | 10 soot/Scene | 8 cord: tied up/Scene | 8 Sprite/what they fight with | 7 glue: a splat/Scene | 6 Group/headset cards | 6 frizz/Scene | 5 something moved/Scene | 5 cord/Scene | 5 cord: hook/Scene | 5 cord: ring/Scene | 5 cord: splayed out/Scene | 3 trick shadow/Scene | 3 glue: a ball/Scene | 2 Line/Scene | 2 army/Scene | 2 army: cut/Scene | 2 cord: it sticks there/Scene | 2 cord: the sky/Scene
+   behind walls: 21.7 Mesh | 2.9 door-batch | 2.1 stood | 1.6 signs | 1.1 park ground | 1.1 loose-batch | 1.0 SkinnedMesh | 1.0 details things | 0.6 mover-batch | 0.5 Sprite | 0.5 birds | 0.3 food batch | 0.2 park: the park's gates, from afar | 0.2 park: the park's gates, signs | 0.2 the note | 0.2 a note: teddy | 0.1 a note: fridge | 0.0 details tx:all
+llc1 178s PROBLEMS 1 warning sharper: strips could not be checked
