@@ -1,0 +1,3 @@
+# qh.sh: as qc.sh, but "before" is mine with nothing ever held back
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/t/plag; LABEL=$1; shift; rm -rf old; mkdir -p old/js/xmas; sed "s|^export const busyHands = .*|export const busyHands = () => false;|" js/xmas/atit.js > old/js/xmas/atit.js
+python3 tools/stamp.py >/dev/null 2>&1; OLD=$(cd old && find js -name "*.js" | paste -sd,); (OLD=$OLD NOPROF=${NOPROF:-1} TAG=$LABEL TO=900 FIRST=1 DEV=${DEV:-iphone} setsid nohup bash $S/far/far.sh nodraw $S/t/plag pl_cpu.js $LABEL "$@" > $S/plg/$LABEL.txt 2>&1 &); sleep 48; grep -E "pl_cpu|plph" $S/far/status.txt; git checkout -q -- index.html version.json; git status --short | grep -v '^??'; true
