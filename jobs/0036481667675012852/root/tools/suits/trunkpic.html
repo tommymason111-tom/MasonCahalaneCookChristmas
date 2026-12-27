@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>The trunk's own picture</title>
+<!-- Jimmy's costume trunk (js/xmas/hero/wardrobe.js), its picture drawn once, for tools/suits/trunkpic.py to pack. Serve the game and open this: it gives you trunk.png and, on the page, what trunkpic.py wants to know it was drawn by -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/", "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js" } }</script>
+<p id="by">drawing it...</p>
+<script type="module">
+const W = await import('../../js/xmas/hero/wardrobe.js'), c = (await W.paint()).image, a = document.createElement('a'); document.getElementById('by').textContent = window.BY = W.drawnBy(); window.PNG = a.href = c.toDataURL('image/png'); a.download = 'trunk.png'; a.textContent = 'trunk.png'; document.body.append(c, a);
+</script>
