@@ -16,7 +16,7 @@ import * as things from '../things.js';
 import { sameFor } from '../perf.js';
 import { part } from '../geo.js';
 import { Lot } from './lot.js';
-import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
+import { busyHands } from './atit.js'; import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
 import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
@@ -511,11 +511,12 @@ function reflections(D) {
     // (GET IN SOONER: the details are built while you're playing now, so the six faces are drawn one at a time, a few frames apart, not
     // all at once: one glass, then the next, once everything else is in, so what they show is the finished room)
     // (and for a headset they're drawn behind the hallway, before the door opens: main.js, rehearse. Each is the whole house once more)
-    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, wait = 30;
-      const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(); }), go = () => { D.mirror = rt; wait = 3; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
+    // (while you're playing, a quarter of one at a time: the same picture, dot for dot, but only what's in that quarter is drawn for it. And never while you're picking somebody up or throwing them: atit.js)
+    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, q = 0, wait = 30;
+      const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0 || busyHands()) return; go(true); }), go = (bit = false) => { const cam = cc.children[f], N = 32, x = q % 2 * N, y = (q >> 1) * N, last = !bit || q === 3; let left = false; D.mirror = rt; wait = 3; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
         const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
-        r.xr.enabled = false; if (f < 5) rt.texture.generateMipmaps = false; r.setRenderTarget(rt, f, 0); r.render(D.scene, cc.children[f]); rt.texture.generateMipmaps = gm;
-        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; } if (++f > 5) { u.on = false; D.mirror = null; } };
+        r.xr.enabled = false; if (f < 5 || !last) rt.texture.generateMipmaps = false; if (bit) { cam.setViewOffset(64, 64, x, y, N, N); rt.viewport.set(x, N - y, N, N); rt.scissor.copy(rt.viewport); rt.scissorTest = true; } r.setRenderTarget(rt, f, 0); r.render(D.scene, cam); rt.texture.generateMipmaps = gm; if (bit) { cam.clearViewOffset(); rt.viewport.set(0, 0, 64, 64); rt.scissor.set(0, 0, 64, 64); rt.scissorTest = false; }
+        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; q = 3; left = true; } if (!last && !left) { q++; return; } q = 0; if (++f > 5) { u.on = false; D.mirror = null; } };
       (D.mirrors || (D.mirrors = [])).push(() => { if (f > 5) return false; go(); wait = 60; return true; }); };
     if (D.game.afterWarm) D.game.afterWarm.push(snap); else faces(); return rt.texture; };
   const envSrgb = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_fragment>', THREE.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]*;)/, '$1 envColor = sRGBTransferEOTF( envColor );')); }; m.customProgramCacheKey = () => 'xm-envsrgb'; return m; };
