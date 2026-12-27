@@ -65,7 +65,7 @@ import * as famtex from '../famtex.js';      // (phones and headsets: the family
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
-import { earlyFor } from '../early.js';
+import { earlyFor, shaders as oneByOne } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
 import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
@@ -221,6 +221,8 @@ let spin = 0; const lookWas = { x: 0, y: 0, z: 0 }, turning = () => spin > 1.2, 
 const PHONE = quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent), easy = async () => { await nextFrame(); if (renderer.xr.isPresenting && !hurry()) { if (hushed()) for (let i = 0; i < 3 && !hurry(); i++) await nextFrame(); const t = performance.now(); for (let i = 0; !hurry() && ((late() && i < 20) || (turning() && performance.now() - t < 1300)); i++) await nextFrame(); } else if (PHONE && !hurry()) for (let i = 0; i < 4 && late(); i++) await nextFrame(); };      // (a phone too: what's got ready on the side waits while the pictures are behind)
 const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && hushed()) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
 whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs, { on: () => renderer.xr.isPresenting && !hurry(), ok: () => !hushed() && !late() && !turning(), asked: () => !!(XM.game.hero && XM.game.hero.wanted()) });      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
+// (a phone: what's kept for next time goes in one at a time as well: a few a second while the menu's up; once you're in, not for five seconds, then one every half a second, never in a picture that's late. Each used to go the moment it was ready, and that was mostly just after you'd come in)
+if (PHONE) { let last = 0; piccache.quietNow(() => { if (document.hidden) return 'all'; const t = performance.now(); if (inSince && (hushed() || late() || t - last < 450)) return false; last = t; return true; }, 120); }
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : renderer.xr.isPresenting && !APP.busy && window.XM && XM.allIn ? itsTurn() : easy());      // (covered: the hallway, the menu or the loading screen's in front of it all)
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -759,6 +761,7 @@ async function handAhead() {
   r.traverse(o => { if (o.isMesh) { shapes.push(o.geometry); for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) pics.add(o.material[k]); } });
   for (const t of pics) { if (off()) return; renderer.initTexture(t); await nextFrame(); } if (off()) return;
   for (const g of shapes) g.setDrawRange(0, 0); camera.add(r); try { await nextFrame(); await nextFrame(); } finally { for (const g of shapes) g.setDrawRange(0, Infinity); if (r.parent === camera) camera.remove(r); }      // (drawn, none of it, for a picture)
+  if (off()) return; readyAside(); await nextFrame(); if (off()) return; await player.flatHandLeft();      // (and whoever paints the speech bubbles, and your other hand: each was a late picture of its own, just after you were in)
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
@@ -1170,7 +1173,7 @@ function stageDetails() {
   if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() ? detHeld.length : 1).filter(o => o.parent === scene);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
     for (const o of batch) { scene.remove(o); stage.add(o); }
     const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
-    const p = shadersFor(stage); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build)
+    const p = PHONE && !covered() ? oneByOne(stage, () => !W.dead) : shadersFor(stage); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build. On a phone that's playing, one to a picture, and what each calls its things is asked for before it's seen)
     Promise.race([p, sleep(8000)]).catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
   if (details && details.ready && !detHeld.length && !detBusy) detKnown = null;
 }
