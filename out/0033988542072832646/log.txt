@@ -168,3 +168,4 @@ ck2 72s new shaders made: carry #2: ? make (js/shaderahead.js:57:320) < run (js/
      about: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
      about: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
      about: ? make (js/shaderahead.js:57:320) < run (js/shaderahead.js:74:103)
+ck2 96s old in after 23 s; tier undefined, touch 0, 1024x640
