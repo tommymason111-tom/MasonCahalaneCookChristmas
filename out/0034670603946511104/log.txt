@@ -14,3 +14,11 @@ soloone1 532s tewkes in tewkes, headset, shadow 1024, door the garden room door 
 soloone1 644s tewkes STANDING was: usual 9.80, 1 in 20 13.70, over 13.9 4.5% of 1323, 238 draws; shadow 0.90 ms, 21 draws; each go 10.5 9.0 9.5 9.0 9.6 9.9 9.7 9.7 10.6 10.1 10.3 9.3
 soloone1 644s tewkes STANDING now: usual 9.70, 1 in 20 13.30, over 13.9 3.3% of 1357, 239 draws; shadow 0.90 ms, 21 draws; each go 9.6 9.3 8.6 8.2 9.9 10.2 9.8 9.3 10.0 10.4 10.3 10.4
 soloone1 644s tewkes STANDING now less was, go by go: middle 0.05; dearer in 6 of 12 (-0.9 -0.9 -0.8 -0.6 -0.4 0.0 0.1 0.3 0.3 0.3 0.3 1.1)
+soloone1 800s tewkes thing: in the hand both ways 0 times of 8
+soloone1 800s tewkes door opened was: worst picture 17.00 (16.0 16.5 18.7 17.0 15.9 14.2 22.3 22.3), usual 11.50, late 47 of 319; shadow: most draws 145, average 30; most 4.20 ms, average 1.23
+soloone1 800s tewkes door opened now: worst picture 16.30 (16.3 16.0 15.5 21.6 14.5 13.5 23.4 25.5), usual 11.70, late 50 of 316; shadow: most draws 25, average 25; most 2.30 ms, average 1.12
+soloone1 800s tewkes door opened now less was, worst picture, go by go: middle -0.10 (-3.2 -1.4 -0.7 -0.5 0.3 1.1 3.2 4.6)
+soloone1 800s tewkes door shut was: worst picture 17.20 (14.4 20.7 13.6 15.8 17.2 17.0 43.7 23.4), usual 11.70, late 44 of 314; shadow: most draws 144, average 27; most 2.20 ms, average 1.08
+soloone1 800s tewkes door shut now: worst picture 17.00 (17.0 19.2 16.4 14.2 11.4 15.1 25.5 19.2), usual 11.40, late 38 of 325; shadow: most draws 25, average 25; most 1.70 ms, average 1.02
+soloone1 800s tewkes door shut now less was, worst picture, go by go: middle -1.75 (-18.2 -5.8 -4.2 -1.9 -1.6 -1.5 2.6 2.8)
+soloone1 801s PROBLEMS 1 warning sharper: strips could not be checked
