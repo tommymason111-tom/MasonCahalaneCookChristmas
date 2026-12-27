@@ -38,7 +38,7 @@ const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 
 const LIGHTS = SUNLIT.replace('directLight.color *= osShade( osP );', 'osLit = osShade( osP ); if ( vWorn > 3.5 && vWorn < 4.5 ) osLit = mix( osLit, 1.0, 0.6 * smoothstep( 25.0, 80.0, length( vViewPosition ) ) ); directLight.color *= osLit;').replace('IncidentLight directLight;', 'float osLit = 1.0; IncidentLight directLight;')
   .replace('getHemisphereLightIrradiance( hemisphereLights[ 1 ], geometryNormal )', 'getHemisphereLightIrradiance( hemisphereLights[ 1 ], geometryNormal ) * pkOpen( osOpen, osP.y )');
 const num = (v) => (+v).toFixed(3), arr = (l) => `float[${l.length}]( ${l.map(num).join(', ')} )`;
-let MAT = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = null, gen = 0, state = 'none';
+let MAT = null, LOTS = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = null, gen = 0, state = 'none';
 
 // ---------------------------------------------------------------- how it's drawn
 const VERT = `
@@ -163,14 +163,23 @@ export const haze = (k) => `
 const DIM = { uSkyIs: NIGHT.sky, uDark: NIGHT.night, uLampsOn: NIGHT.lamps, tGlow: NIGHT.glow, uGlowAt: NIGHT.glowAt, uBeam: NIGHT.beam, uBeamTo: NIGHT.beamTo }; export const hazy = (sh, leaf = false) => { sh.uniforms.uDark = NIGHT.night; if (leaf) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uDark;').replace('#include <envmap_fragment>', DUSKY); };
 // (the water: the sky in it, and the sun on it, as bright as they are just now)
 export const wet = (m) => { m.uniforms.uSkyIs = NIGHT.sky; m.fragmentShader = 'uniform vec3 uSkyIs;\n' + m.fragmentShader.replace('vec3 sky = mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));', 'vec3 sky = uSkyIs * mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));').replace('* uDim;', '* uDim * uSkyIs;').replace('* 2.2 * uGlint;', '* 2.2 * uGlint * uSkyIs;').replace('* calm * min(uGlint, 1.0);', '* calm * min(uGlint, 1.0) * uSkyIs;').replace('#include <fog_fragment>', haze('0.0003')); };
-export function material() {
-  if (MAT) return MAT; if (!U.tC.value) plainOnes();
-  const m = MAT = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
+// (lots of different shapes in one drawing, each as many times over as you like: park_lots.js. Each corner says which shape it's of, kind, and the sheet of numbers beside it says where that shape's first one is:
+//  three to each: which way it's turned, how big and its pick; where it is; its colours)
+export const ACROSS = 128; const LOT_AT = `
+  int pkN = gl_InstanceID + int( texelFetch( batchingIdTexture, ivec2( int( kind + 0.5 ), 0 ), 0 ).r ); ivec2 pkAt = ivec2( ( pkN % ${ACROSS} ) * 3, pkN / ${ACROSS} );
+  vec4 pkA = texelFetch( batchingTexture, pkAt, 0 ); mat4 batchingMatrix = mat4( pkA.x, 0.0, - pkA.y, 0.0, 0.0, pkA.z, 0.0, 0.0, pkA.y, 0.0, pkA.x, 0.0, vec4( texelFetch( batchingTexture, pkAt + ivec2( 1, 0 ), 0 ).xyz, 1.0 ) );`;
+// (the same words as the rest of the park's, but for where it is and its colours. The others' are left just as they are: they're on the list of shaders made ahead, shaderahead.js)
+const LOT_VERT = VERT.replace('#ifdef USE_INSTANCING\n  attribute vec4 home; attribute float pick;', '#ifdef USE_BATCHING\n  attribute float kind;');
+const LOT_MAIN = VERT_MAIN.replace(/#ifdef USE_INSTANCING/g, '#ifdef USE_BATCHING').replace(/instanceMatrix/g, 'batchingMatrix').replace('pkI = pick;', 'pkI = pkA.w; vec4 home = texelFetch( batchingTexture, pkAt + ivec2( 2, 0 ), 0 );');
+export const lots = () => LOTS || (LOTS = make(true));
+export const material = () => MAT || (MAT = make());
+function make(many) {
+  if (!U.tC.value) plainOnes(); const m = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
   m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms, DIM); hazy(sh);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + (many ? LOT_VERT : VERT)).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + (many ? LOT_MAIN : VERT_MAIN)); if (many) sh.vertexShader = sh.vertexShader.replace('#include <batching_vertex>', LOT_AT);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-23'; return m;
+  m.customProgramCacheKey = () => (many ? 'park-lots-1' : 'park-23'); return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
