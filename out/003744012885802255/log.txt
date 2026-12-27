@@ -1,7 +1,0 @@
-FR2 5s SAYS sharper: strips could not be checked
-FR2 129s floor known true after 0.0 s, 0 half metres so far
-FR2 129s quiet for 5 s: 71 more
-FR2 129s quiet for 5 s: 96 more
-FR2 129s quiet for 10 s: 194 more
-FR2 129s a fight for 25 s, 8 of them: 792 new half metres in 518 of 1301 pictures, most 5 in one
-FR2 129s PROBLEMS 1 warning sharper: strips could not be checked
