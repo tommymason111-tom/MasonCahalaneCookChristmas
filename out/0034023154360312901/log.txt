@@ -18,3 +18,9 @@ cn1 141s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
 cn1 141s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
 cn1 141s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
 cn1 141s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+cn1 209s sandybay {"shade":{"old":"0.50 0.40 0.70 0.30 0.20 0.30 0.20","now":"0.00 0.10 0.10 0.10 0.00 0.00 0.00","same":true},"names":["Trunk"],"old":[{"firstGo":"7.80","pictures":0,"mostInOne":"1.80","at":"-2.85,2.395,3.142"},{"firstGo":"2.20","pictures":0,"mostInOne":"20.20","at":null},{"firstGo":"2.30","pictures":0,"mostInOne":"17.40","at":null}],"now":[{"firstGo":"0.10","pictures":1654,"mostInOne":"2.10","at":null},{"firstGo":"4.80","pictures":946,"mostInOne":"2.10","at":null},{"firstGo":"2.20","pictures":1032,"mostInOne":"6.50","at":null}]}
+cn1 210s PROBLEMS 255 warning sharper: strips could not be checked
+   warning sunside: the lighting code has changed
+   warning WebGL: INVALID_OPERATION: useProgram: program not valid
+   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
