@@ -37,7 +37,14 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
   // the highest flat thing drawn at x, z, no higher than y and no more than `deep` under it: a table, a shelf, a roof, the floor itself.
   // -Infinity: nothing there. null: not known yet (solid.js is still going round the house)
   const O = new Float64Array(4), over = () => { const x = O[0], z = O[1], y = O[2], ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return; const px = x - cx, pz = z - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) return; const h = u * ay + w * by + (1 - u - w) * cy; if (h <= y && h >= O[3] && h > best) best = h; }; let best = -Infinity;
-  const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; best = -Infinity; O[0] = x; O[1] = z; O[2] = y; O[3] = y - deep; solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, over); return best; };
+  // (a bit of food come down on a table asks about each of its corners, dozens of them, every picture till it's still, and each one went through everything in that half metre of the house:
+  //  up to ten thousandths of a second. So what's flat and facing up over ten centimetres of it is picked out the once, and the rest of them only have that to look through)
+  const LISTS = new Map(), CH = 0.1; let L = [];
+  const pick = () => { for (let i = 0; i < 9; i++) L.push(F[i]); };
+  const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; best = -Infinity; O[0] = x; O[1] = z; O[2] = y; O[3] = y - deep;
+    const i = Math.floor(x / CH), j = Math.floor(z / CH), a = Math.floor((y - deep) * 2), b = Math.ceil(y * 2); if (!(i > -4096 && i < 4096 && j > -4096 && j < 4096 && a > -60 && b < 190)) { solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, over); return best; }
+    const key = (((i + 4096) * 8192 + j + 4096) * 256 + a + 64) * 256 + b + 64; let T = LISTS.get(key); if (!T) { if (LISTS.size > 600) LISTS.clear(); L = []; solid.flats(i * CH - 0.005, j * CH - 0.005, i * CH + CH + 0.005, j * CH + CH + 0.005, a / 2, b / 2, pick); LISTS.set(key, T = Float64Array.from(L)); }
+    for (let k = 0; k < T.length; k += 9) { for (let q = 0; q < 9; q++) F[q] = T[k + q]; over(); } return best; };
   return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), lay, get ready() { return open; }, tiles };
 }
 // where the floor will be wanted: under everybody's feet, and under and just round everything lying about
