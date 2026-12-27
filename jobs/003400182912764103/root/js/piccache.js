@@ -116,16 +116,10 @@ let good = null, late = 0; const toKeep = []; export const quietNow = (fn) => { 
 const putSome = () => { late = 0; const g = good ? good() : 'all'; if (g === 'all') for (const q of toKeep.splice(0)) putNow(...q); else if (g) { const q = toKeep.shift(); if (q) putNow(...q); } if (toKeep.length) late = setTimeout(putSome, 500); };
 function put(...q) { if (!good) { putNow(...q); return; } toKeep.push(q); if (!late) late = setTimeout(putSome, 500); }
 addEventListener('visibilitychange', () => { if (document.hidden && late) { clearTimeout(late); putSome(); } });
-// (and a worker does the giving, where there can be one: a person's skin handed over from here held the picture up ten to twenty-five thousandths of a second. It has a copy of its own, which takes less than one)
-let hand, sent = 0; const out = new Map(), keeper = () => { if (hand !== undefined) return hand; hand = null; try { if (typeof Worker === 'undefined') return null;
-  const src = `const L = []; let db = null; const go = () => { while (L.length) { const { id, old, key, rec } = L.shift(); try { const t = db.transaction('${STORE}', 'readwrite'), st = t.objectStore('${STORE}'); if (old) st.delete(old); st.put(rec, key); t.oncomplete = () => postMessage([id, 1]); t.onabort = () => postMessage([id, 1]); } catch (e) { postMessage([id, 0]); } } };
-    onmessage = (e) => { L.push(e.data); if (db) go(); }; try { const rq = indexedDB.open('${DB}', ${DBV}); rq.onsuccess = () => { db = rq.result; go(); }; rq.onerror = rq.onblocked = () => postMessage([0, 0]); } catch (e) { postMessage([0, 0]); }`;
-  const w = hand = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))), no = () => { hand = null; w.terminate(); const L = [...out.values()]; out.clear(); for (const q of L) here(...q); };      // (it can't: done from here, as it was)
-  w.onmessage = (e) => { if (e.data[1]) out.delete(e.data[0]); else no(); }; w.onerror = no; } catch (e) { hand = null; } return hand; };
-const copyOf = (v, L) => { if (v == null || typeof v !== 'object') return v; if (ArrayBuffer.isView(v) && v.slice) { const c = v.slice(); L.push(c.buffer); return c; } if (Array.isArray(v)) return v.map(x => copyOf(x, L)); if (Object.getPrototypeOf(v) !== Object.prototype) return v; const o = {}; for (const k in v) o[k] = copyOf(v[k], L); return o; };
-function here(old, key, rec) { open().then((db) => { if (!db) return; try { const st = db.transaction(STORE, 'readwrite').objectStore(STORE); if (old) st.delete(old); st.put(rec, key); } catch (e) {} }); }
-function putNow(key, group, rec) { open().then((db) => { if (!db) return; let old = group && groups.get(group); if (old === key) old = null; if (group) groups.set(group, key); stats.kept++;
-  const w = keeper(); if (!w) { here(old, key, rec); return; } const L = [], id = ++sent; out.set(id, [old, key, rec]); try { w.postMessage({ id, old, key, rec: copyOf(rec, L) }, L); } catch (e) { out.delete(id); here(old, key, rec); } }); }
+function putNow(key, group, rec) { open().then((db) => { if (!db) return; try {
+  const st = db.transaction(STORE, 'readwrite').objectStore(STORE); const old = group && groups.get(group);
+  if (old && old !== key) st.delete(old); if (group) groups.set(group, key); st.put(rec, key); stats.kept++;
+} catch (e) {} }); }
 export function keepData(key, group, data) { if (!OFF) put(key, group, { data, group, t: Date.now() }); }
 // one big record read when it's wanted (not unpacked by preload: keys starting 'fin|', a person's finished skin, ragdoll.js)
 export async function getData(key) { try { const db = await open();

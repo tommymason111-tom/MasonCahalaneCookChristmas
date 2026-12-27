@@ -6,7 +6,7 @@
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
 import { sweep, sweepFloor, ontoTop, over } from '../sweep.js';
-import { gripFor, shapeOf, frameQ, solidBox } from './grips.js'; import { mineOf, mineSteps } from './mygrips.js'; import { slowly } from '../pace.js';
+import { gripFor, shapeOf, frameQ, solidBox } from './grips.js'; import { mineOf } from './mygrips.js';
 import { holdOf } from '../hold.js';
 import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
@@ -169,8 +169,6 @@ export class Loose {
   uprightQ(e, cam) { const r = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ'), x = r.x, z = r.z, y = _e.setFromQuaternion(cam.getWorldQuaternion(_q2), 'YXZ').y + (e.yawOff || 0); return _uq.setFromEuler(_e.set(x, y, z, 'YXZ')); }
   // how it sits in your own hand (mygrips.js mineOf, hold.js): worked out the first time you pick it up. (null: it wants two hands, or whoever made it said how: extras/held.js)
   mine(e) { if (e.grip !== e.auto) return null; if (e.hold === undefined) { e.hold = null; try { const m = mineOf(e); if (m) e.hold = holdOf(m); } catch (err) { console.warn('hold', e.name, err); } } return e.hold; }
-  // (every one of them beforehand, whatever's nearest first, a thousandth of a second or two of a picture at a time (pace.js): the first time you picked a thing up, that picture was late for it)
-  async ahead(dead) { const h = this.g.player.head, d = (e) => (e.home ? e.home.distanceToSquared(h) : 1e9); for (const e of this.list.slice().sort((a, b) => d(a) - d(b))) { if (e.grip !== e.auto || e.hold !== undefined) continue; try { const m = await slowly(mineSteps(e)); if (dead()) return; if (e.hold === undefined) e.hold = m ? holdOf(m) : null; } catch (err) { return; } } }
   // in a hand's grip (grips.js: p, q in the hand's grip space; left hand mirrored)
   inGrip(e, gripObj, left) {
     gripObj.updateMatrixWorld(true); gripObj.matrixWorld.decompose(_v, _q, _a);

@@ -2,7 +2,6 @@
 // sticker that lands on them and stays on, with what they cost on it (scanner_prices.js), and they've something to say about it. Again, and they've been reduced. Again...
 // Headset: the trigger. Phone: tap them. Computer: click. (held.js.) The stickers on people: stickers.js. The gun: scanner_shapes.js
 import * as THREE from 'three';
-import { picture, slowly } from '../../pace.js';
 import { noise } from './noises.js';
 import { KEYS } from '../hud.js';
 import { Held } from './held.js';
@@ -24,7 +23,7 @@ export default class Scanner {
   constructor(E) { this.E = E; this.g = E.g; this.sets = new Map(); this.count = new Map(); this.air = []; this.cool = 0; this.flash = 0; this.hitD = 3; this.wallD = FAR; this.tick = 0; this.told = false; this.all = false; this.dwell = 0; this.at = null; this.said = ''; }
   get mode() { return this.g.modeId === 'fling' ? null : 'on'; }      // (Fling the Family: hands full)
   async load() {
-    const E = this.E, g = this.g, S = SPOT[g.room.placeId] || SPOT.sandybay, rest = () => new Promise(r => setTimeout(r, 30)).then(picture);
+    const E = this.E, g = this.g, S = SPOT[g.room.placeId] || SPOT.sandybay, rest = () => new Promise(r => setTimeout(r, 30));
     const M = await ready('scanner'); if (E.dead) return; const tex = this.tex = (M && M.picture('sheet')) || new THREE.CanvasTexture(await drawSheet(rest)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; await rest();
     this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: 0.52, metalness: 0.02 }); const geo = M ? await M.shape('gun') : await gun(); if (M) geo.userData.screen = M.told.screen; showOn(geo, cellOf.tape); const m = this.mesh = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; await rest();
     // lying on its side where she left it
@@ -38,7 +37,7 @@ export default class Scanner {
     this.skin = new THREE.MeshLambertMaterial({ map: tex, emissive: 0x2a2200, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     // (drawn as if it were a bit over a centimetre nearer your eye, in just the same place: a crease of the shirt that rides up as they move can't come through the price. rig.js does it the other way for what's under a dress)
     this.skin.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  mvPosition.xyz -= normalize(mvPosition.xyz) * 0.013; gl_Position = projectionMatrix * mvPosition;'); }; this.skin.customProgramCacheKey = () => 'xm-sticker-1';
-    for (const c of g.cast) if (c.rag && c.rag.mesh) { const s = this.set(c); await slowly(s.finding()); await rest(); }
+    for (const c of g.cast) if (c.rag && c.rag.mesh) { this.set(c).find(); await rest(); }
     this.bm.visible = this.am.visible = true; const first = this.sets.values().next().value; if (first) first.mesh.visible = true; const made = [E.ready(m), E.ready(this.bm), E.ready(this.am)]; if (first) made.push(E.ready(first.mesh)); this.bm.visible = this.am.visible = false; if (first) first.mesh.visible = false; await Promise.all(made);
   }
   set(c) { let s = this.sets.get(c); if (s && s.rag !== c.rag) { s.dispose(); s = null; } if (!s) this.sets.set(c, s = new Stickers(c, this.skin)); return s; }

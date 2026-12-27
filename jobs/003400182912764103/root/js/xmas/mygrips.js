@@ -4,7 +4,6 @@ import * as THREE from 'three';
 import { addHoldSpecs, holdTransform, sizedBy } from '../hold.js';
 import { foodSize } from '../foods.js';
 import { ensureHoldSpec } from './grips.js';
-import { straight } from '../pace.js';
 
 const X = [1, 0, 0], nX = [-1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
 addHoldSpecs({ pigblanket: { cradle: 0.0155, axis: X, up: Y, at: [0, 0, 0] }, turkeyleg: { axis: nX, up: Z, at: [-0.06, 0, 0], r: 0.011 } });      // (a turkey leg by its bone, the meat of it up)
@@ -15,16 +14,16 @@ sizedBy(foodSize);
 // ---------------- IN YOUR OWN HAND: the same thing, said the way hold.js says it (how it's held, by which part, how thick it is there), worked out the first time you pick
 // it up from its own shape: where a mug's handle is, how thick a bottle is where your hand goes, which end of a pan's the handle. null: it wants two hands
 const _p = new THREE.Vector3(), _im = new THREE.Matrix4(), _pm = new THREE.Matrix4(), arr = (v) => [v.x, v.y, v.z];
-function* pointsOf(e) {      // (points all over it, a few thousand at most, from its middle, in its own frame at its real size: its corners, and along its long edges)
-  const m = e.mesh, C = e.shape.centre, ws = m.getWorldScale(new THREE.Vector3()), P = []; m.updateMatrixWorld(true); _im.copy(m.matrixWorld).invert(); const L = []; let n = 0, done = 0;
+function pointsOf(e) {      // (points all over it, a few thousand at most, from its middle, in its own frame at its real size: its corners, and along its long edges)
+  const m = e.mesh, C = e.shape.centre, ws = m.getWorldScale(new THREE.Vector3()), P = []; m.updateMatrixWorld(true); _im.copy(m.matrixWorld).invert(); const L = []; let n = 0;
   m.traverse(o => { if (!o.isMesh || o.isSprite || !o.geometry || !o.geometry.attributes.position) return; const mt = Array.isArray(o.material) ? o.material[0] : o.material; if (mt && ((mt.transparent && mt.opacity < 0.6 && !/glass|cup|mug|jug/i.test(e.name || '')) || mt.blending === THREE.AdditiveBlending)) return; const g = o.geometry; L.push(o); n += (g.index ? g.index.count : g.attributes.position.count) / 3; });
-  const st = 3 * Math.max(1, Math.ceil(n / 1600)), T = [0, 0, 0]; for (const [o, _pm] of L.map(o => [o, new THREE.Matrix4().multiplyMatrices(_im, o.matrixWorld)])) { const a = o.geometry.attributes.position, ix = o.geometry.index, N = ix ? ix.count : a.count;
-    for (let i = 0; i + 2 < N; i += st) { if (P.length > done + 700) { done = P.length; yield; } for (let k = 0; k < 3; k++) P.push(T[k] = _p.fromBufferAttribute(a, ix ? ix.getX(i + k) : i + k).applyMatrix4(_pm).multiply(ws).sub(C).toArray());
+  const st = 3 * Math.max(1, Math.ceil(n / 1600)), T = [0, 0, 0]; for (const o of L) { _pm.multiplyMatrices(_im, o.matrixWorld); const a = o.geometry.attributes.position, ix = o.geometry.index, N = ix ? ix.count : a.count;
+    for (let i = 0; i + 2 < N; i += st) { for (let k = 0; k < 3; k++) P.push(T[k] = _p.fromBufferAttribute(a, ix ? ix.getX(i + k) : i + k).applyMatrix4(_pm).multiply(ws).sub(C).toArray());
       if (P.length < 9000) for (let k = 0; k < 3; k++) { const A = T[k], B = T[(k + 1) % 3], c = Math.floor(Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]) / 0.01); for (let q = 1; q < c && c < 200; q++) P.push([0, 1, 2].map(w => A[w] + (B[w] - A[w]) * q / c)); } } }
   return P; }
 // lying askew in its own frame (a remote left across the arm of the sofa, a photo leaning back on its stand): how far it's turned about that way (k), going by the smallest box that goes round it
-function* askew(P, k) { const i = (k + 1) % 3, j = (k + 2) % 3, box = (a) => { const c = Math.cos(a), s = Math.sin(a); let i0 = 9, i1 = -9, j0 = 9, j1 = -9; for (const p of P) { const x = p[i] * c + p[j] * s, y = p[j] * c - p[i] * s; if (x < i0) i0 = x; if (x > i1) i1 = x; if (y < j0) j0 = y; if (y > j1) j1 = y; } return (i1 - i0) * (j1 - j0); };
-  let b = 0, m = box(0) * 0.86; for (let d = -44; d < 45; d += 2) { if (d % 6 === 0) yield; const q = box(d * Math.PI / 180); if (q < m) { m = q; b = d * Math.PI / 180; } } return b; }
+function askew(P, k) { const i = (k + 1) % 3, j = (k + 2) % 3, box = (a) => { const c = Math.cos(a), s = Math.sin(a); let i0 = 9, i1 = -9, j0 = 9, j1 = -9; for (const p of P) { const x = p[i] * c + p[j] * s, y = p[j] * c - p[i] * s; if (x < i0) i0 = x; if (x > i1) i1 = x; if (y < j0) j0 = y; if (y > j1) j1 = y; } return (i1 - i0) * (j1 - j0); };
+  let b = 0, m = box(0) * 0.86; for (let d = -44; d < 45; d += 2) { const q = box(d * Math.PI / 180); if (q < m) { m = q; b = d * Math.PI / 180; } } return b; }
 const turned = (p, k, a) => { const i = (k + 1) % 3, j = (k + 2) % 3, c = Math.cos(a), s = Math.sin(a), o = [...p]; o[i] = p[i] * c - p[j] * s; o[j] = p[i] * s + p[j] * c; return o; };
 // which way's up on what's printed on top of it (a magazine, a board), in its own frame. null: nothing is
 function printUp(e) { const u = e.shape.up, su = e.shape.upSign, w = [0, 0, 0]; let any = false; _im.copy(e.mesh.matrixWorld).invert();
@@ -32,13 +31,11 @@ function printUp(e) { const u = e.shape.up, su = e.shape.upSign, w = [0, 0, 0]; 
     if (L.length < 3) return; const M = [0, 1, 2, 3].map(k => L.reduce((q, v) => q + v[k], 0) / L.length); for (const v of L) for (let k = 0; k < 3; k++) w[k] += (v[0] - M[0]) * (v[k + 1] - M[k + 1]); any = true; }); return any ? w : null; }
 // how thick it is between two heights along one of its ways: its middle there, and half its width each way
 function cut(P, k, a, b) { const lo = [9, 9, 9], hi = [-9, -9, -9]; let n = 0; for (const p of P) if (p[k] >= a && p[k] <= b) { n++; for (let i = 0; i < 3; i++) { if (p[i] < lo[i]) lo[i] = p[i]; if (p[i] > hi[i]) hi[i] = p[i]; } } return n < 3 ? null : { c: lo.map((v, i) => (v + hi[i]) / 2), h: lo.map((v, i) => (hi[i] - v) / 2) }; }
-// (mineSteps: the same, a bit at a time, for working it out before it's wanted: loose.js)
-export const mineOf = (e) => straight(mineSteps(e));
-export function* mineSteps(e) {
+export function mineOf(e) {
   const sh = e.shape, g = e.grip, name = (e.name || '').toLowerCase(); if (!sh || !g || g.two || !g.type) return null;
-  const u = sh.up, su = sh.upSign, D = arr(sh.size), mid = [0, 0, 0], lean = sh.thin !== u && g.type === 'edge'; let P = yield* pointsOf(e), k0 = u, on = P; if (lean) { k0 = [0, 1, 2].find(q => q !== u && q !== sh.thin); on = P.filter(p => Math.abs(p[k0]) > D[k0] / 2 - 0.012); if (on.length < 8) on = P; }      // (a photo: going by its two side edges, not its stand)
-  const a0 = /shoe|trainer|boot|slipper|ugg/.test(name) ? 0 : yield* askew(on, k0); if (a0 || lean) { P = P.map(p => turned(p, k0, -a0)); on = lean && on.length < P.length ? P.filter(p => Math.abs(p[k0]) > D[k0] / 2 - 0.012) : P; for (let k = 0; k < 3; k++) { let lo = 9, hi = -9; for (const p of on) { if (p[k] < lo) lo = p[k]; if (p[k] > hi) hi = p[k]; } D[k] = hi - lo; mid[k] = (lo + hi) / 2; } for (const p of P) for (let k = 0; k < 3; k++) p[k] -= mid[k]; }
-  yield; const s = wayOf(e, sh, g, name, D, P, u, su, e.remade ? [0, 0, -1] : printUp(e), (w) => turned(w, k0, -a0)); if (!s) return null;
+  const u = sh.up, su = sh.upSign, D = arr(sh.size), mid = [0, 0, 0], lean = sh.thin !== u && g.type === 'edge'; let P = pointsOf(e), k0 = u, on = P; if (lean) { k0 = [0, 1, 2].find(q => q !== u && q !== sh.thin); on = P.filter(p => Math.abs(p[k0]) > D[k0] / 2 - 0.012); if (on.length < 8) on = P; }      // (a photo: going by its two side edges, not its stand)
+  const a0 = /shoe|trainer|boot|slipper|ugg/.test(name) ? 0 : askew(on, k0); if (a0 || lean) { P = P.map(p => turned(p, k0, -a0)); on = lean && on.length < P.length ? P.filter(p => Math.abs(p[k0]) > D[k0] / 2 - 0.012) : P; for (let k = 0; k < 3; k++) { let lo = 9, hi = -9; for (const p of on) { if (p[k] < lo) lo = p[k]; if (p[k] > hi) hi = p[k]; } D[k] = hi - lo; mid[k] = (lo + hi) / 2; } for (const p of P) for (let k = 0; k < 3; k++) p[k] -= mid[k]; }
+  const s = wayOf(e, sh, g, name, D, P, u, su, e.remade ? [0, 0, -1] : printUp(e), (w) => turned(w, k0, -a0)); if (!s) return null;
   for (const k of ['axis', 'up', 'out', 'front', 'fwd', 'pinch', 'in', 'back']) if (Array.isArray(s[k])) s[k] = turned(s[k], k0, a0); s.at = turned((s.at || [0, 0, 0]).map((v, k) => v + mid[k]), k0, a0).map((v, k) => v + sh.centre.getComponent(k)); return s;
 }
 // (D: how big it is, P: its points, both square on and from its middle)

@@ -3,7 +3,6 @@
 // They go either side of a shirt's collar, on the tummy, the back, the arms and the legs, and never anywhere you'd not put one on your own nan (or anybody's face).
 import * as THREE from 'three';
 import { shellGeo } from '../../quality.js';
-import { straight } from '../../pace.js';
 import { uvOf } from './scanner_prices.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _n = V(), _u = V(), _r = V(), _p = V(), _q = V(), _m = new THREE.Matrix4(), NX = 5, NY = 4, PER = NX * NY, MAX = 9, SPOTS = 420;
@@ -17,12 +16,11 @@ export class Stickers {
     const m = this.mesh = new THREE.SkinnedMesh(g, mat); m.name = 'stickers'; m.frustumCulled = false; m.visible = false; m.receiveShadow = !!this.rag.mesh.receiveShadow; m.bind(this.rag.mesh.skeleton, this.rag.mesh.bindMatrix); this.rag.group.add(m);
   }
   // where on them a sticker could go: a few hundred points of their own clothes, picked out once, all over. (S: where they are on them, which way they face, which way's up there)
-  find() { return straight(this.finding()); }
-  *finding() {
+  find() {
     const r = this.rag, G = shellGeo(r), P = G.attributes.position, N = G.attributes.normal, I = G.attributes.skinIndex, W = G.attributes.skinWeight, D = r.defs, K = r.height / 1.7, by = {}; D.forEach(d => { by[d.name] = d; }); const nb = D.length, own = nb + (r.extraBones ? r.extraBones.length : 0), sh = Math.min(by.uArmL.a.y, by.uArmR.a.y), hip = by.uLegL.a.y, knee = by.lLegL.a.y, dress = DRESS.has(this.c.id) || !!(r.cloth || r.clothObj || r.underlay);
     const seg = (d, v) => { const L = d.a.distanceTo(d.b) || 1, t = _b.subVectors(d.b, d.a).normalize().dot(_a.subVectors(v, d.a)) / L, k = Math.max(0, Math.min(1, t)); return [t, _a.copy(d.a).lerp(d.b, k).distanceTo(v)]; };
-    const L = [], n = P.count, step = Math.max(1, Math.floor(n / 9000)); let q = 0, m = 0;
-    for (let i = 0; i < n; i += step) { if (!(++m % 800)) yield; let b = 0, w = -1; for (let k = 0; k < 4; k++) if (W.getComponent(i, k) > w) { w = W.getComponent(i, k); b = I.getComponent(i, k); } if (b >= nb && b < own) continue;      // (hands, feet, the hang of a dress)
+    const L = [], n = P.count, step = Math.max(1, Math.floor(n / 9000)); let q = 0;
+    for (let i = 0; i < n; i += step) { let b = 0, w = -1; for (let k = 0; k < 4; k++) if (W.getComponent(i, k) > w) { w = W.getComponent(i, k); b = I.getComponent(i, k); } if (b >= nb && b < own) continue;      // (hands, feet, the hang of a dress)
       _p.fromBufferAttribute(P, i); let nm = b < nb ? D[b].name : ''; if (!nm) { let bd = 1e9; for (const d of D) { const s = seg(d, _p)[1] - (d.name === 'chest' || d.name === 'pelvis' ? 0.09 * K : 0); if (s < bd) { bd = s; nm = d.name; } } } if (nm === 'head') continue; _n.fromBufferAttribute(N, i);
       let k = 1; const y = _p.y;
       if (nm === 'chest' || nm === 'pelvis') { if (y > sh + 0.005 * K || Math.abs(_p.x - by.chest.center.x) > 0.17 * K) continue; if (_n.z < -0.35) { if (y < hip + 0.17 * K || y > sh - 0.05 * K) continue; } else if (!dress && y > sh - 0.10 * K && y < sh - 0.045 * K && Math.abs(_p.x - by.head.a.x) > 0.075 * K && Math.abs(_p.x - by.head.a.x) < 0.135 * K) k = 1.05;      // (either side of a shirt's collar. In a dress: the tummy, the sleeves and the back)
@@ -30,7 +28,7 @@ export class Stickers {
       else if (/Arm/.test(nm)) { const t = seg(by[nm], _p)[0]; if (nm[0] === 'u' ? t < 0.22 || t > 0.86 : t < 0.12 || t > 0.48) continue; k = 0.74; }
       else { if (dress) continue; const t = seg(by[nm], _p)[0]; if (nm[0] === 'u' ? t < 0.42 || t > 0.86 : t < 0.18 || t > 0.62) continue; if ((_p.x - by[nm].a.x) * (by[nm].a.x - by.pelvis.center.x) * _n.x < 0 && Math.abs(_n.x) > 0.6) continue; k = 0.92; }      // (not the insides of their legs)
       L.push([i, nm, k]); }
-    yield; while (L.length > SPOTS) { q = (q + 7919) % L.length; L[q] = L[L.length - 1]; L.pop(); } this.spots = L; this.src = G; return this;
+    while (L.length > SPOTS) { q = (q + 7919) % L.length; L[q] = L[L.length - 1]; L.pop(); } this.spots = L; this.src = G; return this;
   }
   // where a point of theirs is now
   now(i, out, dir) { const S = this.rag.mesh.skeleton, B = S.boneMatrices, G = this.src, I = G.attributes.skinIndex, W = G.attributes.skinWeight; let x = 0, y = 0, z = 0; if (dir) { out.fromBufferAttribute(G.attributes.normal, i).transformDirection(this.rag.mesh.bindMatrix); } else out.fromBufferAttribute(G.attributes.position, i).applyMatrix4(this.rag.mesh.bindMatrix);

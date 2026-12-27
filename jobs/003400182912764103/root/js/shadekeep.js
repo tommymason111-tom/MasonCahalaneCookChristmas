@@ -7,6 +7,7 @@
 //   shadeStats()           how many pictures: nothing to do, drawn, the house again, the loose things again, something added to either; and how many things are in each
 import * as THREE from 'three';
 import { Together } from './shadeone.js';
+import { onLeave } from './pace.js';
 
 const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, LOTS = 40, NONE = [], LOOSE = /^(loose|mover|door)-batch$|^car |^scooter/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
 // (K: the two kept, and id: which drawing of each it is. inK: how many things are in each. add: what's come to each since, and up: what's to go from the second into the first)
@@ -16,10 +17,11 @@ export const before = (renderer) => { raw = renderer.shadowMap.render; };
 export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length, one: S.one && S.one.info(), lists: S });
 
 const rank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0), byRank = (a, b) => rank(a) - rank(b);
-// where it is, as a number: any move, turn, new shape, or one of a lot moved within it, changes it (as quality.js has it)
+// where it is, as a number: any move, turn, new shape, or one of a lot moved within it, changes it (as quality.js has it; and which of its triangles are drawn, and from which side: a second hole in a wall's only a change to its list of them, and
+// the house used to be drawn again soon enough for that not to matter)
 function whereIs(o) {
-  const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position;
-  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9;
+  const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position, r = g.drawRange, k = o.material;
+  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9 + (k.side || 0) * 0.71 + (k.shadowSide || 0) * 0.43 + (k.alphaTest || 0) * 0.77 + (k.visible === false ? 0.9 : 0) + r.start * 0.013 + (r.count === Infinity ? 0 : r.count * 0.017) + (g.index ? g.index.version * 3.1 : 0);
   if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
   const I = o.morphTargetInfluences; if (I) for (let i = 0; i < I.length; i++) h += I[i] * 5.3;
   if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
@@ -59,17 +61,19 @@ function draw(sm, lights, cam, renderer, list, on) {
   for (let i = 0; i < list.length; i++) { const o = list[i]; kids.push(o.children); o.children = NONE; if (rank(o) && !o.customDepthMaterial && !holed(o.material)) { o.customDepthMaterial = depthOf(kind(o)); lent.push(o); }
     const q = o.isSkinnedMesh && o.userData.rag && o.userData.rag.qlod; if (q && q.shadow && o.geometry === q.base) { o.geometry = q.shadow; swapped.push(o); } }      // (a person's lighter copy)
   const clear = renderer.clear; if (on) renderer.clear = nothing; pretend.children = list;
-  try { raw.call(sm, lights, pretend, cam); } finally { renderer.clear = clear; pretend.children = NONE; for (let i = 0; i < list.length; i++) list[i].children = kids[i]; for (let i = 0; i < lent.length; i++) lent[i].customDepthMaterial = undefined; for (let i = 0; i < swapped.length; i++) swapped[i].geometry = swapped[i].userData.rag.qlod.base; }
+  try { raw.call(sm, lights, pretend, cam); } finally { renderer.clear = clear; pretend.children = NONE; for (let i = 0; i < list.length; i++) list[i].children = kids[i]; for (let i = 0; i < lent.length; i++) lent[i].customDepthMaterial = undefined; for (let i = 0; i < swapped.length; i++) swapped[i].geometry = swapped[i].userData.rag.qlod.base; swapped.length = lent.length = kids.length = 0; }
 }
 function copy(renderer, from, to) {
   const P = renderer.properties, gl = renderer.getContext(), st = renderer.state; st.setScissorTest(false); st.bindFramebuffer(gl.READ_FRAMEBUFFER, P.get(from).__webglFramebuffer); st.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.get(to).__webglFramebuffer);
   gl.blitFramebuffer(0, 0, from.width, from.height, 0, 0, to.width, to.height, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST); st.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
 }
 const NEAREST = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+// (you've left that house: the two kept go off the graphics chip, and nothing of it's held on to)
+onLeave(() => { for (let i = 0; i < 2; i++) { if (S.K[i]) S.K[i].dispose(); S.K[i] = null; S.id[i] = S.inK[i] = S.add[i].length = 0; } S.scene = S.was = null; S.house.length = S.loose.length = S.moving.length = S.up.length = 0; S.sun = S.hm = NaN; if (S.one) S.one.leave(); });
 export function keepShade(renderer) {
   const sm = renderer && renderer.shadowMap; if (!sm || !raw || sm.__shadeKept) return; S.one = new Together(draw, whereIs, holed); const theirs = sm.__shadeKept = sm.render;
   sm.render = function (lights, scene, cam) {
-    const light = lights && lights.length === 1 && lights[0]; if (!sm.enabled || !light || !light.isDirectionalLight || !light.shadow || !scene || !scene.traverseVisible) return theirs.call(this, lights, scene, cam);
+    const light = lights && lights.length === 1 && lights[0]; if (!sm.enabled || !light || !light.isDirectionalLight || !light.shadow || !scene || !scene.traverseVisible) { if (lights && lights.length) S.hm = NaN; return theirs.call(this, lights, scene, cam); }
     if (light.shadow.mapSize.x > S.upTo) return S.one.render(this, lights, scene, cam, renderer);
     if (!sm.autoUpdate && !sm.needsUpdate) return;
     const P = renderer.properties, K = S.K, sun = sort(scene, light), [A, B] = S.add, U = S.up, had = light.shadow.map, on = (k) => k && k.width === had.width && k.height === had.height && P.get(k).__webglFramebuffer, d = (list, top) => { if (list.length) draw(this, lights, cam, renderer, list, top); };
