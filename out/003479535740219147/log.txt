@@ -1,0 +1,81 @@
+soloph13 53s new LET'S GO to ready 1.03 s; the tap to the second picture 191 ms; everybody in then true; touch 1, 430x739 x1.75, tier undefined; shaders before 109, after 153; ahead {"asked":205,"there":176,"made":233,"early":102,"named":19,"nameMs":107,"left":203,"spare":62}, not on the list 11
+soloph13 53s new told: zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+   hands: undefined got
+   people: lisa down, joan, tommy down, charli down
+   garden: there
+   suit on: mighty on after 0.01 s (mighty) warmed going
+   suit change: snow on after 0.01 s (snow)
+   suit off: on null
+soloph13 53s new at PLAY: details 100% , 399 in the scene, solid false, floor false; begun 0.9, go 9.5, family-ahead 9.6, waiting 10.1, details 10.3, all-in 10.3, ready 10.3; everything made by 0
+soloph13 53s new SHADOW a picture: usual 0.00 ms, 1 in 20 over 3.20, first 100 0.00, next 0.00; the fixed piece 0.90; for its size 0.00; undefined
+soloph13 53s new coming in        3 pictures | usual 38.3, 1 in 20 over 76.2, longest 76.2 | over 16.7: 3  over 50: 1  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 0 ms
+soloph13 53s new hands           10 pictures | usual 37.4, 1 in 20 over 44.4, longest 44.4 | over 16.7: 10  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 3 ms
+soloph13 53s new pick up         17 pictures | usual 21.5, 1 in 20 over 35.1, longest 35.1 | over 16.7: 15  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 0 ms
+soloph13 53s new throw           27 pictures | usual 18.9, 1 in 20 over 29.5, longest 35.3 | over 16.7: 17  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 3 ms
+soloph13 53s new people          11 pictures | usual 16.7, 1 in 20 over 29.1, longest 29.1 | over 16.7: 5  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 0 ms
+soloph13 53s new grab them      162 pictures | usual 18.5, 1 in 20 over 33.0, longest 65.0 | over 16.7: 103  over 50: 4  over 100: 0 | waited for 631, written over 0.0 a picture, shaders 3, garbage 52 ms
+soloph13 53s new throw them     181 pictures | usual 15.7, 1 in 20 over 27.4, longest 41.9 | over 16.7: 80  over 50: 0  over 100: 0 | waited for 894, written over 0.0 a picture, shaders 2, garbage 24 ms
+soloph13 53s new poke them      162 pictures | usual 18.1, 1 in 20 over 32.7, longest 44.9 | over 16.7: 99  over 50: 0  over 100: 0 | waited for 151, written over 0.0 a picture, shaders 1, garbage 59 ms
+soloph13 53s new garden         489 pictures | usual 13.1, 1 in 20 over 20.7, longest 42.9 | over 16.7: 87  over 50: 0  over 100: 0 | waited for 52, written over 0.0 a picture, shaders 0, garbage 57 ms
+soloph13 53s new suit on        145 pictures | usual 16.1, 1 in 20 over 24.6, longest 60.4 | over 16.7: 55  over 50: 1  over 100: 0 | waited for 192, written over 0.0 a picture, shaders 0, garbage 34 ms
+soloph13 53s new suit change    167 pictures | usual 13.5, 1 in 20 over 19.8, longest 26.7 | over 16.7: 30  over 50: 0  over 100: 0 | waited for 191, written over 0.0 a picture, shaders 0, garbage 8 ms
+soloph13 53s new suit off        83 pictures | usual 14.9, 1 in 20 over 18.9, longest 26.2 | over 16.7: 19  over 50: 0  over 100: 0 | waited for 10, written over 0.0 a picture, shaders 0, garbage 2 ms
+soloph13 53s new ALL           1457 pictures | usual 14.8, 1 in 20 over 28.9, longest 76.2 | over 16.7: 523  over 50: 6  over 100: 0 | waited for 2121, written over 0.0 a picture, shaders 6, garbage 242 ms
+soloph13 53s new THE LONGEST:
+   76.2 ms (picture 69.6) coming in +28: 70.7 (anon) xmas/main.js:241 ; 12.9 renderer.renderBufferDirect stereo.js:70 ; 12.2 WebGLRenderer.renderBufferDirect 3:29609 ; 10.2 setProgram 3:30647 ; 6.9 keepUp foods.js:719 ; 6.1 sm.render quality.js:503 ; 6.1 sm.render :1 ; 5.5 WebGLShadowMap.render 3:22381
+        itself: 4.4 (anon) :0 ; 3.9 wave xmas/carols.js:42 ; 3.6 shapeFp quality.js:221 ; 3.3 getProgramParameter :0 ; 2.7 (anon) foods.js:902 ; 2.4 update xmas/pricecheck.js:102
+   65.0 ms (picture 49.5, garbage 19.1) grab them +811: 30.3 (anon) xmas/main.js:241 ; 19.1 (garbage collector) :0 ; 6.3 update character.js:480 ; 6.3 c.update xmas/ouch.js:99 ; 6.3 updateCast xmas/main.js:1032 ; 5.5 sm.render :1 ; 5.5 WebGLRenderer.renderBufferDirect 3:29609 ; 5.5 renderer.renderBufferDirect stereo.js:70 ; 5.3 update gait.js:176
+        itself: 19.1 (garbage collector) :0 ; 5.0 update gait.js:176 ; 3.6 copy 3:6013 ; 3.4 m3 quiet.js:26 ; 2.7 texSubImage2D :0 ; 1.6 lane xmas/traffic_ways.js:44
+   60.4 ms (picture 58.0) suit on +223: 55.8 (anon) xmas/main.js:241 ; 22.6 WebGLRenderer.renderBufferDirect 3:29609 ; 22.6 renderer.renderBufferDirect stereo.js:70 ; 17.8 setProgram 3:30647 ; 16.0 sm.render quality.js:503 ; 16.0 sm.render :1 ; 15.4 WebGLShadowMap.render 3:22381 ; 15.4 base quality.js:502 ; 14.4 update xmas/hero/hero.js:157
+        itself: 8.2 setOptional 3:19358 ; 7.3 copy 3:2480 ; 7.1 of xmas/hero/tops.js:13 ; 3.8 move xmas/hero/foe_move.js:52 ; 2.4 fade xmas/hero/foe.js:85 ; 2.3 WebGLRenderer.renderBufferDirect 3:29609
+   55.0 ms (picture 53.6, shaders 1) grab them +780: 51.1 (anon) xmas/main.js:241 ; 43.9 WebGLRenderer.renderBufferDirect 3:29609 ; 43.9 renderer.renderBufferDirect stereo.js:70 ; 43.2 setProgram 3:30647 ; 35.7 WebGLUniforms 3:19332 ; 35.7 onFirstUse 3:20319 ; 35.7 WebGLProgram.getUniforms 3:20414 ; 35.7 p.getUniforms quiet.js:43 ; 35.5 getProgramParameter :0
+        itself: 35.5 getProgramParameter :0 ; 3.5 update character.js:480 ; 3.2 disconnect :0 ; 2.2 setProgram 3:30647 ; 2.2 hands gait.js:190 ; 0.9 v2 quiet.js:20
+   54.4 ms (picture 49.1, garbage 7.7, shaders 1) grab them +931: 40.2 (anon) xmas/main.js:241 ; 32.9 WebGLRenderer.renderBufferDirect 3:29609 ; 32.9 renderer.renderBufferDirect stereo.js:70 ; 28.2 setProgram 3:30647 ; 24.8 getProgramParameter :0 ; 24.8 P.<computed> :10 ; 24.8 gl.getProgramParameter shaderahead.js:41 ; 24.8 WebGLUniforms 3:19332 ; 24.8 onFirstUse 3:20319
+        itself: 24.8 getProgramParameter :0 ; 7.7 (garbage collector) :0 ; 4.5 RenderTarget 3:3027 ; 2.2 WebGLRenderer.renderBufferDirect 3:29609 ; 1.6 F :1 ; 0.9 updateMatrix 3:7803
+   52.1 ms (picture 39.5, garbage 7.6) grab them +740: 31.3 (anon) xmas/main.js:241 ; 12.4 on xmas/floortop.js:47 ; 12.4 (anon) levels/park.js:299 ; 12.4 (anon) xmas/drive.js:169 ; 12.4 work xmas/under.js:26 ; 12.4 check xmas/under.js:41 ; 10.7 WebGLRenderer.renderBufferDirect 3:29609 ; 10.7 renderer.renderBufferDirect stereo.js:70 ; 9.8 on xmas/under.js:30 ; 9.8 far xmas/under.js:30 ; 8.3 sm.render quality.js:503 ; 8.3 sm.render :1
+        itself: 7.9 bindVertexArray :0 ; 7.6 (garbage collector) :0 ; 7.4 (anon) :0 ; 5.5 texSubImage2D :0 ; 4.1 over xmas/floortop.js:39 ; 3.6 pick xmas/floortop.js:44
+   49.5 ms (picture 39.0, garbage 3.2) grab them +566: 35.7 (anon) xmas/main.js:241 ; 11.9 check xmas/under.js:41 ; 10.6 work xmas/under.js:26 ; 9.8 (anon) levels/park.js:299 ; 9.8 (anon) xmas/drive.js:169 ; 9.0 on xmas/floortop.js:47 ; 6.7 gl.texSubImage2D turns.js:35 ; 6.7 gl.<computed> chipload.js:39 ; 6.7 gl.<computed> :3 ; 6.7 inStrips sharper.js:77 ; 6.2 texSubImage2D :0 ; 6.2 P.<computed> :6
+        itself: 6.2 texSubImage2D :0 ; 3.4 on xmas/floortop.js:47 ; 3.3 flats xmas/solid.js:64 ; 3.2 (garbage collector) :0 ; 2.2 updateMatrixWorld 3:7811 ; 2.0 pick xmas/floortop.js:44
+   44.9 ms (picture 39.1, shaders 1) poke them +1359: 38.8 (anon) xmas/main.js:241 ; 26.7 WebGLRenderer.renderBufferDirect 3:29609 ; 26.7 renderer.renderBufferDirect stereo.js:70 ; 24.0 setProgram 3:30647 ; 13.3 WebGLProgram.getUniforms 3:20414 ; 12.7 getProgramParameter :0 ; 12.7 P.<computed> :10 ; 12.7 gl.getProgramParameter shaderahead.js:41 ; 12.7 WebGLUniforms 3:19332
+        itself: 12.7 getProgramParameter :0 ; 2.9 voiceLine voices.js:70 ; 2.5 m.onBeforeCompile xmas/hero/army_air.js:44 ; 2.0 F :1 ; 1.4 shaderSource :0 ; 1.1 setMaterial 3:23490
+   44.4 ms (picture 35.7) hands +394: 36.0 (anon) xmas/main.js:241 ; 9.1 updateMatrixWorld 3:7811 ; 8.1 scene.updateMatrixWorld still.js:29 ; 7.9 updateMatrix 3:7803 ; 7.8 updateCast xmas/main.js:1032 ; 7.8 WebGLRenderer.renderBufferDirect 3:29609 ; 7.8 renderer.renderBufferDirect stereo.js:70 ; 7.2 update character.js:480 ; 5.9 WebGLShadowMap.render 3:22381 ; 5.9 base quality.js:502 ; 5.9 sm.render quality.js:503
+        itself: 7.9 updateMatrix 3:7803 ; 4.5 setMaterial 3:23490 ; 3.0 whole piccache.js:39 ; 1.6 update character.js:480 ; 1.5 copy 3:3476 ; 1.4 reachSteps xmas/feednan.js:112
+   43.9 ms (picture 41.8, garbage 12.1) poke them +1291: 31.4 (anon) xmas/main.js:241 ; 12.1 (garbage collector) :0 ; 11.6 updateCast xmas/main.js:1032 ; 11.4 WebGLRenderer.renderBufferDirect 3:29609 ; 11.4 renderer.renderBufferDirect stereo.js:70 ; 11.2 update character.js:480 ; 11.2 c.update xmas/ouch.js:99 ; 9.0 sync bodyquick.js:79 ; 9.0 Ragdoll.sync still.js:26
+        itself: 12.1 (garbage collector) :0 ; 8.5 onto bodyquick.js:5 ; 3.7 setProgram 3:30647 ; 3.5 get 3:21275 ; 2.3 bindVertexArray :0 ; 1.3 projectObject 3:30184
+   43.3 ms (picture 34.5) hands +67: 34.0 (anon) xmas/main.js:241 ; 17.7 WebGLRenderer.renderBufferDirect 3:29609 ; 17.7 renderer.renderBufferDirect stereo.js:70 ; 10.1 setProgram 3:30647 ; 7.5 sm.render quality.js:503 ; 7.5 sm.render :1 ; 7.2 WebGLShadowMap.render 3:22381 ; 7.2 base quality.js:502
+        itself: 7.0 (anon) xmas/hero/lines.js:1 ; 4.7 WebGLRenderer.renderBufferDirect 3:29609 ; 4.0 update 3:17944 ; 3.0 Rig.hemStep hemquick.js:6 ; 2.3 F :1 ; 1.7 internalStep cannon:12553
+   42.9 ms (picture 42.9, garbage 16.7) garden +3339: 25.8 (anon) xmas/main.js:241 ; 16.7 (garbage collector) :0 ; 7.0 sm.render quality.js:503 ; 7.0 sm.render :1 ; 5.9 update xmas/hero/card.js:26 ; 5.9 update xmas/hero/hero.js:157 ; 5.8 WebGLRenderer.renderBufferDirect 3:29609 ; 5.8 renderer.renderBufferDirect stereo.js:70 ; 5.6 traverseVisible 3:7773
+        itself: 16.7 (garbage collector) :0 ; 5.9 update xmas/hero/card.js:26 ; 5.6 traverseVisible 3:7773 ; 3.2 send quiet.js:34 ; 1.3 projectObject 3:30184 ; 0.8 updateMatrixWorld 3:7811
+   42.7 ms (picture 42.7) poke them +1294: 38.0 (anon) xmas/main.js:241 ; 10.7 mist air.js:21 ; 10.7 draw air.js:29 ; 10.7 rest air.js:33 ; 10.7 work2 xmas/details.js:140 ; 10.7 work xmas/details.js:139 ; 10.7 update xmas/details.js:156 ; 10.5 noise air.js:15 ; 8.4 c.update xmas/ouch.js:99 ; 8.4 updateCast xmas/main.js:1032 ; 8.1 update character.js:480 ; 7.8 WebGLRenderer.renderBufferDirect 3:29609
+        itself: 5.5 lump air.js:14 ; 5.0 noise air.js:15 ; 4.2 solve gait.js:530 ; 3.8 v3 quiet.js:21 ; 2.1 multiplyMatrices 3:6301 ; 1.3 fromWorkingColorSpace 3:1683
+   42.6 ms (picture 36.7) poke them +211: 39.1 (anon) xmas/main.js:241 ; 7.5 update character.js:480 ; 7.5 updateCast xmas/main.js:1032 ; 7.3 sync bodyquick.js:79 ; 7.3 Ragdoll.sync still.js:26 ; 7.0 thick xmas/floortop.js:29 ; 7.0 top xmas/floortop.js:52 ; 7.0 floorDrawn bodyquick.js:121 ; 6.0 pass look.js:133
+        itself: 7.0 thick xmas/floortop.js:29 ; 5.4 R.render early.js:21 ; 4.8 renderObject 3:30469 ; 4.7 updateMatrix 3:7803 ; 3.5 together levels/seein.js:28 ; 3.2 build xmas/solid.js:22
+soloph13 56s AT ONE SPEED (as if the computer had been as quick all along: the fixed piece took 0.90 ms; usual, 1 in 20 over, how many over 16.7/50, longest)
+   coming in   new: 43.1 (picture 36.7), 1 in 20 86, 3/1, 86 [computer 0.89]
+   hands       new: 42.1 (picture 38.8), 1 in 20 50, 10/0, 50 [computer 0.89]
+   pick up     new: 22.8 (picture 19.3), 1 in 20 32, 13/0, 32 [computer 1.11]
+   throw       new: 14.2 (picture 10.5), 1 in 20 27, 9/0, 32 [computer 1.11]
+   people      new: 10.7 (picture 9.6), 1 in 20 26, 1/0, 26 [computer 1.56]
+   grab them   new: 15.7 (picture 13.2), 1 in 20 30, 65/1, 53 [computer 1.22]
+   throw them  new: 14.0 (picture 12.5), 1 in 20 25, 60/0, 38 [computer 1.11]
+   poke them   new: 15.5 (picture 13.2), 1 in 20 33, 67/0, 48 [computer 1.11]
+   garden      new: 13.0 (picture 11.2), 1 in 20 22, 91/0, 43 [computer 1.00]
+   suit on     new: 16.2 (picture 14.2), 1 in 20 25, 60/1, 60 [computer 1.00]
+   suit change new: 12.8 (picture 12.0), 1 in 20 19, 23/0, 27 [computer 1.00]
+   suit off    new: 14.9 (picture 13.9), 1 in 20 19, 19/0, 26 [computer 1.00]
+   ALL         new: 14.0 (picture 12.3), 1 in 20 26, 421/3, 86 [computer 1.00]
+soloph13 56s SIDE BY SIDE (usual, over 16.7 / 50 / 100 of how many, longest)
+   coming in   new: 38.3, 3/1/0 of 3, 76
+   hands       new: 37.4, 10/0/0 of 10, 44
+   pick up     new: 21.5, 15/0/0 of 17, 35
+   throw       new: 18.9, 17/0/0 of 27, 35
+   people      new: 16.7, 5/0/0 of 11, 29
+   grab them   new: 18.5, 103/4/0 of 162, 65
+   throw them  new: 15.7, 80/0/0 of 181, 42
+   poke them   new: 18.1, 99/0/0 of 162, 45
+   garden      new: 13.1, 87/0/0 of 489, 43
+   suit on     new: 16.1, 55/1/0 of 145, 60
+   suit change new: 13.5, 30/0/0 of 167, 27
+   suit off    new: 14.9, 19/0/0 of 83, 26
+   ALL         new: 14.8, 523/6/0 of 1457, 76
+soloph13 56s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
