@@ -8,7 +8,7 @@
 //   now(url)          the same fetch, not waiting: for inside a job
 //   order(ids)        who comes in first (main.js): each one's files together, in that order
 //   hurry(on)         somebody's pressed LET'S GO, or changed house: nothing that can wait is started till they're in
-//   guess(urls)       (a phone, never played here: ahead.js) the likeliest house is begun before anybody's said which, and these are its own files: they come after all that either house needs. null: it's known now
+//   guess(urls)       (a phone, never played here: ahead.js) the likeliest house is begun before anybody's said which, and these are its own files: the few it's begun with (its shapes, its floors and walls) after those of either house, and the rest once everything either house needs is here. null: it's known now
 //   instead(yes, no)  it's this house, not that one: nothing more of that one's own comes down, not even what's half here, unless it's wanted again (whoever asked for it is left waiting)
 //   keepAll()         what this page fetched before sw.js was there to keep it: kept now, so the next visit doesn't fetch it again
 //   keepSoon(urls)    files that'll most likely be wanted in a moment (a phone, still on the menu): onto the device, none of it held in the page
@@ -25,7 +25,7 @@ let inside = false; const KEPT = (async () => { try { return new Set((await (awa
 const kept = async (u) => { try { const a = new URL(u, location.href), h = a.searchParams.get('v'); if (!h) return false; return (await KEPT).has(new URL(a.pathname + '?h=' + h, a).href); } catch (e) { return false; } };
 let ORDER = [], soon = false; const PERSON = /\/(?:family|ready)\/(?:astc\/)?([a-z]+)\.(?!hi)/;
 const place = (u) => { const p = PERSON.exec(u), i = p ? ORDER.indexOf(p[1]) : -1; if (i >= 0) return (i < 2 ? 3 : 5) + i / 10; for (const [re, r] of RANKS) if (re.test(u)) return r; return 5; };
-let MAYBE = null, AWAY = new Set(); const file = (u) => String(u).replace(/^.*\/assets\//, '').split('?')[0], filesOf = (L) => new Set(L.map(file)), BY = [], rankOf = (u) => { const r = place(u); return MAYBE && r < 7 && MAYBE.has(file(u)) ? 6 + r / 10 : r; };      // (BY: put by)
+let MAYBE = null, AWAY = new Set(); const file = (u) => String(u).replace(/^.*\/assets\//, '').split('?')[0], filesOf = (L) => new Set(L.map(file)), BY = [], rankOf = (u) => { const r = place(u); return MAYBE && r < 7 && MAYBE.has(file(u)) ? (r < 2 ? r + 0.6 : 6 + r / 10) : r; };      // (BY: put by)
 const LATE = 8, AT_ONCE = 6, FEW = 4, HUSH = 300;      // (HUSH: how long it's been quiet, in thousandths of a second, before anything that can wait is started: a house asks for one thing after another)
 const wait = []; let near = 0, far = 0, since = 0, tm = 0, held = 0, n = 0;
 // (what comes down at once shares the wifi out between it, so a big file the house was stood waiting for took as long as the five nobody was waiting for that it was
