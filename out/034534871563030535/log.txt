@@ -1,0 +1,12 @@
+F1c_quest 5s    (2 s: pressed play)
+F1c_quest 7s    (3 s: pressed jimmy)
+F1c_quest 8s    (4 s: pressed tewkes)
+F1c_quest 9s    (6 s: pressed roam)
+F1c_quest 20s    (16 s: in: the full-size sky asked for now (it comes a minute or more in, by itself))
+F1c_quest 20s    (16 s: the sky was opened: house changed)
+F1c_quest 28s    (24 s: in)
+F1c_quest 36s OLD sky, 0 ms: tewkes to sandybay  in 7.96 s, 8 there. Full-size skies on the chip: up at 0.28, STILL ON. Pictures on the chip 360
+F1c_quest 36s    warned: Failed to load resource: the server responded with a status of 404 (Not Found) | sharper: strips could not be checked | stars Error: called off | the sky, full size TypeError: Cannot read properties of null (reading 'dispose')
+F1c_quest 40s    (2 s: pressed play)
+F1c_quest 42s    (3 s: pressed jimmy)
+F1c_quest 43s    (5 s: pressed tewkes)
