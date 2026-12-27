@@ -49,7 +49,7 @@ async function sendOff(g, ok, picture = turn, most = 524288) {
 const GONE = new WeakMap(), SEEN = new WeakSet();
 export function ahead(g, pics, on = () => true, first = NO) {
   if (!G) return null; const { scene, renderer } = G, ok = () => on() && !!G && G.scene === scene, picture = first.turn || turn, strip = first.room ? () => first.room(1) : picture;
-  const p = Promise.all([sendOff(g, ok, picture, 1048576), ...pics.map(async (t) => { await strip(); if (ok() && !await picInStrips(renderer, t, strip, () => 1, 5e5) && !await packedInStrips(renderer, t, strip)) renderer.initTexture(t); })]); GONE.set(g, p); return p; }
+  const p = Promise.all([piecemeal(renderer, scene, g, ok, picture), ...pics.map(async (t) => { await strip(); if (ok() && !await picInStrips(renderer, t, strip, () => 1, 5e5) && !await packedInStrips(renderer, t, strip)) renderer.initTexture(t); })]); GONE.set(g, p); return p; }
 export async function inParts(o, on = () => true, first = NO) {
   if (!G) return; const { scene } = G, picture = first.turn || turn, ok = () => on() && !!G && G.scene === scene; if (!GONE.has(o.geometry)) GONE.set(o.geometry, sendOff(o.geometry, ok, picture)); await GONE.get(o.geometry); const shade = o.customDepthMaterial, again = shade && SEEN.has(shade); if (shade) SEEN.add(shade);
   if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] && !again ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await picture(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
