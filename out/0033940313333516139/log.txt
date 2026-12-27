@@ -46,3 +46,50 @@ ru7 216s lounge thousandths of a ms a picture: old all 17962, the walls' own 686
       21 / 0 / 0  faces OLD occlude.js:142
       0 / 21 / 11  fit occlude.js:221
       20 / 0 / 0  over OLD occlude.js:80
+ru7 245s road road: old 453 draws 1651k triangles, 83.0 left out; new 442 draws 1644k triangles, 89.2 left out; pieces 386 draws 955k triangles, 87.9 left out
+   old     272 pictures: usual 15.30 average 15.65 one in 20 23.10 over 13.9 64.7%
+   new     294 pictures: usual 13.70 average 14.25 one in 20 19.80 over 13.9 48.6%
+   pieces  290 pictures: usual 14.00 average 14.33 one in 20 20.20 over 13.9 52.4%
+ru7 246s road thousandths of a ms a picture: old all 17992, the walls' own 620; new all 16226, the walls' own 337; pieces all 16423, the walls' own 550
+      202 / 0 / 0  look OLD occlude.js:207
+      149 / 0 / 0  hidesBox OLD occlude.js:164
+      0 / 59 / 101  which occlude.js:226
+      0 / 84 / 84  look occlude.js:268
+      72 / 0 / 0  lay OLD occlude.js:144
+      54 / 0 / 0  begin OLD occlude.js:98
+      0 / 26 / 51  again occlude.js:197
+      48 / 0 / 0  hides OLD occlude.js:196
+      0 / 40 / 25  hides occlude.js:254
+      0 / 0 / 39  some bits.js:38
+      38 / 0 / 0  copies OLD occlude.js:182
+      0 / 22 / 35  copies occlude.js:239
+      0 / 14 / 26  hidesCopies occlude.js:246
+      0 / 0 / 24  lot bits.js:58
+      0 / 0 / 22  runs bits.js:51
+      22 / 0 / 0  faces OLD occlude.js:142
+      0 / 0 / 19  ask bits.js:33
+      0 / 18 / 5  alone occlude.js:209
+ru7 275s front front: old 362 draws 1376k triangles, 107.3 left out; new 365 draws 1444k triangles, 105.1 left out; pieces 301 draws 665k triangles, 102.0 left out
+   old     322 pictures: usual 12.50 average 12.90 one in 20 18.10 over 13.9 33.2%
+   new     316 pictures: usual 12.50 average 12.60 one in 20 17.60 over 13.9 28.5%
+   pieces  324 pictures: usual 12.00 average 12.37 one in 20 17.90 over 13.9 24.4%
+ru7 275s front thousandths of a ms a picture: old all 14780, the walls' own 674; new all 14398, the walls' own 325; pieces all 14217, the walls' own 471
+      238 / 0 / 0  lay OLD occlude.js:144
+      160 / 0 / 0  look OLD occlude.js:207
+      127 / 0 / 0  hidesBox OLD occlude.js:164
+      0 / 56 / 92  which occlude.js:226
+      2 / 75 / 76  look occlude.js:268
+      0 / 26 / 63  again occlude.js:197
+      49 / 0 / 0  hides OLD occlude.js:196
+      48 / 0 / 0  begin OLD occlude.js:98
+      1 / 29 / 31  hides occlude.js:254
+      0 / 0 / 30  some bits.js:38
+      0 / 26 / 7  shown occlude.js:75
+      0 / 24 / 12  copies occlude.js:239
+      0 / 10 / 17  hidesCopies occlude.js:246
+      1 / 0 / 16  lot bits.js:58
+      0 / 0 / 15  same bits.js:16
+      0 / 3 / 15  slack occlude.js:217
+      14 / 0 / 0  copies OLD occlude.js:182
+      14 / 0 / 0  faces OLD occlude.js:142
+ru7 275s PROBLEMS 1 warning sharper: strips could not be checked
