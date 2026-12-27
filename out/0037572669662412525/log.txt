@@ -1,0 +1,10 @@
+N35p 19s in xr false
+N35p 23s time 1 mighty whole true fly:y*3.7 eyes:y*10.2 clap:y*2.9 bang:no0.9 punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at 0.0,-18.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+N35p 25s time 1 tinsel whole true swing:y*5.4 zip:y*6.1 parcel:no15.3 stick:no9.6 yank:no dress:no | walk | showing cord: the spot | after off nothing (0 before) head 1.77 at 0.0,-61.6 ground 0.00 floorY 0.00 own false air walk rise 0.00
+N35p 27s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.77 at 0.0,-69.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+N35p 30s time 1 sunny whole true fly:y*9.7 pulse:y*21.8 charge:y*6.9 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 1.57 at -0.1,-125.2 ground -0.20 floorY -0.20 own false air walk rise 0.00
+N35p 31s time 2 mighty whole true fly:y*9.7 eyes:y*26.6 clap:y*12.6 bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.55 at -0.3,-195.6 ground -0.22 floorY -0.22 own false air walk rise 0.00
+N35p 32s time 2 tinsel whole true swing:y*1.3 zip:y*7.0 parcel:no0.3 stick:no yank:no dress:no | walk | showing cord: the spot | after off nothing (0 before) head 1.55 at -0.3,-206.6 ground -0.22 floorY -0.22 own false air walk rise 0.00
+N35p 33s time 2 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.55 at -0.3,-214.5 ground -0.22 floorY -0.22 own false air walk rise 0.00
+N35p 34s time 2 sunny whole true fly:y*9.3 pulse:y*27.2 charge:y*13.2 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 0.97 at 63.2,-239.2 ground -0.80 floorY -0.80 own false air walk rise 0.00
+N35p 34s no errors
