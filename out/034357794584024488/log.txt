@@ -1,0 +1,111 @@
+solo_hd3 12s before0 SAYS sharper: strips could not be checked
+solo_hd3 60s before0 pics 1173  usual 22.6  pic 20.4  p95 37.8  p99 49.3  most 83.3  o5 165  o10 56  o20 12  sum5 930.9  gc 301.7  gcm 45.3 old files 34
+solo_hd3 61s before0 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     61.0 suit on: 4 77 53 671 17 0 0 > 4 77 54 672 17 0 0 > 4 77 54 673 17 0 0
+     38.1 suit menu on: 4 78 53 654 17 0 0 > 4 77 53 655 17 0 0 > 4 77 53 656 17 0 0
+     34.8 suit punch: 4 74 58 781 17 0 0 > 4 74 58 782 17 0 0 > 4 74 58 783 17 0 0
+     31.7 getting there: 3 75 55 379 17 0 0 > 3 72 59 380 17 0 0 > 3 72 59 381 17 0 0
+     29.0 suit punch: 4 74 59 832 17 0 0 > 4 74 59 833 17 0 0 > 4 74 59 834 17 0 0
+     26.3 suit punch: 4 74 58 785 17 0 0 > 4 74 58 786 17 0 0 > 4 74 58 787 17 0 0
+     25.9 suit punch: 4 74 58 784 17 0 0 > 4 74 58 785 17 0 0 > 4 74 58 786 17 0 0
+     23.8 suit punch: 4 74 58 783 17 0 0 > 4 74 58 784 17 0 0 > 4 74 58 785 17 0 0
+     23.7 suit on: 4 77 54 672 17 0 0 > 4 77 54 673 17 0 0 > 4 77 55 674 17 0 0
+     22.8 suit menu another: 4 73 60 962 17 0 0 > 4 73 60 963 17 0 0 > 4 73 60 964 17 0 0
+     21.8 nudge: 3 77 54 265 17 0 0 > 3 77 54 266 17 0 0 > 3 76 54 267 17 0 0
+     20.3 suit punch: 4 74 58 782 17 0 0 > 4 74 58 783 17 0 0 > 4 74 58 784 17 0 0
+     19.9 suit punch: 4 74 58 787 17 0 0 > 4 74 58 788 17 0 0 > 4 74 58 789 17 0 0
+     19.8 suit punch: 4 74 58 788 17 0 0 > 4 74 58 789 17 0 0 > 4 74 58 790 17 0 0
+solo_hd3 61s before0 came in (s): sugar 7.7 | details 8.9 | suits 10.8 | mincepie 17.9 | party 40.8 | globe 42.6 | mirrors 47.9 | end 48.8
+solo_hd3 61s before0 dearest: 61.0 suit on #1 | 38.1 suit menu on #1 | 34.8 suit punch #1 | 31.7 getting there #1 | 29.0 suit punch #2 | 26.3 suit punch #1 | 25.9 suit punch #1 | 23.8 suit punch #1 | 23.7 suit on #1 | 22.8 suit menu another #1 | 21.8 nudge #1 | 20.3 suit punch #1 | 19.9 suit punch #1 | 19.8 suit punch #1
+solo_hd3 61s before0 told: suit another tinsel: whole true after 5 ms
+solo_hd3 117s now1 pics 1106  usual 24.9  pic 22.6  p95 36.7  p99 45.0  most 92.2  o5 182  o10 45  o20 8  sum5 721.7  gc 285.4  gcm 45.0 old files 0
+solo_hd3 117s now1 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     39.4 getting there: 2 68 65 737 17 0 0 > 2 68 65 738 17 0 0 > 2 68 65 739 17 0 0
+     29.9 slap: 3 77 53 241 17 0 0 > 3 77 53 242 17 0 0 > 3 77 53 243 17 0 0
+     27.7 nudge: 3 77 53 259 17 0 0 > 3 76 54 260 17 0 0 > 3 75 55 261 17 0 0
+     22.7 getting there: 3 75 55 386 17 0 0 > 3 73 59 387 17 0 0 > 3 73 59 388 17 0 0
+     22.5 telly off: 4 78 52 1195 17 0 0 > 4 78 52 1196 17 0 0 > 4 78 52 1197 17 0 0
+     20.9 suit punch: 3 72 61 802 17 0 0 > 3 72 61 803 17 0 0 > 3 72 61 804 17 0 0
+     20.6 suit on: 2 68 65 736 17 0 0 > 2 68 65 737 17 0 0 > 2 68 65 738 17 0 0
+     20.4 suit on: 2 68 63 607 17 0 0 > 2 68 63 608 17 0 0 > 2 68 63 609 17 0 0
+     19.5 pick up: 0 0 130 121 17 0 0 > 0 0 130 122 17 0 0 > 0 0 130 123 17 0 0
+     17.5 suit another: 3 72 61 938 17 0 0 > 3 72 61 939 17 0 0 > 3 72 61 940 17 0 0
+     17.2 getting there: 0 0 130 109 17 0 0 > 0 0 130 110 17 0 0 > 0 0 130 111 17 0 0
+     16.4 suit another: 3 72 61 1028 17 0 0 > 3 72 61 1029 17 0 0 > 3 72 61 1030 17 0 0
+     15.8 getting there: 3 73 59 451 17 0 0 > 2 68 63 452 17 0 0 > 2 68 63 453 17 0 0
+     15.8 thing thrown: 3 75 55 287 17 0 0 > 3 75 55 288 17 0 0 > 3 75 55 289 17 0 0
+solo_hd3 117s now1 came in (s): details 7.1 | sugar 7.7 | suits 10.6 | mincepie 11.8 | mirrors 31.4 | party 38 | globe 40.8 | mirrorsAll 42.3 | end 47.0
+solo_hd3 117s now1 dearest: 39.4 getting there #1 | 29.9 slap #1 | 27.7 nudge #1 | 22.7 getting there #1 | 22.5 telly off #1 | 20.9 suit punch #2 | 20.6 suit on #1 | 20.4 suit on #1 | 19.5 pick up #1 | 17.5 suit another #1 | 17.2 getting there #1 | 16.4 suit another #1 | 15.8 getting there #1 | 15.8 thing thrown #1
+solo_hd3 117s now1 told: slap 1: charli not down, walk / suit another tinsel: whole true after 5 ms
+solo_hd3 176s now2 pics 1170  usual 25.1  pic 23.0  p95 36.9  p99 45.6  most 75.7  o5 162  o10 49  o20 3  sum5 673.7  gc 300.2  gcm 44.1 old files 0
+solo_hd3 176s now2 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     34.7 getting there: 3 73 59 528 17 0 0 > 3 72 59 529 17 0 0 > 3 72 59 530 17 0 0
+     24.6 neighbour throw: 3 72 58 639 17 0 0 > 3 72 58 640 17 0 0 > 3 72 58 641 17 0 0
+     20.3 thing up: 3 76 54 293 17 0 0 > 3 76 54 294 17 0 0 > 3 75 55 295 17 0 0
+     18.8 throw: 0 0 130 180 17 0 0 > 0 0 130 181 17 0 0 > 0 0 130 182 17 0 0
+     18.4 suit another: 4 76 57 1005 17 0 0 > 4 76 57 1006 17 0 0 > 4 76 57 1007 17 0 0
+     17.8 suit on: 3 72 58 667 17 0 0 > 3 72 58 668 17 0 0 > 3 72 58 669 17 0 0
+     17.8 thing thrown: 3 75 55 366 17 0 0 > 3 75 55 367 17 0 0 > 3 75 55 368 17 0 0
+     17.6 telly off: 4 76 56 1186 17 0 0 > 4 76 56 1187 17 0 0 > 4 76 56 1188 17 0 0
+     17.5 suit another: 4 76 57 1071 17 0 0 > 4 76 57 1072 17 0 0 > 4 76 57 1073 17 0 0
+     17.4 throw: 2 71 59 211 17 0 0 > 2 71 59 212 17 0 0 > 2 71 59 213 17 0 0
+     17.2 thing up: 3 76 54 279 17 0 0 > 3 76 54 280 17 0 0 > 3 76 54 281 17 0 0
+     16.3 suit another: 4 76 57 998 17 0 0 > 4 76 57 999 17 0 0 > 4 76 57 1000 17 0 0
+     15.4 suit on: 3 72 61 789 17 0 0 > 3 72 61 790 17 0 0 > 3 72 61 791 17 0 0
+     15.3 neighbour carry: 3 72 59 579 17 0 0 > 3 72 59 580 17 0 0 > 3 72 59 581 17 0 0
+solo_hd3 176s now2 came in (s): details 6.9 | sugar 7.6 | suits 10.6 | mincepie 11.8 | mirrors 21.3 | party 32.2 | globe 35.1 | mirrorsAll 38.5 | wardrobe 45.6 | telly 46.4 | cheats 47.2 | end 49.7
+solo_hd3 176s now2 dearest: 34.7 getting there #1 | 24.6 neighbour throw #1 | 20.3 thing up #1 | 18.8 throw #1 | 18.4 suit another #1 | 17.8 suit on #1 | 17.8 thing thrown #1 | 17.6 telly off #1 | 17.5 suit another #1 | 17.4 throw #1 | 17.2 thing up #1 | 16.3 suit another #1 | 15.4 suit on #1 | 15.3 neighbour carry #1
+solo_hd3 176s now2 told: slap 1: charli not down, idle / thing 1: not got a slice of cake / thing 1: not got the chopping board / suit another tinsel: whole true after 6 ms
+solo_hd3 232s before3 pics 1205  usual 22.2  pic 20.0  p95 34.0  p99 43.1  most 66.1  o5 170  o10 58  o20 7  sum5 776.3  gc 272.0  gcm 36.2 old files 38
+solo_hd3 232s before3 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     33.9 getting there: 3 71 62 779 17 0 0 > 3 71 62 780 17 0 0 > 3 71 62 781 17 0 0
+     24.7 food thrown: 3 75 55 392 17 0 0 > 3 75 55 393 17 0 0 > 3 75 55 394 17 0 0
+     24.7 suit punch: 3 71 63 889 17 0 0 > 3 71 63 890 17 0 0 > 3 71 63 891 17 0 0
+     24.2 telly off: 3 70 61 1244 17 0 0 > 3 70 61 1245 17 0 0 > 3 70 61 1246 17 0 0
+     22.6 suit on: 3 71 61 626 17 0 0 > 3 71 61 627 17 0 0 > 3 71 61 628 17 0 0
+     21.6 suit on: 3 71 59 617 17 0 0 > 3 71 60 618 17 0 0 > 3 71 60 619 17 0 0
+     20.0 suit another: 3 71 62 1079 17 0 0 > 3 71 62 1080 17 0 0 > 3 71 62 1081 17 0 0
+     19.4 getting there: 3 73 58 458 17 0 0 > 3 71 61 459 17 0 0 > 3 71 61 460 17 0 0
+     18.6 food up: 3 75 55 354 17 0 0 > 3 75 55 355 17 0 0 > 3 75 55 356 17 0 0
+     18.4 nudge: 3 76 54 262 17 0 0 > 3 76 54 263 17 0 0 > 3 76 54 264 17 0 0
+     18.2 throw: 2 70 61 204 17 0 0 > 2 70 61 206 17 0 0 > 2 70 61 207 17 0 0
+     16.3 suit off: 3 71 62 1123 17 0 0 > 3 71 62 1124 17 0 0 > 3 71 62 1125 17 0 0
+     16.2 thing thrown: 3 75 55 314 17 0 0 > 3 75 55 315 17 0 0 > 3 75 55 316 17 0 0
+     16.2 suit another: 3 71 62 1004 17 0 0 > 3 71 62 1005 17 0 0 > 3 71 62 1006 17 0 0
+solo_hd3 232s before3 came in (s): details 4.7 | sugar 7.4 | mincepie 10 | suits 10.4 | mirrors 18.6 | party 31.4 | globe 32.7 | mirrorsAll 35.6 | wardrobe 38.1 | telly 38.7 | cheats 39 | scanner 43 | wrap 45.9 | shiny 47 | end 47.1
+solo_hd3 232s before3 dearest: 33.9 getting there #1 | 24.7 food thrown #1 | 24.7 suit punch #3 | 24.2 telly off #1 | 22.6 suit on #1 | 21.6 suit on #1 | 20.0 suit another #1 | 19.4 getting there #1 | 18.6 food up #1 | 18.4 nudge #1 | 18.2 throw #1 | 16.3 suit off #1 | 16.2 thing thrown #1 | 16.2 suit another #1
+solo_hd3 232s before3 told: suit another tinsel: whole true after 6 ms
+solo_hd3 233s getting there        before: 31.7/33.9    now: 39.4/34.7
+solo_hd3 233s pick up              before: 11.9/7.9    now: 19.5/14.2
+solo_hd3 233s carry                before: 6.2/13.5    now: 12.0/8.4
+solo_hd3 233s throw                before: 12.5/18.2    now: 11.9/18.8
+solo_hd3 233s slap                 before: 19.2/7.6    now: 29.9/14.1
+solo_hd3 233s nudge                before: 21.8/18.4    now: 27.7/2.4
+solo_hd3 233s thing up             before: 10.0/8.7    now: 9.0/20.3
+solo_hd3 233s thing thrown         before: 15.9/16.2    now: 15.8/17.8
+solo_hd3 233s food up              before: 10.4/18.6    now: 11.1/9.0
+solo_hd3 233s food thrown          before: 5.5/24.7    now: 12.7/7.8
+solo_hd3 233s neighbour slap       before: 15.5/10.7    now: 6.4/10.5
+solo_hd3 233s neighbour nudge      before: 18.8/7.5    now: 7.3/13.9
+solo_hd3 233s neighbour pick up    before: 9.3/13.4    now: 11.3/10.4
+solo_hd3 233s neighbour carry      before: 8.9/13.3    now: 14.0/15.3
+solo_hd3 233s neighbour throw      before: 6.5/7.3    now: 9.9/24.6
+solo_hd3 233s suit menu on         before: 38.1/13.3    now: 13.5/12.4
+solo_hd3 233s suit on              before: 61.0/22.6    now: 20.6/17.8
+solo_hd3 233s suit punch           before: 34.8/15.0    now: 15.6/11.6
+solo_hd3 233s suit menu another    before: 22.8/13.5    now: 12.7/11.7
+solo_hd3 233s suit another         before: 13.9/20.0    now: 17.5/18.4
+solo_hd3 233s suit off             before: 18.4/16.3    now: 14.3/8.1
+solo_hd3 233s to the telly         before: 10.2/9.0    now: 11.0/9.3
+solo_hd3 233s telly off            before: 9.7/24.2    now: 22.5/17.6
+solo_hd3 233s telly on             before: 14.6/14.5    now: 14.6/4.6
+solo_hd3 233s end                  before: 0.7/0.0    now: 0.0/3.6
+solo_hd3 233s usual                before: 22.6/22.2 = 22.4    now: 24.9/25.1 = 25.0
+solo_hd3 233s p95                  before: 37.8/34.0 = 35.9    now: 36.7/36.9 = 36.8
+solo_hd3 233s p99                  before: 49.3/43.1 = 46.2    now: 45.0/45.6 = 45.3
+solo_hd3 233s o5                   before: 165.0/170.0 = 167.5    now: 182.0/162.0 = 172.0
+solo_hd3 233s o10                  before: 56.0/58.0 = 57.0    now: 45.0/49.0 = 47.0
+solo_hd3 233s o20                  before: 12.0/7.0 = 9.5    now: 8.0/3.0 = 5.5
+solo_hd3 233s sum5                 before: 930.9/776.3 = 853.6    now: 721.7/673.7 = 697.7
+solo_hd3 233s gc                   before: 301.7/272.0 = 286.8    now: 285.4/300.2 = 292.8
+solo_hd3 233s PROBLEMS 1 warning sharper: strips could not be checked
