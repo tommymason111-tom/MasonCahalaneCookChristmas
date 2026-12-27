@@ -154,12 +154,13 @@ export function comfortPanel(A, order = 9000, hangs = false, slow = false) {
     ['Moving', [['Walk', () => !C.hop, () => C.setHop(false)], ['Hop', () => C.hop, () => C.setHop(true)]]],
     ['Speed', [['Gentle', () => C.feel === 'gentle', () => C.setFeel('gentle')], ['Middle', () => C.feel === 'middle', () => C.setFeel('middle')], ['Quick', () => C.feel === 'quick', () => C.setFeel('quick')]]],
     ['Turning', [['Small', () => C.turn === 30, () => C.setTurn(30)], ['Big', () => C.turn === 45, () => C.setTurn(45)]]],
+    ['Backflips turn your view', [['On', () => C.flip !== false, () => C.setFlip(true)], ['Off', () => C.flip === false, () => C.setFlip(false)]]],
     ["You're", [['Standing', () => !C.sat, () => { C.sit = false; A.height(); }], ['Sitting', () => C.sat, () => { C.sit = true; A.height(); }]]],
     ['Carols', [['On', () => A.music(), () => A.music(true)], ['Off', () => !A.music(), () => A.music(false)]]]];
   const y0 = 176, rh = 134, bh = 112, x0 = 256, x1 = W - 44, bs = []; let P = null;
   rows.forEach(([, list], r) => { const n = list.length, bw = (x1 - x0 - (n - 1) * 14) / n; list.forEach(([name, isOn, fn], i) => bs.push({ x: x0 + i * (bw + 14), y: y0 + r * rh, w: bw, h: bh, it: { name }, isOn, fn: () => { fn(); P.marks(); } })); });
   const H = y0 + rows.length * rh + 150; bs.push({ x: 44, y: H - 154, w: W - 88, h: 112, it: { name: 'Done', icon: 'back', color: V.RED }, fn: () => A.done() });
-  P = new Panel({ w: W / 1000, h: H / 1000, order, hangs, slow, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4); V.holly(g, W - 150, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Comfort', W / 2, 92, 420, 104, V.TITLE, 700); g.fillStyle = V.INK; rows.forEach(([t], r) => V.fit(g, t, 48, y0 + r * rh + bh / 2 + 3, x0 - 66, 46, V.TEXT, 600, 'left')); } });
+  P = new Panel({ w: W / 1000, h: H / 1000, order, hangs, slow, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4); V.holly(g, W - 150, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Comfort', W / 2, 92, 420, 104, V.TITLE, 700); g.fillStyle = V.INK; rows.forEach(([t], r) => { const y = y0 + r * rh + bh / 2 + 3, i = t.length > 12 ? t.indexOf(' ') : -1; if (i < 0) V.fit(g, t, 48, y, x0 - 66, 46, V.TEXT, 600, 'left'); else { V.fit(g, t.slice(0, i), 48, y - 21, x0 - 66, 38, V.TEXT, 600, 'left'); V.fit(g, t.slice(i + 1), 48, y + 22, x0 - 66, 38, V.TEXT, 600, 'left'); } }); } });
   return P;
 }
 export { V };
