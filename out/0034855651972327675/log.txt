@@ -12,3 +12,8 @@ rc2_t 147s heroes:  tinsel on after 2 ms () [tinsel powers: 4 shaders: (241:e,0,
 rc2_t 147s after heroes at 146.6 s: the list has made 349 (117 early), 100 left; three.js asked for 234, there 188
 rc2_t 173s round:  [squad comes: 1 shaders: (264:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [soldier smashed: 1 shaders: (281:4384,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [helicopter: 1 shaders: folk bits(7375:e + uHair + uCoat, 0.0, 1.0));'); }|neighbours|bitsfalse)] [all, flying: 3 shaders: (269:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (270:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (270:4147,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [heli shot down: 2 shaders: (267:1027,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; (270:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [truck blown up: 1 shaders: (268:1027,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] [round over: 1 shaders: (265:1027,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] about 8 | 153 s in
 rc2_t 173s after round at 172.8 s: the list has made 349 (117 early), 100 left; three.js asked for 244, there 197
+rc2_t 202s the rest of three minutes: 17 more looks round | 183 s in
+rc2_t 202s THREE MINUTES IN at 202.1 s: the list has made 349 (117 early), 100 left; three.js asked for 246, there 199
+rc2_t 203s SAVED 396 shaders; made on the spot from the door on: 21, in the first 25 s 13
+rc2_t 203s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
