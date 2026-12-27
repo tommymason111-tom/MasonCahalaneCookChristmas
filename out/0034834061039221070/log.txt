@@ -1,0 +1,5 @@
+grs2 8s SAYS sharper: strips could not be checked
+grs2 89s in sandybay, headset, 21 squares in the one drawing, 21 in the park; ground draws and triangles counted both eyes
+grs2 117s DAY garden: 12 looks, 8 with no dot different; most dots different at all 1890, by over 2 of 255 463, over 12 117, the most 63 (old against old: 2046); ground draws 20.3 > 2.0, thousand triangles 75.4 > 98.7; worst garden up high 2: 1890,463,117,61
+grs2 138s DAY decking: 6 looks, 2 with no dot different; most dots different at all 155, by over 2 of 255 1, over 12 0, the most 3 (old against old: 214); ground draws 18.7 > 2.0, thousand triangles 67.7 > 112.5; worst decking 0: 1,1,0,3
+grs2 148s DAY lounge: 6 looks, 4 with no dot different; most dots different at all 10, by over 2 of 255 10, over 12 5, the most 43 (old against old: 10); ground draws 18.7 > 2.0, thousand triangles 68.1 > 110.8; worst lounge 4: 10,10,5,43
