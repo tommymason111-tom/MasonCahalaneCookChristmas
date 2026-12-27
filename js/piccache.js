@@ -60,7 +60,7 @@ const HALL = /\|hall /; let hallIn; export const hallPics = new Promise(r => { h
 //   tier: whose family photos to fetch, of the ready-made ones (they're taken at each device's own quality)
 export function preload({ skip = [], again = false, tier = null, hall = true } = {}) {      // (hall: Nan's hall floor, on Tewkes Road too: the headset's hallway wants it, a phone has no use for it there)
   if (again) pre = null;
-  return pre || (pre = (async () => { const t0 = performance.now();
+  return pre || (pre = (async () => { const t0 = performance.now(); if (!OFF) import('./keeper.js').then(m => m.wake()).catch(() => {});
     try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier, hall); return; }
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
       const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
@@ -127,7 +127,8 @@ function putNow(key, group, rec) { open().then((db) => { if (!db) return; try {
 export function keepData(key, group, data) { if (!OFF) put(key, group, { data, group, t: Date.now() }); }
 // one big record read when it's wanted (not unpacked by preload: keys starting 'fin|', a person's finished skin, ragdoll.js)
 export async function getData(key) { try { const db = await open();
-  const got = db ? await new Promise((res) => { try { const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); rq.onsuccess = () => res(rq.result ? rq.result.data || null : null); rq.onerror = () => res(null); } catch (e) { res(null); } }) : null;
+  const away = db ? await (await import('./keeper.js')).fetchAway({ db: DB, v: DBV, store: STORE, key }).catch(() => null) : null;      // (read and unpacked by the worker: keeper.js)
+  const got = away ? (away.rec && away.rec.data) || null : db ? await new Promise((res) => { try { const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); rq.onsuccess = () => res(rq.result ? rq.result.data || null : null); rq.onerror = () => res(null); } catch (e) { res(null); } }) : null;
   if (got) return got; const P = packOf(key); if (!P) return null;
   // (ready-made: with it come the small things about the same person: their eyes, their grips, their lighter copies)
   const m = await openPack(P), q = m.get(key); if (!q) return null; for (const [k, x] of m) if (k !== key && !mem.has(k) && !x.out) { await step(); const r = await x.some(); if (x.out) continue; x.out = true; mem.set(k, r.data || null); put(k, x.group, { ...r, group: x.group, t: Date.now() }); }
