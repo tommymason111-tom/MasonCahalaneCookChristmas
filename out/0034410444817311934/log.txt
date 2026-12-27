@@ -1,0 +1,11 @@
+phW3 14s new:full touched: details got 0.1 ms in the 420 after, then 153.6 in the next 500
+phW3 20s new:full SAYS warning sharper: strips could not be checked
+phW3 35s new:full LET'S GO to the ready screen 0.48 s, everything made 5.4 s after it
+phW3 35s new:full the menu: pictures 160, usual 20.1, over 25: 44, over 50: 15, longest 255 | waiting +0, details +6, details-ahead +3317, spare-time +4241
+phW3 35s new:full held by the menu {"heap":318,"js":45,"shapes":61,"pics":234,"all":613} and once in {"heap":466,"js":67,"shapes":104,"pics":517,"all":1087}
+phW3 35s new:full placed 104, ticking 68, solid 181/181/821209/17494976291, floor 0.398, pad kept true, sure true, roam, 8 people, 674 in the scene; not placed A5 a bit of dirt washed up along the kerbs: the park has its own | M42 a table lamp you can switch on and off: no room | M63 the Christmas pudding (tap: light the brandy): no room | M65 party popper streamers on the table: no clear surface for it
+phW3 82s old:full LET'S GO to the ready screen 0.50 s, everything made 9.3 s after it
+phW3 82s old:full the menu: pictures 539, usual 16.7, over 25: 4, over 50: 1, longest 290 | waiting +0
+phW3 82s old:full held by the menu {"heap":266,"js":42,"shapes":58,"pics":211,"all":535} and once in {"heap":463,"js":70,"shapes":104,"pics":547,"all":1114}
+phW3 82s old:full placed 103, ticking 68, solid 181/181/781602/16492884175, floor 0.39799, pad kept true, sure true, roam, 8 people, 705 in the scene; not placed A5 a bit of dirt washed up along the kerbs: the park has its own | M24 Sophie's sparkly clutch bag and lipstick: no clear surface for it | M42 a table lamp you can switch on and off: no room | M63 the Christmas pudding (tap: light the brandy): no room | M65 party popper streamers on the table: no clear surface for it
+phW3 82s old:full against the other: only here none | only there M24 | scene Group 230 v 227, Sprite 86 v 81, food batch 30 v 24, what the sun hero leaves behind him 1 v 0, soot 10 v 0, frizz 6 v 0

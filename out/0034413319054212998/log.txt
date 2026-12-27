@@ -1,0 +1,2 @@
+cv3 13s SAYS sharper: strips could not be checked
+cv3 45s day {"t":0.013,"night":0,"state":"wait","on":false,"k":0,"going":null,"at":0,"all":null,"errs":[],"day":{"ok":true,"lit":0.991,"mean":123.3,"alpha":1,"eighths":"1 1 0.99 0.98 0.99 0.99 0.99 0.99","err":[[],[]]},"dayVol":{"ok":true,"lit":0.981,"mean":145.2,"alpha":0.994,"eighths":"0.99 0.98 0.97 0.96 0.97 0.97 0.97 0.97","err":[[],[]]}}
