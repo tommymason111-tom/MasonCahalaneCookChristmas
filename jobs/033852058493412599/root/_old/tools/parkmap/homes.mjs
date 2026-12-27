@@ -1,0 +1,3 @@
+// the homes' footprints for make.py, from the game's own list of them (js/levels/park_homes.js): node tools/parkmap/homes.mjs  ->  tools/park/homes.json
+import fs from 'node:fs'; const D = new URL('../../', import.meta.url).pathname, s = fs.readFileSync(D + 'js/levels/park_homes.js', 'utf8'), L = JSON.parse(s.match(/LIST = (\[[\s\S]*?\n\]);\/\*<\/homes>/)[1].replace(/,\s*\]$/, ']'));
+const r = (v) => +v.toFixed(3); fs.writeFileSync(D + 'tools/park/homes.json', JSON.stringify(Object.fromEntries(L.map(d => [d.id, { key: d.key, path: d.path, solids: d.solids.map(q => [q.x0, q.z0, q.x1, q.z1].map(r)) }])))); console.log(L.length, 'homes');
