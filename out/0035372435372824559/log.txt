@@ -1,0 +1,12 @@
+soloM32b 5s SAYS sharper: strips could not be checked
+soloM32b 13s old in 148 shaders, quality medium, headset true, version 2.131.2
+soloM32b 13s old opened after 13.0 s
+soloM32b 33s old FIRST 20 s, turning pictures 1767 usual 4.7 one in 20 6.4 one in 100 7.9 worst 12 11 10 over 13.9 0.0% over 25 0 | gaps one in 100 26.2 worst 68
+soloM32b 53s old GARDEN 20 s, turning pictures 1929 usual 3.7 one in 20 6.1 one in 100 7.0 worst 14 9 9 over 13.9 0.0% over 25 0 | gaps one in 100 20.5 worst 29
+soloM32b 93s old SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 3 pictures 3777 usual 4.1 one in 20 6.5 one in 100 7.7 worst 13 12 10 over 13.9 0.0% over 25 0 | gaps one in 100 19.8 worst 29
+soloM32b 104s new in 149 shaders, quality medium, headset true, version 2.131.2
+soloM32b 104s new opened after 10.5 s
+soloM32b 124s new FIRST 20 s, turning pictures 1912 usual 4.3 one in 20 6.0 one in 100 7.3 worst 9 9 9 over 13.9 0.0% over 25 0 | gaps one in 100 22.1 worst 38
+soloM32b 144s new GARDEN 20 s, turning pictures 1980 usual 3.5 one in 20 6.1 one in 100 7.2 worst 15 14 11 over 13.9 0.1% over 25 0 | gaps one in 100 20.9 worst 67
+soloM32b 184s new SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 3 pictures 3917 usual 3.7 one in 20 6.3 one in 100 7.2 worst 16 12 9 over 13.9 0.0% over 25 0 | gaps one in 100 20.1 worst 42
+soloM32b 184s PROBLEMS 1 warning sharper: strips could not be checked
