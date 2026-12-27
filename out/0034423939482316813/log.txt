@@ -72,3 +72,35 @@ ct12 176s new hands ok
 ct12 236s new visit1 turn 0 8.6,-3.2
 ct12 247s new pic visit1_room0 near black 0.0% (first time 1.5%), purple 0.0%, bright 152
 ct12 248s new visit1 turn 1 8.6,-3.2
+ct12 254s new pic visit1_room1 near black 0.2% (first time 3.7%), purple 0.0%, bright 167
+ct12 254s new visit1 turn 2 8.6,-3.2
+ct12 256s new pic visit1_room2 near black 0.3% (first time 2.3%), purple 0.0%, bright 165
+ct12 256s new visit1 turn 3 8.6,-3.2
+ct12 258s new pic visit1_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 173
+ct12 258s new visit1 garden 
+ct12 259s new pic visit1_garden near black 0.0% (first time 3.1%), purple 0.0%, bright 169
+ct12 259s new visit1 joan 
+ct12 261s new pic visit1_joan near black 0.2% (first time 0.0%), purple 0.0%, bright 140
+ct12 261s new visit1 michael 
+ct12 269s new pic visit1_michael near black 0.3% (first time 0.6%), purple 0.0%, bright 175
+ct12 269s new visit1 charli 
+ct12 270s new pic visit1_charli near black 0.2% (first time 0.4%), purple 0.0%, bright 178
+ct12 270s new visit 1 worn 310, on the chip 432, never filled 0; files let go of 46, 398 MB: all right
+ct12 270s new visit1 suits here
+ct12 270s new visit1 mighty 1 mighty true
+ct12 272s new pic visit1_suit_mighty_1 near black 0.7% (first time 0.5%), purple 0.0%, bright 174
+ct12 272s new visit1 tinsel 1 tinsel true
+ct12 274s new pic visit1_suit_tinsel_1 near black 0.7% (first time 0.5%), purple 0.0%, bright 167
+ct12 274s new visit1 snow 1 snow true
+ct12 274s SAYS extras wardrobe Error: the wood: not wanted now
+    at breath (http://localhost:39001/js/xmas/extras/wood_look.js?v=b3e0830511:18:118)
+    at async Wardrobe.shine (http://localhost:39001/js/xmas/extras/wardrobe.js?v=27a08644a9:77:209)
+    at async Wardrobe.load (http://localhost:39001/js/xmas/extras/wardrobe.js?v=27a08644a9:41:165)
+    at async Extras.load (http://localhost:39001/js/xmas/extras/extras.js?v=1c8ff802b4:36:201)
+ct12 276s new pic visit1_suit_snow_1 near black 0.5% (first time 0.5%), purple 0.0%, bright 170
+ct12 276s new visit1 sunny 1 sunny true
+ct12 278s new pic visit1_suit_sunny_1 near black 0.5% (first time 0.5%), purple 0.0%, bright 179
+ct12 278s new visit1 off 
+ct12 278s new visit1 after the suits worn 312, on the chip 439, never filled 0; files let go of 47, 401 MB: all right
+ct12 287s new change to tewkes 8 s, tewkes
+ct12 287s new hands ok
