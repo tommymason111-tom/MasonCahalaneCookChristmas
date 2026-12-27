@@ -78,16 +78,16 @@ const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = 
 // (two lists of numbers, the same as far as n? And one written over the other)
 function alike(A, d, n) { for (let i = 0; i < n; i++) if (A[i] !== d[i]) return false; return true; }
 function over(A, d, n) { for (let i = 0; i < n; i++) d[i] = A[i]; }
-let ticks = 0, turns = 0;      // (ticks: one more each picture, whoever's. turns: so they don't all ask in the same picture)
+let ticks = 0, turns = 0, ways = 0;      // (ticks: one more each picture, whoever's. turns: so they don't all ask in the same picture)
 // what's kept about each thing that's drawn, all in a row: a few hundred are asked about every picture, and going to a different corner of the memory for each took longer than the asking.
-// M: what hid it last (two each: yours, and the phone in your hand's). F: its box. E: where it was when its box was worked out. few: how seldom it's asked again while it's in sight. A thing's number is its own (hideNo), and the rest of it is in its behindBox
+// M: what hid it last (two each: yours, and the phone in your hand's). H: and how far you'd have to go before that could be any different (slack). F: its box. E: where it was when its box was worked out. few: how seldom it's asked again while it's in sight. A thing's number is its own (hideNo), and the rest of it is in its behindBox
 class Notes {
   constructor() { this.n = 0; this.room(2048); }
-  room(n) { const M = new Int16Array(n * 2).fill(-2), F = new Float64Array(n * 6), E = new Float64Array(n * 16).fill(NaN), few = new Uint8Array(n); if (this.M) { M.set(this.M); F.set(this.F); E.set(this.E); few.set(this.few); } this.M = M; this.F = F; this.E = E; this.few = few; }
+  room(n) { const M = new Int16Array(n * 2).fill(-2), F = new Float64Array(n * 6), E = new Float64Array(n * 16).fill(NaN), few = new Uint8Array(n), H = new Float64Array(n * 2); if (this.M) { M.set(this.M); H.set(this.H); F.set(this.F); E.set(this.E); few.set(this.few); } this.M = M; this.H = H; this.F = F; this.E = E; this.few = few; }
   add(o) { const no = this.n++; if (no * 2 >= this.M.length) this.room(no * 2); const g = o.geometry, P = g.attributes.position, t = (g.index ? g.index.count : P ? P.count : 0) / 3 * (o.isInstancedMesh ? o.count : 1); this.few[no] = t > 6000 ? 1 : t > 1200 ? 3 : 7; o.hideNo = no; o.behindBox = { no, b: new THREE.Box3(), none: true, kind: o.isBatchedMesh ? 0 : o.isSkinnedMesh ? 1 : o.isInstancedMesh ? 2 : 3, sprite: !!o.isSprite, mesh: !!o.isMesh, m: null, mv: 0, own: false, free: false, g: null, v: -1, v0: -1, n: 0, e: o.isBatchedMesh ? new Float64Array(16).fill(NaN) : null, odd: o.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender }; }
 }
 export class Walls {
-  constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.S = new Notes(); this.slot = 0; this.boxes = { delete: (o) => { o.hideNo = undefined; } }; this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1; this.close = 0.1; this.flat = new Float64Array(6); this.laid = false; this.deep = true; this.trial = 8; this.tick = this.turn = this.charts = this.more = this.used = this.found = this.nOnes = 0; this.eyes = 2; this.last = this.had = this.park = null;
+  constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.S = new Notes(); this.slot = 0; this.boxes = { delete: (o) => { o.hideNo = undefined; } }; this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1; this.close = 0.1; this.ring = false; this.flat = new Float64Array(6); this.laid = false; this.deep = true; this.trial = 8; this.tick = this.turn = this.charts = this.more = this.used = this.found = this.nOnes = 0; this.eyes = 2; this.last = this.had = this.park = this.fine = null; this.way = 0;
     this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N), v0: -1, v1: 1, v2: -1, v3: 1 })); this.box = null; }
   *find(scene) {
     const planes = new Map(), list = [], all = [];
@@ -116,8 +116,10 @@ export class Walls {
     const eyed = this.eyes = eyes[0] === eyes[1] ? 1 : 2; for (let k = 0; k < eyed; k++) { const e = this.eye[k], A = eyes[k].proj.elements, B = eyes[k].view.elements; e.at[0] = eyes[k].at.x; e.at[1] = eyes[k].at.y; e.at[2] = eyes[k].at.z;
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) e.m[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
       this.closeUp(e); this.sides(e); }
-    this.dig(); this.slot = this.mine ? 1 : 0; this.laid = false; this.used = 0; if (!Object.hasOwn(this, 'rows')) { this.rows = new Float64Array(ROWS * 16); this.axes = new Uint8Array(ROWS * 4); this.ones = new Uint8Array(64); } this.park = P; this.tick = ++ticks; this.turn++; this.charts = 0; if (this.had !== this.walls) { this.had = this.walls; this.last = null; for (let i = 0; i < this.walls.length; i++) this.walls[i].no = i; }      // (a wall that's come down, or gone back up: they're numbered again. What anything remembers is only ever where to look first)
+    this.dig(); this.slot = this.mine ? 1 : 0; this.laid = false; this.used = 0; if (!Object.hasOwn(this, 'rows')) { this.rows = new Float64Array(ROWS * 16); this.axes = new Uint8Array(ROWS * 4); this.ones = new Uint8Array(64); } this.park = P; this.tick = ++ticks; this.turn++; this.charts = 0; let far = this.moved(eyes, eyed); if (this.had !== this.walls) { this.had = this.walls; this.last = null; this.fine = new Int32Array(this.walls.length); far = Infinity; for (let i = 0; i < this.walls.length; i++) this.walls[i].no = i; } if (far < 1000) this.way += far; else this.way = Math.max(ways, this.way) + 1e5; if (this.way > ways) ways = this.way;      // (a wall that's come down, or gone back up: they're numbered again. What anything remembers is only ever where to look first)
   }
+  // (how far either eye's gone since the picture before)
+  moved(eyes, n) { if (!Object.hasOwn(this, 'was')) this.was = new Float64Array(6).fill(NaN); const O = this.was; let far = 0; for (let k = 0; k < 2; k++) { const p = eyes[k < n ? k : 0].at, i = k * 3, d = Math.sqrt((p.x - O[i]) ** 2 + (p.y - O[i + 1]) ** 2 + (p.z - O[i + 2]) ** 2); if (!(d <= far)) far = d; O[i] = p.x; O[i + 1] = p.y; O[i + 2] = p.z; } return far === far ? far * 1.0001 : Infinity; }
   // THE PARK'S OTHER HOMES hide things as well. From across the park there are two or three rows of them between you and Nan's, and everything in her house was drawn behind them. Each counts as a
   // shape a hand's width inside its walls and roof, and only hides what's further off than its furthest corner. Only the ones that are drawn, and only
   // once you're well away from the house (scene.userData.blocks, from park.js: { root, list, n }: n goes up each time it's looked at what's in view, and a home's own `on` is the last time it was). These are the ones worth asking: in the way of the house first, then whatever takes up most of the view
@@ -181,19 +183,23 @@ export class Walls {
       if (x1 < E.v0 || y1 < E.v2 || x0 > E.v1 || y0 > E.v3) continue;      // (not in this eye's view at all)
       if (x0 < E.v0) x0 = E.v0; if (x1 > E.v1) x1 = E.v1; if (y0 < E.v2) y0 = E.v2; if (y1 > E.v3) y1 = E.v3; if (x0 < -1.0001 || x1 > 1.0001 || y0 < -1.0001 || y1 > 1.0001) return false;      // (some of it's in view past the edge of the chart, where there's no wall to be behind)
       let l = Math.max(0, Math.floor((x0 * 0.5 + 0.5) * N - 0.01)), r = Math.min(N - 1, Math.floor((x1 * 0.5 + 0.5) * N + 0.01)), t = Math.max(0, Math.floor((y0 * 0.5 + 0.5) * N - 0.01)), d = Math.min(N - 1, Math.floor((y1 * 0.5 + 0.5) * N + 0.01)); near *= 1.0005;
+      if (this.ring) { if (l > 0) l--; if (r < N - 1) r++; if (t > 0) t--; if (d < N - 1) d++; }      // (the squares all round it have to be covered as well: bits.js, for a piece of something)
       for (let y = t; y <= d; y++) for (let o = y * N + l, z = y * N + r; o <= z; o++) if (far[o] < near) return false; }
     return true;
   }
   // WHAT HID IT LAST TIME NEARLY ALWAYS STILL DOES. Making the chart, and looking everything's box up in it, took longer than some of what it saved. So each thing remembers the one wall it was behind, or the
   // side of the view it was off, and that's all that's asked next time: a few sums, exact, from where both eyes are for this very picture. Only when that's no longer so is anything else asked. What was in
   // sight is only asked again one picture in a few (it's drawn meanwhile, so nothing's ever missing).
-  //   again(M, j, B, i, few, turn): M[j] is what it remembers (0 it was in sight, 1 to 5 off that side of the view, 6 and up that wall, -1 behind several together, -2 never asked)
-  again(M, j, B, i, few, turn) {
-    const m = M[j]; let w = null; if (m > 5) { w = this.walls[m - 6]; if (w && this.alone(w, B, i)) return true; } else if (m > 0) { if (this.off(m - 1, B, i)) return true; } else if (m === 0) { if ((turn + this.turn) & few) return false; } else if (m === -1 && this.deep && ((turn + this.turn) & 7) && this.chart(B, i)) { this.more++; return true; }
-    const l = this.last; if (l && l !== w && this.alone(l, B, i)) { M[j] = l.no + 6; return true; }      // (whatever hid the one before it: they're often in the same room)
+  // And being behind a wall is only to do with where you ARE, not which way you're facing: so when it's asked, how far you could go, any way at all, before it could be any different is worked out too (slack),
+  // and it isn't asked again till you've gone that far. (way: how far you've gone altogether. The wall itself is still looked at every picture: up, and just as it was)
+  //   again(M, H, j, B, i, few, turn): M[j] is what it remembers (0 it was in sight, 1 to 5 off that side of the view, 6 and up that wall, -1 behind several together, -2 never asked). H[j]: good till way gets to this. Whoever changes the box puts it back to 0
+  up(n) { const v = this.fine[n], t = this.tick; if (v === t) return true; if (v === -t) return false; const w = this.walls[n], is = !!w && (w.t === t ? w.row : this.fit(w)) >= 0; this.fine[n] = is ? t : -t; return is; }
+  again(M, H, j, B, i, few, turn) {
+    const m = M[j]; let w = null; if (m > 5) { if (this.way < H[j] && this.up(m - 6)) return true; w = this.walls[m - 6]; if (w && this.alone(w, B, i)) { H[j] = this.way + this.slack(w.row, B, i); return true; } } else if (m > 0) { if (this.off(m - 1, B, i)) return true; } else if (m === 0) { if ((turn + this.turn) & few) return false; } else if (m === -1 && this.deep && ((turn + this.turn) & 7) && this.chart(B, i)) { this.more += this.ring ? 0.25 : 1; return true; }
+    const l = this.last; if (l && l !== w && this.alone(l, B, i)) { M[j] = l.no + 6; H[j] = this.way + this.slack(l.row, B, i); return true; }      // (whatever hid the one before it: they're often in the same room)
     for (let k = 0; k < 5; k++) if (this.off(k, B, i)) { M[j] = k + 1; return true; }
-    const o = this.which(B, i); if (o) { this.last = o; M[j] = o.no + 6; return true; }
-    if (this.deep && this.chart(B, i)) { this.more++; M[j] = -1; return true; } M[j] = 0; return false;
+    const o = this.which(B, i); if (o) { this.last = o; M[j] = o.no + 6; H[j] = this.way + this.slack(o.row, B, i); return true; }
+    if (this.deep && this.chart(B, i)) { this.more += this.ring ? 0.25 : 1; M[j] = -1; return true; } M[j] = 0; return false;
   }
   // THE CHART's only for what two or three walls hide between them, and that's a handful of things in most places: not worth making it for. So it's tried for eight pictures (long enough for everything to have
   // been asked) every couple of seconds, and kept on for as long as it's leaving out enough to be worth it. From across the park, with other homes in the way, always
@@ -206,6 +212,12 @@ export class Walls {
     for (let k = 0, t = o + 2; k < n; k++, t += 7) { const D = T[t], near = D + a, far = D + z; let e = T[t + 1], g = T[t + 3]; if (B[p] * D - e < g * (g > 0 ? far : near)) return false; g = T[t + 4]; if (B[p + 3] * D - e > g * (g > 0 ? near : far)) return false;
       e = T[t + 2]; g = T[t + 5]; if (B[q] * D - e < g * (g > 0 ? far : near)) return false; g = T[t + 6]; if (B[q + 3] * D - e > g * (g > 0 ? near : far)) return false; }
     return true; }
+  // (it's behind it now: how far could either eye go and it still be? The line from an eye past an edge of the wall is on the right side of the box by f, and going a step any way changes f by no more than a step times
+  //  how far the box's furthest corner is from that edge: across, and past the wall. So the least of f over that, of the four edges and both eyes, less a hair)
+  slack(r, B, i) {
+    const T = this.rows, I = this.axes, o = r * 16, j = r * 4, c = T[o], s = T[o + 1], a = s * (c - B[i + I[j]]), z = s * (c - B[i + I[j + 1]]), n = this.eyes; let far = 1000;
+    for (let k = 0, t = o + 2; k < n; k++, t += 7) { const D = T[t]; for (let h = 0; h < 2; h++) { const p = i + I[j + 2 + h], e = T[t + 1 + h] / D, lo = B[p] - e, hi = B[p + 3] - e, g0 = T[t + 3 + h * 2], g1 = T[t + 4 + h * 2]; let v = lo - g0, w = hi - g0, f = (v * D - g0 * (g0 > 0 ? z : a)) / (Math.max(v < 0 ? -v : v, w < 0 ? -w : w) + z); if (f < far) far = f; v = g1 - hi; w = g1 - lo; f = (v * D + g1 * (g1 > 0 ? a : z)) / (Math.max(v < 0 ? -v : v, w < 0 ? -w : w) + z); if (f < far) far = f; } }
+    return far * 0.98 - 0.0005; }
   fit(w) {
     w.t = this.tick; w.row = -1; const x = w.x, n = this.eyes, least = this.nw * 2.5; for (let k = 0; k < n; k++) if ((this.eye[k].at[x] - w.c) * w.d < least) return -1; if (this.used >= ROWS || !this.faces(w, this.eye[0])) return -1;
     const r = w.row = this.used++, T = this.rows, I = this.axes, o = r * 16, p = x === 2 ? 0 : x + 1, q = x === 0 ? 2 : x - 1; T[o] = w.c; T[o + 1] = w.d; I[r * 4] = w.d > 0 ? x + 3 : x; I[r * 4 + 1] = w.d > 0 ? x : x + 3; I[r * 4 + 2] = p; I[r * 4 + 3] = q;
@@ -232,10 +244,11 @@ export class Walls {
       const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; r.cowed = false; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; r.cowed = true; } else if (c.version !== r.cv) { const A = c.array, d = r.c; const same = m <= d.length && alike(A, d, m); if (same) { if (r.cowed) r.cv = c.version; else c.version = r.cat; } else { r.cv = c.version; r.cowed = true; over(A, d, Math.min(m, d.length)); } } } }
   }
   hidesCopies(o, own, now) {
-    const n = o.count, r = this.sent.get(o); if (!n) return true; if (!r || n > 64 || !(o.instanceMatrix.array)) return false; const z = this.slot, e = o.matrixWorld.elements; if (!r.F) { r.F = new Float64Array(384); r.K = [new Int16Array(64).fill(-2), new Int16Array(64).fill(-2)]; r.out = [-1, -1]; r.no = ++turns; } const F = r.F, K = r.K[z]; let s = r.out[z]; if (!now && s >= 0 && ((r.no + this.turn) & 15)) return false;      // (out: which of them was in sight. That's enough for all of them to be drawn, so it's the first one asked)
+    const n = o.count, r = this.sent.get(o); if (!n) return true; if (!r || n > 64 || !(o.instanceMatrix.array)) return false; const z = this.slot, e = o.matrixWorld.elements; if (!r.F) { r.F = new Float64Array(390); r.K = [new Int16Array(65).fill(-2), new Int16Array(65).fill(-2)]; r.H = [new Float64Array(65), new Float64Array(65)]; r.out = [-1, -1]; r.no = ++turns; } const F = r.F, K = r.K[z], H = r.H[z]; let s = r.out[z]; if (!now && s >= 0 && ((r.no + this.turn) & 15)) return false;      // (out: which of them was in sight. That's enough for all of them to be drawn, so it's the first one asked)
     if (!r.boxes || r.g !== o.geometry || r.e12 !== e[12] || r.e13 !== e[13] || r.e14 !== e[14] || r.e0 !== e[0] || r.e8 !== e[8] || r.e5 !== e[5]) { const g = o.geometry; if (!g.boundingBox) { if (!g.attributes.position.array) return false; g.computeBoundingBox(); }
-      r.g = g; r.e12 = e[12]; r.e13 = e[13]; r.e14 = e[14]; r.e0 = e[0]; r.e8 = e[8]; r.e5 = e[5]; r.boxes = true; const more = room(o.material, own); let k = 0; for (let i = 0; i < n; i++) { o.getMatrixAt(i, _m); if (away(_m.elements)) continue; _m.premultiply(o.matrixWorld); _box.copy(g.boundingBox).applyMatrix4(_m).expandByScalar(more); _box.min.toArray(F, k * 6); _box.max.toArray(F, k * 6 + 3); k++; } r.nb = k; }
-    if (s >= 0 && s < r.nb && !this.again(K, s, F, s * 6, 0, s)) return false; for (let i = 0; i < r.nb; i++) if (i !== s && !this.again(K, i, F, i * 6, 0, i)) { r.out[z] = i; return false; } r.out[z] = -1; return true;
+      r.g = g; r.e12 = e[12]; r.e13 = e[13]; r.e14 = e[14]; r.e0 = e[0]; r.e8 = e[8]; r.e5 = e[5]; r.boxes = true; r.H[0].fill(0); r.H[1].fill(0); const more = room(o.material, own); let k = 0; for (let i = 0; i < n; i++) { o.getMatrixAt(i, _m); if (away(_m.elements)) continue; _m.premultiply(o.matrixWorld); _box.copy(g.boundingBox).applyMatrix4(_m).expandByScalar(more); _box.min.toArray(F, k * 6); _box.max.toArray(F, k * 6 + 3); k++; } r.nb = k; for (let a = 0; a < 3; a++) { let l = Infinity, h = -Infinity; for (let i = 0; i < k; i++) { const p = i * 6 + a; if (F[p] < l) l = F[p]; if (F[p + 3] > h) h = F[p + 3]; } F[384 + a] = l; F[387 + a] = h; } }
+    if (s >= 0 && s < r.nb && !this.again(K, H, s, F, s * 6, 0, s)) return false; if (r.nb > 2 && this.again(K, H, 64, F, 384, 15, r.no)) { r.out[z] = -1; return true; }      // (all of them in the one box, first: a table's worth of plates is mostly behind the one wall)
+    for (let i = 0; i < r.nb; i++) if (i !== s && !this.again(K, H, i, F, i * 6, 0, i)) { r.out[z] = i; return false; } r.out[z] = -1; return true;
   }
   // is this thing behind a wall, or out of sight altogether? (anything it can't be sure of: no)
   hides(o, m) {
@@ -251,7 +264,7 @@ export class Walls {
     return !r.b.isEmpty() && this.box6(r.b, r.no, j);
   }
   // (this thing's box, asked the quick way. j: where what it remembers is kept. The phone in your hand looks from somewhere else, so it has its own: lens.js)
-  box6(b, no, j) { const F = this.S.F, i = no * 6; F[i] = b.min.x; F[i + 1] = b.min.y; F[i + 2] = b.min.z; F[i + 3] = b.max.x; F[i + 4] = b.max.y; F[i + 5] = b.max.z; return this.again(this.S.M, j, F, i, 0, no); }
+  box6(b, no, j) { const F = this.S.F, i = no * 6; F[i] = b.min.x; F[i + 1] = b.min.y; F[i + 2] = b.min.z; F[i + 3] = b.max.x; F[i + 4] = b.max.y; F[i + 5] = b.max.z; this.S.H[j] = 0; return this.again(this.S.M, this.S.H, j, F, i, 0, no); }
   look(o, m, r, j) {
     if (r.kind === 0) return o._multiDrawCount === 0 || this.behind.length > 0 && LOTS.test(o.name) && this.hidesLot(o, r, j);      // (it's just looked at which of its own bits are in view, and none are)
     if (r.kind === 1) { const w = o.matrixWorld.elements; if (w[12] || w[14]) return false;      // (drawn somewhere other than where they stand: dream/riders.js)
@@ -260,8 +273,8 @@ export class Walls {
     if (r.kind === 2) return this.hidesCopies(o, own, true);
     if (!o.frustumCulled && !r.sprite && (r.odd || !r.mesh)) return false;
     const g = o.geometry, e = o.matrixWorld.elements, P = g.attributes.position, v = P ? P.version : 0, E = this.S.E, q = r.no * 16; if (!P && !r.sprite) return false;      // (nothing to it yet: early.js, sending a shape off a bit at a time. It used to stop the practice look round where it was)
-    let same = r.g === g && r.v === v; for (let i = 0; same && i < 16; i++) if (E[q + i] !== e[i]) same = false; if (same) return !r.none && this.again(this.S.M, j, this.S.F, r.no * 6, 0, r.no);
-    { if (r.g !== g) { r.g = g; r.v0 = v; } r.v = v; for (let i = 0; i < 16; i++) E[q + i] = e[i];
+    let same = r.g === g && r.v === v; for (let i = 0; same && i < 16; i++) if (E[q + i] !== e[i]) same = false; if (same) return !r.none && this.again(this.S.M, this.S.H, j, this.S.F, r.no * 6, 0, r.no);
+    { this.S.H[r.no * 2] = this.S.H[r.no * 2 + 1] = 0; if (r.g !== g) { r.g = g; r.v0 = v; } r.v = v; for (let i = 0; i < 16; i++) E[q + i] = e[i];
       if (r.sprite) { _e.setFromMatrixPosition(o.matrixWorld); const k = 0.75 * o.matrixWorld.getMaxScaleOnAxis() * (1 + 2 * Math.hypot(o.center.x - 0.5, o.center.y - 0.5)); r.b.min.copy(_e).addScalar(-k); r.b.max.copy(_e).addScalar(k); }
       else if (!r.mesh || g.morphAttributes.position || v !== r.v0 || P.isInterleavedBufferAttribute && !P.data.array) r.b.makeEmpty();      // (a shape that's being changed as it goes along: never)
       else if (g.boundingBox || (P.array && P.count < 6000)) { if (!g.boundingBox) g.computeBoundingBox(); r.b.copy(g.boundingBox).applyMatrix4(o.matrixWorld); }
