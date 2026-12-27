@@ -1280,12 +1280,21 @@ async function whileUnseen(on, bite) {
   items.keepUp(); await atRest(); if (on()) await drawAside(asSeen, bite, atRest, () => !on());
   while (on() && !solid.done) { solid.tick(bite()); await atRest(); } while (on() && !floor.lay(bite(), game, W.early)) await atRest();      // (still choosing: only the working out. Nobody hears about it till everybody's in and theirs is done too)
 }
+// somebody's picture files, once they're on the chip: let go of. famtex.js keeps them with whose they are, and would for good (its own way of forgetting somebody is for when they've gone: their pictures go too, so they're held back
+// from it here). Nobody asks for them again: if the chip's taken away and given back, everybody's forgotten and read afresh, from what the device keeps
+async function filesGone(url) {
+  for (let n = 0; n < 60 && !W.dead; n++) { const S = famtex.setOf(url); if (!S) return; if (S.full) S.hi = null; if (S.full === 'no') { S.hiIn = null; return; }
+    if (S.full && !S.lo) { const { map, nrm } = S; S.map = S.nrm = null; famtex.forgetOne(url); S.map = map; S.nrm = nrm; S.got = null; return; } await sleep(1000); }      // (S.lo: it's still being sent, by whoever brought them in)
+}
 const bringing = (async () => {
   await pause();
   PM('family');
   // (whose full-size picture comes first: Nan's when she's who you're feeding, then whoever's nearest, with anybody behind you counted as further off)
   const nearest = (id) => { if (id === ME) return 1000; if (SEL.mode === 'hangry' && id === 'joan') return -1; const c = cast.find(c => c.id === id); if (!c) return 100 + ORDER.indexOf(id); const x = c.rag.root.x - player.head.x, z = c.rag.root.z - player.head.z, m = camera.matrixWorld.elements; return Math.hypot(x, z) + (-m[8] * x - m[10] * z < 0 ? 5 : 0); };
-  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel, nearest); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); lit.sharpen(renderer, { after: shapes, pace: pause }).catch(e => console.warn('light out of doors, full size', e)); shapes.then(() => W.dead || sharpenTeddy(renderer, pause)).catch(e => console.warn('teddy, full size', e)); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
+  // (their files, 54 MB of them, were held for as long as the page was there, long after the chip had them. So each is let go of once it has; and on a phone, where they all came in as fast as they could and
+  //  then stood waiting for one another, the next isn't fetched till the last one's been begun: one being sent, one waiting)
+  if (PHONE) line.holdOff(() => !W.dead && ORDER.some(id => { const S = famtex.setOf(FAMILY[id].model); return S && S.hiIn && !S.full; }));
+  const faces = Promise.all(ORDER.map(id => famtex.sharpenAll(renderer, [FAMILY[id].model], pause, fetchModel, nearest).then(() => { filesGone(FAMILY[id].model); }))); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); lit.sharpen(renderer, { after: shapes, pace: pause }).catch(e => console.warn('light out of doors, full size', e)); shapes.then(() => W.dead || sharpenTeddy(renderer, pause)).catch(e => console.warn('teddy, full size', e)); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
   if (comers) await comers; if (W.dead) return;
   if (APP.cover && !waiting() && !renderer.xr.isPresenting) { PM('family-sent'); await drawAside(asSeen, () => 30, breathe); if (W.dead) return; }      // (their pictures and shapes on the graphics chip now, behind the loading screen, not in your first picture of the room)
