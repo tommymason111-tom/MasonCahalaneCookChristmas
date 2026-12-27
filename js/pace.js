@@ -33,6 +33,8 @@ let next = null, slice = 12, t0 = 0, play = null, bit = 3, lone = null, shown = 
 export const whilePlaying = (fn, ms = 3, one = null) => { play = fn; bit = ms; lone = one; };
 const single = () => !next && !!lone && !!play && !!play() && lone.on(), LONE = 2;
 export const fine = () => !single() || lone.ok();
+// (nobody's in the queue: for what's never wanted in a hurry)
+export const nobodyWaits = () => !(Q.length + C.length);
 export const newPicture = () => { shown++; if (owed > 0) owed--; };
 export const myTurn = (k) => { if (!single()) return true; if (usedIn === shown || owed > 0 || !lone.ok() || (usedBy === k && Q.length + C.length)) return false; usedIn = shown; usedBy = k; return true; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)

@@ -34,6 +34,13 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
   const lay = (ms, game, early = false) => { if (open) return true; if (!solid.done) return false; const end = performance.now() + ms; for (;;) {
     if (!todo) { const S = new Set(); wanted(game, (x, z) => { const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = (i + 4096) * 8192 + j + 4096; if (!tiles.has(key)) S.add(key); }); if (S.size < 3) return early || (open = true); todo = [...S]; if (performance.now() > end) return false; }
     while (todo.length) { const key = todo.pop(); if (!tiles.has(key)) { const j = key % 8192; tiles.set(key, make((key - j) / 8192 - 4096, j - 4096)); if (performance.now() > end) return false; } } todo = null; } };
+  // AND ONCE THAT'S DONE, the ground all round you, nearest first, one half metre a go: everybody in a fight runs about on ground nobody's asked about yet, and every new half metre of it was worked out in the
+  // middle of it all, in whichever picture they trod on it. True while there's more to do. (r: how far out, metres. Walked away from where it was begun? Round you again)
+  let cx = NaN, cz = NaN, ring = 0, step = 0; const ahead = (x, z, r = 11) => {
+    if (!open || !solid.done) return false; const i0 = Math.floor(x / TILE), j0 = Math.floor(z / TILE); if (!(Math.abs(i0 - cx) < 6 && Math.abs(j0 - cz) < 6)) { cx = i0; cz = j0; ring = step = 0; }
+    for (let look = 0; look < 60; look++) { if (ring * TILE > r) return false; const side = 2 * ring, n = Math.max(1, 4 * side); if (step >= n) { step = 0; ring++; continue; }
+      const q = side ? Math.floor(step / side) : 0, k = side ? step % side - ring : 0; step++; const i = cx + (q === 0 ? k : q === 1 ? ring : q === 2 ? -k : -ring), j = cz + (q === 0 ? -ring : q === 1 ? k : q === 2 ? ring : -k), key = (i + 4096) * 8192 + j + 4096;
+      if (!tiles.has(key)) { tiles.set(key, make(i, j)); return true; } } return true; };
   // the highest flat thing drawn at x, z, no higher than y and no more than `deep` under it: a table, a shelf, a roof, the floor itself.
   // -Infinity: nothing there. null: not known yet (solid.js is still going round the house)
   const O = new Float64Array(4), over = () => { const x = O[0], z = O[1], y = O[2], ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return; const px = x - cx, pz = z - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) return; const h = u * ay + w * by + (1 - u - w) * cy; if (h <= y && h >= O[3] && h > best) best = h; }; let best = -Infinity;
@@ -49,7 +56,7 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
     const key = i * 65536 + j; let T = LISTS.get(key);
     if (!T) { if (LISTS.size > 160) LISTS.clear(); L = []; for (let n = 0; n < K * K; n++) L.push([]); qx = solid.x0 + i * TILE; qz = solid.z0 + j * TILE; solid.flats(qx + 1e-6, qz + 1e-6, qx + TILE - 1e-6, qz + TILE - 1e-6, -1e6, 1e6, pick); LISTS.set(key, T = L.map(l => Float64Array.from(l))); L = null; }
     const M = T[Math.min(K - 1, Math.floor((gx - i) * K)) + K * Math.min(K - 1, Math.floor((gz - j) * K))]; for (let k = 0; k < M.length; k += 9) { for (let q = 0; q < 9; q++) F[q] = M[k + q]; over(); } return best; };
-  return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), lay, get ready() { return open; }, tiles };
+  return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), lay, ahead, get ready() { return open; }, tiles };
 }
 // where the floor will be wanted: under everybody's feet, and under and just round everything lying about
 const _c = new Vector3();

@@ -67,7 +67,7 @@ import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor, shaders as oneByOne } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
-import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, setPace, whilePlaying, callOff, orOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, slowly, still, whenStill, another, feed, picture as itsTurn, newPicture, myTurn, nobodyWaits, setPace, whilePlaying, callOff, orOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, dropShaders, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -686,7 +686,7 @@ const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o
 const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = player.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
 const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game); const bar = game.bar = room.park && SEL.mode !== 'fling' ? new Bar(game) : null;      // (making drinks at the clubhouse: bar.js)      // (the swimming pool: whose splashes they are. levels/park_pool.js)
-earlyFor(game); { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
+earlyFor(game); { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; let groundN = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
 // shelf above it), you can take it)
@@ -1097,7 +1097,7 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   if (!hero && !heroing && !heroAsked && !waiting() && inSince && performance.now() - inSince > 500) { heroAsked = true; wakeHero(); } if (hero) hero.move(xr ? dt0 : dt); player.update(xr ? dt0 : dt, G.time); if (hero) hero.update(dt); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (traffic) traffic.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!room.floorSeen && XM.allIn && !handsFull() && (floor.ready || (!hushed() && !(xr && (late() || !myTurn('floor')))))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
+  if (!room.floorSeen && XM.allIn && !handsFull() && (floor.ready || (!hushed() && !(xr && (late() || !myTurn('floor')))))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game); else if (room.floorSeen && (groundN = !groundN) && !handsFull() && !late() && !hushed() && (!xr || (nobodyWaits() && myTurn('ground')))) floor.ahead(player.head.x, player.head.z);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) clout.update(dt, G.time); handsFull();
