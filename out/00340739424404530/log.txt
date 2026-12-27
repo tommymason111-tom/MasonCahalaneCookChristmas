@@ -50,3 +50,4 @@ G1t 177s new ERR TypeError: Cannot read properties of null (reading '0')
 G1t 177s new SAYS sharpen michael TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
     at sharper (http://localhost:34515/js/sharper.js?v=d72912d560:22:148)
     at sharpen (http://localhost:34515/js/famtex.js?v=2ed2c3658a:84:111)
+G1t 274s new in ice true food 31 neighbours 1 walls true hide undefined shaders 189 tier undefined garden 3.3,-12.1

@@ -6,3 +6,42 @@ plc5t 58s now0 told: suit another tinsel: whole true after 5 ms
 plc5t 111s before1 pics 615  usual 20.3  pic 18.3  p95 31.2  p99 49.6  most 114.0  o5 72  o10 27  o20 12  sum5 605.2  gc 125.0  gcm 25.9 old files 32
 plc5t 111s before1 dearest: 90.6 suit another #1 | 54.9 suit another #1 | 54.5 suit another #1 | 48.1 suit another #1 | 35.3 suit another #1 | 28.3 suit another #1 | 27.4 suit another #1 | 25.8 suit another #1 | 23.3 suit on #1 | 22.7 slap #1 | 22.3 suit another #1 | 20.7 suit another #1 | 18.8 suit punch #1 | 17.9 suit menu another #1
 plc5t 111s before1 told: suit another tinsel: whole true after 8 ms
+plc5t 167s before2 pics 1157  usual 16.5  pic 15.0  p95 26.2  p99 34.0  most 46.7  o5 75  o10 23  o20 1  sum5 293.9  gc 175.5  gcm 30.5 old files 36
+plc5t 167s before2 dearest: 22.2 suit on #1 | 19.0 suit on #1 | 19.0 suit punch #4 | 16.4 suit punch #2 | 15.7 suit punch #2 | 15.7 suit on #1 | 13.9 suit punch #1 | 13.6 suit punch #1 | 13.5 food up #1 | 13.3 suit another #1 | 13.2 suit punch #1 | 13.2 suit punch #4 | 13.1 suit punch #1 | 13.0 getting there #1
+plc5t 167s before2 told: suit another tinsel: whole true after 5 ms
+plc5t 219s now3 pics 1135  usual 17.6  pic 16.2  p95 24.4  p99 29.1  most 46.1  o5 53  o10 6  o20 1  sum5 148.6  gc 167.6  gcm 28.1 old files 0
+plc5t 219s now3 dearest: 25.6 suit on #1 | 17.9 suit another #1 | 15.5 suit punch #1 | 15.4 neighbour nudge #1 | 13.4 getting there #1 | 10.6 suit on #1 | 9.9 neighbour pick up #1 | 9.2 suit another #1 | 9.2 suit another #1 | 9.1 suit on #1 | 8.4 suit on #1 | 8.4 slap #1 | 8.1 slap #1 | 8.0 suit menu on #1
+plc5t 219s now3 told: suit another tinsel: whole true after 4 ms
+plc5t 219s getting there        now: 12.7/13.4    before: 7.3/13.0
+plc5t 219s pick up              now: 5.2/5.4    before: 8.6/5.5
+plc5t 219s carry                now: 5.6/4.5    before: 8.1/6.2
+plc5t 219s throw                now: 7.9/7.6    before: 7.2/5.1
+plc5t 219s slap                 now: 20.0/8.4    before: 22.7/10.9
+plc5t 219s nudge                now: 4.7/4.6    before: 5.0/11.4
+plc5t 219s thing up             now: 6.9/4.0    before: 13.6/5.0
+plc5t 219s thing thrown         now: 7.4/3.9    before: 12.4/5.9
+plc5t 219s food up              now: 6.4/7.6    before: 3.6/13.5
+plc5t 219s food thrown          now: 5.6/4.2    before: 5.0/4.8
+plc5t 219s neighbour slap       now: 4.8/6.2    before: 3.3
+plc5t 219s neighbour nudge      now: 6.6/15.4    before: 7.1
+plc5t 219s neighbour pick up    now: 5.8/9.9    before: 7.8
+plc5t 219s neighbour carry      now: 7.2/3.3    before: 3.3
+plc5t 219s neighbour throw      now: 7.1/5.3    before: 5.8
+plc5t 219s suit menu on         now: 12.4/8.0    before: 7.6/5.6
+plc5t 219s suit on              now: 26.5/25.6    before: 23.3/22.2
+plc5t 219s suit punch           now: 16.3/15.5    before: 18.8/13.9
+plc5t 219s suit menu another    now: 8.9/6.8    before: 17.9/9.4
+plc5t 219s suit another         now: 12.8/17.9    before: 90.6/13.3
+plc5t 219s suit off             now: 11.1/7.6    before: 6.4/9.2
+plc5t 219s end                  now: 0.0/0.0    before: 0.0/0.1
+plc5t 219s usual                now: 19.0/17.6 = 18.3    before: 20.3/16.5 = 18.4
+plc5t 219s p95                  now: 26.5/24.4 = 25.4    before: 31.2/26.2 = 28.7
+plc5t 219s p99                  now: 34.4/29.1 = 31.7    before: 49.6/34.0 = 41.8
+plc5t 219s o5                   now: 62.0/53.0 = 57.5    before: 72.0/75.0 = 73.5
+plc5t 219s o10                  now: 13.0/6.0 = 9.5    before: 27.0/23.0 = 25.0
+plc5t 219s o20                  now: 2.0/1.0 = 1.5    before: 12.0/1.0 = 6.5
+plc5t 219s sum5                 now: 194.7/148.6 = 171.6    before: 605.2/293.9 = 449.6
+plc5t 219s gc                   now: 156.9/167.6 = 162.2    before: 125.0/175.5 = 150.2
+plc5t 219s PROBLEMS 2 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
