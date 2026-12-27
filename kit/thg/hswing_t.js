@@ -1,6 +1,6 @@
 // SPIDERJIM'S SWINGING MOVES, each once: hswing_t.js LABEL [what: heli,jet] [place] [tag]
 const L = require('./jc_lib.js');
-module.exports = async (o) => { const { log, args } = o, what = args[0] || 'flip,swing,chain,shot,heli,jet', place = args[1] || 'sandybay', tag = args[2] || 'a', pg = await L.open(o, { place, mode: 'roam', me: 'jimmy', extra: '&hero=tinsel' });
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay', what = args[1] || 'flip,swing,chain,shot,heli,jet', tag = args[2] || 'a', pg = await L.open(o, { place, mode: 'roam', me: 'jimmy', extra: '&hero=tinsel' });
   await pg.exposeFunction('SAVE', (n, u) => L.save('hswing_' + tag + '_' + n, u)); await pg.exposeFunction('SAY', (s) => log(s));
   await pg.evaluate(async (what) => { const X = XM, P = X.player, T = X.THREE, V = T.Vector3, Q = T.Quaternion, say = (...a) => SAY(a.join(' ')), f1 = (v) => (+v).toFixed(1), G = X.game; window.__draw && (__draw.on = false);
     for (let i = 0; i < 2600 && !(G.hero && G.hero.on); i++) { X.sim(1 / 60); await J.w(30); } const H = G.hero; if (!H || !H.on) return say('NOT in the suit'); await J.hands(); const TI = H.who, B = H.body, R = H.raid, U = TI.ride; R.wait = 9999; R.hurt = () => {};
@@ -48,4 +48,4 @@ module.exports = async (o) => { const { log, args } = o, what = args[0] || 'flip
       const free = BR.on[0] ? 'right' : 'left', on = BR.on[0] ? 'left' : 'right'; const fired = TI.cur.filter(Boolean).length; btn(on, 'squeeze', 0); await run(0.15); say('let go: off it', !U.on, 'falling', f1(B.vel.y), 'its speed kept', f1(Math.hypot(B.vel.x, B.vel.z)), 'its', f1(f.vel.length())); await point(free, new V(P.fwd.x, 0.8, P.fwd.z)); btn(free, 'trigger', 1); await J.run(0.5, null, fine); say('caught himself on a line', TI.rope.on || U.on); await none(); };
     const clampz = (f) => Math.max(-0.9, Math.min(1.2, U.p.z)); kinds.heli = () => air('heli'); kinds.jet = () => air('jet');
     for (const k of what.split(',')) { await wrap(k, kinds[k]); await none(); if (U.on) U.let(); for (let i = 0; i < 160 && !B.grounded; i++) await J.run(0.1, null, { fine: true, step: 1 / 36 }); }
-    say('worst picture', f1(ms), 'ms, over 12:', over); H.off(); await J.run(1); say('off, left in the scene', X.scene.children.filter(c => /tinsel/.test(c.name)).length); }, what); };
+    say('worst picture', f1(ms), 'ms, over 12:', over); H.off(); await J.run(1); say('off, left in the scene', X.scene.children.filter(c => /tinsel/.test(c.name)).length); }, what); const e = await pg.evaluate(() => (window.__errs || []).slice(0, 5)); for (const x of e) log("ERR " + String(x).slice(0, 300)); };
