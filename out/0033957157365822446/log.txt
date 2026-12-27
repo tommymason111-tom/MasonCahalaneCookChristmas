@@ -1,2 +1,5 @@
 hn3 15s SAYS sharper: strips could not be checked
 hn3 137s in {"walls":621,"near":48,"from":36,"asked":115,"hid":58,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hn3 233s dots that differ at all, in 4 ways: 0 missing, 6 specks gone, 0 unsure
+hn3 233s looked 48 of 48 ways, 0 with something wrong, 0 came out blank
+hn3 233s PROBLEMS 1 warning sharper: strips could not be checked
