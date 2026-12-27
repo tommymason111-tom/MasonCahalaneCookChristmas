@@ -1,0 +1,42 @@
+dw1tewkes 4s SAYS sharper: strips could not be checked
+dw1tewkes 103s in tewkes, the shadow 1024
+dw1tewkes 200s door the garden room door (left); cupboard the oven; thing a satsuma; food undefined
+dw1tewkes 200s a door opened: was biggest 144 draws 431k triangles, 2.4 ms; usual 24 draws; the house again 7 in 108 || now biggest 47 draws 242k triangles, 1.6 ms; usual 23 draws; the house again 0, the loose lot 4 in 113
+dw1tewkes 200s shut again: was biggest 143 draws 431k triangles, 5.6 ms; usual 21 draws; the house again 2 in 114 || now biggest 47 draws 258k triangles, 3.4 ms; usual 22 draws; the house again 0, the loose lot 4 in 109
+dw1tewkes 200s a cupboard: was biggest 144 draws 431k triangles, 4.2 ms; usual 24 draws; the house again 9 in 110 || now biggest 48 draws 266k triangles, 3.9 ms; usual 26 draws; the house again 0, the loose lot 6 in 101
+dw1tewkes 200s a cupboard shut: was biggest 144 draws 431k triangles, 6.4 ms; usual 23 draws; the house again 4 in 123 || now biggest 48 draws 266k triangles, 3.0 ms; usual 23 draws; the house again 0, the loose lot 5 in 108
+dw1tewkes 200s picked up: was biggest 143 draws 431k triangles, 5.4 ms; usual 24 draws; the house again 3 in 107 || now biggest 47 draws 266k triangles, 3.4 ms; usual 24 draws; the house again 0, the loose lot 4 in 110
+dw1tewkes 200s thrown: was biggest 143 draws 431k triangles, 2.7 ms; usual 23 draws; the house again 2 in 117 || now biggest 24 draws 171k triangles, 1.8 ms; usual 23 draws; the house again 0, the loose lot 0 in 112
+dw1tewkes 200s food thrown: was biggest 143 draws 431k triangles, 3.3 ms; usual 23 draws; the house again 2 in 121 || now biggest 45 draws 223k triangles, 6.3 ms; usual 23 draws; the house again 0, the loose lot 1 in 114
+dw1tewkes 200s nothing at all: was biggest 144 draws 446k triangles, 1.6 ms; usual 23 draws; the house again 3 in 121 || now biggest 46 draws 242k triangles, 9.7 ms; usual 24 draws; the house again 0, the loose lot 2 in 115
+dw1tewkes 200s    loose: gone mover-batch [batch] 23.9k >moving; new 
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 23.9k
+dw1tewkes 200s    loose: gone mover-batch [batch] 23.9k >moving; new 
+dw1tewkes 200s    loose: gone Charli's suitcase 1.5k >moving, Charli's suitcase 0.9k >moving; new 
+dw1tewkes 200s    loose: gone mover-batch [batch] 12.5k >moving; new 
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 23.9k
+dw1tewkes 200s    loose: gone ; new Charli's suitcase 1.5k, Charli's suitcase 0.9k
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 12.5k
+dw1tewkes 200s    loose: gone mover-batch [batch] 12.5k >moving; new 
+dw1tewkes 200s    loose: gone Charli's suitcase 1.5k >moving, Charli's suitcase 0.9k >moving; new 
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 12.5k
+dw1tewkes 200s    loose: gone ; new Charli's suitcase 1.5k, Charli's suitcase 0.9k
+dw1tewkes 200s    loose: gone Charli's suitcase 1.5k >moving, Charli's suitcase 0.9k >moving; new 
+dw1tewkes 200s    loose: gone ; new Charli's suitcase 1.5k, Charli's suitcase 0.9k
+dw1tewkes 200s    loose: gone mover-batch [batch] 23.9k >moving, Charli's suitcase 1.5k >moving, Charli's suitcase 0.9k >moving; new 
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 23.9k
+dw1tewkes 200s    loose: gone ; new Charli's suitcase 1.5k, Charli's suitcase 0.9k
+dw1tewkes 200s    loose: gone mover-batch [batch] 23.9k >moving; new 
+dw1tewkes 200s    loose: gone mover-batch [batch] 12.5k >moving; new 
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 23.9k
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 12.5k
+dw1tewkes 200s    loose: gone Charli's suitcase 1.5k >moving, Charli's suitcase 0.9k >moving; new 
+dw1tewkes 200s    loose: gone mover-batch [batch] 12.5k >moving; new 
+dw1tewkes 200s    loose: gone ; new Charli's suitcase 1.5k, Charli's suitcase 0.9k
+dw1tewkes 200s    loose: gone ; new mover-batch [batch] 12.5k
+dw1tewkes 200s    loose: gone Charli's suitcase 1.5k >moving, Charli's suitcase 0.9k >moving; new 
+dw1tewkes 200s IN THE LOOSE LOT: no name (MeshLambertMaterial, 3504 corners) 1.2k | no name (MeshLambertMaterial, 26 corners) 0.0k | no name (MeshLambertMaterial, 420 corners) 0.1k | no name (MeshLambertMaterial, 420 corners) 0.1k | no name (MeshLambertMaterial, 420 corners) 0.1k | no name (MeshLambertMaterial, 420 corners) 0.1k | no name (MeshLambertMaterial, 420 corners) 0.1k | no name (MeshLambertMaterial, 420 corners) 0.1k | mover-batch [batch] 23.9k | mover-batch [batch] 12.5k | mover-batch [batch] 1.9k | car captur [lots] 2.3k | car ecosport [lots] 2.4k | extra wrapping paper 0.1k | extra wrapping paper 0.9k | loose-batch [batch] 16.7k | Charli's suitcase 1.5k | Charli's suitcase 0.9k | extra Phone 1.7k | extra The Tuesday Team comic 0.0k | extra Captain Leftovers comic 0.0k | extra The Night Bin Man comic 0.0k | extra Half Past Nine comic 0.0k
+dw1tewkes 200s MOVING: no name (MeshLambertMaterial, 24 corners) 0.0k | no name (MeshLambertMaterial, 24 corners) 0.0k | no name (MeshLambertMaterial, 24 corners) 0.0k | no name (things, 2327 corners) 2.2k | no name (things, 185 corners) 0.1k | no name (things, 185 corners) 0.1k | no name (things, 185 corners) 0.1k | no name (things, 185 corners) 0.1k | no name (things, 185 corners) 0.1k | no name (things, 185 corners) 0.1k | windy stood 55.7k | the big spruce 56.0k | l_handMeshNode < Armature < Scene [a person] 9.0k | r_handMeshNode < Armature < Scene [a person] 9.0k | teddy < teddy [a person] 25.0k | no name (MeshPhongMaterial, 4128 corners) 1.4k | no name (MeshPhongMaterial, 2100 corners) 0.7k | no name (MeshPhongMaterial, 266 corners) 0.5k | no name (MeshLambertMaterial, 45371 corners) [a person] 70.9k | no name (MeshLambertMaterial, 29989 corners) [a person] 46.7k | no name (MeshLambertMaterial, 29822 corners) [a person] 45.4k | no name (MeshLambertMaterial, 42540 corners) [a person] 31.0k | in the mirror < in the mirror [a person] 27.6k
+dw1tewkes 200s DOT BY DOT: 16 looks, 2676177 dots differ [0 0 0 0 334534(334534 between two of the new)(from all of it drawn afresh: new 334559, old 25, in 0,254,1023,945) 334514(334514 between two of the new)(from all of it drawn afresh: new 334514, old 0, in 0,254,1023,945) 334519(334519 between two of the new)(from all of it drawn afresh: new 334519, old 0, in 0,254,1023,945) 334512(334512 between two of the new)(from all of it drawn afresh: new 334512, old 0, in 0,254,1023,945) 334526(334526 between two of the new)(from all of it drawn afresh: new 334526, old 0, in 0,254,1023,945) 334518(334518 between two of the new)(from all of it drawn afresh: new 334518, old 0, in 0,254,1023,945) 334537(334537 between two of the new)(from all of it drawn afresh: new 334537, old 0, in 0,254,1023,945) 334517(334517 between two of the new)(from all of it drawn afresh: new 334517, old 0, in 0,254,1023,945) 0(100 between two of the new) 0 0 0], of 23032 with something in them each; in the house 103, loose 23, moving 23
+dw1tewkes 200s lost false shader faults none seen
+dw1tewkes 200s PROBLEMS 1 warning sharper: strips could not be checked
