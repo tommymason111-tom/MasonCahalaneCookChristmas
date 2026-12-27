@@ -4,15 +4,17 @@
 //                                     (asked twice for the same shape, it's sent once, and they both wait for it)
 //   halfSent(g)                       has it a list that's only part of the way there? NOBODY MAY DRAW IT TILL IT'S ALL THERE: whoever asks for it keeps it out of sight till then
 //   whole(g)                          it's wanted this very picture: whatever's not there goes with it, all of it
+//   bare(R, a, used)                  a long list with nothing in it yet, or hardly anything: when it goes, there's only room made for it (the chip has that all noughts to start with), and used() bytes of it sent. After that it's what's put in it, as it's put in (addUpdateRange)
 //   lengths(R, a)                     a list of triangles that's over: whoever's drawing the shape (none of it) sends that, a length to each picture. -> null (it isn't over), or { more(): it's been drawn: is there another to go?   end(): that's it, finished or not }
 // A list that's over half a megabyte by itself goes in lengths: there's room made for all of it on the chip with nothing in it, and then it's filled.
 // By a stand-in that's never seen: nothing's drawn of it, so there's no shader wanted, but its numbers have gone (early.js has the same)
 import * as THREE from 'three';
-export const MOST = 524288; const GOING = new WeakMap(), HALF = new WeakSet(), ROOM = new Map(), nap = (ms) => new Promise(r => setTimeout(r, ms));
+export const MOST = 524288; const GOING = new WeakMap(), HALF = new WeakSet(), ROOM = new WeakMap(), nap = (ms) => new Promise(r => setTimeout(r, ms));
 export const halfSent = (g) => HALF.has(g.index) || Object.values(g.attributes).some(a => HALF.has(a));
 export const whole = (g) => { for (const a of [g.index, ...Object.values(g.attributes)]) if (HALF.delete(a)) { ROOM.delete(a.array); a.clearUpdateRanges(); a.needsUpdate = true; } };
-// (ROOM: a list whose room's to be made empty, and how many bytes of it go in at once)
-function door(gl) { if (gl.__room) return; gl.__room = true; const real = gl.bufferData; gl.bufferData = function (t, a, ...r) { const n = a && ROOM.get(a); if (!n) return real.call(this, t, a, ...r); ROOM.delete(a); real.call(this, t, a.byteLength, ...r); this.bufferSubData(t, 0, a, 0, n / a.BYTES_PER_ELEMENT); }; }
+// (ROOM: a list whose room's to be made empty, and how many bytes of it go in at once, or a function that says)
+function door(gl) { if (gl.__room) return; gl.__room = true; const real = gl.bufferData; gl.bufferData = function (t, a, ...r) { let n = a && typeof a === 'object' ? ROOM.get(a) : undefined; if (n === undefined) return real.call(this, t, a, ...r); ROOM.delete(a); if (typeof n === 'function') n = n(); real.call(this, t, a.byteLength, ...r); if (n) this.bufferSubData(t, 0, a, 0, n / a.BYTES_PER_ELEMENT); }; }
+export function bare(R, a, used) { door(R.getContext()); ROOM.set(a.array, used); }
 const plain = (a) => !a.isInterleavedBufferAttribute && !a.isGLBufferAttribute && a.onUploadCallback === THREE.BufferAttribute.prototype.onUploadCallback && !a.updateRanges.length, size = (a) => { const l = a.data ? a.data.array : a.array; return (l && l.byteLength) || 0; };
 // (what goes in each picture: [list, from, how many bytes])
 export function loads(g) { const out = []; let now = null, n = 0; const seen = new Set(), next = () => { now = []; n = 0; out.push(now); }; next();
