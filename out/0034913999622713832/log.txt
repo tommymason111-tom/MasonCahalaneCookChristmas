@@ -2,3 +2,21 @@ phH2_quest 31s OLD HEADSET jimmy:tewkes:roam FIRST VISIT, 2.5 s a card: LAST BUT
 phH2_quest 31s    from opening: menu-done 0.67, models-in 0.67, hall 0.74, hall-made 1.02, hall-hands 2.12, begun 2.30, files 2.54, level 2.70, hall-up 3.00, vr-click 4.57, vr-session 4.57, hall-all 4.69, atlas 7.58, spawns 7.92, photos 8.04, light 9.27, warmup 9.27, family-ahead 9.27, details 9.29, compiled 11.17, linked 11.20, warm-geo 11.20, warm-tex 11.20, changed 11.57, shapes-gone 11.58, warm-refl 11.58, warm-frame 11.58, put-away 11.59, cleared 11.61, begun 11.61, files 12.10, level 12.11, atlas 14.20
 phH2_quest 31s    after it: (pressed) 92 | spawns 10 | photos 449 | light 0 | warmup 0 | family-ahead 35 | details 2713 | compiled 32 | linked 6 | warm-geo 4 | warm-tex 2107 | shapes-gone 32 | warm-refl 0 | warm-frame 8 | made 0 | waiting 0 | chosen 1 | family 1 | in-joan 5 | in-lisa 1 | in-tommy 1 | in-charli 6 | in-karen 1 | in-paul 1 | in-michael 1 | in-sophie 1 | all-in 1 | ready 6 | ready 21 | left-done 0 | walls 242 | sent 870 | nearly 2 | rehearsed 6 | vr-frame -1
 phH2_quest 31s    the first 10 s in: pictures 419, over 13.9 ms of the page's own 54 (28 at 0.00, 15 at 0.05, 22 at 0.08, 20 at 0.13, 16 at 0.17, 15 at 0.22, 18 at 0.27, 16 at 0.30, 21 at 0.44, 20 at 0.48, 19 at 0.52, 16 at 0.56); jobs over 50 ms 3 (61 at 0.68, 59 at 1.86, 62 at 2.76). While choosing: pictures 519, over 13.9 ms 2, worst 26; jobs over 50 ms 8, worst 98
+phH2_quest 60s NEW HEADSET jimmy:tewkes:roam FIRST VISIT, 2.5 s a card: LAST BUTTON TO IN 4.35 s. The first button could be pressed 2.13 s after opening; the last was 13.35 s after. 8 there. Fetched: 114.4 MB before the last button, 2.0 after it, 45.6 once in
+phH2_quest 60s    from opening: menu-done 0.64, models-in 0.65, hall 0.73, hall-made 0.94, hall-hands 1.68, hall-up 2.10, begun 2.27, files 2.36, level 2.38, vr-click 3.71, vr-session 3.72, hall-all 3.72, atlas 5.85, spawns 6.18, photos 6.27, light 7.65, warmup 7.65, family-ahead 7.65, details 7.67, compiled 8.76, linked 8.79, warm-geo 9.35, warm-tex 9.35, changed 10.46, warm-refl 10.48, shapes-gone 10.49, warm-frame 10.49, put-away 10.50, cleared 10.53, begun 10.53, files 10.91, level 10.92, atlas 12.61, spawns 12.95, photos 12.97, light 13.17, warmup 13.17, family-ahead 13.17, details 13.19
+phH2_quest 60s    after it: (pressed) 1787 | compiled 22 | linked 0 | warm-geo 2 | warm-tex 1469 | warm-refl 123 | shapes-gone 0 | warm-frame 11 | made 0 | waiting 0 | chosen 1 | family 1 | in-joan 3 | in-lisa 4 | in-tommy 1 | in-charli 1 | in-karen 1 | in-paul 1 | in-michael 0 | in-sophie 1 | all-in 0 | ready 8 | ready 13 | left-done 0 | walls 164 | sent 741 | nearly 0 | rehearsed 4 | vr-frame -3
+phH2_quest 60s    the first 10 s in: pictures 488, over 13.9 ms of the page's own 18 (19 at 0.00, 22 at 0.04, 14 at 0.07, 14 at 0.10, 14 at 0.16, 14 at 0.29, 16 at 1.38, 15 at 1.47, 16 at 2.02, 17 at 2.13, 16 at 2.26, 19 at 4.08); jobs over 50 ms 1 (57 at 2.49). While choosing: pictures 546, over 13.9 ms 0, worst 10; jobs over 50 ms 6, worst 86
+phH2_quest 60s PROBLEMS 7 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:34395/_old/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:34395/_old/js/pace.js?v=6aca8a6b6f:56:32)
+    at feed (http://localhost:34395/_
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:34395/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:34395/js/pace.js?v=6aca8a6b6f:56:32)
+    at feed (http://localhost:34395/js/pace.js?
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:34395/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:34395/js/pace.js?v=6aca8a6b6f:49:208)
+    at async rest (http://localhost:34395/js/xm
