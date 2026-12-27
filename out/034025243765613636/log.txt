@@ -1,3 +1,10 @@
 kPo2_iphone 0s   (files not kept by the tester)
 kPo2_iphone 16s OLD 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 295; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 49 + 175, whole browser 1301 (main 101, zygote 9+9, gpu-process 569, renderer 524, utility 71+17); pictures 183 shapes 263 shaders 90 (on the chip 299), page bits 2987; still held: none
 kPo2_iphone 16s       clocks 4, ears 52, sounds going 0
+kPo2_iphone 90s OLD in at sandybay after 15.6 s, till all its pictures are in: pictures and shapes 1190 MB (most 1190; bmp 0, cv 70, tex 933, rb 52, buf 136), page's own 98 + 421, whole browser 4540 (main 359, zygote 10+9, gpu-process 3196, renderer 880, utility 68+18); pictures 545 shapes 422 shaders 220 (on the chip 409), page bits 2784; still held: none
+kPo2_iphone 90s       clocks 3, ears 57, sounds going 10
+kPo2_iphone 90s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+kPo2_iphone 90s    ! warning [.WebGL-0x2e0403932c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+kPo2_iphone 90s    ! warning [.WebGL-0x2e0403932c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+kPo2_iphone 90s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
