@@ -67,7 +67,7 @@ export class Mind {
       // it can't see: off it goes, and into things
       case 'blind': { this.pose('walk'); if (!this.goal.w0 || this.t > this.goal.w0 || this.stop > 0.35) { if (this.stop > 0.35) this.din('clank', p, 0.5); this.stop = 0; this.goal.w0 = this.t + rnd(0.7, 1.6); const a = rnd(0, 6.28); this.goal.set(p.x + Math.sin(a) * 4, 0, p.z + Math.cos(a) * 4); } this.face(Math.atan2(this.goal.x - p.x, this.goal.z - p.z), 5, dt); this.walk(this.goal.x, this.goal.z, this.K.walk * 1.4, dt); if (this.t > this.long && h.head !== false) { R.P.unhat(this); this.set('come'); } return; }
       case 'jeer': this.pose('jeer'); this.still(dt); this.face(this.way, 3, dt); if (this.d < 2.4) { this.place(_b, 3.2); this.walk(_b.x, _b.z, this.K.walk, dt); } if ((this.jeerT -= dt) < 0) { this.jeerT = rnd(2.2, 4); R.jeer(this); } if (!R.spent && this.t > 0.4) { this.set('back'); this.cool = rnd(1.5, 3); } return;
-      case 'held': case 'roped': this.pose('held'); if (this.st === 'roped' && !this.R.P.towed(this)) { this.F.hold(f, false); this.reel(0.6); } return;
+      case 'held': case 'roped': this.pose('held'); if (this.st === 'roped' && !(this.R.P.roped && this.R.P.roped.M === this)) { this.F.hold(f, false); this.reel(0.6); } return;
       case 'thrown': return;
       case 'leave': this.pose('leave'); this.vy = Math.min(16, (this.vy || 0) + 11 * dt); if (this.t > 0.5) p.y += this.vy * dt; f.vel.set(0, 0, 0); return;
     } }

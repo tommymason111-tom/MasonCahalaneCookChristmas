@@ -89,7 +89,7 @@ export class NanTalk {
   sees() { const c = this.nan(), p = this.g.player; return !!c && (!p.canReach || p.canReach(c.headPos(_h))); }
   // (the one time B's not hers: something else of yours opens with it then, dream/guns.js)
   get lent() { const D = this.g.dream; return !!D && (D.on || (D.phase === 'stolen' && !!D.guns && D.guns.have.length > 0)); }
-  press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && !(this.g.hero && this.g.hero.special(1, true)) && this.close && !this.lent && !(this.g.vr && this.g.vr.open)) this.toggle(); this.bWas = b; }
+  press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && this.close && !this.lent && !(this.g.vr && this.g.vr.open)) this.toggle(); this.bWas = b; }
 
   toggle() {
     if (this.ok !== 'yes') { this.getMic(); return; }

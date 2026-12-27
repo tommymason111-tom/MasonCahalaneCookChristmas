@@ -1,12 +1,12 @@
 // SWINGING (tinsel.js): what it looks like. A strong silver-grey cord, three strands twisted together and smooth to the touch; the grab hook on the end of it; the steel ring it catches on when there's nothing else up there; the
-// knot in it when somebody's tied up.
+// knot in it when somebody's tied up; and glue.
 //
 //   cordGeo(rings, metres)              one length of it. Where it goes is worked out on the graphics chip, so a rope costs nothing to move: two ends, and how much of it's out
 //   ropeMat()                           a rope: uA the middle of the hand, uB the far end, uOut how many metres of it have come out so far, uWave how much it's still wriggling (just shot), uSag how slack it is
 //   coilMat()                           round and round somebody: uC their feet, uP how far out they come, all the way round and all the way up (ROUND by HIGH of them), uY from how high to how high, uOut 0 to 1 how much of it's on,
 //                                       uYaw the way they face, uGrow how much bigger than that
 //   strungGeo(), strungMat()            many short lengths of it at once, strung between two points each
-//   hookGeo(), ringGeo(), knotGeo()     the hook points along +z, its eye at nought
+//   hookGeo(), ringGeo(), knotGeo()     the hook points along +z, its eye at nought      glueGeo() a splat of glue, a metre across, lying flat, y up
 // All of it's lit as everything else is (three's own metal and cloth), the strands of the cord drawn on it: they're sums, so they're sharp close to and gone before they'd shimmer far off.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { made } from './shelf.js';      // (made beforehand: each of these is taken down off his shelf, and only worked out here if it isn't there)
@@ -59,4 +59,13 @@ function ring() { const g = new THREE.LatheGeometry([[0.93, -0.05], [0.94, -0.06
 // the knot on their front: the cord round itself twice and its two ends hanging. (No bow)
 export const knotGeo = () => made('tinsel', 'knot', knot, flat);
 function knot() { const G = [new THREE.TorusKnotGeometry(0.021, 0.0125, 90, 10, 2, 3).scale(1.15, 1, 0.8)]; for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[0.012 * s, -0.012, 0.012], [0.034 * s, -0.045, 0.022], [0.042 * s, -0.10, 0.008], [0.050 * s, -0.150 - 0.02 * s, 0.006]].map(p => new THREE.Vector3(...p))); G.push(new THREE.TubeGeometry(c, 18, 0.0115, 9), new THREE.CylinderGeometry(0.0145, 0.0135, 0.02, 12).translate(0.050 * s, -0.152 - 0.02 * s, 0.006)); } const g = mergeGeometries(G.map(flat), false); g.computeBoundingSphere(); return g; }
+// a splat of glue: thick in the middle, fat round-ended fingers, and a few drops of its own
+export const glueGeo = () => made('tinsel', 'glue', glue, flat);
+function glue() {
+  // (how far out it comes each way: the middle, and each finger's a round-ended bar from there, run together)
+  const FING = [[0.35, 0.41, 0.075], [1.25, 0.33, 0.06], [1.95, 0.45, 0.055], [2.75, 0.35, 0.085], [3.6, 0.47, 0.06], [4.35, 0.36, 0.07], [5.05, 0.44, 0.05], [5.75, 0.34, 0.075]], bar = (d, l, w) => { d = Math.abs(Math.atan2(Math.sin(d), Math.cos(d))); const o = l * Math.sin(d); if (d > 1.5) return 0; return o < w ? l * Math.cos(d) + Math.sqrt(w * w - o * o) : w / Math.sin(d); }, edge = (a) => { let p = Math.pow(0.27 + 0.02 * Math.sin(a * 3 + 1), 9); for (const [at, l, w] of FING) p += Math.pow(bar(a - at, l, w), 9); return Math.pow(p, 1 / 9); };
+  const N = 144, M = 12, P = [0, 0.045, 0], I = [], high = (q, a) => (0.045 - 0.017 * q * q + 0.012 * Math.sin(a * 3 + 2) * q * (1 - q)) * Math.sqrt(Math.max(0, 1 - Math.pow(q, 6)));
+  for (let j = 1; j <= M; j++) { const q = Math.pow(j / M, 0.72); for (let i = 0; i < N; i++) { const a = i / N * TAU, r = edge(a) * q; P.push(Math.cos(a) * r, high(q, a) + (j < M ? 0 : -0.004), Math.sin(a) * r); } } for (let i = 0; i < N; i++) I.push(0, 1 + (i + 1) % N, 1 + i); for (let j = 0; j < M - 1; j++) for (let i = 0; i < N; i++) { const a = 1 + j * N + i, b = 1 + j * N + (i + 1) % N; I.push(a, b, a + N, b, b + N, a + N); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const G = [flat(g)]; for (const [a, r, s] of [[0.42, 0.58, 0.035], [1.6, 0.46, 0.022], [2.02, 0.60, 0.028], [3.15, 0.50, 0.034], [4.0, 0.52, 0.02], [5.4, 0.50, 0.026]]) G.push(flat(new THREE.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI / 2).scale(s, 0.02, s).translate(Math.cos(a) * r, 0, Math.sin(a) * r))); const o = mergeGeometries(G, false); o.computeBoundingSphere(); return o; }
 export const steelMat = () => new THREE.MeshStandardMaterial({ color: '#9aa2aa', roughness: 0.3, metalness: 0.85 });
+export const glueMat = () => new THREE.MeshPhysicalMaterial({ color: '#efe9d2', roughness: 0.16, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.08 });
