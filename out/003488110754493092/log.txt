@@ -1,0 +1,6 @@
+grg1 9s SAYS sharper: strips could not be checked
+grg1 91s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'L')
+    at eval (eval at evaluate (:311:30), <anonymous>:2:19)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+grg1 91s PROBLEMS 1 warning sharper: strips could not be checked
