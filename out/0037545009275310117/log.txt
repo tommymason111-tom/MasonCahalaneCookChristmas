@@ -1,0 +1,12 @@
+ON3 6s SAYS sharper: strips could not be checked
+ON3 16s new in 147 shaders, quality medium, headset true, version 2.134.0
+ON3 16s new opened after 16.0 s
+ON3 36s new FIRST 20 s, turning pictures 1241 usual 7.7 one in 20 11.1 one in 100 13.8 worst 37 24 22 over 13.9 1.0% over 25 1 | gaps one in 100 33.8 worst 65
+ON3 56s new GARDEN 20 s, turning pictures 1459 usual 5.5 one in 20 8.7 one in 100 11.5 worst 21 17 16 over 13.9 0.3% over 25 0 | gaps one in 100 32.9 worst 73
+ON3 96s new SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 3 pictures 2961 usual 5.6 one in 20 9.4 one in 100 11.6 worst 21 17 17 over 13.9 0.2% over 25 0 | gaps one in 100 27.8 worst 35
+ON3 109s old in 149 shaders, quality medium, headset true, version 2.134.0
+ON3 109s old opened after 12.4 s
+ON3 129s old FIRST 20 s, turning pictures 1252 usual 7.5 one in 20 11.3 one in 100 13.2 worst 18 17 16 over 13.9 0.6% over 25 0 | gaps one in 100 31.5 worst 42
+ON3 149s old GARDEN 20 s, turning pictures 1404 usual 5.9 one in 20 9.5 one in 100 11.7 worst 23 15 15 over 13.9 0.3% over 25 0 | gaps one in 100 29.4 worst 49
+ON3 189s old SUIT AND FIGHT 40 s, turning suit on 5 ms, bad 3 pictures 2796 usual 6.0 one in 20 9.9 one in 100 11.8 worst 25 18 17 over 13.9 0.3% over 25 0 | gaps one in 100 29.7 worst 74
+ON3 189s PROBLEMS 1 warning sharper: strips could not be checked
