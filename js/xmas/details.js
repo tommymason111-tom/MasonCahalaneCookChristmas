@@ -11,7 +11,7 @@
 // one atlas texture; the moving ones are their own small meshes and only update while you're near enough to see them.
 import * as THREE from 'three';
 import { getData, keepData, ver } from '../piccache.js';
-import { step } from '../pace.js';
+import { step } from '../pace.js'; import { busyHands } from './atit.js';
 import { inStrips } from '../sharper.js';
 import { SurfaceMap, levelMeshes, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
 import { Puffs } from './details_fx.js';
@@ -105,17 +105,17 @@ export function initDetails(game) {
     const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(room.unseen ? meshes.concat(room.unseen) : meshes); more = true; } room.unseen = null; for (const m of meshes) delete m.geometry.userData.asBuilt;      // (unseen: the plainer tree the real-needled one stands in place of, and asBuilt: what it was joined to with it still in (0: it had no list of corners then), so it's the same house as ever: levels/stand.js)
     D.keepMap = () => { if (more) keepData(key, which, { map: D.map.toKeep(), finds }); more = false; };
     const bb = new THREE.Box3();
-    for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)
-    for (const s of [...(room.foodMarks || []), ...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
+    for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); yield 1; }      // (the pickups: nothing's put in, on or under them)
+    for (const s of [...(room.foodMarks || []), ...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2); yield 1;
     for (const it of (game.items && game.items.items) || []) if (it.pos) { const r = Math.max(0.08, (it.radius || 0.06) + 0.03); D.map.markBox(new THREE.Box3(new THREE.Vector3(it.pos.x - r, 0, it.pos.z - r), new THREE.Vector3(it.pos.x + r, 0, it.pos.z + r)), true); }      // (the food, likewise)
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
     for (const [, [x, , z, ry, w, d]] of Object.entries(D.homes)) D.map.mark(x, z, w, d, ry);      // (kept for what lives there)
     { const q = { sandybay: [8.974, -0.29], tewkes: [-1.12, -5.606] }[D.place]; if (q && game.modeId !== 'fling') D.map.mark(q[0], q[1], 0.34, 0.34, 0, 2); }      // (the party button's bit of wall: extras/party.js AT)
     // the level's keep-clear boxes (a fly screen, a doorway, inside the fridges): nothing on the floor there, nothing hung there
     for (const b of (room.anchors && room.anchors.noDetail) || []) { const q = b.min && b.max ? { x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z } : b; if (!isFinite(q.x0) || !isFinite(q.x1)) continue;
-      for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
-    for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.95, 0.95);      // (the seat and the arms either side)
-    for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
+      for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } yield 1; }
+    for (const s of game.seats ? game.seats.list : (room.seats || [])) { D.map.mark(s.x, s.z, 0.95, 0.95); yield 1; }      // (the seat and the arms either side)
+    for (const d of room.doors || []) { if (!d.group) continue; yield 1; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
     yield 1; if (!back) yield* D.map.bedSteps(); yield 1;
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
@@ -154,7 +154,7 @@ export function initDetails(game) {
     get big() { return !cur && !!jobs[0] && !!jobs[0].long; },      // (is what's next one of the long ones? D.calm: then it's left for a slice of its own)
     workMs: () => D.workMs, build: (ms) => !D.done && work(ms),      // (a slice of building and nothing else: before you're in the house: main.js)
     update(dt) {
-      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
+      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !busyHands() && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : 3); }      // (a small bit of each picture, and the very first ones have enough to do. A phone's used to be six thousandths of a second: on top of a full picture that made it a late one. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
       if ((chk -= dt) <= 0) { chk = 0.25; const U = D.ups, C = D.culls; for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r; }

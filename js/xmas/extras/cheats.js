@@ -9,6 +9,7 @@ import * as things from '../../things.js';
 import { TUNING } from '../../config.js';
 import { fingerTip } from '../../player.js';
 import { fxBus } from '../../audio.js';
+import { picture } from '../../pace.js';
 
 // (how far your fist leans back, as with the scanner; and so how far up the controller stands in it: one of its two handles is in your fist, and its face is towards you)
 const LEAN = 26, TILT = (90 - LEAN) * Math.PI / 180;
@@ -48,14 +49,16 @@ export default class Cheats {
   async make() {
     this.asked = true; const s = this.g.padAt, src = things.one('ps5-pad'); if (!src) return; const G = src.geometry.clone(); G.computeBoundingBox(); const b = G.boundingBox, h = b.max.y - b.min.y, w = b.max.x - b.min.x; G.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -(b.min.z + b.max.z) / 2); G.rotateX(TILT); const m = new THREE.Mesh(G, src.material); m.position.set(s.x, s.y + h / 2, s.z); m.quaternion.setFromEuler(new THREE.Euler(-TILT, s.ry || 0, 0, 'YXZ')); await this.E.ready(m); if (this.gone) return;
     this.pad = new Pad(this.E, { name: "Jimmy's controller", mesh: m, mass: 0.28, at: m.position.toArray(), quat: m.quaternion.clone(), lean: LEAN, handle: { out: w * 0.39, down: w * 0.21, back: w * 0.05, splay: 18 }, word: () => (this.up || !this.pad || !this.pad.flat ? ' ' : 'CHEATS'), go: (ray, hand) => this.go(ray, hand), took: (hd) => this.took(hd), left: () => this.left() });
-    const e = this.pad.e, use = e.use; e.use = { get word() { const q = use.word; return q === ' ' ? '' : q; }, go: (ray) => use.go(ray) }; const claim = this.p.claim; this.p.claim = (hd, k) => (!this.gone && this.hot >= 0 && hd !== this.h && !hd.isHand) || !!(claim && claim(hd, k)); }
+    const e = this.pad.e, use = e.use; e.use = { get word() { const q = use.word; return q === ' ' ? '' : q; }, go: (ray) => use.go(ray) }; const claim = this.p.claim; this.p.claim = (hd, k) => (!this.gone && this.hot >= 0 && hd !== this.h && !hd.isHand) || !!(claim && claim(hd, k)); if (this.p.flatMode) this.ahead().catch(e => console.warn('extras cheats', e)); }
   go(ray, hand) { if (ray) return false; if (hand) { if (this.hot >= 0) this.hit(LIST[this.hot].id, hand); return true; } this.show(true); return true; }
   took(h) { this.h = h; if (this.pad.flat) this.show(true); else this.sheet(); if (!this.told) { this.told = true; this.E.tell('🎮', "Jimmy's controller!", this.pad.flat ? 'Pick a cheat. Any cheat.' : 'Point at a cheat with your other hand, and pull the trigger.', 3.6); const j = this.g.who && this.g.who('jimmy'); if (j && !j.down && j.rag && j.rag.mesh && this.E.near(j.rag.root.x, j.rag.root.z, 7)) j.say('Oi, is that my controller? ...Go on then.', 2); } }
   left() { this.h = null; this.show(false); if (this.P) { this.P.root.visible = false; this.pt.hide(); } this.hot = -1; }
 
   // ---------------------------------------------------------------- the card: on the page
   show(on) { if (on === this.up) return; this.up = on; this.hideT = 0; if (on) this.page(); if (this.box) this.box.classList.toggle('on', on); }
-  page() {
+  // (it's all made and drawn once the controller's there, a button a picture: the first time you picked it up, a phone stopped for as long as a whole picture takes)
+  async ahead() { await picture(); if (this.gone) return; this.page(false); for (let i = 0; i < LIST.length; i++) { await picture(); if (this.gone) return; this.mark(i); } }
+  page(now = true) {
     if (!this.box) { const R = this.E.o.hud.root, s = this.css = document.createElement('style'); s.textContent = `#xcheat{position:absolute;left:50%;top:47%;width:min(330px,calc(100% - 28px));box-sizing:border-box;padding:12px 14px 15px;border-radius:22px;background:radial-gradient(120% 140% at 12% 0%,#fffdf6,#fbf1de 55%,#f2dfc0);box-shadow:inset 0 0 0 4px #fbf1de,inset 0 0 0 5.5px #c9973a,0 16px 38px rgba(0,0,0,.5);pointer-events:auto;touch-action:none;opacity:0;visibility:hidden;transform:translate3d(-50%,-44%,0) scale(.9);transition:opacity .18s,transform .3s cubic-bezier(.2,1.5,.4,1),visibility 0s .2s;z-index:9}
 #xcheat.on{opacity:1;visibility:visible;transform:translate3d(-50%,-50%,0) scale(1);transition:opacity .15s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility 0s}body.paused #xcheat{visibility:hidden}
 #xcheat b{display:block;font:700 29px/1.1 "Mountains of Christmas",Georgia,serif;color:#a8182a;text-align:center;margin:0 34px 8px}#xcheat canvas{display:block;width:100%;height:72px;margin-top:9px;cursor:pointer;touch-action:none;transition:transform .1s}#xcheat canvas:active,#xcheat canvas.hit{transform:scale(.96)}
@@ -63,8 +66,10 @@ export default class Cheats {
 @media (min-height:501px) and (max-height:720px){#xcheat{top:40%}}@media (max-height:500px){#xcheat{top:max(111px,calc(env(safe-area-inset-top) + 111px));width:min(620px,calc(100% - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:0 9px;padding:9px 12px 12px}#xcheat b{grid-column:1/4;font-size:22px;margin-bottom:0}#xcheat canvas{height:auto;margin-top:6px}}`; R.appendChild(s);
       const B = this.box = document.createElement('div'); B.id = 'xcheat'; const t = document.createElement('b'); t.textContent = "Jimmy's cheats"; B.appendChild(t); this.cv = LIST.map((c, i) => { const v = document.createElement('canvas'); v.width = 604; v.height = 144; v.setAttribute('role', 'button'); v.setAttribute('aria-label', c.name); v.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (!this.up) return; this.hit(c.id); v.classList.add('hit'); setTimeout(() => v.classList.remove('hit'), 140); }); B.appendChild(v); return v; });
       const x = document.createElement('i'); x.textContent = '✕'; x.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.show(false); }); B.appendChild(x); B.addEventListener('pointerdown', (e) => e.stopPropagation()); R.appendChild(B); this.keys = (e) => { if (!this.up || e.repeat || document.body.classList.contains('paused')) return; const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (i >= 0) this.hit(LIST[i].id); }; addEventListener('keydown', this.keys); }
-    this.marks(); }
-  marks() { if (this.cv && this.up) LIST.forEach((c, i) => { const g = this.cv[i].getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 604, 144); g.scale(2, 2); button(g, 302, 72, c, this.C[c.id].on); }); if (this.P) this.P.marks(); }
+    if (now) this.marks(); }
+  // (only what's changed since it was last drawn)
+  mark(i) { const c = LIST[i], v = this.cv[i], on = !!this.C[c.id].on; if (v._on === on) return; v._on = on; const g = v.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 604, 144); g.scale(2, 2); button(g, 302, 72, c, on); }
+  marks() { if (this.cv && this.up) LIST.forEach((c, i) => this.mark(i)); if (this.P) this.P.marks(); }
 
   // ---------------------------------------------------------------- the card: in the headset, over the controller
   sheet() {      // (not card(): extras.js calls that on everything here when Y's menu comes up)

@@ -126,7 +126,7 @@ export class Hero {
   async warm() {
     const quiet = async () => { while (!this.dead && (this.calm || this.next || (this.on && (!this.whole || this.raid.busy)))) await new Promise(r => setTimeout(r, 200)); if (this.dead) throw GONE; }, T = this.stages = [], lap = async (n, p) => { await quiet(); const t1 = performance.now(); await p(); T.push(n + ' ' + Math.round(performance.now() - t1)); };
     try {
-      await lap('files', () => this.base()); const ids = [this.first, ...offered().filter(id => id !== this.first)]; await lap(this.first, () => this.kit(this.first).all); await lap('bad guys', () => this.raid.load()); this.suits.fetched(offered()); await lap('shaders', () => this.shaders(2)); for (const id of ids.slice(1)) await lap(id, () => this.kit(id).all); await lap('people and cars', () => this.after()); for (const id of ids) await lap(id + ' the rest', () => this.kit(id).more());
+      await lap('files', () => this.base()); const ids = [this.first, ...offered().filter(id => id !== this.first)]; await lap(this.first, () => this.kit(this.first).all); await lap('bad guys', () => this.raid.load()); await lap('roofs', () => this.body.ahead()); this.suits.fetched(offered()); await lap('shaders', () => this.shaders(2)); for (const id of ids.slice(1)) await lap(id, () => this.kit(id).all); await lap('people and cars', () => this.after()); for (const id of ids) await lap(id + ' the rest', () => this.kit(id).more());
       await lap('solid', () => this.sorted()); if (this.xr) await lap('board', () => this.round.ready()); this.warmed = 'done';
     } catch (e) { if (e !== GONE) console.warn('hero, ahead', e); } }
 
