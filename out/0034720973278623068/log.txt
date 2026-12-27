@@ -1,0 +1,329 @@
+soloph11 86s new LET'S GO to ready 0.48 s; the tap to the second picture 252 ms; everybody in then true; touch 1, 430x739 x1.75, tier undefined; shaders before 231, after 7; ahead {"asked":226,"there":219,"made":231,"early":231,"named":140,"nameMs":620,"left":221,"spare":16}, not on the list 5
+soloph11 86s new told: zones lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road
+   first 10 s: there
+   a minute later: there
+soloph11 86s new at PLAY: details 100% , 283 in the scene, solid false, floor false; begun 0.6, family-ahead 6.2, waiting 6.7, details 6.8, go 9.1, all-in 9.4, ready 9.4; everything made by 0
+soloph11 86s new SHADOW a picture: usual 0.00 ms, 1 in 20 over 2.70, first 100 0.00, next 0.00; the fixed piece 0.90; for its size 0.00; undefined
+soloph11 86s new coming in        3 pictures | usual 37.2, 1 in 20 over 132.1, longest 132.1 | over 16.7: 3  over 50: 1  over 100: 1 | waited for 0, written over 0.0 a picture, shaders 0, garbage 0 ms
+soloph11 86s new first 10 s     219 pictures | usual 14.5, 1 in 20 over 26.8, longest 42.9 | over 16.7: 59  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 15 ms
+soloph11 86s new waiting       3155 pictures | usual 9.3, 1 in 20 over 13.4, longest 33.4 | over 16.7: 49  over 50: 0  over 100: 0 | waited for 182, written over 0.0 a picture, shaders 2, garbage 153 ms
+soloph11 86s new a minute later   538 pictures | usual 9.7, 1 in 20 over 14.3, longest 23.9 | over 16.7: 9  over 50: 0  over 100: 0 | waited for 5, written over 0.0 a picture, shaders 0, garbage 30 ms
+soloph11 86s new ALL           3915 pictures | usual 9.4, 1 in 20 over 15.1, longest 132.1 | over 16.7: 120  over 50: 1  over 100: 1 | waited for 187, written over 0.0 a picture, shaders 2, garbage 197 ms
+soloph11 86s new ORDINARY: first 10 s usual 14.5 of 111, calls 357, triangles 1121324, computer 1.00 | a minute later 9.7 of 270, calls 358, triangles 1193985, computer 0.90
+   WITH WHAT IT CALLS
+     4.74 (14.45 then, 9.70 later) (root) :0
+     2.96 (12.51 then, 9.55 later) pic :5
+     2.96 (12.51 then, 9.55 later) onAnimationFrame three:29961
+     2.95 (12.48 then, 9.53 later) tick xmas/main.js:231
+     2.95 (12.51 then, 9.56 later) onAnimationFrame three:13612
+     2.95 (12.48 then, 9.53 later) (anon) xmas/main.js:241
+     2.94 (12.43 then, 9.49 later) frame xmas/main.js:1055
+     1.02 (1.02 then, 0.00 later) tick xmas/solid.js:19
+     1.01 (7.32 then, 6.32 later) R.render turns.js:32
+     1.00 (7.32 then, 6.32 later) renderer.render stereo.js:88
+     1.00 (7.28 then, 6.28 later) renderer.render lightvol.js:56
+     1.00 (7.32 then, 6.32 later) R.render early.js:21
+     0.99 (7.35 then, 6.36 later) render look.js:140
+     0.98 (7.25 then, 6.28 later) WebGLRenderer.render three:29998
+     0.93 (0.93 then, 0.00 later) build xmas/solid.js:22
+     0.70 (3.61 then, 2.91 later) renderer.renderBufferDirect stereo.js:70
+     0.70 (3.59 then, 2.89 later) WebGLRenderer.renderBufferDirect three:29609
+     0.69 (2.50 then, 1.81 later) setProgram three:30647
+     0.63 (3.07 then, 2.44 later) renderScene three:30298
+     0.63 (3.05 then, 2.43 later) renderObjects three:30446
+     0.60 (2.96 then, 2.37 later) renderObject three:30469
+     0.58 (2.07 then, 1.49 later) updateCast xmas/main.js:1032
+     0.54 (0.54 then, 0.00 later) run shaderahead.js:70
+     0.54 (0.54 then, 0.00 later) P.<computed> :10
+     0.52 (0.52 then, 0.00 later) name shaderahead.js:47
+     0.52 (2.03 then, 1.51 later) update character.js:480
+     0.51 (0.51 then, 0.00 later) getProgramParameter :0
+     0.27 (0.99 then, 0.72 later) upload three:19366
+     0.27 (0.37 then, 0.10 later) setIdlePose character.js:321
+     0.22 (0.36 then, 0.14 later) gl.<computed> chipload.js:39
+     0.21 (0.36 then, 0.15 later) gl.<computed> :3
+     0.21 (0.85 then, 0.64 later) Ragdoll.sync still.js:26
+     0.21 (0.33 then, 0.12 later) P.<computed> :6
+     0.21 (0.82 then, 0.62 later) sync bodyquick.js:79
+     0.19 (0.96 then, 0.77 later) projectObject three:30184
+     0.17 (0.64 then, 0.47 later) setValue three:19350
+     0.15 (0.61 then, 0.46 later) F.update motion.js:282
+     0.15 (1.73 then, 1.58 later) WebGLShadowMap.render three:22381
+     0.14 (0.32 then, 0.18 later) update xmas/details.js:156
+     0.14 (1.73 then, 1.59 later) base quality.js:502
+     0.14 (0.53 then, 0.39 later) update rig.js:916
+     0.14 (1.98 then, 1.84 later) sm.render quality.js:503
+     0.14 (1.99 then, 1.85 later) sm.render :1
+     0.14 (0.25 then, 0.12 later) P.texSubImage2D :11
+     0.13 (0.38 then, 0.25 later) setValue three:19240
+     0.13 (0.27 then, 0.13 later) gl.texSubImage2D turns.js:35
+     0.12 (0.46 then, 0.34 later) setValueT1 three:18794
+     0.12 (1.65 then, 1.54 later) renderObject three:22640
+     0.12 (0.12 then, 0.00 later) picInStrips sharper.js:130
+     0.11 (0.11 then, 0.00 later) lay xmas/floortop.js:34
+     0.11 (0.11 then, 0.00 later) dress things.js:187
+     0.11 (0.11 then, 0.00 later) sharper sharper.js:21
+     0.10 (0.23 then, 0.12 later) pass look.js:133
+     0.10 (0.10 then, 0.00 later) R.compile early.js:22
+     0.10 (0.10 then, 0.00 later) WebGLRenderer.compile three:29801
+     0.10 (0.10 then, 0.00 later) texSubImage2D three:23734
+     0.10 (0.17 then, 0.08 later) texSubImage2D :0
+     0.10 (0.10 then, 0.00 later) (anon) three:29854
+     0.09 (0.09 then, 0.00 later) prepareMaterial three:29779
+     0.09 (0.09 then, 0.00 later) getProgram three:30500
+     0.09 (0.15 then, 0.06 later) F :1
+     0.09 (0.09 then, 0.00 later) shaders early.js:30
+     0.09 (0.27 then, 0.19 later) updateWorldMatrix three:7851
+     0.09 (0.40 then, 0.31 later) update gait.js:176
+     0.09 (0.46 then, 0.37 later) T.setTexture2D quiet.js:40
+     0.08 (0.24 then, 0.16 later) update xmas/loose.js:230
+     0.08 (0.09 then, 0.00 later) slowly pace.js:59
+     0.08 (0.28 then, 0.20 later) send quiet.js:34
+     0.08 (0.24 then, 0.16 later) updateMovers xmas/loose.js:95
+     0.08 (0.24 then, 0.17 later) v3 quiet.js:21
+   ITSELF
+     0.83 (0.83 then, 0.00 later) build xmas/solid.js:22
+     0.51 (0.51 then, 0.00 later) getProgramParameter :0
+     0.33 (0.49 then, 0.16 later) updateMatrix three:7803
+     0.10 (0.17 then, 0.08 later) texSubImage2D :0
+     0.09 (0.15 then, 0.06 later) F :1
+     0.09 (0.13 then, 0.05 later) frame xmas/main.js:1055
+     0.08 (0.08 then, 0.00 later) tick xmas/solid.js:19
+     0.08 (0.08 then, 0.00 later) cl xmas/solid.js:34
+     0.08 (0.30 then, 0.22 later) setProgram three:30647
+     0.07 (0.08 then, 0.01 later) updateCast xmas/main.js:1032
+     0.07 (0.15 then, 0.08 later) uniform3fv :0
+     0.07 (0.33 then, 0.26 later) projectObject three:30184
+     0.06 (0.06 then, 0.00 later) shape things.js:126
+     0.06 (0.20 then, 0.13 later) update character.js:480
+     0.06 (0.16 then, 0.11 later) setValue three:19240
+     0.06 (0.06 then, 0.00 later) (anon) xmas/main.js:145
+     0.05 (0.08 then, 0.03 later) P.<computed> :6
+     0.05 (0.05 then, 0.00 later) flats xmas/solid.js:64
+     0.04 (0.04 then, 0.00 later) fetch :0
+     0.04 (0.06 then, 0.02 later) solveLegs gait.js:589
+     0.04 (0.06 then, 0.02 later) send quiet.js:34
+     0.04 (0.10 then, 0.06 later) update gait.js:176
+     0.04 (0.13 then, 0.09 later) uniformMatrix4fv :0
+     0.04 (0.04 then, 0.00 later) compressedTexSubImage2D :0
+     0.04 (0.12 then, 0.08 later) table quiet.js:28
+     0.04 (0.07 then, 0.03 later) sync bodyquick.js:79
+     0.04 (0.12 then, 0.09 later) update rig.js:916
+     0.04 (0.12 then, 0.08 later) copy three:4066
+     0.03 (0.06 then, 0.02 later) before nearest.js:18
+     0.03 (0.04 then, 0.00 later) c.afterUpdate xmas/habits.js:571
+     0.03 (0.13 then, 0.10 later) upload three:19366
+     0.03 (0.06 then, 0.02 later) now :0
+     0.03 (0.03 then, 0.00 later) lay xmas/floortop.js:34
+     0.03 (0.13 then, 0.10 later) update three:18104
+     0.03 (0.03 then, 0.00 later) askew xmas/mygrips.js:27
+     0.03 (0.03 then, 0.00 later) shaping xmas/moves.js:65
+     0.03 (0.10 then, 0.07 later) v1 quiet.js:17
+     0.03 (0.04 then, 0.01 later) update xmas/details.js:156
+     0.03 (0.03 then, 0.00 later) step pace.js:56
+     0.03 (0.03 then, 0.00 later) replaceLightNums three:19633
+     0.03 (0.11 then, 0.08 later) updateWorldMatrix three:7851
+     0.03 (0.04 then, 0.01 later) out character.js:112
+     0.03 (0.14 then, 0.11 later) getBindingState three:15320
+     0.03 (0.07 then, 0.05 later) markUniformsLightsNeedsUpdate three:31054
+     0.03 (0.09 then, 0.06 later) bufferSubData :0
+soloph11 86s new THE LONGEST:
+   132.1 ms (picture 109.7) coming in +15: 107.0 (anon) xmas/main.js:241 ; 33.5 renderer.renderBufferDirect stereo.js:70 ; 33.0 WebGLRenderer.renderBufferDirect 3:29609 ; 28.9 setProgram 3:30647 ; 28.5 getProgramParameter :0 ; 28.5 P.<computed> :10 ; 19.5 name shaderahead.js:47 ; 19.5 run shaderahead.js:70 ; 14.3 sm.render quality.js:503
+        itself: 28.5 getProgramParameter :0 ; 7.1 update xmas/details.js:156 ; 5.5 shapeFp quality.js:221 ; 5.3 has 3:17531 ; 3.8 (anon) foods.js:902 ; 3.4 fetch :0
+   42.9 ms (picture 29.8) first 10 s +398: 30.2 (anon) xmas/main.js:241 ; 5.8 sm.render quality.js:503 ; 5.8 sm.render :1 ; 5.1 updateMatrixWorld 3:7811 ; 5.1 scene.updateMatrixWorld still.js:29 ; 3.9 multiplyMatrices 3:6301 ; 3.6 WebGLRenderer.renderBufferDirect 3:29609 ; 3.6 renderer.renderBufferDirect stereo.js:70 ; 3.3 projectObject 3:30184
+        itself: 3.9 multiplyMatrices 3:6301 ; 2.9 fetch :0 ; 2.0 traverseVisible 3:7773 ; 1.5 putImageData :0 ; 1.4 (anon) :0 ; 1.3 get alphaTest 3:9290
+   39.8 ms (picture 36.0) first 10 s +170: 35.5 (anon) xmas/main.js:241 ; 14.3 WebGLRenderer.renderBufferDirect 3:29609 ; 14.3 renderer.renderBufferDirect stereo.js:70 ; 11.8 sm.render quality.js:503 ; 11.8 sm.render :1 ; 11.2 WebGLShadowMap.render 3:22381 ; 11.2 base quality.js:502 ; 9.9 setProgram 3:30647
+        itself: 6.0 update 3:17944 ; 2.9 bindVertexArray :0 ; 2.4 getProgramParameter :0 ; 1.6 shapeFp quality.js:221 ; 1.6 update 3:13833 ; 1.3 updateMatrixWorld 3:7811
+   37.7 ms (picture 30.2) first 10 s +224: 30.2 (anon) xmas/main.js:241 ; 6.7 updateCast xmas/main.js:1032 ; 5.7 update character.js:480 ; 5.4 WebGLRenderer.renderBufferDirect 3:29609 ; 5.4 renderer.renderBufferDirect stereo.js:70 ; 4.5 F :1 ; 3.7 setProgram 3:30647 ; 3.6 sm.render quality.js:503 ; 3.6 sm.render :1
+        itself: 4.5 F :1 ; 2.8 update xmas/drive.js:196 ; 2.3 P.onBeforeRender perf.js:232 ; 1.6 shapeFp quality.js:221 ; 1.4 by xmas/details_more2.js:125 ; 1.4 room.indoors levels/tewkes.js:299
+   37.2 ms (picture 37.2) coming in +254: 34.1 (anon) xmas/main.js:241 ; 6.6 updateCast xmas/main.js:1032 ; 6.5 WebGLRenderer.renderBufferDirect 3:29609 ; 6.5 renderer.renderBufferDirect stereo.js:70 ; 5.9 update character.js:480 ; 5.1 sm.render quality.js:503 ; 5.1 sm.render :1 ; 4.8 update rig.js:916 ; 4.8 F.update motion.js:282 ; 4.8 sync bodyquick.js:79 ; 4.8 Ragdoll.sync still.js:26 ; 4.7 setProgram 3:30647
+        itself: 4.3 holds hemquick.js:120 ; 2.3 update xmas/details_fx.js:53 ; 2.2 solve xmas/teddybody.js:249 ; 1.8 shapeFp quality.js:221 ; 1.3 centreOf xmas/loose.js:102 ; 1.1 updateTouchUI xmas/main.js:732
+   36.1 ms (picture 32.2) coming in +203: 35.2 (anon) xmas/main.js:241 ; 12.7 renderer.renderBufferDirect stereo.js:70 ; 11.8 WebGLRenderer.renderBufferDirect 3:29609 ; 10.6 setProgram 3:30647 ; 4.8 sm.render quality.js:503 ; 4.8 sm.render :1 ; 4.7 updateCast xmas/main.js:1032 ; 4.4 WebGLShadowMap.render 3:22381
+        itself: 3.4 wave xmas/carols.js:42 ; 2.9 v3 quiet.js:21 ; 2.7 top xmas/floortop.js:52 ; 2.5 shapeFp quality.js:221 ; 1.2 update 3:17944 ; 1.1 setProgram 3:30647
+   36.1 ms (picture 35.7) first 10 s +63: 34.5 (anon) xmas/main.js:241 ; 14.0 renderer.renderBufferDirect stereo.js:70 ; 13.7 WebGLRenderer.renderBufferDirect 3:29609 ; 5.9 setProgram 3:30647 ; 5.5 sm.render quality.js:503 ; 5.5 sm.render :1 ; 5.1 projectObject 3:30184 ; 5.0 WebGLShadowMap.render 3:22381
+        itself: 5.0 WebGLRenderer.renderBufferDirect 3:29609 ; 2.6 update 3:18104 ; 2.6 sunk foods.js:910 ; 2.4 needsUpdate 3:15387 ; 2.1 updateMatrix 3:7803 ; 2.0 uniform3fv :0
+   35.8 ms (picture 27.1) first 10 s +453: 26.4 (anon) xmas/main.js:241 ; 11.4 update character.js:480 ; 11.4 updateCast xmas/main.js:1032 ; 8.5 say character.js:163 ; 5.4 projectObject 3:30184 ; 5.4 update 3:18104 ; 5.3 babble audio.js:829 ; 4.6 blob :0 ; 4.6 now line.js:51 ; 4.5 getProgramParameter :0 ; 4.5 P.<computed> :10 ; 4.5 name shaderahead.js:47
+        itself: 4.6 blob :0 ; 4.5 getProgramParameter :0 ; 3.0 P.addEventListener xmas/ledger.js:14 ; 1.8 Math.random :2 ; 1.4 babble audio.js:829 ; 1.4 createOscillator :0
+   35.0 ms (picture 35.0) first 10 s +660: 31.6 (anon) xmas/main.js:241 ; 8.3 updateCast xmas/main.js:1032 ; 8.0 update character.js:480 ; 7.4 WebGLRenderer.renderBufferDirect 3:29609 ; 7.4 renderer.renderBufferDirect stereo.js:70 ; 6.4 setProgram 3:30647 ; 5.4 sync bodyquick.js:79 ; 5.4 Ragdoll.sync still.js:26 ; 4.5 sm.render quality.js:503
+        itself: 1.9 Rig.hemStep hemquick.js:6 ; 1.8 table quiet.js:28 ; 1.6 getProgramParameter :0 ; 1.2 updateMatrixWorld 3:7811 ; 1.2 swings hemquick.js:91 ; 1.1 v3 quiet.js:21
+   34.9 ms (picture 24.0) first 10 s +5: 26.1 (anon) xmas/main.js:241 ; 8.8 renderer.renderBufferDirect stereo.js:70 ; 8.0 WebGLRenderer.renderBufferDirect 3:29609 ; 7.1 setProgram 3:30647 ; 5.8 sm.render quality.js:503 ; 5.8 sm.render :1 ; 5.2 update character.js:480 ; 5.2 updateCast xmas/main.js:1032 ; 5.1 WebGLShadowMap.render 3:22381 ; 5.1 base quality.js:502
+        itself: 3.9 F :1 ; 2.6 update xmas/details_fx.js:53 ; 2.3 v1 quiet.js:17 ; 2.2 (anon) xmas/hero/lines.js:1 ; 2.2 ev gait.js:71 ; 1.9 wave xmas/carols.js:42
+   34.2 ms (picture 29.6) first 10 s +505: 29.2 (anon) xmas/main.js:241 ; 12.2 WebGLRenderer.renderBufferDirect 3:29609 ; 12.2 renderer.renderBufferDirect stereo.js:70 ; 9.7 updateCast xmas/main.js:1032 ; 9.4 update character.js:480 ; 5.0 F :1 ; 4.9 sm.render quality.js:503 ; 4.9 sm.render :1
+        itself: 5.5 WebGLRenderer.renderBufferDirect 3:29609 ; 5.0 F :1 ; 4.3 bindVertexArray :0 ; 1.5 update xmas/tipsy.js:125 ; 1.3 update 3:17640 ; 1.3 advance gait.js:255
+   33.4 ms (picture 32.1, garbage 15.9) waiting +10604: 16.1 (anon) xmas/main.js:241 ; 15.9 (garbage collector) :0 ; 5.2 c.update xmas/ouch.js:99 ; 5.2 updateCast xmas/main.js:1032 ; 4.9 update character.js:480 ; 4.9 WebGLRenderer.renderBufferDirect 3:29609 ; 4.9 renderer.renderBufferDirect stereo.js:70 ; 3.2 sm.render quality.js:503 ; 3.2 sm.render :1
+        itself: 15.9 (garbage collector) :0 ; 3.0 update character.js:480 ; 1.4 requestAnimationFrame :0 ; 1.3 bindVertexArray :0 ; 1.2 updateMatrix 3:7803 ; 1.1 updateMatrixWorld 3:7811
+   33.3 ms (picture 9.2) waiting +4335: 20.2 WebGLProgram.getUniforms 3:20414 ; 19.7 getProgramParameter :0 ; 19.7 P.<computed> :10 ; 19.7 gl.getProgramParameter shaderahead.js:41 ; 19.7 WebGLUniforms 3:19332 ; 19.7 onFirstUse 3:20319 ; 19.7 p.getUniforms quiet.js:43 ; 19.7 shaders early.js:30 ; 8.9 (anon) xmas/main.js:241 ; 4.4 sharper sharper.js:21 ; 4.4 sharpen famtex.js:81 ; 3.0 WebGLRenderer.renderBufferDirect 3:29609
+        itself: 19.7 getProgramParameter :0 ; 4.4 sharper sharper.js:21 ; 0.8 v3 quiet.js:21 ; 0.8 update xmas/crash_over.js:194 ; 0.7 multiplyMatrices 3:6301 ; 0.5 WebGLProgram.getUniforms 3:20414
+   30.7 ms (picture 29.2) first 10 s +1321: 29.4 (anon) xmas/main.js:241 ; 11.5 WebGLRenderer.renderBufferDirect 3:29609 ; 11.5 renderer.renderBufferDirect stereo.js:70 ; 7.6 setProgram 3:30647 ; 6.4 sm.render :1 ; 6.1 sm.render quality.js:503 ; 5.3 WebGLShadowMap.render 3:22381 ; 5.3 base quality.js:502
+        itself: 2.0 updateMatrixWorld 3:7811 ; 1.5 projectObject 3:30184 ; 1.4 bindVertexArray :0 ; 1.2 updateMatrix 3:7803 ; 1.2 setProgram 3:30647 ; 1.0 multiplyMatrices 3:6301
+soloph11 173s new LET'S GO to ready 0.17 s; the tap to the second picture 119 ms; everybody in then true; touch 1, 430x739 x1.75, tier undefined; shaders before 236, after 2; ahead {"asked":226,"there":224,"made":236,"early":236,"named":172,"nameMs":209,"left":221,"spare":16}, not on the list 0
+soloph11 173s new told: zones lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road
+   first 10 s: there
+   a minute later: there
+soloph11 173s new at PLAY: details 100% , 369 in the scene, solid true, floor false; begun 0.7, family-ahead 4.9, waiting 5.3, details 5.6, spare-time 8.7, go 9.1, all-in 9.2, ready 9.2; everything made by 0
+soloph11 173s new SHADOW a picture: usual 0.00 ms, 1 in 20 over 2.20, first 100 0.00, next 0.00; the fixed piece 0.90; for its size 0.00; undefined
+soloph11 173s new coming in        3 pictures | usual 30.1, 1 in 20 over 52.4, longest 52.4 | over 16.7: 3  over 50: 1  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 0 ms
+soloph11 173s new first 10 s     249 pictures | usual 11.9, 1 in 20 over 19.5, longest 30.5 | over 16.7: 25  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 13 ms
+soloph11 173s new waiting       2997 pictures | usual 9.8, 1 in 20 over 15.1, longest 42.8 | over 16.7: 85  over 50: 0  over 100: 0 | waited for 0, written over 0.0 a picture, shaders 0, garbage 138 ms
+soloph11 173s new a minute later   442 pictures | usual 12.2, 1 in 20 over 17.7, longest 41.1 | over 16.7: 34  over 50: 0  over 100: 0 | waited for 5, written over 0.0 a picture, shaders 0, garbage 35 ms
+soloph11 173s new ALL           3691 pictures | usual 10.2, 1 in 20 over 15.8, longest 52.4 | over 16.7: 147  over 50: 1  over 100: 0 | waited for 5, written over 0.0 a picture, shaders 0, garbage 187 ms
+soloph11 174s new ORDINARY: first 10 s usual 11.9 of 125, calls 359, triangles 1107595, computer 0.90 | a minute later 12.2 of 222, calls 356, triangles 1143647, computer 1.00
+   WITH WHAT IT CALLS
+     0.15 (0.18 then, 0.03 later) tick xmas/under.js:37
+     0.15 (0.16 then, 0.01 later) check xmas/under.js:41
+     0.15 (0.15 then, 0.00 later) work xmas/under.js:26
+     0.14 (0.14 then, 0.00 later) on xmas/floortop.js:47
+     0.14 (0.14 then, 0.00 later) (anon) xmas/drive.js:169
+     0.13 (3.01 then, 2.88 later) renderObjects three:30446
+     0.12 (3.02 then, 2.90 later) renderScene three:30298
+     0.11 (0.28 then, 0.17 later) setIdlePose character.js:321
+     0.11 (0.29 then, 0.18 later) gl.<computed> :3
+     0.10 (0.23 then, 0.13 later) P.<computed> :6
+     0.10 (0.26 then, 0.17 later) gl.<computed> chipload.js:39
+     0.08 (0.08 then, 0.00 later) sharper sharper.js:21
+     0.08 (2.91 then, 2.84 later) renderObject three:30469
+     0.07 (2.35 then, 2.28 later) setProgram three:30647
+     0.07 (0.08 then, 0.01 later) flats xmas/solid.js:64
+     0.07 (0.07 then, 0.00 later) picInStrips sharper.js:130
+     0.06 (0.31 then, 0.24 later) update xmas/details.js:156
+     0.06 (0.06 then, 0.00 later) compressedTexSubImage2D :0
+     0.06 (0.06 then, 0.00 later) find xmas/taps.js:124
+     0.06 (0.06 then, 0.00 later) update xmas/taps.js:207
+     0.06 (0.06 then, 0.00 later) on xmas/under.js:30
+     0.06 (0.06 then, 0.00 later) far xmas/under.js:30
+     0.06 (0.06 then, 0.00 later) cut xmas/taps.js:126
+     0.05 (0.18 then, 0.12 later) P.texSubImage2D :11
+     0.05 (0.06 then, 0.01 later) R.compile early.js:22
+     0.05 (0.12 then, 0.06 later) uniform3fv :0
+     0.05 (0.05 then, 0.00 later) rescueFood xmas/feednan.js:354
+     0.05 (0.23 then, 0.19 later) update xmas/teddy.js:374
+     0.05 (0.05 then, 0.00 later) pick xmas/floortop.js:44
+     0.04 (0.04 then, 0.00 later) texSubImage2D three:23734
+     0.04 (0.05 then, 0.00 later) getProgram three:30500
+     0.04 (0.05 then, 0.00 later) prepareMaterial three:29779
+     0.04 (0.05 then, 0.01 later) WebGLRenderer.compile three:29801
+     0.04 (0.04 then, 0.00 later) now line.js:51
+     0.04 (0.19 then, 0.15 later) P.bindTexture :11
+     0.04 (0.27 then, 0.23 later) update player.js:280
+     0.04 (0.05 then, 0.01 later) shaders early.js:30
+     0.04 (0.09 then, 0.05 later) onQuaternionChange three:7287
+     0.04 (0.04 then, 0.00 later) rightly sharper.js:55
+     0.04 (0.25 then, 0.21 later) v3 quiet.js:21
+     0.04 (0.19 then, 0.16 later) pass look.js:133
+     0.03 (0.07 then, 0.03 later) springPose motion.js:423
+     0.03 (0.03 then, 0.00 later) shapeSoon xmas/moves.js:64
+     0.03 (0.23 then, 0.19 later) refreshUniformsCommon three:28060
+     0.03 (0.83 then, 0.79 later) update three:18104
+     0.03 (0.19 then, 0.16 later) gl.texSubImage2D turns.js:35
+     0.03 (0.09 then, 0.06 later) copy three:3476
+     0.03 (0.03 then, 0.00 later) readBack sharper.js:52
+     0.03 (0.03 then, 0.00 later) fetch :0
+     0.03 (0.05 then, 0.02 later) traverse three:7759
+     0.03 (0.03 then, 0.00 later) shaping xmas/moves.js:65
+     0.03 (0.13 then, 0.10 later) step xmas/teddybody.js:169
+     0.03 (0.29 then, 0.25 later) bones.update turns.js:27
+     0.03 (0.15 then, 0.12 later) pose xmas/teddy.js:308
+     0.03 (0.03 then, 0.00 later) go xmas/main.js:203
+     0.03 (0.03 then, 0.00 later) renderer.compileAsync xmas/main.js:151
+     0.03 (0.08 then, 0.05 later) afterPose squad.js:655
+     0.03 (0.25 then, 0.22 later) bindTexture three:23648
+     0.03 (0.03 then, 0.00 later) packedInStrips sharper.js:97
+     0.03 (0.03 then, 0.00 later) pt xmas/taps.js:131
+     0.03 (0.03 then, 0.00 later) slowly levels/seein.js:52
+     0.03 (0.03 then, 0.00 later) P.<computed> :10
+     0.03 (0.03 then, 0.00 later) (anon) xmas/floortop.js:50
+     0.03 (0.03 then, 0.00 later) blob :0
+     0.03 (0.05 then, 0.03 later) toArray three:6829
+     0.03 (0.03 then, 0.00 later) easy xmas/main.js:222
+     0.03 (0.03 then, 0.00 later) getBufferSubData :0
+     0.03 (0.03 then, 0.00 later) P.getBufferSubData :1
+     0.03 (0.03 then, 0.00 later) WebGLProgram three:19876
+     0.03 (0.03 then, 0.00 later) acquireProgram three:21192
+   ITSELF
+     0.22 (0.44 then, 0.21 later) updateMatrix three:7803
+     0.06 (0.06 then, 0.00 later) compressedTexSubImage2D :0
+     0.06 (0.08 then, 0.02 later) updateCast xmas/main.js:1032
+     0.06 (0.14 then, 0.08 later) frame xmas/main.js:1055
+     0.05 (0.09 then, 0.03 later) update xmas/details.js:156
+     0.05 (0.16 then, 0.10 later) update three:18104
+     0.05 (0.12 then, 0.06 later) uniform3fv :0
+     0.05 (0.08 then, 0.03 later) renderObjects three:30446
+     0.05 (0.15 then, 0.11 later) update character.js:480
+     0.05 (0.06 then, 0.01 later) tick xmas/main.js:231
+     0.05 (0.05 then, 0.00 later) pick xmas/floortop.js:44
+     0.04 (0.09 then, 0.05 later) onQuaternionChange three:7287
+     0.04 (0.33 then, 0.30 later) setProgram three:30647
+     0.03 (0.03 then, 0.00 later) fetch :0
+     0.03 (0.03 then, 0.00 later) shaping xmas/moves.js:65
+     0.03 (0.03 then, 0.00 later) go xmas/main.js:203
+     0.03 (0.04 then, 0.01 later) flats xmas/solid.js:64
+     0.03 (0.03 then, 0.00 later) (anon) xmas/floortop.js:50
+     0.03 (0.03 then, 0.00 later) blob :0
+     0.03 (0.05 then, 0.03 later) toArray three:6829
+     0.03 (0.15 then, 0.12 later) refreshUniformsCommon three:28060
+     0.03 (0.03 then, 0.00 later) getBufferSubData :0
+     0.03 (0.03 then, 0.00 later) pt xmas/taps.js:131
+     0.03 (0.04 then, 0.01 later) internalStep cannon-es.js:12553
+     0.02 (0.10 then, 0.07 later) markUniformsLightsNeedsUpdate three:31054
+     0.02 (0.09 then, 0.06 later) F :1
+     0.02 (0.04 then, 0.02 later) inOrder nearest.js:19
+     0.02 (0.11 then, 0.09 later) bindTexture :0
+     0.02 (0.05 then, 0.02 later) pose motion.js:166
+     0.02 (0.11 then, 0.09 later) table quiet.js:28
+     0.02 (0.03 then, 0.00 later) requestAnimationFrame :0
+     0.02 (0.03 then, 0.01 later) gaits xmas/teddybody.js:220
+     0.02 (0.03 then, 0.01 later) aimTarget xmas/main.js:711
+     0.02 (0.03 then, 0.01 later) apart bonesums.js:27
+     0.02 (0.02 then, 0.00 later) on xmas/floortop.js:47
+     0.02 (0.14 then, 0.12 later) upload three:19366
+     0.02 (0.08 then, 0.06 later) P.bindTexture :11
+     0.02 (0.03 then, 0.02 later) update xmas/details_fx.js:53
+     0.02 (0.02 then, 0.01 later) getNextRenderItem three:21386
+     0.02 (0.02 then, 0.00 later) update xmas/npc.js:196
+     0.02 (0.05 then, 0.03 later) bonesMoved turns.js:22
+     0.02 (0.03 then, 0.02 later) applyMatrix4 three:4207
+     0.02 (0.03 then, 0.01 later) turned turns.js:17
+     0.02 (0.05 then, 0.03 later) P.<computed> :6
+     0.02 (0.02 then, 0.00 later) setMode three:15847
+soloph11 174s new THE LONGEST:
+   52.4 ms (picture 51.5) coming in +7: 51.7 (anon) xmas/main.js:241 ; 7.7 WebGLRenderer.renderBufferDirect 3:29609 ; 7.7 renderer.renderBufferDirect stereo.js:70 ; 5.9 sm.render quality.js:503 ; 5.9 sm.render :1 ; 5.5 WebGLShadowMap.render 3:22381 ; 5.5 base quality.js:502 ; 5.2 setProgram 3:30647
+        itself: 2.7 shapeFp quality.js:221 ; 2.0 renderObjects 3:30446 ; 1.4 update 3:17944 ; 1.4 P.addEventListener xmas/ledger.js:14 ; 1.3 update xmas/details.js:156 ; 1.2 texSubImage2D :0
+   42.8 ms (picture 42.1, garbage 23.4) waiting +3606: 23.4 (garbage collector) :0 ; 18.3 (anon) xmas/main.js:241 ; 5.0 WebGLRenderer.renderBufferDirect 3:29609 ; 5.0 renderer.renderBufferDirect stereo.js:70 ; 4.0 sm.render quality.js:503 ; 4.0 sm.render :1 ; 3.1 setProgram 3:30647 ; 3.1 WebGLShadowMap.render 3:22381
+        itself: 23.4 (garbage collector) :0 ; 1.1 F :1 ; 1.0 updateMatrix 3:7803 ; 1.0 updateMatrixWorld 3:7811 ; 1.0 traverseVisible 3:7773 ; 0.8 setProgram 3:30647
+   41.1 ms (picture 41.1, garbage 21.1) a minute later +1029: 21.1 (garbage collector) :0 ; 17.5 (anon) xmas/main.js:241 ; 4.3 renderer.renderBufferDirect stereo.js:70 ; 4.0 WebGLRenderer.renderBufferDirect 3:29609 ; 3.1 updateMatrixWorld 3:7811 ; 2.8 sm.render quality.js:503 ; 2.8 sm.render :1 ; 2.8 scene.updateMatrixWorld still.js:29 ; 2.6 setProgram 3:30647
+        itself: 21.1 (garbage collector) :0 ; 2.1 updateMatrixWorld 3:7811 ; 1.6 WebGLRenderer.render 3:29998 ; 1.0 F :1 ; 0.9 renderObject 3:22640 ; 0.7 update 3:13833
+   31.8 ms (picture 31.6) waiting +56239: 31.4 (anon) xmas/main.js:241 ; 13.2 renderer.renderBufferDirect stereo.js:70 ; 12.7 WebGLRenderer.renderBufferDirect 3:29609 ; 11.3 setProgram 3:30647 ; 5.6 sm.render quality.js:503 ; 5.6 sm.render :1 ; 5.2 WebGLShadowMap.render 3:22381 ; 5.2 base quality.js:502
+        itself: 1.9 update 3:17944 ; 1.8 texSubImage2D :0 ; 1.3 turn levels/glass_live.js:146 ; 0.9 updateMatrixWorld 3:7811 ; 0.8 createObjectURL :0 ; 0.8 getProgramCacheKey 3:20978
+   31.2 ms (picture 26.6) a minute later +2619: 26.5 (anon) xmas/main.js:241 ; 10.3 WebGLRenderer.renderBufferDirect 3:29609 ; 10.3 renderer.renderBufferDirect stereo.js:70 ; 7.9 setProgram 3:30647 ; 4.6 c.update xmas/ouch.js:99 ; 4.6 updateCast xmas/main.js:1032 ; 4.3 update character.js:480 ; 4.1 sm.render quality.js:503 ; 4.1 sm.render :1
+        itself: 2.6 generateUVs 3:38444 ; 2.1 postMessage :0 ; 1.9 updateMatrixWorld 3:7811 ; 1.6 multiplyMatrices 3:6301 ; 1.1 update character.js:480 ; 0.9 invert 3:6443
+   30.5 ms (picture 26.3) first 10 s +3: 26.2 (anon) xmas/main.js:241 ; 9.8 WebGLRenderer.renderBufferDirect 3:29609 ; 9.8 renderer.renderBufferDirect stereo.js:70 ; 6.2 sm.render quality.js:503 ; 6.2 sm.render :1 ; 5.8 setProgram 3:30647 ; 5.8 WebGLShadowMap.render 3:22381 ; 5.8 base quality.js:502 ; 4.2 setValue 3:19350
+        itself: 3.3 setValue 3:19350 ; 2.3 disableUnusedAttributes 3:15521 ; 1.6 shapeFp quality.js:221 ; 1.4 shaping xmas/moves.js:65 ; 1.3 solve gait.js:530 ; 1.3 has xmas/carols.js:72
+   30.1 ms (picture 27.1) coming in +80: 26.8 (anon) xmas/main.js:241 ; 6.8 updateCast xmas/main.js:1032 ; 5.6 WebGLRenderer.renderBufferDirect 3:29609 ; 5.6 renderer.renderBufferDirect stereo.js:70 ; 5.3 update character.js:480 ; 3.6 WebGLShadowMap.render 3:22381 ; 3.6 base quality.js:502 ; 3.6 sm.render quality.js:503 ; 3.6 sm.render :1
+        itself: 2.6 updateMatrix 3:7803 ; 2.4 shapeFp quality.js:221 ; 1.7 update character.js:480 ; 1.5 updateCast xmas/main.js:1032 ; 1.3 wave xmas/carols.js:42 ; 1.1 F :1
+   26.9 ms (picture 23.2) waiting +57214: 23.2 (anon) xmas/main.js:241 ; 7.9 WebGLRenderer.renderBufferDirect 3:29609 ; 7.9 renderer.renderBufferDirect stereo.js:70 ; 5.0 setProgram 3:30647 ; 3.3 got xmas/extras/party_music.js:83 ; 3.3 w.onmessage xmas/extras/party_music.js:85 ; 3.3 sm.render quality.js:503 ; 3.3 sm.render :1 ; 3.2 update character.js:480
+        itself: 3.3 got xmas/extras/party_music.js:83 ; 1.9 WebGLRenderer.renderBufferDirect 3:29609 ; 1.4 advance gait.js:255 ; 1.4 multiplyMatrices 3:6301 ; 1.2 updateMatrixWorld 3:7811 ; 1.1 word xmas/choctub.js:141
+   26.5 ms (picture 25.1, garbage 13.5) waiting +20631: 13.5 (garbage collector) :0 ; 11.3 (anon) xmas/main.js:241 ; 2.9 WebGLRenderer.renderBufferDirect 3:29609 ; 2.9 renderer.renderBufferDirect stereo.js:70 ; 2.6 sm.render quality.js:503 ; 2.6 sm.render :1 ; 2.3 update character.js:480 ; 2.3 c.update xmas/ouch.js:99 ; 2.3 updateCast xmas/main.js:1032 ; 1.9 setProgram 3:30647 ; 1.9 WebGLShadowMap.render 3:22381
+        itself: 13.5 (garbage collector) :0 ; 1.7 requestAnimationFrame :0 ; 0.7 get 3:17626 ; 0.6 traverseVisible 3:7773 ; 0.6 spring motion.js:34 ; 0.6 updateMatrix 3:7803
+   26.1 ms (picture 14.5, garbage 2.1) first 10 s +606: 14.8 (anon) xmas/main.js:241 ; 4.2 WebGLRenderer.renderBufferDirect 3:29609 ; 4.2 renderer.renderBufferDirect stereo.js:70 ; 2.9 projectObject 3:30184 ; 2.9 internalStep cannon:12553 ; 2.9 step cannon:12508 ; 2.9 step physics.js:118 ; 2.6 setProgram 3:30647 ; 2.3 sm.render quality.js:503
+        itself: 2.9 internalStep cannon:12553 ; 2.1 (garbage collector) :0 ; 1.7 trunk xmas/hero/wardrobe.js:60 ; 1.6 save :0 ; 1.4 projectObject 3:30184 ; 1.0 constrain xmas/teddy.js:294
+   25.3 ms (picture 24.6, garbage 14.5) waiting +10526: 14.5 (garbage collector) :0 ; 10.3 (anon) xmas/main.js:241 ; 2.9 WebGLRenderer.renderBufferDirect 3:29609 ; 2.9 renderer.renderBufferDirect stereo.js:70 ; 2.4 update character.js:480 ; 2.4 c.update xmas/ouch.js:99 ; 2.4 updateCast xmas/main.js:1032 ; 2.2 sm.render quality.js:503 ; 2.2 sm.render :1
+        itself: 14.5 (garbage collector) :0 ; 0.5 copy 3:4066 ; 0.5 push player.js:555 ; 0.5 onQuaternionChange 3:7287 ; 0.4 compressedTexSubImage2D :0
+   25.2 ms (picture 16.3) a minute later +556: 16.4 (anon) xmas/main.js:241 ; 9.9 T.setTexture2D quiet.js:40 ; 9.6 setTexture2D 3:24770 ; 8.3 gl.texSubImage2D turns.js:35 ; 8.3 gl.<computed> chipload.js:39 ; 8.3 gl.<computed> :3 ; 8.3 WebGLRenderer.initTexture 3:31660 ; 7.9 texSubImage2D :0 ; 7.9 P.<computed> :6 ; 7.9 P.texSubImage2D :11 ; 7.9 texSubImage2D 3:23734 ; 7.9 uploadTexture 3:25000
+        itself: 7.9 texSubImage2D :0 ; 1.1 multiplyMatrices 3:6301 ; 1.0 P.bindTexture :11 ; 0.9 projectObject 3:30184 ; 0.9 c.update xmas/ouch.js:99 ; 0.7 setProgram 3:30647
+   25.2 ms (picture 25.2) waiting +56730: 25.2 (anon) xmas/main.js:241 ; 8.2 WebGLRenderer.renderBufferDirect 3:29609 ; 8.2 renderer.renderBufferDirect stereo.js:70 ; 5.6 setProgram 3:30647 ; 5.3 c.update xmas/ouch.js:99 ; 5.3 updateCast xmas/main.js:1032 ; 5.0 update character.js:480 ; 3.7 sm.render quality.js:503 ; 3.7 sm.render :1
+        itself: 1.2 bindVertexArray :0 ; 1.0 updateMatrixWorld 3:7811 ; 1.0 multiplyMatrices 3:6301 ; 0.7 toArray 3:6829 ; 0.7 compose 3:6648 ; 0.7 projectObject 3:30184
+   25.0 ms (picture 22.9) first 10 s +147: 22.8 (anon) xmas/main.js:241 ; 6.0 WebGLRenderer.renderBufferDirect 3:29609 ; 6.0 renderer.renderBufferDirect stereo.js:70 ; 5.1 setProgram 3:30647 ; 4.2 sm.render quality.js:503 ; 4.2 sm.render :1 ; 3.8 WebGLShadowMap.render 3:22381 ; 3.8 base quality.js:502
+        itself: 1.7 shapeFp quality.js:221 ; 1.3 update 3:17944 ; 1.1 (anon) xmas/carols.js:48 ; 1.0 multiplyMatrices 3:6301 ; 0.8 flats xmas/solid.js:64 ; 0.7 uniformMatrix4fv :0
+soloph11 176s AT ONE SPEED (as if the computer had been as quick all along: the fixed piece took 0.90 ms; usual, 1 in 20 over, how many over 16.7/50, longest)
+   coming in   new: 18.6 (picture 18.6), 1 in 20 34, 3/0, 34 [computer 2.00]   |   new: 27.1 (picture 24.4), 1 in 20 47, 3/0, 47 [computer 1.11]
+   first 10 s  new: 12.9 (picture 11.0), 1 in 20 20, 35/0, 28 [computer 1.11]   |   new: 11.7 (picture 10.7), 1 in 20 19, 18/0, 27 [computer 1.00]
+   waiting     new: 9.3 (picture 8.7), 1 in 20 13, 38/0, 30 [computer 1.00]   |   new: 9.7 (picture 9.1), 1 in 20 15, 80/0, 35 [computer 1.00]
+   a minute laternew: 9.6 (picture 9.4), 1 in 20 14, 9/0, 24 [computer 1.00]   |   new: 10.8 (picture 10.6), 1 in 20 16, 17/0, 37 [computer 1.11]
+   ALL         new: 9.4 (picture 8.9), 1 in 20 14, 85/0, 34 [computer 1.00]   |   new: 9.9 (picture 9.3), 1 in 20 15, 118/0, 47 [computer 1.00]
+soloph11 176s SIDE BY SIDE (usual, over 16.7 / 50 / 100 of how many, longest)
+   coming in   new: 37.2, 3/1/1 of 3, 132   |   new: 30.1, 3/1/0 of 3, 52
+   first 10 s  new: 14.5, 59/0/0 of 219, 43   |   new: 11.9, 25/0/0 of 249, 30
+   waiting     new: 9.3, 49/0/0 of 3155, 33   |   new: 9.8, 85/0/0 of 2997, 43
+   a minute laternew: 9.7, 9/0/0 of 538, 24   |   new: 12.2, 34/0/0 of 442, 41
+   ALL         new: 9.4, 120/1/1 of 3915, 132   |   new: 10.2, 147/1/0 of 3691, 52
+soloph11 176s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
