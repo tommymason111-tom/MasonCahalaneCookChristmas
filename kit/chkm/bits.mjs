@@ -40,11 +40,11 @@ export class Bits {
     if (r.g !== g || r.iv !== (g.index ? g.index.version : 0) || r.pv !== g.attributes.position.version || !same(r.e, o.matrixWorld.elements)) { this.over(r, o, g); return -1; }      // (it's been changed: all of it, till it's been looked at again)
     if (!r.ok) { if (!r.on && ++r.wait > AGAIN) { r.on = true; this.todo.push(r); } return -1; }
     // (only so much of its list is wanted: its mouldings close to or from far off, levels/twin.js; what's drawn another way, levels/stand.js)
-    r.at = this.tick; r.m = m; const W = this.W, turn = W.turn, s0 = g.drawRange.start, s1 = Math.min(r.end, s0 + g.drawRange.count); let anew = r.s0 !== s0 || r.s1 !== s1; const all = r.n === -1 && !anew; if (all && ((r.no + turn) & 15)) return -1;
-    const few = all ? 0 : 15, K = this.K, M = K.M, B = K.B, G = K.G, C = K.C, H = K.H, J = K.J, way = W.way, last = r.i1;      // (every bit of it was in sight: all of them asked again, one picture in sixteen)
+    r.at = this.tick; r.m = m; const W = this.W, turn = W.turn, s0 = g.drawRange.start, s1 = Math.min(r.end, s0 + g.drawRange.count); let anew = r.s0 !== s0 || r.s1 !== s1; const all = r.n === -1 && !anew; if (all && ((r.no + turn) & 31)) return -1;
+    const few = all ? 0 : 31, less = all ? 0 : 63, K = this.K, M = K.M, B = K.B, G = K.G, C = K.C, H = K.H, J = K.J, way = W.way, last = r.i1;      // (every bit of it was in sight: all of them asked again, one picture in thirty-two. Drawn a moment longer than it need be is all that costs)
     for (let k = r.g0, i = r.i0; i < last; k++, i += 6) { const gm = G[k]; if (gm > 5 && way < J[k] && W.up(gm - 6)) continue;
       if (gm !== 0 || !((k + turn) & few)) { const h = W.again(G, J, k, C, k * 6, 0, k); if (h !== (gm > 0 || gm === -1)) anew = true; if (h) continue; }
-      for (let p = i, e = i + 6 < last ? i + 6 : last; p < e; p++) { const v = M[p]; if (v === 0 ? (p + turn) & few : v > 5 && way < H[p] && W.up(v - 6)) continue; if (W.again(M, H, p, B, p * 6, 0, p) !== (v > 0 || v === -1)) anew = true; } }
+      for (let p = i, e = i + 6 < last ? i + 6 : last; p < e; p++) { const v = M[p]; if (v === 0 ? (p + turn) & less : v > 5 && way < H[p] && W.up(v - 6)) continue; if (W.again(M, H, p, B, p * 6, 0, p) !== (v > 0 || v === -1)) anew = true; } }
     if (anew) { r.s0 = s0; r.s1 = s1; r.n = this.runs(r); } return r.n > 0 ? this.give(r) : r.n;
   }
   // (its runs of triangles to draw: pieces side by side as one, and across a gap that's too little to be worth stopping for. -1 all of it, 0 none)
