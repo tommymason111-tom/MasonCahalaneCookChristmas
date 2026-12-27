@@ -101,7 +101,7 @@ export default class Tinsel {
 
   // ---------------------------------------------------------------- what's pressed
   press(h, k) {
-    const L = this.ride; if (k === 'grip' && this.shot.on) return true; if (k === 'grip' && (this.bar.press(h) || this.grip.press(h))) return true; if (k === 'trigger' && this.bar.on[h.i]) return true; if (k === 'trigger' && this.grip.on[h.i]) { this.grip.wind(true); return true; } if (k === 'trigger' && L.fire(h, h.palm, h.aim, h.dir, L.wide)) return true;      // (a hand on the cord he's hanging from, before anything: tinsel_grip.js. Then one of the machines)
+    const L = this.ride; if (k === 'grip' && this.shot.on) return true; if (k === 'grip' && (this.bar.press(h) || this.grip.press(h))) return true; if (k === 'trigger' && this.bar.on[h.i]) return true; if (k === 'trigger' && this.grip.on[h.i]) { this.grip.wind(true); return true; } if (k === 'trigger' && (L.on || !this.folk.aims(h.i)) && L.fire(h, h.palm, h.aim, h.dir, L.wide)) return true;      // (a hand on the cord he's hanging from, before anything: tinsel_grip.js. Then one of the machines)
     if (k === 'grip' && this.by !== h && (this.climb.grab(h) || this.climb.missed(h))) return true; if (k === 'trigger') {
       // (both arms straight out to the sides is roping the place: it waits for the other trigger. In the air, everything's a swing)
       if (!this.flying) { if (this.sideways(h) && this.sideways(this.H.hands[1 - h.i])) { this.wide[h.i] = true; if (this.wide[1 - h.i]) { this.wide[0] = this.wide[1] = false; this.more.all(h); } return true; } } if (this.folk.fire(h)) return true;      // (whoever, or whatever, he's locked on to: tinsel_lock.js)

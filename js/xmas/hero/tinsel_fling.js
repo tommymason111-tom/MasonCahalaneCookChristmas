@@ -18,6 +18,8 @@ export class Fling extends Folk {
   get on() { return !!(this.q[0] || this.q[1]); }
   has(M) { const [a, b] = this.q; return !!(a && a.M === M || b && b.M === M); }
   locked(i) { return this.lock.on(i); }
+  // (locked on to somebody, or something, down here? Then it's them he wants, and not the jet that's going over)
+  aims(i) { const K = this.lock.at[i]; return !!K.kind && !(K.M && K.M.F.carries); }
 
   // ---------------------------------------------------------------- the trigger: whoever, or whatever, that hand's locked on to. true: a line's gone out to it
   fire(h, from = h.palm, way = h.aim, wide = 0, things = true) {

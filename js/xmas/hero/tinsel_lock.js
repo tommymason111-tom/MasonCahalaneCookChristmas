@@ -63,8 +63,8 @@ export class Lock extends Folk {
   update(dt) {
     const H = this.H, xr = H.xr, T = this.T, busy = T.folk.q, no = !!T.zipping || (T.climb.on && !T.climb.hang); this.n++;
     for (let i = 0; i < 2; i++) { const h = H.hands[i], K = this.at[i], m = this.marks[i]; if (!m) return; K.t += dt; if (!xr && i === 0) { m.visible = false; continue; } const q = busy[i];
-      if (q) { this.clear(K); this.show(m, T.folk.end(q, _p), 0.2); continue; } const out = !no && h.here && !h.full && T.by !== h && !(T.grip && T.grip.on[i]) && !(T.bar && T.bar.on[i]) && (!xr || h.out > 0.3 && !h.grip); if (!out) { if (K.t > KEEP) this.clear(K); if (!K.kind || no) { this.clear(K); m.visible = false; continue; } }
+      if (q) { this.clear(K); this.show(m, T.folk.end(q, _p), 0.35); continue; } const out = !no && h.here && !h.full && T.by !== h && !(T.grip && T.grip.on[i]) && !(T.bar && T.bar.on[i]) && (!xr || h.out > 0.3 && !h.grip); if (!out) { if (K.t > KEEP) this.clear(K); if (!K.kind || no) { this.clear(K); m.visible = false; continue; } }
       else if (!xr || (this.n & 1) === i) { const F = this.fresh, from = xr ? h.palm : H.eye, way = xr ? h.aim : H.look, slow = ((this.n >> 1) & 3) === 0, thing = K.kind === 'thing' || K.kind === 'car' || K.kind === 'prop'; if (this.who(F, from, way, xr ? 0 : 0.16, K) || slow && this.what(F, from, way)) { if (!this.same(F, K) || F.part !== K.part || F.kind === 'car') this.copy(K, F); K.t = 0; } else if (thing && !slow) K.t = Math.min(K.t, KEEP * 0.5); }
-      if (!K.kind || K.t > KEEP || !this.good(K)) { this.clear(K); m.visible = false; continue; } this.show(m, this.where(K, _p), 0.4); } }
-  show(m, p, a) { const d = p.distanceTo(this.H.eye), s = clamp(d * 0.045, 0.16, 0.85); m.visible = true; m.position.copy(p); m.scale.setScalar(s); m.quaternion.copy(this.H.o.camera.quaternion); if (this.H.xr) m.lookAt(this.H.eye); m.material.opacity += (a - m.material.opacity) * 0.2; }
+      if (!K.kind || K.t > KEEP || !this.good(K)) { this.clear(K); m.visible = false; continue; } this.show(m, this.where(K, _p), 0.72); } }
+  show(m, p, a) { const d = p.distanceTo(this.H.eye), s = clamp(d * 0.055, 0.18, 1); m.visible = true; m.position.copy(p); m.scale.setScalar(s); m.quaternion.copy(this.H.o.camera.quaternion); if (this.H.xr) m.lookAt(this.H.eye); m.material.opacity += (a - m.material.opacity) * 0.2; }
 }
