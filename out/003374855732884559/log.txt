@@ -44,3 +44,26 @@ ru2 211s lounge thousandths of a ms a picture: old all 20325, the walls' own 96;
       0 / 7  fit occlude.js:202
       3 / 6  gripArm xmas/habits.js:270
       6 / 0  (anon) xmas/moving_bits.js:106
+ru2 241s front front: old 343 draws 1319k triangles, 88.9 left out; new 380 draws 1642k triangles, 107.9 left out
+   old     392 pictures: usual 15.40 average 16.12 one in 20 23.90 over 13.9 64.8%
+   new     403 pictures: usual 15.60 average 16.17 one in 20 23.10 over 13.9 66.3%
+ru2 241s front thousandths of a ms a picture: old all 18290, the walls' own 93; new all 18642, the walls' own 501
+      0 / 184  hides occlude.js:234
+      0 / 78  look occlude.js:248
+      0 / 48  which occlude.js:207
+      13 / 29  place xmas/habits.js:655
+      0 / 20  copies occlude.js:220
+      0 / 17  shown occlude.js:75
+      17 / 1  greet xmas/habits.js:631
+      8 / 12  pose xmas/habits.js:639
+      0 / 12  begin occlude.js:99
+      0 / 11  alone occlude.js:196
+      0 / 11  faces occlude.js:144
+      10 / 11  c.personalityPose xmas/habits.js:570
+      10 / 3  pumpFits xmas/habits.js:555
+      0 / 9  hidesCopies occlude.js:227
+      0 / 8  again occlude.js:184
+      7 / 2  gripArm xmas/habits.js:270
+      6 / 3  tick xmas/habits.js:609
+      0 / 6  sure occlude.js:146
+ru2 241s PROBLEMS 1 warning sharper: strips could not be checked
