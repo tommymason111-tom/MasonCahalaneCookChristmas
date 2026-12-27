@@ -1,0 +1,14 @@
+{
+ "what": "the park's decorations",
+ "make": "tools/decor/park.py",
+ "files": [
+  "assets/park/deck_*.tex"
+ ],
+ "from": [
+  "tools/decor/park.py",
+  "tools/decor/kit.py",
+  "tools/decor/art.py",
+  "tools/decor/lie.py"
+ ],
+ "since": "5869133d3"
+}
