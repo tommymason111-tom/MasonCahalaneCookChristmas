@@ -1,0 +1,100 @@
+jS1_quest 4s (3 s) pressed play
+jS1_quest 5s (4 s) pressed jimmy
+jS1_quest 6s (5 s) pressed sandybay
+jS1_quest 7s (7 s) pressed roam
+jS1_quest 11s (10 s) in at sandybay
+jS1_quest 26s (25 s) sandybay:  press to in 4.13 s. PIECES: made in 156 goes, 65 ms altogether (the longest 1.0); before he was in 4 ms in 6 goes; the last 10.24 s after. Listing the house: 1.5 ms at -0.23. {"made":129,"pieces":2808,"waiting":0}; what was left, all in one go: 0 ms
+jS1_quest 26s SUM sandybay 0 stood position=F1080:5hoy519fqhqh normal=F1080:joaeq5gstjxd uv=F720:1fy9fj8c25fyg index=672:j65i7a15vdd9y 1t07oet1xj9bpl
+jS1_quest 26s SUM sandybay 1 stood position=F110325:19i2p7940isfv normal=F110325:h7sjhv18dbjgv uv=F73550:1n8feesxzuimg xmLm=I73550:pwfbqg12g4fyo index=83160:1sev0tym1a4bm 1ama6gqd2xca4
+jS1_quest 26s SUM sandybay 2 stood position=F144:qpmea91debc9p normal=F144:1a19z5x1fjlmr9 uv=F96:u1fqfp1ce8d3j index=72:x5dz3t1rntgxx 1f293o0pi104a
+jS1_quest 26s SUM sandybay 3 stood position=F17352:1pjza3w1mpwzfm normal=F17352:1pun3m216fz7em uv=F11568:ccnzt0rcpogk xmLm=I11568:5vrzukjq5zs4 index=12288:1pz58081a0ddbs 4tstqo19tt1um
+jS1_quest 26s SUM sandybay 4 stood position=F174681:lluhan5cuijl normal=F174681:1hwie2x4byh8r uv=F116454:koy55zsndba1 xmLm=I116454:u1l3yw1z01ql2 index=152988:1y0nrfv12b2q55 cd82h417nsaf0
+jS1_quest 26s SUM sandybay 5 stood position=F18039:183d2a8lyqdsi normal=F18039:1qyti2e1vvyi6u uv=F12026:kgdzqn9wrxw9 color=U24052:zgi71wieuouc xmLm=I12026:1b21kt19ye6yv index=15189:gtnmd31a41khl 1vxwvy7j5mfoj
+jS1_quest 26s SUM sandybay 6 stood position=F18675:1wvqc36q2re5s normal=F18675:1rp1cil1mb1uz7 uv=F12450:jr113u1j3jprs index=10443:1d3rwbe1nf4ku0 1t38ckw6eyig
+jS1_quest 26s SUM sandybay 7 stood position=F19128:1jork2i1rih82k normal=F19128:2pwl3z1mvifq3 uv=F12752:b43e9f11y3b6l index=18486:p31hbxeaw5s9 1qdz83ixxi20s
+jS1_quest 26s SUM sandybay 8 stood position=F19305:sn9knf1vlkltl normal=F19305:1xm3ya31l83jmx uv=F12870:n30jfohwf51s xmLm=I12870:1t54r9ltcfy7r index=11217:1fyx6pfzk1u55 ryj9q11o2zn19
+jS1_quest 26s SUM sandybay 9 stood position=F19782:5ui8v8659hh2 normal=F19782:14w5qfh2h96ih uv=F13188:1a0ien31wlweo9 xmLm=I13188:pb46291riz2nt index=17598:9roy1r1n8hcs7 1qknnabdmkamd
+jS1_quest 26s SUM sandybay 10 stood position=F206409:1v77kvsuuzjgi normal=F206409:rbzal05rull0 uv=F137606:pc0v5w1c6mxw4 xmLm=I137606:gwtmphvzowdh index=165810:5dqj2axmly8w 1nodl28lq2p1s
+jS1_quest 26s SUM sandybay 11 stood position=F21711:yihnprpvjext normal=F21711:g6b4rg1cotg0q uv=F14474:7g2jv41gg2etw xmLm=I14474:g1mo65dsqgpn index=17322:88v97o1act5de mxaphk11ac2je
+jS1_quest 26s SUM sandybay 12 stood position=F23985:mru0tpzx9zut normal=F23985:v9iv5i146dlkc uv=F15990:179jjvg1xvsjt8 xmLm=I15990:1xitn511fs0taj index=21384:4kqais1hotiti 8o3h071nsp8cr
+jS1_quest 26s SUM sandybay 13 stood position=F25608:m9l1171r57rq9 normal=F25608:xndg7b161tj2b uv=F17072:66ajyiqne6ww xmLm=I17072:1wozcti19lbcde index=15738:uegzr7z0z99z ft2tac1u1bo3m
+jS1_quest 26s SUM sandybay 14 stood position=F260853:98sqje1xwn1tc normal=F260853:1ylnfh75qh5ex uv=F173902:1ertgxw7r0uts xmLm=I173902:1h55ul11vcl5od index=218292:1xv6pwm1qaypoi 53wpks7fjss4
+jS1_quest 26s SUM sandybay 15 stood position=F28104:1gce2t1mm218d normal=F28104:ad3j24183wzqq uv=F18736:cbj91j1l75v5z xmLm=I18736:1j2io9p822aut index=23316:ir6oidz2bjrl xi9khz80crzb
+jS1_quest 26s SUM sandybay 16 stood position=F31026:1fd6v0nevx70h normal=F31026:m6n5tv1pu29u5 uv=F20684:xmtwtkfam4z4 xmLm=I20684:gb7lnq1ch9guu index=27156:1dliyoa6liua6 frepeamgxgye
+jS1_quest 26s SUM sandybay 17 stood position=F32445:1t5fivsg07078 normal=F32445:12x4b0vi1jy6h uv=F21630:212hylky16px xmLm=I21630:ii5lb1b9k2o7 index=20388:sfefpmqcqaio u26rhz266jy5
+jS1_quest 26s SUM sandybay 18 stood position=F32532:1x8su6z1e6g123 normal=F32532:13tusdn1p1mum3 uv=F21688:otnmrywhty10 color=U43376:j14bwz1tdd41j xmLm=I21688:z6zvg7aq8jer index=23775:1fv601jpcqvfv 1e4gz92mv2m82
+jS1_quest 26s SUM sandybay 19 stood position=F35523:isrg3615vveeu normal=F35523:1yu2184ono6y4 uv=F23682:wp76hi1za6hu index=27651:hbub8418d1sdm dgl5fq1rn325k
+jS1_quest 26s SUM sandybay 20 stood position=F37593:1y2h2w3f8z2n9 normal=F37593:wooa06v2aurq uv=F25062:1ilkmwi1qqbx3k xmLm=I25062:1teo3q8yezcg2 index=35256:1hz9t7j1anrx47 qrccp765qtsb
+jS1_quest 26s SUM sandybay 21 stood position=F4065:1rb45qh77n5vf normal=F4065:1f5q0obiidsvz uv=F2710:gjgdchv7xnyl index=2622:6hvw7rwur9ch wyx4ftqiakmx
+jS1_quest 26s SUM sandybay 22 stood position=F42060:lxrafa1hbja76 normal=F42060:p62xj1aie1cv uv=F28040:1nytwc31f7l5gb xmLm=I28040:l4yswnxjgxk1 index=32790:1or6pcq12qvq6i qt7ji3r8ukuv
+jS1_quest 26s SUM sandybay 23 stood position=F49530:1tqs0m017myaik normal=F49530:elrnuqzopbg0 color=F66040:qifbbb1b707i1 index=48969:1rz0gl7nnx7d7 o02wclyot3pp
+jS1_quest 26s SUM sandybay 24 stood position=F53220:1xk6my691khra normal=F53220:f1onfs4mzhua uv=F35480:13d52gg1dr9s6o index=39042:qfjznt193yrk1 jo87ov1eluztd
+jS1_quest 26s SUM sandybay 25 stood position=F55116:6lv7ag7hxk6q normal=F55116:1n1muelyt24dt uv=F36744:135boh5dmrxjx color=U73488:d52qfw1yav8iq xmLm=I36744:16s9syu1wht1e8 index=56451:uh7wh516upimr 1m5bgws1y7vtcq
+jS1_quest 26s SUM sandybay 26 stood position=F55383:a9ojij1a55fzp normal=F55383:19vumgxpuer3v uv=F36922:1hq5r8t1wfe1 xmLm=I36922:1dsc0gp1czadrb index=35253:11kwsxt1uzq15l 1f5lz1182v7zx
+jS1_quest 26s SUM sandybay 27 stood position=F57417:zb36dkh5zhg2 normal=F57417:6ak1qx18ff6bz uv=F38278:1fj00ta7jljgm color=U76556:srzpwct8iwk4 xmLm=I38278:1kcs32zvokcr9 index=47250:3nvd6gqqou3w jgh9wt164bh93
+jS1_quest 26s SUM sandybay 28 stood position=F61095:5j5lhj1lpg8tn normal=F61095:qltn191kjbabz uv=F40730:dxtuce9coeli color=U81460:7u24ey129nwm2 xmLm=I40730:fbuojp1fgw88b index=53088:10xby311ms0eej 1mn90il136fewl
+jS1_quest 26s SUM sandybay 29 stood position=F91647:tn8bym1frtqxo normal=F91647:thbay21f5n66e uv=F61098:1mexh401070awk xmLm=I61098:ryoatxbj3751 index=75225:mt4dov1cv2dbl 5mpxh6f1smdw
+jS1_quest 26s SUM sandybay 30 the grass position=F34200:o6a9k517nq4ch aG=U45600:1ll7hv91rvpwpt -
+jS1_quest 26s SUM sandybay 31 the house plants position=F3564:t7qy821il6v4i uv=U2376:8p1bl1bapu0h aN=I4752:1jlo5em1pwebom aO=I4752:esk8fcpfw03i aC=U4752:a1k5fqd0a02 aW=U4752:5c3r7116ockq3 index=2580:wc0u791upgp03 ohmatt94ty4t
+jS1_quest 26s SUM sandybay 32 the park plants position=F2118:1srxo3717677nh uv=U1412:1ej4z9iv7y64k aN=I2824:jk1vurktc2ft aO=I2824:smya1x18tnif9 aC=U2824:1r9jdclld2wu9 aW=U2824:155tr15c1c3gx index=1530:1nmhksv1jodk77 2383j9143e2rj
+jS1_quest 26s SUM sandybay 33 the plants position=F161298:ysz3xp2xgoo5 uv=U107532:1lsoycw8c0tv6 aN=I215064:75y6wg1v40g50 aO=I215064:3h4q41g3hjw5 aC=U215064:5kdb0mbge0cw aW=U215064:1p22nu52sh3t5 1wudrq4i8zl5q
+jS1_quest 26s SUM sandybay 34 windy stood position=F37584:1jv93si1qtddfu normal=F37584:6svezlt6zbr3 uv=F25056:1nql19gzqm3i8 aWind=F25056:13tf7l31ejf84t xmLm=I25056:1jamw711c2akm7 index=23013:1airtqb1s8jpd5 a7xxodfeaon5
+jS1_quest 33s (33 s) in at tewkes
+jS1_quest 48s (48 s) tewkes:  press to in 7.48 s. PIECES: made in 130 goes, 50 ms altogether (the longest 0.5); before he was in 3 ms in 8 goes; the last 2.25 s after. Listing the house: 1.8 ms at -0.30. {"made":273,"pieces":5511,"waiting":0}; what was left, all in one go: 0 ms
+jS1_quest 48s SUM tewkes 0 stood position=F10077:r66utecwk8ze normal=F10077:g8cmc91uuolzt uv=F6718:15qt9w514lx4n7 xmLm=I6718:1cor28dyt1lxf index=6204:g3qt6i1jinr7w 639ose1mu5xq2
+jS1_quest 48s SUM tewkes 1 stood position=F10176:1fyc2u9v8fg3b normal=F10176:1v38wztxue7z uv=F6784:6lxwfp54dchd color=F10176:1wsvu11fq9jut index=10917:xa64g513cvkq5 18psrkv12r7t4v
+jS1_quest 48s SUM tewkes 2 stood position=F108471:1ncv580153selg normal=F108471:1ebgbpwbliajm uv=F72314:a9cycx1yel2jx xmLm=I72314:rap4tpmzws9f index=88269:ci8sl7auocbj 1uw0vhz14zzioh
+jS1_quest 48s SUM tewkes 3 stood position=F11622:1eebhl31j4va4p normal=F11622:6wzsrl2mkkx uv=F7748:kmf8fe144fqt6 index=6528:121uhqjexz22v 1k5m3f1iehjeb
+jS1_quest 48s SUM tewkes 4 stood position=F11739:5cicadodp5nx normal=F11739:1k75jl6d5fcy8 uv=F7826:7fuyqo8tkdfg xmLm=I7826:g45jthhm0frj index=7014:easwq61k5qtua 13ndlw0bncl00
+jS1_quest 48s SUM tewkes 5 stood position=F14097:hgbd9gpbkh9g normal=F14097:1ip4vio8uobt8 uv=F9398:p8v1km8spboi index=11544:96n65o618if2 1iyx47lejpnw1
+jS1_quest 48s SUM tewkes 6 stood position=F144492:1ji6g4t19hl1d5 normal=F144492:zprk6p1ahxoap uv=F96328:u64g9h1608ghh xmLm=I96328:1n77pkdf2tdnz index=61155:1q69wi6ji4ua6 1td0d6u1f17pdg
+jS1_quest 48s SUM tewkes 7 stood position=F14637:18rfczc1h823v2 normal=F14637:1f8b0kw1ojt0pw uv=F9758:uk17dqufdbu6 index=9420:teedv5jabvzt 1pb0kf8tgzsfo
+jS1_quest 48s SUM tewkes 8 stood position=F1554:11ftcy1l2rs76 normal=F1554:yhzorg1p89iru uv=F1036:kgxnupubxs9p color=F1554:erjo411288e0n index=2022:1t7ircs1h8653u 6q3dglqro
+jS1_quest 48s SUM tewkes 9 stood position=F15705:h5pwsngui38f normal=F15705:zu7bkf6za2lb uv=F10470:16pn6sa1mio1lo index=12804:2wpxz21kepd5w 1yj94pa16diz8o
+jS1_quest 48s SUM tewkes 10 stood position=F16449:5t2krs17ti0oc normal=F16449:1kpc1i84bb3g0 uv=F10966:1u7gzm5kvfzkn xmLm=I10966:kutcet1dcgbrh index=9966:1f14p0yfonujm 1c8bfm4vzdlo6
+jS1_quest 48s SUM tewkes 11 stood position=F17598:1ddfkw4gicbl2 normal=F17598:1d3nkvmblz2rm uv=F11732:jpdpdz1rxwdgt color=U23464:mryr021ud31ak xmLm=I11732:197l6h9xt815h index=17790:mj3ljcph8ore 15s27m2yhsrts
+jS1_quest 48s SUM tewkes 12 stood position=F20673:z4g39fgtcy8j normal=F20673:bcegek2njh8i uv=F13782:eba6avky3dv9 xmLm=I13782:1x5m1x71cmor6n index=12786:1a2uh2imz37we 12akh9t1763idx
+jS1_quest 48s SUM tewkes 13 stood position=F23139:1uf65a61ljk55w normal=F23139:u68v7p73pdod uv=F15426:1synvpqj8jhcy xmLm=I15426:7brl711hqem7d index=18366:10tukwh1ubm6qn 1l7l2g9n4prpt
+jS1_quest 48s SUM tewkes 14 stood position=F25485:190ugue1v12xkk normal=F25485:cnxu0z5ffm6j uv=F16990:p147rs1n37hbq color=U33980:1sukvytmlhzg5 xmLm=I16990:hv143ide5ouw index=26778:n6c9pmgjv1pk 1ct9vnk18ly4zq
+jS1_quest 48s SUM tewkes 15 stood position=F26175:1rytyg7g44mk1 normal=F26175:blb4fth6a8s9 uv=F17450:kza2shptujd9 xmLm=I17450:ibhux91nm84f9 index=16128:wnsm0y1530nc6 12tosgv13j77fn
+jS1_quest 48s SUM tewkes 16 stood position=F28809:c1hxu2108iyce normal=F28809:aw5mlz9mrry9 uv=F19206:zj8tt61go1nkm xmLm=I19206:rr943z1prm8qv index=26964:euzq3nx1hltb 1ohuz1u1kvspoi
+jS1_quest 48s SUM tewkes 17 stood position=F30387:lh6bml1dwx769 normal=F30387:1vbd6ilbi0m3z uv=F20258:14uuy3fuipvm7 xmLm=I20258:1v38e2l1e8n81r index=25098:1m5rpromnzv3u d1x0j3zrk0s1
+jS1_quest 48s SUM tewkes 18 stood position=F31068:1x2nk58gj70i2 normal=F31068:8jm0xj11p8md7 uv=F20712:1gfik411njv1xp xmLm=I20712:kog2qo1ouywju index=19875:1s3fpeb1le91op d6jw8hdix0el
+jS1_quest 48s SUM tewkes 19 stood position=F31743:4kevdlhpum25 normal=F31743:1ht54j7t3rjx9 uv=F21162:1nokcde1nyt80c color=U42324:zu967y4jntau xmLm=I21162:1d9k0p417nq1vy index=23262:1a4b2e11qaupab f6380h8dcev7
+jS1_quest 48s SUM tewkes 20 stood position=F32442:1a021fslm98yk normal=F32442:1jszkgef0eeza color=F43256:1befsdf1n5c2r9 xmLm=I21628:a67arx8aan0d index=24945:qjd9s5ehd4jt 14ym5ox1sg7spt
+jS1_quest 48s SUM tewkes 21 stood position=F37731:1pr3f6grd28vo normal=F37731:n3u18ktf6xq6 uv=F25154:1kiq9q586447p index=34686:190e2zjs5ya5b 1imhiglxiwadz
+jS1_quest 48s SUM tewkes 22 stood position=F4542:1g3k43hpttnnt normal=F4542:1vm02fl1gqfxc1 uv=F3028:18lz8gci9hio8 index=2538:1w7hjrj1e77nix 1bdrc121jwtcaq
+jS1_quest 48s SUM tewkes 23 stood position=F45495:rmy1id1r3vxe7 normal=F45495:16m756zkdk853 uv=F30330:6ulexo9zkm54 xmLm=I30330:11tkyuksgx56a index=29856:28m80t1qqok0r f5zo7lap0vl
+jS1_quest 48s SUM tewkes 24 stood position=F47391:l34k1v11ib7f7 normal=F47391:10z09u11bfsb1d uv=F31594:gpxexi1vf83uk color=U63188:1gs6a5014xp1w2 xmLm=I31594:w15ojo1ph3vj8 index=43287:8vu56w1bcoe7g 1m9onhj1gxec5p
+jS1_quest 48s SUM tewkes 25 stood position=F48:15q9qkx1yzqth9 normal=F48:1hh0kl1vefy2d color=F64:1m80ftx1lnou0l index=24:tk7a91oi7uet 17mk4vxxr9xhj
+jS1_quest 48s SUM tewkes 26 stood position=F5517:yg0izw9k62xs normal=F5517:iytr0kb7leks uv=F3678:11dfd1p1eokpm7 index=3654:1gcnkzg1o3f40g 1hsfhn31dg9pqn
+jS1_quest 48s SUM tewkes 27 stood position=F57183:1ymr9fp3659eh normal=F57183:w98zwvlsdgr1 uv=F38122:o0kikqub75yk xmLm=I38122:hjw3ni1w44klk index=37440:dp0aft15syqab 57g0ki134vb4a
+jS1_quest 48s SUM tewkes 28 stood position=F5853:7ng37314gvl6v normal=F5853:sx8n1i5uhy1 uv=F3902:116l8a75zk6g index=4752:2tdmp3by9fpp ktm699801ej7
+jS1_quest 48s SUM tewkes 29 stood position=F5853:8j6fl6x8uu7q normal=F5853:1ua3ugd3c001d uv=F3902:116l8a75zk6g index=4752:2tdmp3by9fpp p47n883s53ym
+jS1_quest 48s SUM tewkes 30 stood position=F58875:b5g1l7dwn8mz normal=F58875:1q4phonb1v4nh uv=F39250:vrxi77113e9u1 xmLm=I39250:uw8nknewf16t index=43914:1ky38wcoo6mjk 1r4xzny1rlghmk
+jS1_quest 48s SUM tewkes 31 stood position=F5982:1fru17a17cte1y normal=F5982:1nd2vzm12rsoz8 uv=F3988:9owv9f590jyl index=3402:1jlq9gy12520au 1f3jqyiioq35u
+jS1_quest 48s SUM tewkes 32 stood position=F630:fejzwg1tctxze normal=F630:adzjqj1j2ennl uv=F420:1fq4odf2j493x xmLm=I420:tnjjt16dozl9 index=774:pxc5831wazcgt w8s5pz1uj6a87
+jS1_quest 48s SUM tewkes 33 stood position=F63486:18n1z5y16r1xlu normal=F63486:uzpk7q1ahczns uv=F42324:1crjfk1151w81t xmLm=I42324:p3kl641a4y9wo index=49284:1cli09w1sz32i0 1wwmdl12xqw33
+jS1_quest 48s SUM tewkes 34 stood position=F6462:1isnmsna0f995 normal=F6462:1yi26bxkyxdc9 uv=F4308:y8nue45chyqs xmLm=I4308:15rqtxx1e5c8ht index=3690:otpzeq41qxao jlupyd1mnb2tr
+jS1_quest 48s SUM tewkes 35 stood position=F65757:ukmeca1qgrm6o normal=F65757:7tp2tblzj3t5 uv=F43838:7dxtsz1cgqoad color=U87676:19e174j95ubzj xmLm=I43838:1nu3fd1w46k1h index=71058:w7eeu31atx955 1itzafhszm31p
+jS1_quest 48s SUM tewkes 36 stood position=F6942:91yeba4ee36c normal=F6942:130ix8w1kf991k uv=F4628:1coie97thkyt7 index=3978:1yw63boofbh1i bxzg0k578l6a
+jS1_quest 48s SUM tewkes 37 stood position=F71874:jnbkz31dtu863 normal=F71874:ehcmaz1dkdnob uv=F47916:11qs5x7lpb46l xmLm=I47916:19xi0q5bn8dud index=30168:f3pm4qvhqbzi watbbk1jg8vi2
+jS1_quest 48s SUM tewkes 38 stood position=F7197:1iutz486zfr54 normal=F7197:1k2s9bym4xxbw uv=F4798:kynl191mp2uk9 index=4476:mpl0jypripws 162gl7j1t12bwv
+jS1_quest 48s SUM tewkes 39 stood position=F7419:vpvrp68xi9qy normal=F7419:xpum0hqvvszp uv=F4946:2vtayz2aqvxp index=4422:wyhpf1t663tn 1qtbxn61f2sq32
+jS1_quest 48s SUM tewkes 40 stood position=F78711:mhcpkh1o6q2xp normal=F78711:ndjmgtgag4d5 uv=F52474:11pux3h1t9om0z color=U104948:1dvr4c73pbgtt xmLm=I52474:hwzfol1yewkh index=81828:kpenw0y5f8c u8rx8h1plwcq1
+jS1_quest 48s SUM tewkes 41 stood position=F8382:1fns6mekotzkq normal=F8382:wyk5jh1l8akt5 uv=F5588:f15qwclzjlhc index=4842:gzt95h1d1xyd ljfo7u1qrmiu4
+jS1_quest 48s SUM tewkes 42 stood position=F91074:m7ztl1ep8kop normal=F91074:1xqiyvmgfh06c uv=F60716:1tsjdz71jazt5x xmLm=I60716:25t1khgdvrav index=77223:68cva51yw2qa7 17lo5sj17zbso3
+jS1_quest 48s SUM tewkes 43 stood position=F92502:w3ngsrmbdhkr normal=F92502:1hkeeks1x4v6uy uv=F61668:163pd04ffcfew xmLm=I61668:o40ytp8vu2yl index=69807:1odipk1pcasuk d85o5t1xlxhxh
+jS1_quest 48s SUM tewkes 44 stood position=F9486:1q5leiq1s53qyi normal=F9486:sd8oah12gxzab uv=F6324:1g9vwsu1wxvsea color=F9486:ogcpjp1yavogr index=10530:1jh8babntxde xx75gd3jrhq
+jS1_quest 48s SUM tewkes 45 stood position=F9486:ljqroe1hjmvve normal=F9486:a07g8j3prdp3 uv=F6324:1g9vwsu1wxvsea color=F9486:1rg9akl1ew2wnt index=10530:1jh8babntxde a4v3prr53nu9
+jS1_quest 48s SUM tewkes 46 stood position=F9597:uutflyy1l3wo normal=F9597:zyx92xolkqin uv=F6398:1o5k5ke6kk624 index=5916:1clqj101tbxqtc 1k3f99ufvx9a4
+jS1_quest 48s SUM tewkes 47 stood position=F9981:1j5v3jizblkjo normal=F9981:1pg17dq18rykog uv=F6654:17uoge1kv6ic7 color=F9981:1tlo3s1y9dxdf index=10776:204ms6dmbikq 1bu0e1i1ctwk0e
+jS1_quest 48s SUM tewkes 48 stood position=F9981:1qpjtwrztssvd normal=F9981:3hifbg1p70yey uv=F6654:17uoge1kv6ic7 color=F9981:1u6ctbcr12to0 index=10776:204ms6dmbikq 1t6h5ha1d6enkm
+jS1_quest 48s SUM tewkes 49 the house plants position=F297:1jo5hljsid671 uv=U198:sbi42c2jeosq aN=I396:19tvu2rb34867 aO=I396:5eiv1eiek74s aC=U396:13m6fvx1epu0y7 aW=U396:17r7fpwwvci0m index=234:sdg0h140zajf 16l9cj9f5md9f
+jS1_quest 48s SUM tewkes 50 the plants position=F192948:11aih3i1n6zcvw uv=U128632:13okf9t1ila459 aN=I257264:pnho8p10vo6xn aO=I257264:12ns7kj1hbt9ot aC=U257264:flnkhk6fox9w aW=U257264:42joff1x68pjd 14bd0p6lwpasq
+jS1_quest 48s SUM tewkes 51 windy stood position=F333096:v5sftfvcvufb normal=F333096:hlxfw51f21ovh uv=F222064:ikyxzu1a2ookc aWind=F222064:c07oy3sw6us5 index=167160:jd390o1w64ky4 p64iikbmkqcs
+jS1_quest 48s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning traffic Error: no cars
+    at Look.load (http://localhost:37467/js/xmas/traffic_look.js?v=504da8b0e1:72:196)
+    at Traffic.open (http://localhost:37467/js/xmas/traffic.js?v=072c633028:138:203)
