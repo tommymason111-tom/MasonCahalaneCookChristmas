@@ -173,6 +173,8 @@ const LOT_VERT = VERT.replace('#ifdef USE_INSTANCING\n  attribute vec4 home; att
 const LOT_MAIN = VERT_MAIN.replace(/#ifdef USE_INSTANCING/g, '#ifdef USE_BATCHING').replace(/instanceMatrix/g, 'batchingMatrix').replace('pkI = pick;', 'pkI = pkA.w; vec4 home = texelFetch( batchingTexture, pkAt + ivec2( 2, 0 ), 0 );');
 export const lots = () => LOTS || (LOTS = make(true));
 export const material = () => MAT || (MAT = make());
+// (the same again for the ground, made between the two: that's its turn to be drawn, before the homes, as it always was. Far off, where two things are as near as each other, it's whoever's last that shows)
+let TURF = null; export const turf = () => TURF || (material(), TURF = make(true));
 function make(many) {
   if (!U.tC.value) plainOnes(); const m = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
   m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms, DIM); hazy(sh);
