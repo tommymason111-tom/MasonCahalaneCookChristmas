@@ -24,7 +24,7 @@ import { HOMES, COLOURS, homeById, startHomes, loadHomes, putHome, glassMesh } f
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, slowly, onLeave, orOff, picture, favour } from '../pace.js'; import { early as sendAhead } from '../early.js'; import { whenFree } from '../handsfull.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
+import { step, slowly, onLeave, orOff, picture, favour, myTurn } from '../pace.js'; import { early as sendAhead } from '../early.js'; import { whenFree } from '../handsfull.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
 import { waterMaterial } from './outdoor.js';
 import { shade, SUN } from './outsun.js'; import { ownFor } from '../perf.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
@@ -199,14 +199,15 @@ export class Park {
   // ---- squares coming and going
   want(x, z, far) { const L = []; for (let i = Math.floor((x - far) / CELL + 0.5); i <= Math.floor((x + far) / CELL + 0.5); i++) for (let j = Math.floor((z - far) / CELL + 0.5); j <= Math.floor((z + far) / CELL + 0.5); j++) { if (!ALL.has(K(i, j))) continue; const d = Math.hypot(Math.max(0, Math.abs(x - i * CELL) - HALF), Math.max(0, Math.abs(z - j * CELL) - HALF)); if (d < far) L.push([d, i, j]); } return L.sort((a, b) => a[0] - b[0]); }
   fetch(i, j) { const k = K(i, j); if (this.sq.has(k)) return null; let c = this.coming.get(k); if (!c) { c = unsqueeze(i, j).then(b => { if (!this.dead) this.ready.push([k, i, j, b]); }, e => { this.coming.delete(k); this.wait = this.t + 3; console.warn('park square', i, j, e); }); this.coming.set(k, c); } return c; }
-  put(k, i, j, b) { this.coming.delete(k); if (this.dead || this.sq.has(k)) return; const s = b instanceof Square ? b : new Square(i, j, b, this.turf); this.sq.set(k, s); if (this.onSquare) this.onSquare(s); this.farOut(k, true); (s.home ? this.scene : this.root).add(s.mesh); if (s.seat) this.turf.put(s.seat, s.mesh); this.dirty = true; this.last = null; if (!this.homes) { const L = []; for (const q of this.sq.values()) for (const t of q.things) if (t.tree) L.push({ x: t.x, z: t.z, y: t.y, k: t.k, ry: t.ry, tint: t.tint, kind: grown(t.id, t.tint) }); this.trees(L); } }
+  put(k, i, j, b, soft) { this.coming.delete(k); if (this.dead || this.sq.has(k)) return; const s = b instanceof Square ? b : new Square(i, j, b, this.turf); this.sq.set(k, s); if (this.onSquare) this.onSquare(s); this.farOut(k, true); (s.home ? this.scene : this.root).add(s.mesh); if (s.seat) this.turf.put(s.seat, s.mesh); if (soft) this.soon = true; else this.dirty = true; this.last = null; if (!this.homes) { const L = []; for (const q of this.sq.values()) for (const t of q.things) if (t.tree) L.push({ x: t.x, z: t.z, y: t.y, k: t.k, ry: t.ry, tint: t.tint, kind: grown(t.id, t.tint) }); this.trees(L); } }
   // (the buildings first: while you're waited for, still at the old place, the squares fetched for the new one can be tidied away again)
   async near(x, z, far) { if (!this.built && by(x, z, far)) await this.buildings().catch(e => console.warn('park buildings', e)); await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); { const h = this.half; if (h) { this.half = null; while (!h.it.next().done); this.put(h.k, h.i, h.j, h.s); await step(); } } while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
     if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.forest.tick(dt, cam); for (const g of this.gates) g.update(dt, x, z, this.movers, this.under); if (this.built) doors(_w, dt); this.pool.update(dt, x, z);
     if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z, this.ahead ? Math.hypot(this.ahead.x, this.ahead.z) * 1.5 : 0); }      // (the inside of the clubhouse: clubin.js)
-    if (this.half || this.ready.length) { let h = this.half; if (!h) { const [k, i, j, b] = this.ready.shift(), s = new Square(i, j, null, this.turf); h = this.half = { k, i, j, s, it: s.build(i, j, b) }; } const t = performance.now(); while (performance.now() - t < 1.5) if (h.all || (h.all = h.it.next().done)) { if (this.turf && this.turf.more(h.s)) break; this.half = null; this.put(h.k, h.i, h.j, h.s); break; } }
+    // (a square that's come while you're playing waits its turn among the other jobs, but not for long: and what's on it is worked out a bit at a time as well, soon)
+    if ((this.half || this.ready.length) && (this.ready.length > 2 || myTurn('park') || (this.held = (this.held || 0) + 1) > 6)) { this.held = 0; let h = this.half; if (!h) { const [k, i, j, b] = this.ready.shift(), s = new Square(i, j, null, this.turf); h = this.half = { k, i, j, s, it: s.build(i, j, b) }; } const t = performance.now(); while (performance.now() - t < 1.5) if (h.all || (h.all = h.it.next().done)) { if (this.turf && this.turf.more(h.s)) break; this.half = null; this.put(h.k, h.i, h.j, h.s, true); break; } }
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
     if (!this.built && !(this.askB > this.t)) { this.askB = this.t + 1.5; if (by(x, z, 170)) this.buildings().catch(e => { this.askB = this.t + 6; console.warn('park buildings', e); }); }      // (on your way there already: they jump the queue)
@@ -215,18 +216,21 @@ export class Park {
     // (going fast, every few metres rather than every one: at ninety metres a second that was nearly every picture. ahead: where you will be in a second, near enough. high: how far up you are, flying: no blades of grass from up there)
     const a = Math.atan2(_d.x, _d.z), A = this.at, up = Math.abs(_d.y) > 0.62; let turn = Math.abs(a - A.a); if (turn > Math.PI) turn = 2 * Math.PI - turn;
     { const q = Math.max(-0.6, Math.min(0.6, wrap(a - this.was) || 0)), w = q / Math.max(0.005, dt || 0.014); this.was = a; this.rate = this.rate * 0.4 + w * 0.6; this.step1 = Math.abs(q); }
-    if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > (this.ahead ? Math.max(1, (this.ahead.x ** 2 + this.ahead.z ** 2) * 0.0018) : 1) || (!up && turn > 0.12 && (this.ahead || this.under))) { A.x = x; A.z = z; A.a = a; A.up = up; A.h = HALFWAY; this.dirty = false; this.going = null; this.look(x, z, _d.x, _d.z, up); }
-    else if (!up && !this.ahead && !this.under) this.turning(a, turn);
+    // (quick: in a car, or flying. Only while you are: 'ahead' stays put once you've ever driven or flown, with nothing in it, and from then on every seven degrees you turned your head was worked out all at once again. On foot, each metre you walk is done a bit at a time, the same as a turn)
+    const O = this.ahead && (this.ahead.x || this.ahead.z) ? this.ahead : null, quick = !!O || !!this.under, moved = (x - A.x) ** 2 + (z - A.z) ** 2;
+    if (this.dirty || up !== A.up || moved > (O ? Math.max(1, (O.x ** 2 + O.z ** 2) * 0.0018) : quick || up ? 1 : 5) || (quick && !up && turn > 0.12) || (this.soon && (quick || up))) { A.x = x; A.z = z; A.a = a; A.up = up; A.h = HALFWAY; this.dirty = this.soon = false; this.going = null; this.look(x, z, _d.x, _d.z, up); }
+    else if (!up && !quick) this.turning(a, turn, x, z, moved);
   }
   // YOUR HEAD'S TURNING: what's coming round is worked out a small piece to a picture (all of it at once, every seven degrees, made every other picture late), for a wider view than your eyes', further round the way you're going the faster you go. What's there now's left
   // as it is till that's ready. And if you'd ever get to the edge of it first, the rest's done there and then: there's never anything missing. (at: which way it's for, a, and how far each side of that, h. From the same spot as the last one, so nothing changes how finely it's drawn)
-  turning(a, turn) {
+  turning(a, turn, x, z, moved) {
     const A = this.at, w = this.rate, fast = Math.abs(w), next = Math.max(this.step1, fast * 0.014) * 1.3; if (fast > 0.3) this.calm = this.t;
     const gone = fast > 0.3 ? wrap(a - A.a) * Math.sign(w) : turn;      // (how far past the middle of it, the way you're going)
-    if (!this.going && (gone > (A.h - EYES) * (fast > 0.3 ? 0.3 : 0.4) || (fast > 0.8 && A.h === HALFWAY && turn > 0.02) || (A.h > HALFWAY && this.t - this.calm > 0.25))) { const on = fast > 0.3, c = a + (on ? Math.max(-0.35, Math.min(0.35, w * 0.12)) : 0), h = on ? HALFWAY + Math.min(0.42, fast * 0.15) : HALFWAY; this.going = { a: c, h, it: this.lay(A.x, A.z, Math.sin(c), Math.cos(c), false, Math.cos(h)) }; }
+    const fresh = !this.going && (this.soon || moved > 1); if (fresh) this.soon = false;      // (you've walked a metre, or there's something new: from where you are now)
+    if (!this.going && (fresh || gone > (A.h - EYES) * (fast > 0.3 ? 0.3 : 0.4) || (fast > 0.8 && A.h === HALFWAY && turn > 0.02) || (A.h > HALFWAY && this.t - this.calm > 0.25))) { const on = fast > 0.3, c = a + (on ? Math.max(-0.35, Math.min(0.35, w * 0.12)) : 0), h = on ? HALFWAY + Math.min(0.42, fast * 0.15) : HALFWAY; const X = fresh ? x : A.x, Z = fresh ? z : A.z; this.going = { a: c, h, x: X, z: Z, it: this.lay(X, Z, Math.sin(c), Math.cos(c), false, Math.cos(h)) }; }
     const G = this.going; if (!G) return; const t = performance.now(), left = Math.min(A.h - EYES - turn, G.h - EYES - Math.abs(wrap(a - G.a))); let end = false;      // (the trees and the cars go over to the new lot first: so it's not to be looked past either, turning sharply back)
-    do end = G.it.next().done; while (!end && (left < next || performance.now() - t < 0.6)); if (!end) return;
-    A.a = wrap(G.a); A.h = G.h; this.going = null; const off = Math.abs(wrap(a - G.a)); if (off > G.h - EYES) { A.a = a; A.h = HALFWAY; this.look(A.x, A.z, Math.sin(a), Math.cos(a), false); }      // (turned back the other way since it was begun)
+    do end = G.it.next().done; while (!end && (left < next || performance.now() - t < (moved > 2.5 ? 1.2 : 0.6))); if (!end) return;
+    A.a = wrap(G.a); A.h = G.h; A.x = G.x; A.z = G.z; this.going = null; const off = Math.abs(wrap(a - G.a)); if (off > G.h - EYES) { A.a = a; A.h = HALFWAY; this.look(A.x, A.z, Math.sin(a), Math.cos(a), false); }      // (turned back the other way since it was begun)
   }
   // ---- what's in front of you, and how finely
   look(x, z, fx, fz, all) { const it = this.lay(x, z, fx, fz, all); while (!it.next().done); }
